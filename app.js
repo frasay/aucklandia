@@ -195,7 +195,7 @@
               ${dayEvents.length ? dayEvents.map(ev => `
                 <button type="button" class="cal-chip" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
                   <div class="cal-chip-top">
-                    <span class="cal-chip-cat">${catShort(ev.category)}</span>
+                    <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${catShort(ev.category)}</span>
                     <span>${ev.time}</span>
                   </div>
                   <div class="cal-chip-title">${ev.title}</div>
@@ -218,7 +218,7 @@
           <article class="guide-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
             <div>
               <div class="guide-card-top">
-                <span class="guide-cat">${catLabel(ev.category)}</span>
+                <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${catLabel(ev.category)}</span>
                 <span class="guide-suburb">${ev.suburb} · ${ev.price}</span>
               </div>
               <h3>${ev.title}</h3>
@@ -241,12 +241,15 @@
     mount.innerHTML = (data.bookAhead || []).map(ev => `
       <article class="ahead-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
         <div>
-          <div class="ahead-date">${ev.dateLabel}</div>
+          <div class="ahead-top">
+            <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${catShort(ev.category)}</span>
+            <span class="ahead-date">${ev.dateLabel}</span>
+          </div>
           <h4 class="ahead-title">${ev.title}</h4>
           <p class="ahead-venue">${ev.venue}</p>
         </div>
         <div class="guide-card-foot" style="padding-top:8px;">
-          <span>${catShort(ev.category)}</span>
+          <span>${ev.price}</span>
           <span class="guide-cta">Details</span>
         </div>
       </article>
@@ -301,7 +304,7 @@
       <article class="guide-card" role="button" tabindex="0" data-open-id="${item.id}" style="--chip-color:${catColor(item.category)};">
         <div>
           <div class="guide-card-top">
-            <span class="guide-cat">${catLabel(item.category)}</span>
+            <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${catLabel(item.category)}</span>
             <span class="guide-suburb">${item.suburb} · ${item.price}</span>
           </div>
           <h3>${item.title}</h3>

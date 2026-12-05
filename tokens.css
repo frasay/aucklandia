@@ -25,8 +25,8 @@
   --ak-accent-primary-ink: #FFFFFF;
   --ak-accent-pop: #B53810;         /* Persimmon — 6.1:1 with white ink */
   --ak-accent-pop-text: #9E300C;    /* 7.4:1 on white */
-  --ak-accent-ochre: #8C5808;       /* 6.1:1 on white */
-  --ak-accent-riso: #1A44A8;        /* 8.3:1 on white */
+  --ak-accent-ochre: #8A5A00;       /* Kōwhai Ochre */
+  --ak-accent-riso: #08709E;        /* Hauraki Cerulean */
   --ak-accent-radar: #145239;       /* Live indicator */
   --ak-focus-ring: #FFBF47;         /* GOV.UK-inspired unmistakable focus ring */
   --ak-focus-outline: #111412;
@@ -82,8 +82,8 @@
   --ak-accent-primary-ink: #0E1116;
   --ak-accent-pop: #FF7857;         /* 6.9:1 on surface */
   --ak-accent-pop-text: #FF8F73;    /* 7.8:1 on surface */
-  --ak-accent-ochre: #F5B44B;
-  --ak-accent-riso: #8BB4FF;        /* 8.4:1 on surface */
+  --ak-accent-ochre: #F5C84C;
+  --ak-accent-riso: #5CC8F5;        /* Hauraki Cerulean dark mode */
   --ak-accent-radar: #4CE0AA;       /* 10.6:1 on surface */
   --ak-focus-ring: #F5B44B;
   --ak-focus-outline: #0E1116;
