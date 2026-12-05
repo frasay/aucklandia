@@ -1,50 +1,283 @@
 <!doctype html>
-<html lang="en-NZ">
+<html lang="en-NZ" data-theme="daylight">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1e9">
-  <meta name="description" content="Aucklandia — field notes, moving pictures, and a slightly different view of Auckland. An independent journal by Guy Fraser.">
-  <meta property="og:title" content="Aucklandia — A city. A state of mind.">
-  <meta property="og:description" content="Field notes and moving pictures from Auckland. Affectionately off-centre.">
-  <meta property="og:type" content="website">
-  <title>Aucklandia — A state of mind.</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F2EFE7" id="meta-theme-color" />
+  <meta name="description" content="Aucklandia — insider city guide, live gigs, new bars &amp; food openings, arthouse cinema, and cultural musings in Tāmaki Makaurau." />
+  <meta property="og:title" content="Aucklandia — Things to Do &amp; Musings in Tāmaki Makaurau" />
+  <meta property="og:description" content="Concrete &amp; botanical by day, K' Rd &amp; Civic after dark. Sharp picks and cultural essays for Auckland." />
+  <meta property="og:type" content="website" />
+  <title>Aucklandia — Things to Do &amp; Musings in Tāmaki Makaurau</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Indie-Press Masthead -->
   <header class="site-header">
-    <a class="wordmark" href="./" aria-label="Aucklandia home">aucklandia<span class="brand-dot">®</span></a>
-    <nav aria-label="Main navigation"><a href="./#journal">The journal</a><a href="./#cinema">The cinema</a><a href="./#about">The idea <span aria-hidden="true">↗</span></a></nav>
+    <div class="container header-inner">
+      <a class="wordmark" href="./" aria-label="Aucklandia home">
+        <span>AUCKLANDIA</span><span class="wordmark-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./#edit">The Edit</a>
+        <a href="./#journal">Musings</a>
+        <a href="./#cinema">Cinema</a>
+        <a href="./#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch between Daylight Auckland and After-Hours K' Rd mode">
+          ☾ After-Hours K’ Rd
+        </button>
+      </div>
+    </div>
   </header>
+
   <main id="main" tabindex="-1">
     <div id="home-view">
+
+      <!-- 01. FRONT PAGE HERO + LIVE RADAR -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-top"><span class="eyebrow"><span class="status-dot"></span> An independent Auckland journal</span><span class="hero-coordinate">36°50′ S &nbsp; 174°45′ E</span></div>
-        <h1 id="hero-title">A city.<br>A state of <em>mind.</em><span class="hero-asterisk" aria-hidden="true">✳</span></h1>
-        <div class="hero-bottom"><p>Somewhere between the harbour<br>and a very good bad idea.</p><a class="text-link" href="#journal">Take the scenic route <span aria-hidden="true">↓</span></a></div>
-        <figure class="hero-art"><img src="assets/harbour.svg" width="1600" height="850" alt="Original stylised illustration of Auckland's harbour: blue water, a terracotta waterfront and the Sky Tower beneath a pale yellow sun." fetchpriority="high"><div class="art-label"><span>POSTCARD NO. 001</span><span>Tāmaki Makaurau, in a good light.</span></div><span class="round-stamp" aria-hidden="true">NOT QUITE<br>A TRAVEL<br>GUIDE. ↗</span></figure>
-        <div class="caption-line"><span>01 / A little perspective</span><span>Original illustration · Aucklandia</span></div>
+        <div class="container">
+          <div class="edition-bar">
+            <span id="tempo-indicator" class="tempo-indicator">☀ DAYLIGHT EDITION · CONCRETE, BOTANICAL &amp; INDIE PRESS</span>
+            <span class="edition-meta"><span id="edition-label">DECEMBER 2026 · SUMMER ISSUE</span> · 36.8485° S</span>
+          </div>
+
+          <div class="grid-12 hero-grid">
+            <div class="hero-main">
+              <div class="hero-stamps">
+                <span id="hero-tag" class="stamp stamp-pop">DECEMBER EDIT · TĀMAKI MAKAURAU</span>
+                <span class="stamp stamp-outline" id="edition-updated">UPDATED 5 DEC 2026</span>
+              </div>
+
+              <h1 id="hero-title" class="hero-headline">
+                Subtropical concrete, new Grey Lynn wine bars, and a stacked December calendar.
+              </h1>
+
+              <p id="hero-sub" class="hero-lead">
+                Our insider city guide and cultural notebook for Tāmaki Makaurau — sharp picks across live gigs, late bars, new openings, and 35mm cinema, curated without tourist clichés.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#edit" class="btn btn-primary">Explore The Edit ↓</a>
+                <button type="button" id="hero-tempo-btn" class="btn btn-outline">Flip Tempo: Day ↔ After-Hours ◐</button>
+              </div>
+            </div>
+
+            <!-- Dynamic "Right Now in Tāmaki" Radar -->
+            <aside class="radar-panel" aria-labelledby="radar-heading">
+              <div class="radar-head">
+                <h2 id="radar-heading" class="radar-title">● RIGHT NOW (DAYLIGHT)</h2>
+                <span class="radar-source">VERIFIED DEC 2026</span>
+              </div>
+              <div id="radar-list" class="radar-list"></div>
+              <div class="radar-foot">
+                <span>Sources: UnderTheRadar · 95bFM · Denizen · Eventfinda · r/auckland</span>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Editorial Illustration Plate (Zero Sky Tower) -->
+          <figure class="hero-plate reveal">
+            <img src="assets/harbour.svg" width="1600" height="850" alt="Concrete arch, volcanic maunga contours, and Hauraki harbour illustration in warm paper, kauri green, and persimmon tones." fetchpriority="high" />
+            <figcaption class="plate-caption">
+              <span>PLATE 01 · CONCRETE, MAUNGA &amp; WAITĒMATA</span>
+              <span>NO TOURIST CLICHÉS · CURATED IN AUCKLAND</span>
+            </figcaption>
+          </figure>
+        </div>
       </section>
-      <section class="intro section-pad reveal" aria-label="Introduction"><span class="eyebrow">The view from here</span><p>A love letter to a city<br>that occasionally <em>leaves you on read.</em></p><div class="intro-aside"><span class="tiny-star" aria-hidden="true">✳</span><p>The beautiful bits. The weird bits. The things you notice when you put your phone down. And the things worth picking it up for.</p></div></section>
-      <section id="journal" class="journal section-pad" aria-labelledby="journal-heading">
-        <div class="section-heading reveal"><div><span class="eyebrow">Words from the neighbourhood</span><h2 id="journal-heading">Field <em>notes.</em></h2></div><span class="small-note">Observations. Detours.<br>Occasional strong opinions.</span></div>
-        <div class="journal-toolbar"><div class="filters" role="group" aria-label="Filter articles"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Everything</button><button type="button" class="filter" data-filter="City life" aria-pressed="false">City life</button><button type="button" class="filter" data-filter="Small escapes" aria-pressed="false">Small escapes</button></div><span id="article-count" class="eyebrow" aria-live="polite"></span></div>
-        <div id="articles" class="article-grid"></div>
-        <noscript><p>Enable JavaScript to browse the sample journal entries. You can still watch <a href="https://www.youtube.com/watch?v=qgk3I9wtoms">Slit scan on YouTube</a>.</p></noscript>
+
+      <!-- 02. THE AUCKLANDIA EDIT — LIVE FILTERABLE CITY GUIDE -->
+      <section id="edit" class="section-band" aria-labelledby="edit-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">01 / LIVE CITY GUIDE · DECEMBER 2026</span>
+              <h2 id="edit-heading" class="section-title">The Aucklandia Edit</h2>
+              <p class="section-lead">
+                Gigs pulled from UnderTheRadar &amp; 95bFM, fresh openings from The Denizen, cinema &amp; listings from Eventfinda, and local tips from r/auckland. Click any pick for our verdict &amp; order tip.
+              </p>
+            </div>
+            <span id="guide-count" class="count-readout" aria-live="polite">14 PICKS</span>
+          </div>
+
+          <!-- Category Filter Bar -->
+          <div class="filter-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter guide by category">
+              <button type="button" class="filter-pill active" data-guide-cat="all" aria-pressed="true">All Picks</button>
+              <button type="button" class="filter-pill" data-guide-cat="music" aria-pressed="false">Music &amp; Gigs</button>
+              <button type="button" class="filter-pill" data-guide-cat="bars" aria-pressed="false">Bars &amp; Food</button>
+              <button type="button" class="filter-pill" data-guide-cat="movies" aria-pressed="false">Movies</button>
+              <button type="button" class="filter-pill" data-guide-cat="culture" aria-pressed="false">Sights &amp; Comedy</button>
+            </div>
+
+            <!-- Suburb Quick-Stamps -->
+            <div class="suburb-strip" role="group" aria-label="Filter guide by suburb">
+              <span class="suburb-label">SUBURB:</span>
+              <button type="button" class="suburb-chip active" data-suburb="all" aria-pressed="true">All</button>
+              <button type="button" class="suburb-chip" data-suburb="K’ Rd" aria-pressed="false">K’ Rd</button>
+              <button type="button" class="suburb-chip" data-suburb="Grey Lynn" aria-pressed="false">Grey Lynn</button>
+              <button type="button" class="suburb-chip" data-suburb="Morningside" aria-pressed="false">Morningside</button>
+              <button type="button" class="suburb-chip" data-suburb="CBD" aria-pressed="false">CBD</button>
+              <button type="button" class="suburb-chip" data-suburb="Avondale" aria-pressed="false">Avondale</button>
+              <button type="button" class="suburb-chip" data-suburb="Kingsland" aria-pressed="false">Kingsland</button>
+              <button type="button" class="suburb-chip" data-suburb="Ponsonby" aria-pressed="false">Ponsonby</button>
+            </div>
+          </div>
+
+          <div id="guide-grid" class="guide-grid"></div>
+        </div>
       </section>
-      <section id="cinema" class="cinema section-pad" aria-labelledby="cinema-heading"><div class="section-heading reveal"><div><span class="eyebrow">Auckland, at a different frame rate</span><h2 id="cinema-heading">Moving <em>pictures.</em></h2></div><span class="cinema-badge"><span class="status-dot"></span> The small screen. Big feelings.</span></div><div id="films"></div><p class="cinema-footnote">Made here. Seen a little differently. <span>Independent films by Guy Fraser.</span></p></section>
-      <div class="ticker" aria-hidden="true"><div>LESS SCROLLING. MORE LOOKING. <span>✳</span> SAME CITY. DIFFERENT EYES. <span>✳</span> LESS SCROLLING. MORE LOOKING. <span>✳</span> SAME CITY. DIFFERENT EYES. <span>✳</span></div></div>
-      <section id="about" class="about section-pad reveal" aria-labelledby="about-heading"><div><span class="eyebrow">Not a destination. A disposition.</span><h2 id="about-heading">Locally made.<br>Affectionately<br><em>off-centre.</em></h2><span class="about-signature">Aucklandia, by Guy Fraser <span aria-hidden="true">↗</span></span></div><div class="about-copy"><span class="about-symbol" aria-hidden="true">a.</span><p>Aucklandia is an independent corner of the internet for writing and films about life in Tāmaki Makaurau.</p><p>Not a top-ten list. Not a tourism campaign. Just a place to pay attention to a city that rewards a second look.</p><p>Beautiful, frustrating, funny, full of possibility. You know. Home.</p><a class="text-link" href="#cinema">Meet the city in motion <span aria-hidden="true">↗</span></a></div></section>
-      <section class="closing section-pad"><span class="eyebrow">End of the page. Not the story.</span><p>See you <em>out there.</em><span aria-hidden="true">↗</span></p><a href="#" class="text-link">Back to the good bit ↑</a></section>
+
+      <!-- 03. CULTURAL MUSINGS & FIELD NOTES -->
+      <section id="journal" class="section-band" aria-labelledby="journal-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">02 / BYLINED ESSAYS &amp; FIELD NOTES</span>
+              <h2 id="journal-heading" class="section-title">Cultural <em>Musings.</em></h2>
+              <p class="section-lead">
+                Opinionated dispatches, detours, and slow observations on life in Tāmaki Makaurau.
+              </p>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter musings">
+              <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">Everything</button>
+              <button type="button" class="filter-pill" data-filter="City life" aria-pressed="false">City life</button>
+              <button type="button" class="filter-pill" data-filter="Small escapes" aria-pressed="false">Small escapes</button>
+            </div>
+          </div>
+
+          <div class="journal-meta-bar">
+            <span id="article-count" class="count-readout" aria-live="polite"></span>
+          </div>
+
+          <div id="articles" class="article-grid"></div>
+          <noscript><p>Enable JavaScript to browse the live Aucklandia guide and musings. Watch <a href="https://www.youtube.com/watch?v=qgk3I9wtoms">Slit scan on YouTube</a>.</p></noscript>
+        </div>
+      </section>
+
+      <!-- 04. THE CINEMA — NOCTURNAL SCREENING BAND -->
+      <section id="cinema" class="cinema-band" aria-labelledby="cinema-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" style="color: #F2A93B;">03 / AUCKLAND AT A DIFFERENT FRAME RATE</span>
+              <h2 id="cinema-heading" class="section-title" style="color: #F4F1E8;">Moving <em>Pictures.</em></h2>
+            </div>
+            <span class="stamp" style="border: 1px solid #2A303D; color: #38D39F;">● SCREENING ROOM · INDEPENDENT FILM</span>
+          </div>
+
+          <div id="films" class="films-wrap"></div>
+
+          <p class="cinema-footnote">
+            Made here. Seen a little differently. <span>Independent films by Guy Fraser.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 05. ABOUT & EDITORIAL POSTURE -->
+      <section id="about" class="section-band" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="grid-12 about-grid">
+            <div class="about-left">
+              <span class="eyebrow">04 / NOT A TOURISM CAMPAIGN</span>
+              <h2 id="about-heading" class="section-title">
+                Locally made.<br />Affectionately <em>off-centre.</em>
+              </h2>
+            </div>
+
+            <div class="about-right">
+              <p>
+                <strong>Aucklandia</strong> is an independent city guide and cultural journal for Tāmaki Makaurau — balancing sharp, verified picks for live gigs, bars, food openings, and arthouse cinema with opinionated musings about life in the city.
+              </p>
+              <p>
+                No Sky Tower clip art, no five-star widget clutter, and no "hidden gem" listicle fluff. Just a place to pay attention to a city that rewards a second look.
+              </p>
+              <div class="about-actions">
+                <a href="#edit" class="btn btn-primary">Back to The Edit ↑</a>
+                <a href="https://frasay.github.io/guyfraser/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Sister Site: Guy Fraser ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-    <article id="story-view" class="story-view" hidden></article>
+
+    <!-- Single-Story Long-Form Serif Reader View -->
+    <article id="story-view" class="story-view container" hidden></article>
   </main>
-  <footer class="site-footer"><a href="./" class="footer-brand">aucklandia.</a><div><span>© <span id="year">2026</span> Guy Fraser</span><span>Auckland, New Zealand</span><span id="local-time"></span></div><span class="footer-note">A little less ordinary.</span></footer>
-  <dialog id="video-dialog" aria-labelledby="video-dialog-title"><div class="dialog-bar"><h2 id="video-dialog-title">The cinema</h2><button id="close-video" type="button" aria-label="Close video">Close <span aria-hidden="true">×</span></button></div><div id="video-mount"></div><p>YouTube loads only when you press play. <a id="youtube-fallback" href="https://www.youtube.com/watch?v=qgk3I9wtoms" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p></dialog>
+
+  <!-- Sister-Brand Colophon Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="./" class="footer-brand">AUCKLANDIA.</a>
+        <p class="footer-tagline">Things to do &amp; cultural musings in Tāmaki Makaurau.</p>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year">2026</span> Aucklandia</span>
+        <span id="local-time"></span>
+        <span>Curated by <a href="https://frasay.github.io/guyfraser/" target="_blank" rel="noopener noreferrer">Guy Fraser ↗</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Venue / Event Quick-View <dialog> -->
+  <dialog id="venue-dialog" class="ak-quickview" closedby="any" aria-labelledby="venue-title">
+    <div class="dialog-bar">
+      <span id="venue-meta" class="dialog-eyebrow"></span>
+      <button id="close-venue" type="button" class="dialog-close" aria-label="Close quick view">Close ✕</button>
+    </div>
+    <div class="dialog-body">
+      <h2 id="venue-title" class="venue-dialog-title"></h2>
+      <p id="venue-place" class="venue-place"></p>
+
+      <div class="verdict-block">
+        <span class="verdict-label">THE AUCKLANDIA VERDICT</span>
+        <p id="venue-verdict"></p>
+      </div>
+
+      <div class="tip-block">
+        <span class="verdict-label" style="color: var(--ak-accent-primary);">ORDER / DO THIS</span>
+        <p id="venue-tip"></p>
+      </div>
+
+      <div id="venue-stamps" class="venue-stamps"></div>
+
+      <div class="venue-dialog-foot">
+        <span id="venue-source" class="venue-source"></span>
+        <a id="venue-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Listings &amp; Info ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Cinema Video <dialog> -->
+  <dialog id="video-dialog" class="ak-quickview video-dialog" closedby="any" aria-labelledby="video-dialog-title">
+    <div class="dialog-bar">
+      <h2 id="video-dialog-title" class="dialog-eyebrow" style="color: #F2A93B;">● SCREENING · THE CINEMA</h2>
+      <button id="close-video" type="button" class="dialog-close" aria-label="Close video">Close ✕</button>
+    </div>
+    <div id="video-mount" class="video-mount"></div>
+    <div class="video-dialog-foot">
+      <span>YouTube loads only when you press play.</span>
+      <a id="youtube-fallback" href="https://www.youtube.com/watch?v=qgk3I9wtoms" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+    </div>
+  </dialog>
 </body>
 </html>

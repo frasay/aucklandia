@@ -1,0 +1,156 @@
+/* ==========================================================================
+   aucklandia.com — Framework-Agnostic Design Tokens & Tailwind v4 @theme
+   Direction: Dual-Mode "Concrete & K' Rd" Synthesis
+   Modes: Daylight Auckland (:root) ↔ After-Hours K' Rd & Civic ([data-theme="afterhours"])
+   Sister Brand Spine: Shared 12-Col Swiss Grid & Tabular Mono with guyfraser.com
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Daylight Auckland: Concrete, Botanical & Indie Press (Default) --- */
+  --ak-bg-canvas: #F2EFE7;          /* Uncoated driftwood / concrete paper */
+  --ak-bg-surface: #FCFBF8;         /* Crisp card stock */
+  --ak-bg-subtle: #E6E5DE;          /* Raw concrete band */
+
+  --ak-ink-primary: #151816;        /* Black-sand ink */
+  --ak-ink-secondary: #4A504C;      /* Editorial body */
+  --ak-ink-muted: #676E68;          /* Suburb & meta ink */
+
+  --ak-border-hairline: #D5D2C8;    /* 1px Swiss column rule */
+  --ak-border-strong: #151816;      /* Print masthead rule */
+
+  --ak-accent-primary: #1D5E43;     /* Subtropical Kauri Green */
+  --ak-accent-primary-ink: #FFFFFF;
+  --ak-accent-pop: #D95326;         /* Persimmon Riso Stamp */
+  --ak-accent-pop-text: #B83F17;    /* AA-safe small text persimmon */
+  --ak-accent-ochre: #C7841E;       /* West Coast Vinyl Ochre */
+  --ak-accent-riso: #1D49B8;        /* Grey Lynn Riso Cobalt */
+  --ak-accent-radar: #1D5E43;       /* Daylight live indicator */
+
+  /* --- Typography Stacks --- */
+  --ak-font-display: 'Syne', 'Space Grotesk', 'Avenir Next', 'Helvetica Neue', sans-serif;
+  --ak-font-serif: 'Newsreader', 'Baskerville', 'Iowan Old Style', Georgia, serif;
+  --ak-font-sans: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ak-font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+
+  /* --- Fluid Type Scale --- */
+  --ak-text-masthead: clamp(2rem, 4.5vw, 3.75rem);
+  --ak-text-h1: clamp(1.85rem, 3.8vw, 3.25rem);
+  --ak-text-musing: clamp(1.5rem, 2.5vw, 2.25rem);
+  --ak-text-card: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --ak-text-body: 0.9375rem;
+  --ak-text-essay: 1.125rem;
+  --ak-text-stamp: 0.75rem;
+
+  /* --- Shared 12-Col Swiss Grid Spine (Sister Brand Contract) --- */
+  --ak-container-max: 90rem; /* 1440px */
+  --ak-gutter: clamp(1rem, 1.8vw, 1.5rem);
+  --ak-margin-x: clamp(1.25rem, 4vw, 4rem);
+  --ak-radius-sharp: 2px;
+  --ak-radius-card: 4px;
+
+  /* --- Motion & Tactile Print Physics --- */
+  --ak-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ak-ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ak-dur-fast: 180ms;
+  --ak-dur-base: 420ms;
+  --ak-shadow-riso: 3px 3px 0px var(--ak-ink-primary);
+}
+
+/* --- After-Hours Auckland: K' Road & Civic Night-Out Mode --- */
+[data-theme="afterhours"] {
+  color-scheme: dark;
+
+  --ak-bg-canvas: #101216;          /* Volcanic basalt night */
+  --ak-bg-surface: #181C23;         /* Midnight club slate */
+  --ak-bg-subtle: #222731;          /* Elevated gig/bar surface */
+
+  --ak-ink-primary: #F4F1E8;        /* Poster bone alabaster */
+  --ak-ink-secondary: #A7AEBC;      /* Readable night body */
+  --ak-ink-muted: #7E8696;          /* Gig timestamps */
+
+  --ak-border-hairline: #2A303D;    /* Nocturnal hairline */
+  --ak-border-strong: #F4F1E8;
+
+  --ak-accent-primary: #F2A93B;     /* Sodium-Lamp Amber */
+  --ak-accent-primary-ink: #101216;
+  --ak-accent-pop: #F25C3B;         /* Tangerine / Cherry Gig Pop */
+  --ak-accent-pop-text: #F27557;
+  --ak-accent-ochre: #F2A93B;
+  --ak-accent-riso: #7FA3FF;
+  --ak-accent-radar: #38D39F;       /* Civic Mint Live Radar */
+
+  --ak-shadow-riso: 3px 3px 0px var(--ak-accent-primary);
+}
+
+/* ==========================================================================
+   Tailwind CSS v4 @theme Mapping (Uncomment when importing in Tailwind v4)
+   ==========================================================================
+@theme {
+  --color-canvas: var(--ak-bg-canvas);
+  --color-surface: var(--ak-bg-surface);
+  --color-subtle: var(--ak-bg-subtle);
+  --color-ink: var(--ak-ink-primary);
+  --color-ink-secondary: var(--ak-ink-secondary);
+  --color-ink-muted: var(--ak-ink-muted);
+  --color-hairline: var(--ak-border-hairline);
+  --color-accent: var(--ak-accent-primary);
+  --color-accent-ink: var(--ak-accent-primary-ink);
+  --color-pop: var(--ak-accent-pop);
+  --color-radar: var(--ak-accent-radar);
+
+  --font-display: var(--ak-font-display);
+  --font-serif: var(--ak-font-serif);
+  --font-sans: var(--ak-font-sans);
+  --font-mono: var(--ak-font-mono);
+}
+*/
+
+/* ==========================================================================
+   Interactive Primitives (View Transitions, Riso Hover, Quick-View <dialog>)
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  clip-path: circle(0% at var(--vt-x, 88%) var(--vt-y, 4%));
+  animation: ak-daynight-wipe 600ms var(--ak-ease-editorial) forwards;
+}
+
+@keyframes ak-daynight-wipe {
+  to {
+    clip-path: circle(150% at var(--vt-x, 88%) var(--vt-y, 4%));
+  }
+}
+
+.ak-riso-card {
+  transition: transform var(--ak-dur-fast) var(--ak-ease-snap), box-shadow var(--ak-dur-fast) var(--ak-ease-snap);
+}
+.ak-riso-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--ak-shadow-riso);
+}
+
+dialog.ak-quickview {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition:
+    opacity var(--ak-dur-base) var(--ak-ease-editorial),
+    transform var(--ak-dur-base) var(--ak-ease-editorial),
+    display var(--ak-dur-base) allow-discrete,
+    overlay var(--ak-dur-base) allow-discrete;
+}
+dialog.ak-quickview[open] { opacity: 1; transform: translateY(0) scale(1); }
+@starting-style { dialog.ak-quickview[open] { opacity: 0; transform: translateY(14px) scale(0.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
