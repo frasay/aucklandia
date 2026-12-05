@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F2EFE7" id="meta-theme-color" />
-  <meta name="description" content="Aucklandia — insider city guide, live gigs, new bars &amp; food openings, arthouse cinema, and cultural musings in Tāmaki Makaurau." />
-  <meta property="og:title" content="Aucklandia — Things to Do &amp; Musings in Tāmaki Makaurau" />
-  <meta property="og:description" content="Concrete &amp; botanical by day, K' Rd &amp; Civic after dark. Sharp picks and cultural essays for Auckland." />
+  <meta name="description" content="aucklandia — interactive Auckland culture calendar covering live music, hip art exhibits, talks &amp; podcasts, arthouse cinema, Auckland FC &amp; sport, new bars, and scenic walks." />
+  <meta property="og:title" content="aucklandia — Culture Calendar &amp; Musings in Tāmaki Makaurau" />
+  <meta property="og:description" content="Concrete &amp; botanical by day, K' Rd &amp; Civic after dark. Interactive calendar of gigs, exhibits, talks, sport, bars &amp; walks in Auckland." />
   <meta property="og:type" content="website" />
-  <title>Aucklandia — Things to Do &amp; Musings in Tāmaki Makaurau</title>
+  <title>aucklandia — Culture Calendar &amp; Musings in Tāmaki Makaurau</title>
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,10 +33,10 @@
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="./#edit">The Edit</a>
+        <a href="./#calendar">Calendar</a>
+        <a href="./#anytime">Openings &amp; Walks</a>
         <a href="./#journal">Musings</a>
         <a href="./#cinema">Cinema</a>
-        <a href="./#about">About</a>
         <a href="./#contact">Tip-Off</a>
       </nav>
 
@@ -51,7 +51,7 @@
   <main id="main" tabindex="-1">
     <div id="home-view">
 
-      <!-- 01. FRONT PAGE HERO + LIVE RADAR -->
+      <!-- 01. FRONT PAGE HERO + INTERACTIVE 7-DAY WEEK CALENDAR -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="container">
           <div class="edition-bar">
@@ -67,28 +67,43 @@
               </div>
 
               <h1 id="hero-title" class="hero-headline">
-                Subtropical concrete, new Grey Lynn wine bars, and a stacked December calendar.
+                Subtropical concrete, Picasso by Paul Smith, Auckland FC, and K’ Rd after dark.
               </h1>
 
               <p id="hero-sub" class="hero-lead">
-                Our insider city guide and cultural notebook for Tāmaki Makaurau — sharp picks across live gigs, late bars, new openings, and 35mm cinema, curated without tourist clichés.
+                Our colour-coded culture calendar and journal for Tāmaki Makaurau — gigs, hip art exhibits, cultural talks, arthouse cinema, big games, new wine bars, and scenic walks.
               </p>
 
               <div class="hero-actions">
-                <a href="#edit" class="btn btn-primary">Explore The Edit ↓</a>
+                <a href="#calendar" class="btn btn-primary">Open 14-Day Calendar ↓</a>
                 <button type="button" id="hero-tempo-btn" class="btn btn-outline">Flip Tempo: Day ↔ After-Hours ◐</button>
               </div>
             </div>
 
-            <!-- Dynamic "Right Now in Tāmaki" Radar -->
-            <aside class="radar-panel" aria-labelledby="radar-heading">
-              <div class="radar-head">
-                <h2 id="radar-heading" class="radar-title">● RIGHT NOW (DAYLIGHT)</h2>
-                <span class="radar-source">VERIFIED DEC 2026</span>
+            <!-- Interactive 7-Day Week Calendar Widget -->
+            <aside class="week-widget" aria-labelledby="week-heading">
+              <div class="week-head">
+                <div>
+                  <h2 id="week-heading" class="week-title">● THIS WEEK IN TĀMAKI</h2>
+                  <span id="week-range" class="week-sub">SAT 5 – FRI 11 DEC</span>
+                </div>
+                <div class="week-nav">
+                  <button type="button" id="week-prev" class="week-step active" aria-pressed="true">Wk 1</button>
+                  <button type="button" id="week-next" class="week-step" aria-pressed="false">Wk 2</button>
+                </div>
               </div>
-              <div id="radar-list" class="radar-list"></div>
-              <div class="radar-foot">
-                <span>Sources: UnderTheRadar · 95bFM · Denizen · Eventfinda · r/auckland</span>
+
+              <!-- Colour-Coded Quick Category Dots -->
+              <div id="mini-cat-bar" class="mini-cat-bar" role="group" aria-label="Filter week calendar by category"></div>
+
+              <!-- 7 Interactive Day Squares -->
+              <div id="mini-week-squares" class="mini-week-squares" role="tablist" aria-label="Select a day"></div>
+
+              <!-- Selected Day Agenda -->
+              <div id="mini-day-agenda" class="mini-day-agenda" aria-live="polite"></div>
+
+              <div class="week-foot">
+                <span>Click any day square · Click any event for verdict</span>
               </div>
             </aside>
           </div>
@@ -98,60 +113,89 @@
             <img src="assets/harbour.svg" width="1600" height="850" alt="Concrete arch, volcanic maunga contours, and Hauraki harbour illustration in warm paper, kauri green, and persimmon tones." fetchpriority="high" />
             <figcaption class="plate-caption">
               <span>PLATE 01 · CONCRETE, MAUNGA &amp; WAITĒMATA</span>
-              <span>NO TOURIST CLICHÉS · CURATED IN AUCKLAND</span>
+              <span>UPDATED MONDAYS &amp; THURSDAYS · ZERO TOURIST CLICHÉS</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <!-- 02. THE AUCKLANDIA EDIT — LIVE FILTERABLE CITY GUIDE -->
-      <section id="edit" class="section-band" aria-labelledby="edit-heading">
+      <!-- 02. THE AUCKLANDIA CALENDAR — INTERACTIVE COLOUR-CODED SQUARES -->
+      <section id="calendar" class="section-band" aria-labelledby="calendar-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">01 / LIVE CITY GUIDE · DECEMBER 2026</span>
-              <h2 id="edit-heading" class="section-title">The Aucklandia Edit</h2>
+              <span class="eyebrow">01 / INTERACTIVE CULTURE CALENDAR · 14 DAYS</span>
+              <h2 id="calendar-heading" class="section-title">The Aucklandia <em>Calendar.</em></h2>
               <p class="section-lead">
-                Gigs pulled from UnderTheRadar &amp; 95bFM, fresh openings from The Denizen, cinema &amp; listings from Eventfinda, and local tips from r/auckland. Click any pick for our verdict &amp; order tip.
+                Filter across all seven colour-coded pillars — gigs, art exhibits, talks &amp; podcasts, film, Auckland FC &amp; sport, new bars, and walks. Click any square item for our verdict &amp; order tip.
               </p>
             </div>
-            <span id="guide-count" class="count-readout" aria-live="polite">14 PICKS</span>
+
+            <div class="view-switch" role="group" aria-label="Calendar display layout">
+              <button type="button" class="view-btn active" data-cal-view="squares" aria-pressed="true">▦ Calendar Squares</button>
+              <button type="button" class="view-btn" data-cal-view="cards" aria-pressed="false">☰ All Event Cards</button>
+            </div>
           </div>
 
-          <!-- Category Filter Bar -->
+          <!-- Colour-Coded 7-Pillar Legend & Filter Bar -->
           <div class="filter-toolbar">
-            <div class="filter-group" role="group" aria-label="Filter guide by category">
-              <button type="button" class="filter-pill active" data-guide-cat="all" aria-pressed="true">All Picks</button>
-              <button type="button" class="filter-pill" data-guide-cat="music" aria-pressed="false">Music &amp; Gigs</button>
-              <button type="button" class="filter-pill" data-guide-cat="bars" aria-pressed="false">Bars &amp; Food</button>
-              <button type="button" class="filter-pill" data-guide-cat="movies" aria-pressed="false">Movies</button>
-              <button type="button" class="filter-pill" data-guide-cat="culture" aria-pressed="false">Sights &amp; Comedy</button>
-            </div>
-
-            <!-- Suburb Quick-Stamps -->
-            <div class="suburb-strip" role="group" aria-label="Filter guide by suburb">
-              <span class="suburb-label">SUBURB:</span>
-              <button type="button" class="suburb-chip active" data-suburb="all" aria-pressed="true">All</button>
-              <button type="button" class="suburb-chip" data-suburb="K’ Rd" aria-pressed="false">K’ Rd</button>
-              <button type="button" class="suburb-chip" data-suburb="Grey Lynn" aria-pressed="false">Grey Lynn</button>
-              <button type="button" class="suburb-chip" data-suburb="Morningside" aria-pressed="false">Morningside</button>
-              <button type="button" class="suburb-chip" data-suburb="CBD" aria-pressed="false">CBD</button>
-              <button type="button" class="suburb-chip" data-suburb="Avondale" aria-pressed="false">Avondale</button>
-              <button type="button" class="suburb-chip" data-suburb="Kingsland" aria-pressed="false">Kingsland</button>
-              <button type="button" class="suburb-chip" data-suburb="Ponsonby" aria-pressed="false">Ponsonby</button>
+            <div id="main-cat-filters" class="cat-filter-row" role="group" aria-label="Filter events by category"></div>
+            <div class="toolbar-meta">
+              <span id="calendar-count" class="count-readout" aria-live="polite"></span>
+              <span class="toolbar-hint">Sources: UnderTheRadar · 95bFM · Auckland Live · AAG · Objectspace · Denizen · Eventfinda · Auckland FC · r/auckland</span>
             </div>
           </div>
 
-          <div id="guide-grid" class="guide-grid"></div>
+          <!-- Responsive 14-Day Calendar Squares Grid -->
+          <div id="calendar-squares" class="calendar-squares"></div>
+
+          <!-- Alternate Cards View -->
+          <div id="calendar-cards" class="guide-grid" hidden></div>
+
+          <!-- Book Ahead Ticket Radar -->
+          <div class="book-ahead-wrap">
+            <div class="subband-head">
+              <div>
+                <span class="eyebrow">BOOK AHEAD · ON SALE &amp; WORTH DIARISING</span>
+                <h3 class="subband-title">Coming Up Next in Tāmaki</h3>
+              </div>
+              <span class="count-readout">TALKS · PODCASTS · STADIUMS · SUPERMOON</span>
+            </div>
+            <div id="book-ahead-grid" class="book-ahead-grid"></div>
+          </div>
         </div>
       </section>
 
-      <!-- 03. CULTURAL MUSINGS & FIELD NOTES -->
+      <!-- 03. ALWAYS GOOD — NEW OPENINGS, ONGOING EXHIBITS & SCENIC WALKS -->
+      <section id="anytime" class="section-band" aria-labelledby="anytime-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">02 / ANYTIME EDIT — NO BOOKING DATE REQUIRED</span>
+              <h2 id="anytime-heading" class="section-title">New Openings, Exhibits &amp; <em>Scenic Walks.</em></h2>
+              <p class="section-lead">
+                Our rolling shortlist of the hippest ongoing art exhibitions, late-2026 bar &amp; food openings, and the best regional hikes around Tāmaki Makaurau.
+              </p>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter anytime essentials">
+              <button type="button" class="filter-pill active" data-any-cat="all" aria-pressed="true">All (06)</button>
+              <button type="button" class="filter-pill" data-any-cat="art" aria-pressed="false">Art Exhibits</button>
+              <button type="button" class="filter-pill" data-any-cat="food" aria-pressed="false">Bars &amp; Food</button>
+              <button type="button" class="filter-pill" data-any-cat="walks" aria-pressed="false">Scenic Walks</button>
+            </div>
+          </div>
+
+          <div id="anytime-grid" class="guide-grid"></div>
+        </div>
+      </section>
+
+      <!-- 04. CULTURAL MUSINGS & FIELD NOTES -->
       <section id="journal" class="section-band" aria-labelledby="journal-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">02 / BYLINED ESSAYS &amp; FIELD NOTES</span>
+              <span class="eyebrow">03 / BYLINED ESSAYS &amp; FIELD NOTES</span>
               <h2 id="journal-heading" class="section-title">Cultural <em>Musings.</em></h2>
               <p class="section-lead">
                 Opinionated dispatches, detours, and slow observations on life in Tāmaki Makaurau.
@@ -170,16 +214,16 @@
           </div>
 
           <div id="articles" class="article-grid"></div>
-          <noscript><p>Enable JavaScript to browse the live Aucklandia guide and musings. Watch <a href="https://www.youtube.com/watch?v=qgk3I9wtoms">Slit scan on YouTube</a>.</p></noscript>
+          <noscript><p>Enable JavaScript to browse the live aucklandia calendar and musings. Watch <a href="https://www.youtube.com/watch?v=qgk3I9wtoms">Slit scan on YouTube</a>.</p></noscript>
         </div>
       </section>
 
-      <!-- 04. THE CINEMA — NOCTURNAL SCREENING BAND -->
+      <!-- 05. THE CINEMA — NOCTURNAL SCREENING BAND -->
       <section id="cinema" class="cinema-band" aria-labelledby="cinema-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow" style="color: #F2A93B;">03 / AUCKLAND AT A DIFFERENT FRAME RATE</span>
+              <span class="eyebrow" style="color: #F2A93B;">04 / AUCKLAND AT A DIFFERENT FRAME RATE</span>
               <h2 id="cinema-heading" class="section-title" style="color: #F4F1E8;">Moving <em>Pictures.</em></h2>
             </div>
             <span class="stamp" style="border: 1px solid #2A303D; color: #38D39F;">● SCREENING ROOM · INDEPENDENT FILM</span>
@@ -193,33 +237,6 @@
         </div>
       </section>
 
-      <!-- 05. ABOUT & EDITORIAL POSTURE -->
-      <section id="about" class="section-band" aria-labelledby="about-heading">
-        <div class="container">
-          <div class="grid-12 about-grid">
-            <div class="about-left">
-              <span class="eyebrow">04 / NOT A TOURISM CAMPAIGN</span>
-              <h2 id="about-heading" class="section-title">
-                Locally made.<br />Affectionately <em>off-centre.</em>
-              </h2>
-            </div>
-
-            <div class="about-right">
-              <p>
-                <strong>Aucklandia</strong> is an independent city guide and cultural journal for Tāmaki Makaurau — balancing sharp, verified picks for live gigs, bars, food openings, and arthouse cinema with opinionated musings about life in the city.
-              </p>
-              <p>
-                No Sky Tower clip art, no five-star widget clutter, and no "hidden gem" listicle fluff. Just a place to pay attention to a city that rewards a second look.
-              </p>
-              <div class="about-actions">
-                <a href="#contact" class="btn btn-primary">Send a Tip-Off ↓</a>
-                <a href="https://frasay.github.io/guyfraser/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Sister Site: Guy Fraser ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- 06. TIP-OFF & CONTACT — FORMGATE -->
       <section id="contact" class="section-band" aria-labelledby="contact-heading">
         <div class="container">
@@ -227,23 +244,22 @@
             <div class="contact-left">
               <span class="eyebrow">05 / TIP-OFFS &amp; NOTES</span>
               <h2 id="contact-heading" class="section-title">
-                Heard about a gig or a <em>great new bar?</em>
+                Heard about a gig, exhibit, or <em>great new bar?</em>
               </h2>
               <p class="section-lead">
-                Send the Aucklandia editors a gig listing, a neighbourhood opening worth checking out, a 35mm screening, or just say hello.
+                We refresh the calendar twice a week (Mondays &amp; Thursdays). Send us a gig listing, gallery opening, live talk, or favourite walk.
               </p>
 
               <div class="contact-meta">
                 <div>MAILBOX · AUCKLANDIA.COM (FORMGATE)</div>
-                <div>PROTECTION · CLOUDFLARE TURNSTILE + HONEYPOT</div>
-                <div>RESPONSE · EDITORIAL DESK · TĀMAKI MAKAURAU</div>
+                <div>CADENCE · MONDAYS 4PM &amp; THURSDAYS 7:30AM NZT</div>
+                <div>SISTER SITE · <a href="https://frasay.github.io/guyfraser/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">GUYFRASER.COM ↗</a></div>
               </div>
             </div>
 
             <div class="contact-right">
               <div class="contact-card">
                 <form id="ak-contact-form" novalidate>
-                  <!-- Honeypot field -->
                   <div class="hp-field" aria-hidden="true">
                     <label for="ak-website">Website</label>
                     <input type="text" id="ak-website" name="website" tabindex="-1" autocomplete="off" />
@@ -252,9 +268,9 @@
                   <div class="topic-row" role="group" aria-label="Quick topic selector">
                     <span class="suburb-label">TOPIC:</span>
                     <button type="button" class="topic-chip" data-topic="Gig or Live Music Tip-Off">Gig / Music</button>
+                    <button type="button" class="topic-chip" data-topic="Art Exhibit or Cultural Talk">Art / Talk</button>
                     <button type="button" class="topic-chip" data-topic="New Bar or Food Opening">Bar / Food</button>
-                    <button type="button" class="topic-chip" data-topic="Film Screening or Culture Pick">Film / Culture</button>
-                    <button type="button" class="topic-chip" data-topic="Note for Aucklandia Editors">General Note</button>
+                    <button type="button" class="topic-chip" data-topic="Scenic Walk or Sport Pick">Walk / Sport</button>
                   </div>
 
                   <div class="field-row">
@@ -273,7 +289,7 @@
 
                   <div class="field">
                     <label for="ak-subject">Subject</label>
-                    <input type="text" id="ak-subject" name="subject" placeholder="Gig, bar opening, or local tip-off" maxlength="150" />
+                    <input type="text" id="ak-subject" name="subject" placeholder="Gig, exhibit, bar opening, or local tip-off" maxlength="150" />
                     <span class="field-error" data-error-for="subject"></span>
                   </div>
 
@@ -308,10 +324,10 @@
     <div class="container footer-inner">
       <div>
         <a href="./" class="footer-brand">aucklandia.</a>
-        <p class="footer-tagline">Things to do &amp; cultural musings in Tāmaki Makaurau.</p>
+        <p class="footer-tagline">Interactive culture calendar &amp; musings in Tāmaki Makaurau.</p>
       </div>
       <div class="footer-meta">
-        <span>© <span id="year">2026</span> Aucklandia</span>
+        <span>© <span id="year">2026</span> aucklandia</span>
         <span id="local-time"></span>
         <span>Curated by <a href="https://frasay.github.io/guyfraser/" target="_blank" rel="noopener noreferrer">Guy Fraser ↗</a></span>
       </div>
@@ -342,7 +358,7 @@
 
       <div class="venue-dialog-foot">
         <span id="venue-source" class="venue-source"></span>
-        <a id="venue-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Listings &amp; Info ↗</a>
+        <a id="venue-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Tickets &amp; Info ↗</a>
       </div>
     </div>
   </dialog>
