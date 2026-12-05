@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="aucklandia brand icon: upright serif lowercase a with rust dot">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="aucklandia brand icon: modern sans-serif lowercase a with rust dot">
   <rect width="64" height="64" rx="14" fill="#111412"/>
-  <text x="15" y="47" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-style="normal" font-size="50" fill="#F5F3EE">a</text>
+  <text x="14" y="47" font-family="'Plus Jakarta Sans','Inter',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-weight="800" font-style="normal" font-size="48" fill="#F5F3EE">a</text>
   <circle cx="50" cy="43.5" r="5" fill="#C8461B"/>
 </svg>
