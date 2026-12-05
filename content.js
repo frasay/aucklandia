@@ -10,15 +10,15 @@ window.AUCKLANDIA = {
   calendarStart: '2026-12-06',
   calendarDays: 14,
 
-  /* Aotearoa nature-inspired WCAG AA+ palette — 7 distinct hues, zero green/teal overlap */
+  /* Aotearoa nature Daylight palette + preserved After-Hours night palette */
   categories: {
-    music: { label: 'Music & gigs', short: 'Music', light: '#B53810', dark: '#FF8566' },       /* Pōhutukawa Clay */
-    art:   { label: 'Art & galleries', short: 'Art', light: '#08709E', dark: '#5CC8F5' },      /* Hauraki Cerulean */
-    talks: { label: 'Talks & comedy', short: 'Talks', light: '#8A5A00', dark: '#F5C84C' },     /* Kōwhai Ochre */
-    film:  { label: 'Film', short: 'Film', light: '#9E2144', dark: '#FF84A5' },                /* Pūriri Berry */
-    sport: { label: 'Sport', short: 'Sport', light: '#444C54', dark: '#B5C0CC' },              /* Iron Sand Basalt */
-    food:  { label: 'Bars, kai & pop-ups', short: 'Bars & kai', light: '#703468', dark: '#DFA2D6' }, /* Kūmara / Pinot Plum */
-    walks: { label: 'Walks & maunga', short: 'Walks', light: '#3B5E1A', dark: '#9BD962' }      /* Kawakawa Leaf */
+    music: { label: 'Music & gigs', short: 'Music', light: '#B53810', dark: '#FF8566' },             /* Pōhutukawa Clay */
+    art:   { label: 'Art & galleries', short: 'Art', light: '#08709E', dark: '#8BB4FF' },            /* Hauraki Cerulean */
+    talks: { label: 'Talks & comedy', short: 'Talks', light: '#8A5A00', dark: '#F5B44B' },           /* Kōwhai Ochre */
+    film:  { label: 'Film', short: 'Film', light: '#9E2144', dark: '#FF84A5' },                      /* Pūriri Berry */
+    sport: { label: 'Sport', short: 'Sport', light: '#444C54', dark: '#56DFCF' },                    /* Iron Sand Basalt */
+    food:  { label: 'Bars, kai & pop-ups', short: 'Bars & kai', light: '#703468', dark: '#58DF9D' }, /* Kūmara / Pinot Plum */
+    walks: { label: 'Walks & maunga', short: 'Walks', light: '#3B5E1A', dark: '#A9DF5E' }            /* Kawakawa Leaf */
   },
 
   /* 14-day rolling calendar: Week 1 (6–12 Dec) & Week 2 (13–19 Dec) */
