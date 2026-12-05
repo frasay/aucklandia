@@ -1,124 +1,390 @@
 (() => {
   'use strict';
-  const data = window.AUCKLANDIA || { articles: [], videos: [] };
-  const $ = (selector) => document.querySelector(selector);
-  const make = (tag, className, text) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-  };
+
+  const data = window.AUCKLANDIA || { radar: { daylight: [], afterhours: [] }, guide: [], articles: [], videos: [] };
+  const $ = (sel) => document.querySelector(sel);
+  const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.remove('pending'); observer.unobserve(entry.target); }
-    });
-  }, { threshold: 0.08 }) : null;
-  function reveal() {
-    if (!observer || reduced.matches) return;
-    document.querySelectorAll('.reveal:not([data-observed])').forEach(el => {
-      el.dataset.observed = 'true'; el.classList.add('pending'); observer.observe(el);
-    });
+
+  /* =========================================================================
+     1. DUAL-MODE TEMPO SWITCHER (☀ DAYLIGHT ↔ ☾ AFTER-HOURS K' RD)
+     ========================================================================= */
+  const tempoToggle = $('#tempo-toggle');
+  const heroTempoBtn = $('#hero-tempo-btn');
+  const tempoIndicator = $('#tempo-indicator');
+  const heroTag = $('#hero-tag');
+  const heroTitle = $('#hero-title');
+  const radarHeading = $('#radar-heading');
+  const radarList = $('#radar-list');
+  const metaTheme = $('#meta-theme-color');
+
+  function renderRadar(isNight) {
+    if (!radarList) return;
+    const list = isNight ? (data.radar.afterhours || []) : (data.radar.daylight || []);
+    radarList.innerHTML = list.map(item => `
+      <div class="radar-item">
+        <div class="radar-item-meta">
+          <span class="radar-item-time">${item.time}</span>
+          <span class="radar-item-suburb">${item.suburb}</span>
+        </div>
+        <div class="radar-item-title">${item.title}</div>
+        <span class="radar-item-src">via ${item.source}</span>
+      </div>
+    `).join('');
   }
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) document.querySelectorAll('.pending').forEach(el => el.classList.remove('pending'));
+
+  function syncTempoUI() {
+    const isNight = root.getAttribute('data-theme') === 'afterhours';
+    if (tempoToggle) tempoToggle.textContent = isNight ? '☀ Daylight Auckland' : '☾ After-Hours K’ Rd';
+    if (metaTheme) metaTheme.setAttribute('content', isNight ? '#101216' : '#F2EFE7');
+    if (tempoIndicator) {
+      tempoIndicator.textContent = isNight
+        ? '☾ AFTER-HOURS EDITION · K’ ROAD & CIVIC NIGHT-OUT RADAR'
+        : '☀ DAYLIGHT EDITION · CONCRETE, BOTANICAL & INDIE PRESS';
+    }
+    if (heroTag) {
+      heroTag.textContent = isNight
+        ? 'TONIGHT & THIS WEEK · K’ RD, AVONDALE & CBD'
+        : 'DECEMBER EDIT · TĀMAKI MAKAURAU';
+    }
+    if (heroTitle) {
+      heroTitle.textContent = isNight
+        ? 'After dark: the 95bFM Christmas Party, Double Whammy gigs, and new Grey Lynn wine bars.'
+        : 'Subtropical concrete, new Grey Lynn wine bars, and a stacked December calendar.';
+    }
+    if (radarHeading) {
+      radarHeading.textContent = isNight ? '● AFTER-HOURS RADAR' : '● RIGHT NOW (DAYLIGHT)';
+    }
+    renderRadar(isNight);
+  }
+
+  function flipTempo(evt) {
+    const next = root.getAttribute('data-theme') === 'afterhours' ? 'daylight' : 'afterhours';
+    const rect = evt?.currentTarget?.getBoundingClientRect();
+    if (rect) {
+      root.style.setProperty('--vt-x', `${rect.left + rect.width / 2}px`);
+      root.style.setProperty('--vt-y', `${rect.top + rect.height / 2}px`);
+    }
+    const apply = () => {
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ak-theme', next); } catch {}
+      syncTempoUI();
+    };
+    if (document.startViewTransition && !reduced.matches) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
+  }
+
+  const savedTheme = (() => { try { return localStorage.getItem('ak-theme'); } catch { return null; } })();
+  if (savedTheme === 'afterhours' || savedTheme === 'daylight') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  if (tempoToggle) tempoToggle.addEventListener('click', flipTempo);
+  if (heroTempoBtn) heroTempoBtn.addEventListener('click', flipTempo);
+
+  if (data.edition && $('#edition-label')) $('#edition-label').textContent = data.edition.toUpperCase();
+  if (data.updated && $('#edition-updated')) $('#edition-updated').textContent = `UPDATED ${data.updated.toUpperCase()}`;
+  syncTempoUI();
+
+  /* =========================================================================
+     2. THE AUCKLANDIA EDIT — FILTERABLE CITY GUIDE + QUICK-VIEW <dialog>
+     ========================================================================= */
+  let guideCat = 'all';
+  let guideSuburb = 'all';
+
+  const venueDialog = $('#venue-dialog');
+
+  function openVenue(item) {
+    if (!venueDialog || !item) return;
+    $('#venue-meta').textContent = `${item.categoryLabel} · ${item.suburb} · ${item.when} · ${item.price}`;
+    $('#venue-title').textContent = item.title;
+    $('#venue-place').textContent = item.venue;
+    $('#venue-verdict').textContent = item.verdict;
+    $('#venue-tip').textContent = item.tip;
+    $('#venue-source').textContent = `Researched via ${item.source}`;
+
+    const link = $('#venue-link');
+    if (item.url) {
+      link.href = item.url;
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+    }
+
+    $('#venue-stamps').innerHTML = (item.stamps || [])
+      .map(s => `<span class="stamp stamp-outline">${s}</span>`)
+      .join('');
+
+    venueDialog.showModal();
+  }
+
+  function renderGuide() {
+    const grid = $('#guide-grid');
+    if (!grid) return;
+
+    const list = (data.guide || []).filter(item => {
+      const catOk = guideCat === 'all' || item.category === guideCat;
+      const subOk = guideSuburb === 'all' || item.suburb === guideSuburb;
+      return catOk && subOk;
+    });
+
+    if ($('#guide-count')) {
+      $('#guide-count').textContent = `${String(list.length).padStart(2, '0')} ${list.length === 1 ? 'PICK' : 'PICKS'}`;
+    }
+
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column: 1 / -1; padding: 36px; border: 1px dashed var(--ak-border-hairline); text-align: center; color: var(--ak-ink-muted); font-family: var(--ak-font-mono); font-size: 12px;">
+        No picks matching that combo yet — try switching suburb or category.
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(item => `
+      <article class="guide-card ak-riso-card" role="button" tabindex="0" data-guide-id="${item.id}">
+        <div>
+          <div class="guide-card-top">
+            <span class="guide-cat">${item.categoryLabel}</span>
+            <span class="guide-suburb">${item.suburb} · ${item.price}</span>
+          </div>
+          <h3>${item.title}</h3>
+          <div class="guide-when">${item.when}</div>
+          <p class="guide-blurb">${item.blurb}</p>
+        </div>
+        <div class="guide-card-foot">
+          <span>${item.source}</span>
+          <span class="guide-cta">Quick View ↗</span>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  document.querySelectorAll('[data-guide-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      guideCat = btn.dataset.guideCat;
+      document.querySelectorAll('[data-guide-cat]').forEach(b => {
+        const active = b.dataset.guideCat === guideCat;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderGuide();
+    });
   });
-  function image(src, alt, className) {
-    const img = make('img', className); img.src = src; img.alt = alt || ''; img.loading = 'lazy'; img.decoding = 'async'; return img;
+
+  document.querySelectorAll('[data-suburb]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      guideSuburb = btn.dataset.suburb;
+      document.querySelectorAll('[data-suburb]').forEach(b => {
+        const active = b.dataset.suburb === guideSuburb;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderGuide();
+    });
+  });
+
+  const guideGridEl = $('#guide-grid');
+  if (guideGridEl) {
+    guideGridEl.addEventListener('click', e => {
+      const card = e.target.closest('[data-guide-id]');
+      if (!card) return;
+      const item = data.guide.find(g => g.id === card.dataset.guideId);
+      openVenue(item);
+    });
+    guideGridEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-guide-id]');
+        if (card) {
+          e.preventDefault();
+          const item = data.guide.find(g => g.id === card.dataset.guideId);
+          openVenue(item);
+        }
+      }
+    });
   }
+
+  if (venueDialog) {
+    $('#close-venue').addEventListener('click', () => venueDialog.close());
+    venueDialog.addEventListener('click', e => { if (e.target === venueDialog) venueDialog.close(); });
+  }
+
+  /* =========================================================================
+     3. CULTURAL MUSINGS & SINGLE-STORY READER (?story=<slug>)
+     ========================================================================= */
   function renderArticles(filter = 'all') {
-    const container = $('#articles'); container.replaceChildren();
-    const articles = data.articles.filter(a => filter === 'all' || a.category === filter);
-    articles.forEach(article => {
-      const card = make('article', 'article-card reveal');
-      const link = make('a'); link.href = '?story=' + encodeURIComponent(article.slug);
-      const art = make('div', 'card-image ' + (article.visual || ''));
-      art.append(image(article.image, article.imageAlt));
-      const arrow = make('span', 'card-arrow', '↗'); arrow.setAttribute('aria-hidden', 'true'); art.append(arrow);
-      const meta = make('div', 'card-meta'); meta.append(make('span', '', article.category), make('span', '', article.minutes + ' min read'));
-      link.append(art, meta, make('h3', '', article.title), make('p', '', article.excerpt));
-      if (article.sample) link.append(make('span', 'draft-label', 'Sample story · Preview copy'));
-      card.append(link); container.append(card);
+    const container = $('#articles');
+    if (!container) return;
+    const list = (data.articles || []).filter(a => filter === 'all' || a.category === filter);
+
+    container.innerHTML = list.map(a => `
+      <article class="article-card ak-riso-card">
+        <a href="?story=${encodeURIComponent(a.slug)}">
+          <div class="card-image">
+            <img src="${a.image}" alt="${a.imageAlt || ''}" loading="lazy" decoding="async" />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>${a.category}</span>
+              <span>${a.minutes} min read</span>
+            </div>
+            <h3>${a.title}</h3>
+            <p>${a.excerpt}</p>
+            <div class="article-byline">By ${a.author || 'Guy Fraser'} · ${a.date || 'Archive'} →</div>
+          </div>
+        </a>
+      </article>
+    `).join('');
+
+    if ($('#article-count')) {
+      $('#article-count').textContent = `${String(list.length).padStart(2, '0')} ${list.length === 1 ? 'MUSINGS ENTRY' : 'MUSINGS ENTRIES'}`;
+    }
+  }
+
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderArticles(btn.dataset.filter);
     });
-    if (!articles.length) container.append(make('p', '', 'No stories in this section yet. Take another route.'));
-    $('#article-count').textContent = String(articles.length).padStart(2, '0') + (articles.length === 1 ? ' story / take your time' : ' stories / take your time');
-    reveal();
-  }
-  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
-    renderArticles(button.dataset.filter);
-  }));
-  const dialog = $('#video-dialog');
-  let videoTrigger = null;
-  function openFilm(video, trigger) {
-    if (!/^[A-Za-z0-9_-]{11}$/.test(video.youtubeId)) return;
-    videoTrigger = trigger;
-    $('#video-dialog-title').textContent = video.title + ' — ' + video.credit;
-    $('#youtube-fallback').href = 'https://www.youtube.com/watch?v=' + video.youtubeId;
-    const frame = make('iframe');
-    frame.title = video.title + ' by Guy Fraser';
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + video.youtubeId + '?autoplay=1&rel=0';
-    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    $('#video-mount').replaceChildren(frame);
-    dialog.showModal(); document.body.classList.add('modal-open'); $('#close-video').focus();
-  }
-  $('#close-video').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => {
-    $('#video-mount').replaceChildren(); document.body.classList.remove('modal-open'); if (videoTrigger) videoTrigger.focus();
-  });
-  data.videos.forEach(video => {
-    const film = make('article', 'film reveal');
-    const poster = make('button', 'film-poster'); poster.type = 'button'; poster.setAttribute('aria-label', 'Play ' + video.title + ', ' + video.duration);
-    const thumbnail = image('https://i.ytimg.com/vi/' + video.youtubeId + '/hqdefault.jpg', '');
-    poster.append(thumbnail);
-    const play = make('span', 'play-circle', '▶'); play.setAttribute('aria-hidden', 'true'); poster.append(play);
-    const overlay = make('span', 'film-overlay'); overlay.append(make('strong', '', video.title), make('small', '', 'PLAY FILM ↗ / ' + video.duration)); poster.append(overlay);
-    poster.addEventListener('click', () => openFilm(video, poster));
-    const details = make('div', 'film-details'); const heading = make('div'); heading.append(make('h3', '', video.subtitle), make('p', 'credit', video.credit + ' · ' + video.location));
-    details.append(heading, make('p', '', video.description)); film.append(poster, details); $('#films').append(film);
-  });
+
   function renderStory(slug) {
     $('#home-view').hidden = true;
-    const view = $('#story-view'); view.hidden = false;
-    const back = make('a', 'text-link', '← Back to the journal'); back.href = './#journal'; view.append(back);
-    const article = data.articles.find(a => a.slug === slug);
-    if (!article) { document.title = 'Story not found — Aucklandia'; view.append(make('h1', '', 'A slight detour.'), make('p', 'story-lede', 'That story isn’t here. Head back to the journal for a different view.')); return; }
-    document.title = article.title + ' — Aucklandia';
-    $('meta[name="description"]').content = article.excerpt;
-    $('meta[property="og:title"]').content = document.title;
-    $('meta[property="og:description"]').content = article.excerpt;
-    view.append(make('p', 'eyebrow', article.category + ' / ' + article.minutes + ' min read'), make('h1', '', article.title), make('p', 'story-lede', article.excerpt));
-    if (article.sample) view.append(make('aside', 'sample-notice', 'Studio draft — this is sample writing created for the Aucklandia site preview, not a published article by Guy Fraser.'));
-    else if (article.author || article.date) view.append(make('p', 'eyebrow', [article.author, article.date].filter(Boolean).join(' · ')));
-    const hero = image(article.image, article.imageAlt, 'story-image'); hero.loading = 'eager'; view.append(hero);
-    const body = make('div', 'story-body'); (article.paragraphs || []).forEach(p => body.append(make('p', '', p)));
-    const actions = make('div', 'story-actions'); const share = make('button', 'share-button', 'Copy story link ↗'); share.type = 'button';
-    const status = make('span', 'share-status'); status.setAttribute('role', 'status');
-    share.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); status.textContent = 'Link copied. Pass it on.'; }
-      catch { status.textContent = 'Copy this address: ' + location.href; }
+    const view = $('#story-view');
+    view.hidden = false;
+
+    const article = (data.articles || []).find(a => a.slug === slug);
+    if (!article) {
+      document.title = 'Story not found — Aucklandia';
+      view.innerHTML = `
+        <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom: 24px;">← Back to Aucklandia</a>
+        <h1>A slight detour.</h1>
+        <p class="story-lede">That story isn’t here. Head back to the front page for this week’s Auckland picks.</p>
+      `;
+      return;
+    }
+
+    document.title = `${article.title} — Aucklandia`;
+    const metaDesc = $('meta[name="description"]');
+    if (metaDesc) metaDesc.content = article.excerpt;
+
+    view.innerHTML = `
+      <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom: 24px;">← Back to Musings</a>
+      <span class="eyebrow">${article.category} · ${article.minutes} min read · By ${article.author || 'Guy Fraser'} (${article.date || 'Aucklandia'})</span>
+      <h1>${article.title}</h1>
+      <p class="story-lede">${article.excerpt}</p>
+      <img class="story-image" src="${article.image}" alt="${article.imageAlt || ''}" />
+      <div class="story-body">
+        ${(article.paragraphs || []).map(p => `<p>${p}</p>`).join('')}
+      </div>
+      <div class="story-actions">
+        <button id="share-story-btn" type="button" class="btn btn-primary btn-sm">Copy Story Link ↗</button>
+        <span id="share-status" role="status" class="count-readout"></span>
+      </div>
+    `;
+
+    $('#share-story-btn').addEventListener('click', async () => {
+      const st = $('#share-status');
+      try {
+        await navigator.clipboard.writeText(location.href);
+        st.textContent = 'LINK COPIED — SEND IT TO THE GROUP CHAT.';
+      } catch {
+        st.textContent = location.href;
+      }
     });
-    actions.append(share, status); body.append(actions); view.append(body);
   }
+
+  /* =========================================================================
+     4. THE CINEMA — PRESERVED YOUTUBE LIGHTBOX
+     ========================================================================= */
+  const videoDialog = $('#video-dialog');
+
+  function openFilm(video) {
+    if (!videoDialog || !/^[A-Za-z0-9_-]{11}$/.test(video.youtubeId)) return;
+    $('#video-dialog-title').textContent = `● SCREENING · ${video.title.toUpperCase()} — ${video.credit.toUpperCase()}`;
+    $('#youtube-fallback').href = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+    $('#video-mount').innerHTML = `
+      <iframe
+        title="${video.title} by Guy Fraser"
+        src="https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+    `;
+    videoDialog.showModal();
+  }
+
+  if (videoDialog) {
+    $('#close-video').addEventListener('click', () => videoDialog.close());
+    videoDialog.addEventListener('click', e => { if (e.target === videoDialog) videoDialog.close(); });
+    videoDialog.addEventListener('close', () => { $('#video-mount').innerHTML = ''; });
+  }
+
+  function renderFilms() {
+    const mount = $('#films');
+    if (!mount) return;
+    mount.innerHTML = (data.videos || []).map((v, idx) => `
+      <article class="film-card">
+        <button type="button" class="film-poster" data-film-idx="${idx}" aria-label="Play ${v.title}, ${v.duration}">
+          <img src="https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg" alt="${v.title}" loading="lazy" decoding="async" />
+          <span class="film-play-badge">▶ Play Film · ${v.duration}</span>
+        </button>
+        <div class="film-details">
+          <div class="film-credit">${v.credit} · ${v.location}</div>
+          <h3>${v.subtitle}</h3>
+          <p>${v.description}</p>
+        </div>
+      </article>
+    `).join('');
+
+    mount.addEventListener('click', e => {
+      const btn = e.target.closest('[data-film-idx]');
+      if (!btn) return;
+      openFilm(data.videos[Number(btn.dataset.filmIdx)]);
+    });
+  }
+
+  /* =========================================================================
+     5. LIVE AUCKLAND CLOCK, READING PROGRESS & INIT
+     ========================================================================= */
   const slug = new URLSearchParams(location.search).get('story');
-  if (slug !== null) renderStory(slug); else renderArticles();
-  $('#year').textContent = new Date().getFullYear();
+  if (slug !== null) {
+    renderStory(slug);
+  } else {
+    renderGuide();
+    renderArticles();
+    renderFilms();
+  }
+
+  if ($('#year')) $('#year').textContent = new Date().getFullYear();
+
   function updateClock() {
-    $('#local-time').textContent = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()) + ' / Auckland time';
+    const el = $('#local-time');
+    if (!el) return;
+    el.textContent = new Intl.DateTimeFormat('en-NZ', {
+      timeZone: 'Pacific/Auckland',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(new Date()) + ' NZDT';
   }
-  updateClock(); setInterval(updateClock, 60000);
-  let scheduled = false;
+  updateClock();
+  setInterval(updateClock, 60000);
+
+  let raf = false;
   function updateProgress() {
-    const height = document.documentElement.scrollHeight - innerHeight;
-    $('.reading-progress').style.width = (height > 0 ? Math.min(100, Math.max(0, scrollY / height * 100)) : 0) + '%'; scheduled = false;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const bar = $('.reading-progress');
+    if (bar) bar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
+    raf = false;
   }
-  addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateProgress); } }, { passive: true });
-  addEventListener('resize', updateProgress); updateProgress(); reveal();
+  window.addEventListener('scroll', () => {
+    if (!raf) { raf = true; requestAnimationFrame(updateProgress); }
+  }, { passive: true });
+  updateProgress();
 })();
