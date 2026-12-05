@@ -51,6 +51,6 @@
 
 1. Pull latest `main` and compute today's NZ date (`TZ=Pacific/Auckland date +%Y-%m-%d`).
 2. Harvest verified upcoming events across all 7 pillars for the next 14 days (`Week 1` + `Week 2`).
-3. Update `content.js`: set `calendarStart` to today's NZ date, prune expired events, populate Week 1 and Week 2, refresh `bookAhead`, rotate monthly bar/brewery/rooftop/pop-up picks in `anytime`, and refresh the shareable weekly roundup blog post in `articles` (keeping the Rangitoto + orange sun image `assets/harbour.svg`).
+3. Update `content.js`: set `calendarStart` to today's NZ date, prune expired events, populate Week 1 and Week 2, refresh `bookAhead`, rotate monthly bar/brewery/rooftop/pop-up picks in `anytime`, and replace the single weekly roundup post in `articles` with a fresh overview of the week (using `assets/harbour.svg`, warm and grounded tone without over-hyping).
 4. Run `node --check content.js && node --check app.js` and verify zero past dates, valid categories, and zero demographic/age/race copy.
 5. Open a PR (`update/aucklandia-YYYY-MM-DD`) and merge to `main`.
