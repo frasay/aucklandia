@@ -95,19 +95,21 @@ img { max-width: 100%; height: auto; display: block; }
 
 .wordmark {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  align-items: baseline;
+  gap: 4px;
   font-family: var(--ak-font-display);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-transform: lowercase;
 }
 
 .wordmark-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--ak-accent-pop);
+  transform: translateY(-1px);
 }
 
 .site-nav {
@@ -300,10 +302,10 @@ img { max-width: 100%; height: auto; display: block; }
 
 .hero-headline {
   font-family: var(--ak-font-display);
-  font-size: clamp(2.2rem, 5vw, 4.1rem);
-  font-weight: 800;
-  line-height: 1.01;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.1rem, 4.1vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.032em;
 }
 
 .hero-lead {

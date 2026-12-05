@@ -19,9 +19,9 @@ You are building **aucklandia.com** — an insider cultural journal and sharp ci
 1. **Import `aucklandia.tokens.css`** and use semantic `--ak-*` variables exclusively.
 2. **Sister-Brand 12-Col Swiss Grid Spine:** `max-width: 1440px`, crisp `1px solid var(--ak-border-hairline)` rules, sharp editorial corners (`2px–4px` max), tabular uppercase `JetBrains Mono` suburb/category/price stamps (`K' RD`, `PONSONBY`, `GREY LYNN`, `MORNINGSIDE`, `$$`).
 3. **Typography Separation:**
-   - **Masthead & Guide Headlines:** `Syne` or `Space Grotesk` (punchy, confident, tight tracking).
+   - **Masthead & Guide Headlines:** `Plus Jakarta Sans` (crisp geometric-editorial sans, bold `700`, tight `-0.03em` tracking; main masthead wordmark is all-lowercase **`aucklandia`** with persimmon dot).
    - **Cultural Musings & Essays:** `Newsreader` or `Baskerville` (`18px` body, `62ch` measure, italic pull-quotes).
-   - **UI & Venue Copy:** `Inter` / `DM Sans`.
+   - **UI & Venue Copy:** `Inter`.
    - **Stamps & Radar:** `JetBrains Mono`.
 4. **Functional Day ↔ After-Hours Switch:** Toggling the masthead mode switch uses `document.startViewTransition()` AND dynamically surfaces time-appropriate picks (coffee, walks, galleries & vinyl crates in Daylight ↔ wine bars, Whammy gigs, late-night dumplings & midnight 35mm cinema in After-Hours).
 5. **Tactile Indie-Press Interactions:** Use crisp hard-offset print hover shadows (`3px 3px 0`) on guide cards, fast client-side suburb/category filtering, and native `<dialog closedby="any">` Venue Quick-View drawers (The Verdict, Order This, Suburb/Hours, Vibe Stamps).
