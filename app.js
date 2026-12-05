@@ -422,22 +422,30 @@
 
     document.title = `${article.title} — aucklandia`;
     view.innerHTML = `
-      <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">Back to Musings</a>
-      <div class="story-meta">${article.date || 'Archive'} · ${article.minutes} min read · By ${article.author || 'Guy Fraser'}</div>
+      <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">Back to weekly roundup</a>
+      <div class="story-meta">${article.date || 'Archive'} · ${article.minutes} min read</div>
       <h1>${article.title}</h1>
       <p class="story-lede">${article.excerpt}</p>
       <img class="story-image" src="${article.image}" alt="${article.imageAlt || ''}" />
       <div class="story-body">${article.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>
       <div class="story-actions">
-        <button type="button" id="share-story-btn" class="btn btn-outline btn-sm">Copy link</button>
+        <button type="button" id="share-story-btn" class="btn btn-primary btn-sm">Share this post</button>
+        <a href="./#calendar" class="btn btn-outline btn-sm">Open weekly calendar</a>
         <span id="share-status" class="meta-text" aria-live="polite"></span>
       </div>
     `;
 
     $('#share-story-btn').addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: article.title, text: article.excerpt, url: window.location.href });
+          $('#share-status').textContent = 'Shared.';
+          return;
+        } catch {}
+      }
       try {
         await navigator.clipboard.writeText(window.location.href);
-        $('#share-status').textContent = 'Link copied.';
+        $('#share-status').textContent = 'Link copied — ready to share.';
       } catch {
         $('#share-status').textContent = 'Copy the address from your browser bar.';
       }
@@ -445,62 +453,7 @@
   }
 
   /* =========================================================================
-     6. CINEMA SCREENING ROOM
-     ========================================================================= */
-  const videoDialog = $('#video-dialog'), videoMount = $('#video-mount');
-
-  function openVideo(v) {
-    if (!videoDialog || !videoMount) return;
-    $('#video-dialog-title').textContent = `${v.title} · ${v.duration}`;
-    $('#youtube-fallback').href = `https://www.youtube.com/watch?v=${v.youtubeId}`;
-    videoMount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.youtubeId}?autoplay=1&rel=0&modestbranding=1" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    videoDialog.showModal();
-  }
-
-  function closeVideo() {
-    if (!videoDialog) return;
-    videoDialog.close();
-    if (videoMount) videoMount.innerHTML = '';
-  }
-
-  if (videoDialog) {
-    $('#close-video').addEventListener('click', closeVideo);
-    videoDialog.addEventListener('click', e => { if (e.target === videoDialog) closeVideo(); });
-    videoDialog.addEventListener('close', () => { if (videoMount) videoMount.innerHTML = ''; });
-  }
-
-  function renderFilms() {
-    const mount = $('#films');
-    if (!mount) return;
-    mount.innerHTML = (data.videos || []).map((v, i) => `
-      <div class="film-feature">
-        <button type="button" class="film-poster" data-play-video="${i}" aria-label="Play ${v.title}">
-          <img src="https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg" alt="Still frame from ${v.title}" loading="lazy" />
-          <span class="play-badge"><span class="play-circle" aria-hidden="true">▶</span></span>
-        </button>
-        <div class="film-details">
-          <div class="film-meta-text">${v.location} · ${v.duration}</div>
-          <h3>${v.title}</h3>
-          <p class="film-sub">${v.subtitle}</p>
-          <p class="film-desc">${v.description}</p>
-          <div class="film-actions">
-            <button type="button" class="btn cinema-btn" data-play-video="${i}">Watch film</button>
-            <a class="cinema-link" href="https://www.youtube.com/watch?v=${v.youtubeId}" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
-          </div>
-        </div>
-      </div>
-    `).join('');
-
-    mount.querySelectorAll('[data-play-video]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const v = data.videos[Number(btn.dataset.playVideo)];
-        if (v) openVideo(v);
-      });
-    });
-  }
-
-  /* =========================================================================
-     7. FORMGATE TIP-OFF FORM (siteKey: "fg_aucklandia_com_934b101d")
+     6. FORMGATE TIP-OFF FORM (siteKey: "fg_aucklandia_com_934b101d")
      ========================================================================= */
   const FORMGATE_CONFIG = {
     endpoint: 'https://formgate-worker.formgate-worker.workers.dev/submit',
@@ -594,7 +547,7 @@
   }
 
   /* =========================================================================
-     8. READING PROGRESS, CLOCK & INIT
+     7. READING PROGRESS, CLOCK & INIT
      ========================================================================= */
   const bar = $('.reading-progress');
   const updateProgress = () => {
@@ -623,6 +576,5 @@
   updateWeekButtonLabels();
   applyTheme(root.getAttribute('data-theme') || 'daylight');
   renderArticles();
-  renderFilms();
   if (storySlug) renderStory(storySlug);
 })();
