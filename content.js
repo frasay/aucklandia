@@ -649,20 +649,20 @@ window.AUCKLANDIA = {
       url: 'https://www.queensrooftop.co.nz/'
     },
     {
-      id: 'bar-glass-goose',
+      id: 'bar-hallertau',
       category: 'food',
       group: 'bars',
-      when: 'Monthly rotation · Rooftop bar',
-      title: 'The Glass Goose',
-      venue: '78 Federal St (rooftop)',
-      suburb: 'City Centre',
+      when: 'Monthly rotation · Riverhead & Clevedon',
+      title: 'Hallertau Brewery & Biergarten',
+      venue: '1171 Coatesville-Riverhead Hwy (Riverhead) & 26 Clevedon-Kawakawa Rd (Clevedon)',
+      suburb: 'Riverhead / Clevedon',
       price: 'Walk-in / Book',
-      blurb: 'Tucked-away glasshouse rooftop bar and terrace in central Auckland.',
-      verdict: 'Sheltered enough for changeable Auckland evenings while still feeling open-air.',
-      tip: 'Good pre-theatre stop before a show at Aotea Centre or The Civic.',
-      stamps: ['Rooftop bar', 'Monthly pick', 'Central'],
-      source: 'The Glass Goose',
-      url: 'https://www.glassgoose.co.nz/'
+      blurb: 'Freshly brewed craft beers pouring across two large outdoor biergartens, with wood-fired pizza and weekend DJs.',
+      verdict: 'Up to 21 Hallertau beers on tap — from crisp lagers and the Numbers range to zero-alcohol pale ale — with plenty of room to settle in across both West and South-East Auckland.',
+      tip: 'Book a biergarten table on sunny weekends, or head out midweek for a quieter pint and wood-fired pizza.',
+      stamps: ['Craft brewery', 'Two locations', 'Biergarten'],
+      source: 'Hallertau Brewery',
+      url: 'https://hallertau.co.nz/'
     },
     {
       id: 'gallery-objectspace',
@@ -730,26 +730,27 @@ window.AUCKLANDIA = {
     }
   ],
 
-  /* Two kept Musings articles — plain English + natural te reo */
+  /* Shareable weekly roundup blog post + archive note — both using Rangitoto + orange sun image */
   articles: [
     {
-      slug: 'december-in-tamaki-twelve-nights',
-      title: 'December in Tāmaki: twelve nights worth leaving the house for',
-      category: 'City life',
+      slug: 'this-week-in-tamaki-makaurau-dec-6-12',
+      title: 'This week in Tāmaki Makaurau: 6–12 December',
+      category: 'Weekly roundup',
       minutes: 3,
-      author: 'Guy Fraser',
-      date: 'December 2026',
-      label: 'Summer notes',
+      author: 'aucklandia',
+      date: '6 December 2026',
+      label: 'Weekly roundup',
       image: 'assets/harbour.svg',
-      imageAlt: 'Graphic illustration of Auckland maunga contours and Waitematā water.',
+      imageAlt: 'Graphic illustration of Rangitoto silhouette, volcanic maunga contours, and a warm orange sun over the Waitematā.',
       visual: 'harbour',
-      excerpt: 'Auckland FC at Go Media Stadium, The Pharcyde at The Powerstation, André Hemer at Gow Langsford, and sunny gardens at Galbraith’s and Northcote Tavern.',
+      excerpt: 'A friendly look at what is on around Auckland this week — live shows at The Powerstation and The Hollywood Avondale, free contemporary art, Auckland FC at home, and an easy west coast walk.',
       paragraphs: [
-        'For much of the year, Aucklanders talk themselves out of going out. The rain arrives sideways, trains close for maintenance, and staying home feels easier. Then December starts, the pōhutukawa come out, and the city calendar fills up quickly.',
-        'Take the week ahead: The Powerstation hosts Bilmuri on Wednesday and The Pharcyde on Thursday. The Hollywood Avondale has live choir sets on Sunday and short-form cinema on Thursday. On Saturday 12 December, Auckland FC kick off at 5pm at Go Media Stadium, followed by the 95bFM Christmas Party on K’ Rd and Nadia Reid at Pitt St Methodist Church.',
-        'Daytime options are just as strong. Gow Langsford on Lorne St is showing André Hemer’s new paintings until 24 December, Objectspace has reopened in Ponsonby, and Picasso: Designed by Paul Smith is running at Auckland Art Gallery.',
-        'If you want a quieter afternoon, head to Galbraith’s beer garden in Grafton, catch the ferry across the moana to Northcote Tavern, or walk the clifftop track at Mercer Bay before dusk.',
-        'Pick one thing on the calendar, pack a light jacket for the walk home, and go.'
+        'If you are working out what to do around Tāmaki Makaurau over the next seven days, there is a strong mix of live music, ngā toi, sport, kai, and outdoor time spread across the city. Here is a quick overview of the week from the aucklandia.com calendar.',
+        'Live music leads the midweek line-up. The Powerstation on Mt Eden Rd has back-to-back nights with Bilmuri on Wednesday 9 December and The Pharcyde on Thursday 10 December. Out west, The Hollywood Avondale hosts Jubilation with Tami Neilson, Annie and Will Crummer on Sunday, followed by the Strange Universe Tiny Film Festival on Thursday night. On Ponsonby Rd, Goblin has the DAYBUS Jazz Orchestra in its listening room on Sunday evening.',
+        'For quieter daytime or early-evening plans, Gow Langsford on Lorne St is showing André Hemer’s new paintings and sculptures (free entry until 24 December), and Auckland Art Gallery is hosting a free Tuesday evening kōrero with visiting curator Hamza Walker. Academy Cinemas also keeps its reliable $5 Wednesday programme running all day.',
+        'Saturday 12 December is the busiest day of the week. You can catch a 5pm kick-off for Auckland FC vs Sydney FC at Go Media Stadium, head up to Karangahape Rd for the 95bFM Christmas Party, or choose a seated evening with Nadia Reid at Pitt St Methodist Church. Earlier in the day, the Downtown Pop-Up Market brings local makers and street kai down by the moana.',
+        'If you would rather skip tickets altogether, walk the one-hour Mercer Bay Loop in the late afternoon, grab a cold beer in the garden at Galbraith’s or Hallertau in Riverhead or Clevedon, or take the ferry over to Northcote Tavern.',
+        'You can filter all of this week and next week by topic on the aucklandia.com calendar — and if you hear about a gig, gallery opening, or pop-up worth sharing, send us a tip-off anytime.'
       ]
     },
     {
@@ -757,12 +758,12 @@ window.AUCKLANDIA = {
       title: 'Four seasons. One optimistic outfit.',
       category: 'City life',
       minutes: 2,
-      author: 'Guy Fraser',
+      author: 'aucklandia',
       date: 'Archive',
       label: 'Weather notes',
-      image: 'assets/weather.svg',
-      imageAlt: 'Graphic sun and rain cloud in an apricot sky.',
-      visual: 'weather',
+      image: 'assets/harbour.svg',
+      imageAlt: 'Graphic illustration of Rangitoto silhouette, volcanic maunga contours, and a warm orange sun over the Waitematā.',
+      visual: 'harbour',
       excerpt: 'Dressing for Auckland is less a decision and more an opening bid.',
       paragraphs: [
         'The sun was out when you left. That is your defence, and you are sticking to it.',
@@ -770,18 +771,6 @@ window.AUCKLANDIA = {
         'Auckland weather asks for flexibility. You learn to hold two facts at once: it is a good day, and it is about to rain into your coffee.',
         'Then the cloud moves on. The pavement dries quickly and the harbour clears. For a moment the whole city has sharp after-rain light, and you forgive it immediately.'
       ]
-    }
-  ],
-
-  videos: [
-    {
-      youtubeId: 'qgk3I9wtoms',
-      title: 'Slit scan',
-      subtitle: 'Aotea Centre. Another dimension.',
-      location: 'Aotea Centre, Auckland',
-      duration: '6:33',
-      credit: 'A film by Guy Fraser',
-      description: 'Horizontal dimensional swap shot at the Aotea Centre in Auckland, treating time as visual architecture.'
     }
   ]
 };

@@ -40,7 +40,7 @@
    - **Auckland FC** (`aucklandfc.co.nz`), **One NZ Warriors** (`warriors.kiwi`)
    - Go Media Stadium (`aucklandstadiums.co.nz`), Eden Park (`edenpark.co.nz`), Spark Arena / BNZ Breakers, major Auckland sporting fixtures.
 6. **Bars, Pubs, Kai & Pop-Ups (`food`):**
-   - **Monthly Rotating Always-Good Bars & Pubs:** **Galbraith's Alehouse** (`alehouse.co.nz`, Grafton), **Northcote Tavern** (`northcotetavern.co.nz`, Northcote Point), plus top rooftop bars (**Sunset Bar** at Sudima, **Queens Rooftop & Wineshop** at Commercial Bay, **The Glass Goose**, **Rooftop at QT**, **The Churchill**) — rotate featured picks monthly.
+   - **Monthly Rotating Always-Good Bars & Pubs:** **Galbraith's Alehouse** (`alehouse.co.nz`, Grafton), **Northcote Tavern** (`northcotetavern.co.nz`, Northcote Point), **Hallertau Brewery & Biergarten** (`hallertau.co.nz`, Riverhead & Clevedon), plus top rooftop bars (**Sunset Bar** at Sudima, **Queens Rooftop & Wineshop** at Commercial Bay, **Rooftop at QT**, **The Churchill**) — rotate featured picks monthly.
    - **Pop-Ups & New Openings:** Watch The Denizen (`thedenizen.co.nz`), Britomart, Humanitix, and Discover Auckland for one-off pop-up bars, night markets, and notable new openings.
 7. **Scenic Walks (`walks`):**
    - DOC Auckland tracks, Auckland Council regional parks, coastal & maunga walks (Waitākere, Rangitoto, Te Henga, Maungawhau, North Head), plus `r/auckland` and reader tip-offs via FormGate (`fg_aucklandia_com_934b101d`).
@@ -51,6 +51,6 @@
 
 1. Pull latest `main` and compute today's NZ date (`TZ=Pacific/Auckland date +%Y-%m-%d`).
 2. Harvest verified upcoming events across all 7 pillars for the next 14 days (`Week 1` + `Week 2`).
-3. Update `content.js`: set `calendarStart` to today's NZ date, prune expired events, populate Week 1 and Week 2, refresh `bookAhead`, and rotate monthly bar/rooftop/pop-up picks in `anytime`.
+3. Update `content.js`: set `calendarStart` to today's NZ date, prune expired events, populate Week 1 and Week 2, refresh `bookAhead`, rotate monthly bar/brewery/rooftop/pop-up picks in `anytime`, and refresh the shareable weekly roundup blog post in `articles` (keeping the Rangitoto + orange sun image `assets/harbour.svg`).
 4. Run `node --check content.js && node --check app.js` and verify zero past dates, valid categories, and zero demographic/age/race copy.
 5. Open a PR (`update/aucklandia-YYYY-MM-DD`) and merge to `main`.

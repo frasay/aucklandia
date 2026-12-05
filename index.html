@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F5F3EE" id="meta-theme-color" />
-  <meta name="description" content="aucklandia — weekly calendar of live music, art galleries, talks, film, sport, pubs, rooftop bars, pop-ups, and walks in Tāmaki Makaurau." />
+  <meta name="description" content="aucklandia — weekly calendar of live music, art galleries, talks, film, sport, pubs, breweries, rooftop bars, pop-ups, and walks in Tāmaki Makaurau." />
   <meta property="og:title" content="aucklandia — What’s on in Tāmaki Makaurau" />
-  <meta property="og:description" content="Plain-English weekly calendar of gigs, galleries, talks, sport, bars, pop-ups, and walks in Auckland. Updated Mondays and Thursdays." />
+  <meta property="og:description" content="Plain-English weekly calendar and roundup of gigs, galleries, talks, sport, bars, pop-ups, and walks in Auckland. Updated Mondays and Thursdays." />
   <meta property="og:type" content="website" />
   <title>aucklandia — What’s on in Tāmaki Makaurau</title>
 
@@ -35,8 +35,7 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="./#calendar">Calendar</a>
         <a href="./#anytime">Always good</a>
-        <a href="./#journal">Musings</a>
-        <a href="./#cinema">Cinema</a>
+        <a href="./#journal">Weekly roundup</a>
         <a href="./#contact">Send a tip-off</a>
       </nav>
 
@@ -51,10 +50,21 @@
   <main id="main" tabindex="-1">
     <div id="home-view">
 
-      <!-- 01. COMPACT HERO BANNER (FREES SPACE FOR CALENDAR AT THE TOP) -->
+      <!-- 01. COMPACT HERO WITH LOWERCASE a. BRAND ICON -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="container">
           <div class="hero-compact">
+            <div class="hero-brand-col" aria-hidden="true">
+              <div class="hero-brand-icon">
+                <svg viewBox="0 0 64 64" width="96" height="96" focusable="false">
+                  <rect width="64" height="64" rx="14" class="brand-tile"/>
+                  <circle cx="25.5" cy="34.5" r="11.5" fill="none" class="brand-letter-stroke" stroke-width="6.8"/>
+                  <rect x="33.6" y="19.8" width="6.8" height="29.4" rx="3.2" class="brand-letter-fill"/>
+                  <circle cx="50.5" cy="44" r="5.2" class="brand-dot"/>
+                </svg>
+              </div>
+            </div>
+
             <div class="hero-copy">
               <div class="hero-meta-row">
                 <span class="meta-pill" id="edition-label">December 2026</span>
@@ -67,14 +77,9 @@
               </h1>
 
               <p class="hero-lead">
-                A plain-English weekly guide to live music, ngā toi, kōrero, film, sport, pubs, rooftop bars, pop-ups, and walks around Auckland.
+                A plain-English weekly guide to live music, ngā toi, kōrero, film, sport, pubs, breweries, rooftop bars, pop-ups, and walks around Auckland.
               </p>
             </div>
-
-            <!-- Compact panoramic header banner -->
-            <figure class="hero-banner">
-              <img src="assets/harbour.svg" width="1600" height="850" alt="Illustration of Auckland maunga contours and Waitematā Harbour." fetchpriority="high" />
-            </figure>
           </div>
         </div>
       </section>
@@ -133,14 +138,14 @@
         </div>
       </section>
 
-      <!-- 03. ALWAYS GOOD — MONTHLY ROTATING BARS, PUBS, ROOFTOPS, GALLERIES & WALKS -->
+      <!-- 03. ALWAYS GOOD — MONTHLY ROTATING PUBS, BREWERIES, ROOFTOPS, GALLERIES & WALKS -->
       <section id="anytime" class="section-band" aria-labelledby="anytime-heading">
         <div class="container">
           <div class="section-head">
             <div>
               <h2 id="anytime-heading" class="section-title">Always good</h2>
               <p class="section-lead">
-                Dependable pubs, rooftop bars (rotated monthly), free art galleries, and regional walks that need no booking date.
+                Dependable pubs, breweries, and rooftop bars (rotated monthly), free art galleries, and regional walks that need no booking date.
               </p>
             </div>
 
@@ -156,38 +161,24 @@
         </div>
       </section>
 
-      <!-- 04. MUSINGS -->
+      <!-- 04. WEEKLY ROUNDUP & BLOG -->
       <section id="journal" class="section-band" aria-labelledby="journal-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <h2 id="journal-heading" class="section-title">Musings</h2>
+              <h2 id="journal-heading" class="section-title">Weekly roundup</h2>
               <p class="section-lead">
-                Short notes on getting around and spending time in Tāmaki Makaurau.
+                An easy-to-share overview of the week’s picks across Tāmaki Makaurau, plus short notes on life in Auckland.
               </p>
             </div>
           </div>
 
           <div id="articles" class="article-grid"></div>
-          <noscript><p>Enable JavaScript to browse the live calendar. Watch <a href="https://www.youtube.com/watch?v=qgk3I9wtoms">Slit scan on YouTube</a>.</p></noscript>
+          <noscript><p>Enable JavaScript to browse the live aucklandia.com weekly calendar and roundup.</p></noscript>
         </div>
       </section>
 
-      <!-- 05. CINEMA -->
-      <section id="cinema" class="cinema-band" aria-labelledby="cinema-heading">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 id="cinema-heading" class="section-title cinema-title">Moving pictures</h2>
-              <p class="section-lead cinema-lead">Short independent film work shot in Auckland by Guy Fraser.</p>
-            </div>
-          </div>
-
-          <div id="films" class="films-wrap"></div>
-        </div>
-      </section>
-
-      <!-- 06. TIP-OFF FORM (FORMGATE) -->
+      <!-- 05. TIP-OFF FORM (FORMGATE) -->
       <section id="contact" class="section-band" aria-labelledby="contact-heading">
         <div class="container">
           <div class="grid-12 contact-grid">
@@ -201,10 +192,6 @@
                 <div>
                   <dt>Update schedule</dt>
                   <dd>Mondays 4:00pm and Thursdays 7:30am NZT</dd>
-                </div>
-                <div>
-                  <dt>Sister site</dt>
-                  <dd><a href="https://frasay.github.io/guyfraser/" target="_blank" rel="noopener noreferrer" class="text-link">guyfraser.com</a></dd>
                 </div>
               </dl>
             </div>
@@ -221,7 +208,7 @@
                     <span class="topic-label">Topic:</span>
                     <button type="button" class="topic-chip" data-topic="Gig or live music tip-off">Music</button>
                     <button type="button" class="topic-chip" data-topic="Art exhibition or talk">Art or talk</button>
-                    <button type="button" class="topic-chip" data-topic="Bar, pub or pop-up tip-off">Bar or pop-up</button>
+                    <button type="button" class="topic-chip" data-topic="Bar, brewery or pop-up tip-off">Bar or pop-up</button>
                     <button type="button" class="topic-chip" data-topic="Walk or sport fixture">Walk or sport</button>
                   </div>
 
@@ -271,7 +258,7 @@
     <article id="story-view" class="story-view container" hidden></article>
   </main>
 
-  <!-- Clean Footer -->
+  <!-- Clean Standalone Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -279,9 +266,8 @@
         <p class="footer-tagline">Weekly culture, kai, sport, and walks in Tāmaki Makaurau.</p>
       </div>
       <div class="footer-meta">
-        <span>© <span id="year">2026</span> aucklandia</span>
+        <span>© <span id="year">2026</span> aucklandia.com</span>
         <span id="local-time"></span>
-        <span>Curated by <a href="https://frasay.github.io/guyfraser/" target="_blank" rel="noopener noreferrer" class="text-link">Guy Fraser</a></span>
       </div>
     </div>
   </footer>
@@ -312,19 +298,6 @@
         <span id="venue-source" class="venue-source"></span>
         <a id="venue-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Tickets &amp; info</a>
       </div>
-    </div>
-  </dialog>
-
-  <!-- Native Cinema Video <dialog> -->
-  <dialog id="video-dialog" class="ak-quickview video-dialog" closedby="any" aria-labelledby="video-dialog-title">
-    <div class="dialog-bar">
-      <h2 id="video-dialog-title" class="dialog-eyebrow cinema-eyebrow">Cinema screening</h2>
-      <button id="close-video" type="button" class="dialog-close" aria-label="Close video">Close</button>
-    </div>
-    <div id="video-mount" class="video-mount"></div>
-    <div class="video-dialog-foot">
-      <span>YouTube loads only when you press play.</span>
-      <a id="youtube-fallback" href="https://www.youtube.com/watch?v=qgk3I9wtoms" target="_blank" rel="noopener noreferrer" class="text-link">Watch on YouTube</a>
     </div>
   </dialog>
 </body>
