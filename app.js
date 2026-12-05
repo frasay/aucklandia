@@ -15,7 +15,7 @@
 
   function catColor(catKey) {
     const c = CATS[catKey];
-    if (!c) return '#D95326';
+    if (!c) return '#145239';
     return isNightMode() ? c.dark : c.light;
   }
 
@@ -46,7 +46,6 @@
 
   const TODAY_NZ_ISO = getAucklandTodayIso();
 
-  /* Build rolling N-day date sequence, advancing past expired days automatically in NZT */
   function resolveCalendarStart() {
     const base = data.calendarStart || TODAY_NZ_ISO;
     const eventDates = (data.events || []).map(e => e.date).filter(Boolean).sort();
@@ -82,20 +81,20 @@
   const EFFECTIVE_START = resolveCalendarStart();
   const ALL_DAYS = buildDateRange(EFFECTIVE_START, data.calendarDays || 14);
 
-  /* Lookup map for opening Quick-View modal from any event / bookAhead / anytime card */
   const ITEM_BY_ID = new Map();
   [...(data.events || []), ...(data.bookAhead || []), ...(data.anytime || [])].forEach(it => ITEM_BY_ID.set(it.id, it));
 
   /* =========================================================================
-     1. QUICK-VIEW <dialog> MODAL
+     1. ACCESSIBLE QUICK-VIEW <dialog>
      ========================================================================= */
   const venueDialog = $('#venue-dialog');
 
   function openQuickView(item) {
     if (!venueDialog || !item) return;
+    const dObj = item.date ? ALL_DAYS.find(d => d.iso === item.date) : null;
     const whenText = item.date
-      ? `${ALL_DAYS.find(d => d.iso === item.date)?.dow || ''} ${item.date.slice(8)} ${ALL_DAYS.find(d => d.iso === item.date)?.month || ''} · ${item.time || ''}`
-      : (item.dateLabel || item.when || 'Ongoing');
+      ? `${dObj ? `${dObj.dow} ${dObj.dayNum} ${dObj.month}` : item.date} · ${item.time || ''}`
+      : (item.dateLabel || item.when || 'Open now');
 
     const metaEl = $('#venue-meta');
     metaEl.textContent = `${catLabel(item.category)} · ${item.suburb} · ${whenText} · ${item.price}`;
@@ -105,14 +104,14 @@
     $('#venue-place').textContent = item.venue;
     $('#venue-verdict').textContent = item.verdict;
     $('#venue-tip').textContent = item.tip;
-    $('#venue-source').textContent = `Researched via ${item.source}`;
+    $('#venue-source').textContent = `Source: ${item.source}`;
 
     const link = $('#venue-link');
     if (item.url) { link.href = item.url; link.hidden = false; }
     else { link.hidden = true; }
 
     $('#venue-stamps').innerHTML = (item.stamps || [])
-      .map(s => `<span class="stamp stamp-outline">${s}</span>`)
+      .map(s => `<span class="venue-tag">${s}</span>`)
       .join('');
 
     venueDialog.showModal();
@@ -124,120 +123,26 @@
   }
 
   /* =========================================================================
-     2. HERO RIGHT-HAND 7-DAY INTERACTIVE MINI CALENDAR
+     2. SINGLE EXPANDED 7-DAY INTERACTIVE CALENDAR (WEEK 1 / WEEK 2 + CALENDAR / CARDS)
      ========================================================================= */
-  let miniWeekIdx = 0; // 0 = days 0..6, 1 = days 7..13
-  let miniCat = 'all';
-  const todayEntry = ALL_DAYS.find(d => d.isToday);
-  let selectedDayIso = (todayEntry && todayEntry.iso) || (ALL_DAYS[0] && ALL_DAYS[0].iso) || TODAY_NZ_ISO;
-
-  function renderMiniCatBar() {
-    const bar = $('#mini-cat-bar');
-    if (!bar) return;
-    bar.innerHTML = [
-      `<button type="button" class="mini-cat-btn ${miniCat === 'all' ? 'active' : ''}" data-mini-cat="all">All</button>`,
-      ...CAT_KEYS.map(k => `
-        <button type="button" class="mini-cat-btn ${miniCat === k ? 'active' : ''}" data-mini-cat="${k}">
-          <span class="cat-dot" style="background:${catColor(k)};"></span>${catShort(k)}
-        </button>
-      `)
-    ].join('');
-  }
-
-  function renderMiniWeek() {
-    const squaresEl = $('#mini-week-squares');
-    const agendaEl = $('#mini-day-agenda');
-    const rangeEl = $('#week-range');
-    if (!squaresEl || !agendaEl) return;
-
-    const slice = ALL_DAYS.slice(miniWeekIdx * 7, miniWeekIdx * 7 + 7);
-    if (!slice.some(d => d.iso === selectedDayIso) && slice[0]) {
-      selectedDayIso = slice[0].iso;
-    }
-
-    if (rangeEl && slice.length) {
-      const first = slice[0], last = slice[slice.length - 1];
-      rangeEl.textContent = `${first.dow.toUpperCase()} ${first.dayNum} – ${last.dow.toUpperCase()} ${last.dayNum} ${last.month.toUpperCase()}`;
-    }
-
-    squaresEl.innerHTML = slice.map(day => {
-      const dayEvents = (data.events || []).filter(ev => ev.date === day.iso && (miniCat === 'all' || ev.category === miniCat));
-      const dots = dayEvents.slice(0, 5).map(ev => `<span class="cat-dot" style="background:${catColor(ev.category)};"></span>`).join('');
-      const isSel = day.iso === selectedDayIso;
-      return `
-        <button type="button" class="mini-day-sq ${isSel ? 'selected' : ''}" data-mini-day="${day.iso}" role="tab" aria-selected="${isSel}">
-          <span class="mini-day-dow">${day.dow}</span>
-          <span class="mini-day-num">${day.dayNum}</span>
-          <span class="mini-day-dots">${dots || '<span style="opacity:0.25;font-size:9px;">·</span>'}</span>
-        </button>
-      `;
-    }).join('');
-
-    const activeDayObj = ALL_DAYS.find(d => d.iso === selectedDayIso) || slice[0];
-    const items = (data.events || []).filter(ev => ev.date === selectedDayIso && (miniCat === 'all' || ev.category === miniCat));
-
-    agendaEl.innerHTML = `
-      <div class="mini-agenda-head">${activeDayObj.dow} ${activeDayObj.dayNum} ${activeDayObj.month} · ${items.length} ${items.length === 1 ? 'Pick' : 'Picks'}</div>
-      ${items.length ? items.map(ev => `
-        <button type="button" class="mini-agenda-item" data-open-id="${ev.id}" style="--item-color:${catColor(ev.category)};">
-          <div class="mini-agenda-meta">
-            <span style="color:${catColor(ev.category)}; font-weight:600;">${catShort(ev.category)} · ${ev.time}</span>
-            <span>${ev.suburb}</span>
-          </div>
-          <div class="mini-agenda-title">${ev.title}</div>
-        </button>
-      `).join('') : `<div style="font-family:var(--ak-font-mono);font-size:11px;color:var(--ak-ink-muted);padding:10px 0;">Quiet on this filter — try "All" or tap another day square.</div>`}
-    `;
-  }
-
-  const miniCatBarEl = $('#mini-cat-bar');
-  if (miniCatBarEl) {
-    miniCatBarEl.addEventListener('click', e => {
-      const btn = e.target.closest('[data-mini-cat]');
-      if (!btn) return;
-      miniCat = btn.dataset.miniCat;
-      renderMiniCatBar();
-      renderMiniWeek();
-    });
-  }
-
-  const miniSquaresEl = $('#mini-week-squares');
-  if (miniSquaresEl) {
-    miniSquaresEl.addEventListener('click', e => {
-      const sq = e.target.closest('[data-mini-day]');
-      if (!sq) return;
-      selectedDayIso = sq.dataset.miniDay;
-      renderMiniWeek();
-    });
-  }
-
-  const weekPrev = $('#week-prev'), weekNext = $('#week-next');
-  if (weekPrev && weekNext) {
-    weekPrev.addEventListener('click', () => {
-      miniWeekIdx = 0;
-      weekPrev.classList.add('active'); weekPrev.setAttribute('aria-pressed', 'true');
-      weekNext.classList.remove('active'); weekNext.setAttribute('aria-pressed', 'false');
-      renderMiniWeek();
-    });
-    weekNext.addEventListener('click', () => {
-      miniWeekIdx = 1;
-      weekNext.classList.add('active'); weekNext.setAttribute('aria-pressed', 'true');
-      weekPrev.classList.remove('active'); weekPrev.setAttribute('aria-pressed', 'false');
-      renderMiniWeek();
-    });
-  }
-
-  /* =========================================================================
-     3. MAIN 14-DAY INTERACTIVE COLOUR-CODED CALENDAR SQUARES + BOOK AHEAD
-     ========================================================================= */
+  let activeWeekIdx = 0; // 0 = days 0..6, 1 = days 7..13
   let mainCat = 'all';
-  let calView = 'squares'; // 'squares' | 'cards'
+  let calView = 'squares'; // 'squares' (default) | 'cards'
+
+  function updateWeekButtonLabels() {
+    const w1 = ALL_DAYS.slice(0, 7);
+    const w2 = ALL_DAYS.slice(7, 14);
+    const b1 = $('#week-1-btn');
+    const b2 = $('#week-2-btn');
+    if (b1 && w1.length) b1.textContent = `Week 1 (${w1[0].dayNum}–${w1[w1.length - 1].dayNum} ${w1[w1.length - 1].month})`;
+    if (b2 && w2.length) b2.textContent = `Week 2 (${w2[0].dayNum}–${w2[w2.length - 1].dayNum} ${w2[w2.length - 1].month})`;
+  }
 
   function renderMainCatFilters() {
     const el = $('#main-cat-filters');
     if (!el) return;
     el.innerHTML = [
-      `<button type="button" class="cat-pill ${mainCat === 'all' ? 'active' : ''}" data-main-cat="all" aria-pressed="${mainCat === 'all'}">All Pillars</button>`,
+      `<button type="button" class="cat-pill ${mainCat === 'all' ? 'active' : ''}" data-main-cat="all" aria-pressed="${mainCat === 'all'}">All topics</button>`,
       ...CAT_KEYS.map(k => `
         <button type="button" class="cat-pill ${mainCat === k ? 'active' : ''}" data-main-cat="${k}" aria-pressed="${mainCat === k}">
           <span class="cat-dot" style="background:${catColor(k)};"></span>${CATS[k].label}
@@ -250,78 +155,91 @@
     const squaresMount = $('#calendar-squares');
     const cardsMount = $('#calendar-cards');
     const countEl = $('#calendar-count');
+    const rangeEl = $('#week-range-label');
     if (!squaresMount || !cardsMount) return;
 
-    const activeSet = new Set(ALL_DAYS.map(d => d.iso));
-    const filteredEvents = (data.events || []).filter(ev => activeSet.has(ev.date) && (mainCat === 'all' || ev.category === mainCat));
-    if (countEl) {
-      countEl.textContent = `${String(filteredEvents.length).padStart(2, '0')} DATED EVENTS ACROSS 14 DAYS`;
+    const weekDays = ALL_DAYS.slice(activeWeekIdx * 7, activeWeekIdx * 7 + 7);
+    const weekSet = new Set(weekDays.map(d => d.iso));
+    const weekEvents = (data.events || []).filter(ev => weekSet.has(ev.date) && (mainCat === 'all' || ev.category === mainCat));
+
+    if (rangeEl && weekDays.length) {
+      const first = weekDays[0], last = weekDays[weekDays.length - 1];
+      rangeEl.textContent = `${first.dow} ${first.dayNum} ${first.month} – ${last.dow} ${last.dayNum} ${last.month}`;
     }
 
+    if (countEl) {
+      const label = weekEvents.length === 1 ? '1 event this week' : `${weekEvents.length} events this week`;
+      countEl.textContent = mainCat === 'all' ? label : `${label} · ${catLabel(mainCat)}`;
+    }
+
+    /* Strictly one view at a time — never Calendar and Cards simultaneously */
     squaresMount.hidden = calView !== 'squares';
     cardsMount.hidden = calView !== 'cards';
 
-    // Calendar Squares View
-    squaresMount.innerHTML = ALL_DAYS.map(day => {
-      const dayEvents = filteredEvents.filter(ev => ev.date === day.iso);
-      // When filtering to a specific category, collapse empty squares cleanly
-      if (mainCat !== 'all' && dayEvents.length === 0) return '';
+    if (calView === 'squares') {
+      const renderedSquares = weekDays.map(day => {
+        const dayEvents = weekEvents.filter(ev => ev.date === day.iso);
+        if (mainCat !== 'all' && dayEvents.length === 0) return '';
 
-      const showToday = day.isToday || (!ALL_DAYS.some(d => d.isToday) && day.isFirst);
-      return `
-        <div class="cal-square ${day.isWeekend ? 'is-weekend' : ''} ${showToday ? 'is-today' : ''} ${dayEvents.length === 0 ? 'is-empty' : ''}">
-          <div class="cal-sq-head">
+        const showToday = day.isToday;
+        return `
+          <div class="cal-square ${day.isWeekend ? 'is-weekend' : ''} ${showToday ? 'is-today' : ''}">
+            <div class="cal-sq-head">
+              <div>
+                <div class="cal-sq-dow">${day.dow} ${day.month}</div>
+                <div class="cal-sq-num">${day.dayNum}</div>
+              </div>
+              ${showToday ? '<span class="cal-today-tag">Today</span>' : ''}
+            </div>
+            <div class="cal-sq-events">
+              ${dayEvents.length ? dayEvents.map(ev => `
+                <button type="button" class="cal-chip" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
+                  <div class="cal-chip-top">
+                    <span class="cal-chip-cat">${catShort(ev.category)}</span>
+                    <span>${ev.time}</span>
+                  </div>
+                  <div class="cal-chip-title">${ev.title}</div>
+                  <div class="cal-chip-sub">${ev.suburb} · ${ev.price}</div>
+                </button>
+              `).join('') : '<div class="cal-empty-note">Quiet day — try a place from Always good below.</div>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      squaresMount.innerHTML = renderedSquares || `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings in this week. Try switching to Week ${activeWeekIdx === 0 ? '2' : '1'} or selecting All topics.</div>`;
+      cardsMount.innerHTML = '';
+    } else {
+      squaresMount.innerHTML = '';
+      cardsMount.innerHTML = weekEvents.length ? weekEvents.map(ev => {
+        const dObj = weekDays.find(d => d.iso === ev.date);
+        const dateStr = dObj ? `${dObj.dow} ${dObj.dayNum} ${dObj.month} · ${ev.time}` : ev.time;
+        return `
+          <article class="guide-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
             <div>
-              <div class="cal-sq-dow">${day.dow} ${day.month}</div>
-              <div class="cal-sq-num">${day.dayNum}</div>
+              <div class="guide-card-top">
+                <span class="guide-cat">${catLabel(ev.category)}</span>
+                <span class="guide-suburb">${ev.suburb} · ${ev.price}</span>
+              </div>
+              <h3>${ev.title}</h3>
+              <div class="guide-when">${dateStr}</div>
+              <p class="guide-blurb">${ev.blurb}</p>
             </div>
-            ${showToday ? '<span class="cal-today-tag">TODAY</span>' : ''}
-          </div>
-          <div class="cal-sq-events">
-            ${dayEvents.length ? dayEvents.map(ev => `
-              <button type="button" class="cal-chip" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
-                <div class="cal-chip-top">
-                  <span class="cal-chip-cat">${catShort(ev.category)}</span>
-                  <span>${ev.time}</span>
-                </div>
-                <div class="cal-chip-title">${ev.title}</div>
-                <div class="cal-chip-sub">${ev.suburb} · ${ev.price}</div>
-              </button>
-            `).join('') : '<div class="cal-empty-note">Open day — hit an Anytime walk or exhibit ↓</div>'}
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    // Alternate All Event Cards View
-    cardsMount.innerHTML = filteredEvents.map(ev => {
-      const dObj = ALL_DAYS.find(d => d.iso === ev.date);
-      const dateStr = dObj ? `${dObj.dow} ${dObj.dayNum} ${dObj.month} · ${ev.time}` : ev.time;
-      return `
-        <article class="guide-card ak-riso-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
-          <div>
-            <div class="guide-card-top">
-              <span class="guide-cat">${catLabel(ev.category)}</span>
-              <span class="guide-suburb">${ev.suburb} · ${ev.price}</span>
+            <div class="guide-card-foot">
+              <span>${ev.venue}</span>
+              <span class="guide-cta">Details</span>
             </div>
-            <h3>${ev.title}</h3>
-            <div class="guide-when">${dateStr}</div>
-            <p class="guide-blurb">${ev.blurb}</p>
-          </div>
-          <div class="guide-card-foot">
-            <span>${ev.source}</span>
-            <span class="guide-cta">Quick View ↗</span>
-          </div>
-        </article>
-      `;
-    }).join('');
+          </article>
+        `;
+      }).join('') : `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings in this week. Try switching weeks or selecting All topics.</div>`;
+    }
   }
 
   function renderBookAhead() {
     const mount = $('#book-ahead-grid');
     if (!mount) return;
     mount.innerHTML = (data.bookAhead || []).map(ev => `
-      <article class="ahead-card ak-riso-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
+      <article class="ahead-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
         <div>
           <div class="ahead-date">${ev.dateLabel}</div>
           <h4 class="ahead-title">${ev.title}</h4>
@@ -329,22 +247,23 @@
         </div>
         <div class="guide-card-foot" style="padding-top:8px;">
           <span>${catShort(ev.category)}</span>
-          <span class="guide-cta">Details ↗</span>
+          <span class="guide-cta">Details</span>
         </div>
       </article>
     `).join('');
   }
 
-  const mainCatEl = $('#main-cat-filters');
-  if (mainCatEl) {
-    mainCatEl.addEventListener('click', e => {
-      const btn = e.target.closest('[data-main-cat]');
-      if (!btn) return;
-      mainCat = btn.dataset.mainCat;
-      renderMainCatFilters();
+  document.querySelectorAll('[data-week-idx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeWeekIdx = Number(btn.dataset.weekIdx);
+      document.querySelectorAll('[data-week-idx]').forEach(b => {
+        const on = Number(b.dataset.weekIdx) === activeWeekIdx;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       renderMainCalendar();
     });
-  }
+  });
 
   document.querySelectorAll('[data-cal-view]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -358,29 +277,40 @@
     });
   });
 
+  const mainCatEl = $('#main-cat-filters');
+  if (mainCatEl) {
+    mainCatEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-main-cat]');
+      if (!btn) return;
+      mainCat = btn.dataset.mainCat;
+      renderMainCatFilters();
+      renderMainCalendar();
+    });
+  }
+
   /* =========================================================================
-     4. ALWAYS GOOD — ANYTIME OPENINGS, EXHIBITS & SCENIC WALKS
+     3. ALWAYS GOOD (MONTHLY BARS/PUBS/ROOFTOPS, GALLERIES & WALKS)
      ========================================================================= */
-  let anyCat = 'all';
+  let anyFilter = 'all';
 
   function renderAnytime() {
     const mount = $('#anytime-grid');
     if (!mount) return;
-    const list = (data.anytime || []).filter(it => anyCat === 'all' || it.category === anyCat);
-    mount.innerHTML = list.map(it => `
-      <article class="guide-card ak-riso-card" role="button" tabindex="0" data-open-id="${it.id}" style="--chip-color:${catColor(it.category)};">
+    const list = (data.anytime || []).filter(item => anyFilter === 'all' || item.group === anyFilter);
+    mount.innerHTML = list.map(item => `
+      <article class="guide-card" role="button" tabindex="0" data-open-id="${item.id}" style="--chip-color:${catColor(item.category)};">
         <div>
           <div class="guide-card-top">
-            <span class="guide-cat">${catLabel(it.category)}</span>
-            <span class="guide-suburb">${it.suburb} · ${it.price}</span>
+            <span class="guide-cat">${catLabel(item.category)}</span>
+            <span class="guide-suburb">${item.suburb} · ${item.price}</span>
           </div>
-          <h3>${it.title}</h3>
-          <div class="guide-when">${it.when}</div>
-          <p class="guide-blurb">${it.blurb}</p>
+          <h3>${item.title}</h3>
+          <div class="guide-when">${item.when}</div>
+          <p class="guide-blurb">${item.blurb}</p>
         </div>
         <div class="guide-card-foot">
-          <span>${it.source}</span>
-          <span class="guide-cta">Quick View ↗</span>
+          <span>${item.venue}</span>
+          <span class="guide-cta">Details</span>
         </div>
       </article>
     `).join('');
@@ -388,9 +318,9 @@
 
   document.querySelectorAll('[data-any-cat]').forEach(btn => {
     btn.addEventListener('click', () => {
-      anyCat = btn.dataset.anyCat;
+      anyFilter = btn.dataset.anyCat;
       document.querySelectorAll('[data-any-cat]').forEach(b => {
-        const on = b.dataset.anyCat === anyCat;
+        const on = b.dataset.anyCat === anyFilter;
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', String(on));
       });
@@ -398,195 +328,176 @@
     });
   });
 
-  /* Unified click & keyboard delegation for all Quick-View items */
+  /* Delegated quick-view trigger for all event & anytime items */
   document.addEventListener('click', e => {
     const trigger = e.target.closest('[data-open-id]');
     if (!trigger) return;
     const item = ITEM_BY_ID.get(trigger.dataset.openId);
     if (item) openQuickView(item);
   });
+
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const trigger = e.target.closest('article[data-open-id]');
-    if (trigger) {
-      e.preventDefault();
-      const item = ITEM_BY_ID.get(trigger.dataset.openId);
-      if (item) openQuickView(item);
-    }
+    const trigger = e.target.closest('[data-open-id][role="button"]');
+    if (!trigger) return;
+    e.preventDefault();
+    const item = ITEM_BY_ID.get(trigger.dataset.openId);
+    if (item) openQuickView(item);
   });
 
   /* =========================================================================
-     5. DUAL-MODE TEMPO SWITCHER (☀ DAYLIGHT ↔ ☾ AFTER-HOURS K' RD)
+     4. DUAL-MODE THEME SWITCHER (DAYLIGHT <-> AFTER-HOURS)
      ========================================================================= */
-  const tempoToggle = $('#tempo-toggle');
-  const heroTempoBtn = $('#hero-tempo-btn');
-  const tempoIndicator = $('#tempo-indicator');
-  const heroTag = $('#hero-tag');
-  const heroTitle = $('#hero-title');
+  const tempoBtn = $('#tempo-toggle');
   const metaTheme = $('#meta-theme-color');
 
-  function syncTempoUI() {
-    const night = isNightMode();
-    if (tempoToggle) tempoToggle.textContent = night ? '☀ Daylight Auckland' : '☾ After-Hours K’ Rd';
-    if (metaTheme) metaTheme.setAttribute('content', night ? '#101216' : '#F2EFE7');
-    if (tempoIndicator) {
-      tempoIndicator.textContent = night
-        ? '☾ AFTER-HOURS EDITION · K’ ROAD & CIVIC NIGHT-OUT RADAR'
-        : '☀ DAYLIGHT EDITION · CONCRETE, BOTANICAL & INDIE PRESS';
-    }
-    if (heroTag) {
-      heroTag.textContent = night
-        ? 'AFTER-HOURS · GIGS, BARS, TALKS & 35MM CINEMA'
-        : 'DECEMBER EDIT · TĀMAKI MAKAURAU';
-    }
-    if (heroTitle) {
-      heroTitle.textContent = night
-        ? 'After dark: the 95bFM Christmas Party, Double Whammy, and Grey Lynn wine bars.'
-        : 'Subtropical concrete, Picasso by Paul Smith, Auckland FC, and K’ Rd after dark.';
-    }
-    renderMiniCatBar();
-    renderMiniWeek();
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    const night = theme === 'afterhours';
+    if (tempoBtn) tempoBtn.textContent = night ? 'Daylight mode' : 'After-Hours mode';
+    if (metaTheme) metaTheme.setAttribute('content', night ? '#0E1116' : '#F5F3EE');
     renderMainCatFilters();
     renderMainCalendar();
     renderBookAhead();
     renderAnytime();
   }
 
-  function flipTempo(evt) {
+  function flipTheme(event) {
     const next = isNightMode() ? 'daylight' : 'afterhours';
-    const rect = evt?.currentTarget?.getBoundingClientRect();
-    if (rect) {
-      root.style.setProperty('--vt-x', `${rect.left + rect.width / 2}px`);
-      root.style.setProperty('--vt-y', `${rect.top + rect.height / 2}px`);
-    }
-    const apply = () => {
-      root.setAttribute('data-theme', next);
+    const commit = () => {
+      applyTheme(next);
       try { localStorage.setItem('ak-theme', next); } catch {}
-      syncTempoUI();
     };
-    if (document.startViewTransition && !reduced.matches) document.startViewTransition(apply);
-    else apply();
+    if (!document.startViewTransition || reduced.matches) { commit(); return; }
+    const x = event?.clientX ?? window.innerWidth * 0.88;
+    const y = event?.clientY ?? 32;
+    root.style.setProperty('--vt-x', `${x}px`);
+    root.style.setProperty('--vt-y', `${y}px`);
+    document.startViewTransition(commit);
   }
 
   const savedTheme = (() => { try { return localStorage.getItem('ak-theme'); } catch { return null; } })();
-  if (savedTheme === 'afterhours' || savedTheme === 'daylight') root.setAttribute('data-theme', savedTheme);
-  if (tempoToggle) tempoToggle.addEventListener('click', flipTempo);
-  if (heroTempoBtn) heroTempoBtn.addEventListener('click', flipTempo);
-
-  if (data.edition && $('#edition-label')) $('#edition-label').textContent = data.edition.toUpperCase();
-  if (data.updated && $('#edition-updated')) $('#edition-updated').textContent = `UPDATED ${data.updated.toUpperCase()}`;
+  if (savedTheme === 'afterhours' || savedTheme === 'daylight') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  if (tempoBtn) tempoBtn.addEventListener('click', flipTheme);
 
   /* =========================================================================
-     6. CULTURAL MUSINGS & SINGLE-STORY READER (?story=<slug>)
+     5. MUSINGS & STORY READER
      ========================================================================= */
-  function renderArticles(filter = 'all') {
-    const container = $('#articles');
-    if (!container) return;
-    const list = (data.articles || []).filter(a => filter === 'all' || a.category === filter);
-    container.innerHTML = list.map(a => `
-      <article class="article-card ak-riso-card">
-        <a href="?story=${encodeURIComponent(a.slug)}">
-          <div class="card-image">
-            <img src="${a.image}" alt="${a.imageAlt || ''}" loading="lazy" decoding="async" />
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span>${a.category}</span>
-              <span>${a.minutes} min read</span>
-            </div>
-            <h3>${a.title}</h3>
-            <p>${a.excerpt}</p>
-            <div class="article-byline">By ${a.author || 'Guy Fraser'} · ${a.date || 'Archive'} →</div>
-          </div>
-        </a>
-      </article>
+  function renderArticles() {
+    const mount = $('#articles');
+    if (!mount) return;
+    mount.innerHTML = (data.articles || []).map(a => `
+      <a class="article-card" href="?story=${encodeURIComponent(a.slug)}">
+        <div class="card-image">
+          <img src="${a.image}" alt="${a.imageAlt || ''}" loading="lazy" decoding="async" />
+        </div>
+        <div class="card-body">
+          <div class="card-meta">${a.date || 'Archive'} · ${a.minutes} min read</div>
+          <h3 class="card-title">${a.title}</h3>
+          <p class="card-excerpt">${a.excerpt}</p>
+          <span class="card-read">Read article</span>
+        </div>
+      </a>
     `).join('');
-    if ($('#article-count')) {
-      $('#article-count').textContent = `${String(list.length).padStart(2, '0')} ${list.length === 1 ? 'MUSINGS ENTRY' : 'MUSINGS ENTRIES'}`;
-    }
   }
 
-  document.querySelectorAll('[data-filter]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-filter]').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      renderArticles(btn.dataset.filter);
-    });
-  });
-
   function renderStory(slug) {
-    $('#home-view').hidden = true;
-    const view = $('#story-view');
-    view.hidden = false;
+    const home = $('#home-view'), view = $('#story-view');
+    if (!home || !view) return;
     const article = (data.articles || []).find(a => a.slug === slug);
+    home.hidden = true;
+    view.hidden = false;
+    window.scrollTo({ top: 0 });
+
     if (!article) {
-      document.title = 'Story not found — aucklandia';
-      view.innerHTML = `<a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to aucklandia</a><h1>A slight detour.</h1><p class="story-lede">That story isn’t here.</p>`;
+      document.title = 'Article not found — aucklandia';
+      view.innerHTML = `<a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">Back to calendar</a><h1>Article not found</h1><p class="story-lede">That article is no longer published here.</p>`;
       return;
     }
+
     document.title = `${article.title} — aucklandia`;
     view.innerHTML = `
-      <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to Musings</a>
-      <span class="eyebrow">${article.category} · ${article.minutes} min read · By ${article.author || 'Guy Fraser'} (${article.date || 'aucklandia'})</span>
+      <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">Back to Musings</a>
+      <div class="story-meta">${article.date || 'Archive'} · ${article.minutes} min read · By ${article.author || 'Guy Fraser'}</div>
       <h1>${article.title}</h1>
       <p class="story-lede">${article.excerpt}</p>
       <img class="story-image" src="${article.image}" alt="${article.imageAlt || ''}" />
-      <div class="story-body">${(article.paragraphs || []).map(p => `<p>${p}</p>`).join('')}</div>
+      <div class="story-body">${article.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>
       <div class="story-actions">
-        <button id="share-story-btn" type="button" class="btn btn-primary btn-sm">Copy Story Link ↗</button>
-        <span id="share-status" role="status" class="count-readout"></span>
+        <button type="button" id="share-story-btn" class="btn btn-outline btn-sm">Copy link</button>
+        <span id="share-status" class="meta-text" aria-live="polite"></span>
       </div>
     `;
+
     $('#share-story-btn').addEventListener('click', async () => {
-      const st = $('#share-status');
-      try { await navigator.clipboard.writeText(location.href); st.textContent = 'LINK COPIED.'; }
-      catch { st.textContent = location.href; }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        $('#share-status').textContent = 'Link copied.';
+      } catch {
+        $('#share-status').textContent = 'Copy the address from your browser bar.';
+      }
     });
   }
 
   /* =========================================================================
-     7. THE CINEMA — PRESERVED YOUTUBE LIGHTBOX
+     6. CINEMA SCREENING ROOM
      ========================================================================= */
-  const videoDialog = $('#video-dialog');
-  function openFilm(video) {
-    if (!videoDialog || !/^[A-Za-z0-9_-]{11}$/.test(video.youtubeId)) return;
-    $('#video-dialog-title').textContent = `● SCREENING · ${video.title.toUpperCase()} — ${video.credit.toUpperCase()}`;
-    $('#youtube-fallback').href = `https://www.youtube.com/watch?v=${video.youtubeId}`;
-    $('#video-mount').innerHTML = `<iframe title="${video.title} by Guy Fraser" src="https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const videoDialog = $('#video-dialog'), videoMount = $('#video-mount');
+
+  function openVideo(v) {
+    if (!videoDialog || !videoMount) return;
+    $('#video-dialog-title').textContent = `${v.title} · ${v.duration}`;
+    $('#youtube-fallback').href = `https://www.youtube.com/watch?v=${v.youtubeId}`;
+    videoMount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.youtubeId}?autoplay=1&rel=0&modestbranding=1" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     videoDialog.showModal();
   }
-  if (videoDialog) {
-    $('#close-video').addEventListener('click', () => videoDialog.close());
-    videoDialog.addEventListener('click', e => { if (e.target === videoDialog) videoDialog.close(); });
-    videoDialog.addEventListener('close', () => { $('#video-mount').innerHTML = ''; });
+
+  function closeVideo() {
+    if (!videoDialog) return;
+    videoDialog.close();
+    if (videoMount) videoMount.innerHTML = '';
   }
+
+  if (videoDialog) {
+    $('#close-video').addEventListener('click', closeVideo);
+    videoDialog.addEventListener('click', e => { if (e.target === videoDialog) closeVideo(); });
+    videoDialog.addEventListener('close', () => { if (videoMount) videoMount.innerHTML = ''; });
+  }
+
   function renderFilms() {
     const mount = $('#films');
     if (!mount) return;
-    mount.innerHTML = (data.videos || []).map((v, idx) => `
-      <article class="film-card">
-        <button type="button" class="film-poster" data-film-idx="${idx}" aria-label="Play ${v.title}, ${v.duration}">
-          <img src="https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg" alt="${v.title}" loading="lazy" decoding="async" />
-          <span class="film-play-badge">▶ Play Film · ${v.duration}</span>
+    mount.innerHTML = (data.videos || []).map((v, i) => `
+      <div class="film-feature">
+        <button type="button" class="film-poster" data-play-video="${i}" aria-label="Play ${v.title}">
+          <img src="https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg" alt="Still frame from ${v.title}" loading="lazy" />
+          <span class="play-badge"><span class="play-circle" aria-hidden="true">▶</span></span>
         </button>
         <div class="film-details">
-          <div class="film-credit">${v.credit} · ${v.location}</div>
-          <h3>${v.subtitle}</h3>
-          <p>${v.description}</p>
+          <div class="film-meta-text">${v.location} · ${v.duration}</div>
+          <h3>${v.title}</h3>
+          <p class="film-sub">${v.subtitle}</p>
+          <p class="film-desc">${v.description}</p>
+          <div class="film-actions">
+            <button type="button" class="btn cinema-btn" data-play-video="${i}">Watch film</button>
+            <a class="cinema-link" href="https://www.youtube.com/watch?v=${v.youtubeId}" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+          </div>
         </div>
-      </article>
+      </div>
     `).join('');
-    mount.addEventListener('click', e => {
-      const btn = e.target.closest('[data-film-idx]');
-      if (btn) openFilm(data.videos[Number(btn.dataset.filmIdx)]);
+
+    mount.querySelectorAll('[data-play-video]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = data.videos[Number(btn.dataset.playVideo)];
+        if (v) openVideo(v);
+      });
     });
   }
 
   /* =========================================================================
-     8. FORMGATE CONTACT & TIP-OFF HANDLER (siteKey: "fg_aucklandia_com_934b101d")
+     7. FORMGATE TIP-OFF FORM (siteKey: "fg_aucklandia_com_934b101d")
      ========================================================================= */
   const FORMGATE_CONFIG = {
     endpoint: 'https://formgate-worker.formgate-worker.workers.dev/submit',
@@ -594,33 +505,36 @@
   };
 
   const contactForm = $('#ak-contact-form');
-  const submitBtn = $('#ak-submit');
-  const statusBox = $('#ak-status');
-  const subjectInput = $('#ak-subject');
-
-  document.querySelectorAll('[data-topic]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-topic]').forEach(b => b.classList.toggle('active', b === btn));
-      if (subjectInput) { subjectInput.value = btn.dataset.topic; subjectInput.focus(); }
-    });
-  });
-
   if (contactForm) {
+    const submitBtn = $('#ak-submit');
+    const statusBox = $('#ak-status');
+    const subjectInput = $('#ak-subject');
+
+    document.querySelectorAll('.topic-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        if (subjectInput) subjectInput.value = chip.dataset.topic;
+      });
+    });
+
     const clearErrors = () => {
       contactForm.querySelectorAll('.field-error').forEach(el => { el.textContent = ''; });
-      statusBox.hidden = true; statusBox.className = 'form-status'; statusBox.textContent = '';
+      if (statusBox) { statusBox.hidden = true; statusBox.className = 'form-status'; }
     };
-    const showErrors = (fields = {}) => {
-      for (const [k, msg] of Object.entries(fields)) {
-        const el = contactForm.querySelector(`[data-error-for="${k}"]`);
-        if (el) el.textContent = msg;
-      }
+    const setErr = (f, m) => {
+      const el = contactForm.querySelector(`[data-error-for="${f}"]`);
+      if (el) el.textContent = m;
     };
-    const showStatus = (type, msg) => { statusBox.hidden = false; statusBox.className = `form-status ${type}`; statusBox.textContent = msg; };
-    const resetTurnstile = () => { if (window.turnstile && typeof window.turnstile.reset === 'function') window.turnstile.reset(); };
+    const showStatus = (type, msg) => {
+      if (!statusBox) return;
+      statusBox.textContent = msg;
+      statusBox.className = `form-status ${type}`;
+      statusBox.hidden = false;
+    };
 
-    contactForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
       clearErrors();
       const fd = new FormData(contactForm);
       const name = String(fd.get('name') || '').trim();
@@ -628,70 +542,84 @@
       const subject = String(fd.get('subject') || '').trim();
       const message = String(fd.get('message') || '').trim();
       const website = String(fd.get('website') || '');
-      const turnstileToken = String(fd.get('cf-turnstile-response') || '');
+      const turnstileToken = String(fd.get('cf-turnstile-response') || '').trim();
 
       const errs = {};
-      if (name.length < 2) errs.name = 'Please enter your name (at least 2 characters).';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errs.email = 'Please enter a valid email address.';
-      if (message.length < 5) errs.message = 'Please add a short note or tip-off (at least 5 characters).';
-      if (!turnstileToken) errs.turnstile = 'Please wait for the verification check to complete.';
-      if (Object.keys(errs).length > 0) { showErrors(errs); showStatus('error', 'Please check the highlighted fields.'); return; }
+      if (name.length < 2) errs.name = 'Enter your name (at least 2 characters).';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.email = 'Enter a valid email address.';
+      if (message.length < 5) errs.message = 'Add a short note or tip-off (at least 5 characters).';
+      if (!turnstileToken) errs.turnstile = 'Complete the verification check before sending.';
 
-      submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+      if (Object.keys(errs).length) {
+        Object.entries(errs).forEach(([k, v]) => setErr(k, v));
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
       try {
         const res = await fetch(FORMGATE_CONFIG.endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ site_key: FORMGATE_CONFIG.siteKey, name, email, subject: subject || 'Tip-off from aucklandia.com', message, website, turnstile_token: turnstileToken })
+          body: JSON.stringify({
+            site_key: FORMGATE_CONFIG.siteKey,
+            name,
+            email,
+            subject: subject || 'Tip-off from aucklandia.com',
+            message,
+            website,
+            turnstile_token: turnstileToken
+          })
         });
         const result = await res.json().catch(() => ({}));
         if (res.ok && result.ok) {
-          showStatus('success', result.message || 'Tip-off received — cheers for sending it through.');
+          showStatus('success', result.message || 'Tip-off received. Thank you for sending it through.');
           contactForm.reset();
-          document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('active'));
-          resetTurnstile();
+          document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('active'));
+          if (window.turnstile) window.turnstile.reset();
         } else {
-          if (result.fields) showErrors(result.fields);
-          if (result.turnstile_reset) resetTurnstile();
-          showStatus('error', result.error || 'Could not send right now. Please try again.');
+          showStatus('error', result.error || 'Could not send your message. Please try again.');
+          if (window.turnstile) window.turnstile.reset();
         }
       } catch {
-        showStatus('error', 'Could not reach FormGate right now. Please check your connection.');
+        showStatus('error', 'Network error while sending. Please try again.');
       } finally {
-        submitBtn.disabled = false; submitBtn.textContent = 'Send Tip-Off →';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send tip-off';
       }
     });
   }
 
   /* =========================================================================
-     9. INIT, LIVE AUCKLAND CLOCK & READING PROGRESS
+     8. READING PROGRESS, CLOCK & INIT
      ========================================================================= */
-  const slug = new URLSearchParams(location.search).get('story');
-  if (slug !== null) {
-    renderStory(slug);
-  } else {
-    syncTempoUI();
-    renderArticles();
-    renderFilms();
-  }
-
-  if ($('#year')) $('#year').textContent = new Date().getFullYear();
-  function updateClock() {
-    const el = $('#local-time');
-    if (el) {
-      el.textContent = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()) + ' NZDT';
-    }
-  }
-  updateClock();
-  setInterval(updateClock, 60000);
-
-  let raf = false;
-  function updateProgress() {
+  const bar = $('.reading-progress');
+  const updateProgress = () => {
+    if (!bar) return;
     const h = document.documentElement.scrollHeight - window.innerHeight;
-    const bar = $('.reading-progress');
-    if (bar) bar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
-    raf = false;
-  }
-  window.addEventListener('scroll', () => { if (!raf) { raf = true; requestAnimationFrame(updateProgress); } }, { passive: true });
-  updateProgress();
+    bar.style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : '0%';
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  const localTimeEl = $('#local-time');
+  const updateClock = () => {
+    if (!localTimeEl) return;
+    try {
+      const fmt = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+      localTimeEl.textContent = `Auckland ${fmt.format(new Date())}`;
+    } catch {}
+  };
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  if ($('#edition-label') && data.edition) $('#edition-label').textContent = data.edition;
+  if ($('#edition-updated') && data.updated) $('#edition-updated').textContent = `Updated ${data.updated}`;
+  if ($('#year')) $('#year').textContent = String(new Date().getFullYear());
+
+  const storySlug = new URLSearchParams(window.location.search).get('story');
+  updateWeekButtonLabels();
+  applyTheme(root.getAttribute('data-theme') || 'daylight');
+  renderArticles();
+  renderFilms();
+  if (storySlug) renderStory(storySlug);
 })();

@@ -1,30 +1,56 @@
-# Aucklandia — Twice-Weekly Curation & Update Playbook
+# Aucklandia — Curation Sources, Tone & Twice-Weekly Update Playbook
 
-## Recommended Twice-Weekly Schedule (`Pacific/Auckland`)
+## Editorial Voice & Audience Rules
 
-| Run | Day & Time (NZT) | Edition Focus | Why This Timing Works Best |
+1. **GOV.UK Content Team clarity:** Write in plain, direct English. Lead with the useful facts (what, where, when, cost). Use active voice and short sentences. Cut hype, exclamation marks, and marketing clichés.
+2. **Light, natural te reo Māori:** Include te reo words where the English meaning is obvious in context (for example, *Tāmaki Makaurau*, *maunga*, *moana*, *kai*, *kōrero*, *ngā toi*, *pōhutukawa*).
+3. **Never mention target demographics, ages, or races:** Do not reference age brackets, generations, or race/ethnicity demographics anywhere on the site. Keep the calendar welcoming to everyone.
+4. **Never use italics in headings:** All `h1`, `h2`, `h3`, `h4` headings must be bold or regular weight only — never italic.
+5. **Zero tourist clichés:** No Sky Tower filler or generic "hidden gem" phrasing.
+
+---
+
+## Twice-Weekly Refresh Schedule (`Pacific/Auckland`)
+
+| Run | Day & Time (NZT) | Edition Focus | Why This Timing Works |
 | --- | --- | --- | --- |
-| **Update #1** | **Monday 4:00pm NZT** | **Midweek, Openings & Ticket Alerts** | The Denizen & hospitality outlets publish new bar/restaurant reviews early in the week; Academy Cinemas updates its weekly programme (including **$5 Wednesdays**); galleries open midweek previews; Auckland Live & stadiums drop early ticket alerts before they sell out. |
-| **Update #2** | **Thursday 7:30am NZT** | **The Weekend Radar (Fri–Sun)** | Smart 20–40s lock in Friday/Saturday/Sunday plans on **Thursday** (group chats peak at Thursday lunch). UnderTheRadar, 95bFM, Eventfinda, Auckland FC / Warriors matchday notes, and weekend weather-fit scenic walks are finalized by Thursday morning. |
+| **Update #1** | **Monday 4:00pm NZT** | **Midweek, Openings & Ticket Alerts** | Hospitality openings publish early in the week; Academy Cinemas updates its weekly schedule (ahead of \$5 Wednesday); galleries announce midweek openings; Auckland Live and stadiums drop early ticket releases. |
+| **Update #2** | **Thursday 7:30am NZT** | **Weekend Radar (Fri–Sun)** | People lock in Friday–Sunday plans on Thursday. Gig guides, weekend matchdays, pop-ups, and weather-checked walks are confirmed by Thursday morning. |
 
 ---
 
-## Curated Source Matrix (All 7 Pillars)
+## Locked-In Curation Sources (7 Pillars)
 
-1. **Music & Gigs:** `undertheradar.co.nz/utr/gigRegion/Auckland`, 95bFM Gig Guide, Whammy / Double Whammy, BIG FAN, Powerstation, Hollywood Avondale.
-2. **Art & Exhibits:** Auckland Art Gallery Toi o Tāmaki (`aucklandartgallery.com`), Objectspace (`objectspace.org.nz`), Artspace Aotearoa (`artspace-aotearoa.nz`), Te Uru, Gus Fisher Gallery, The Depot Devonport.
-3. **Talks, Comedy & Visiting Podcasters:** Auckland Live (`aucklandlive.co.nz`), Auckland Town Hall, The Civic, Aotea Centre, Auckland Art Gallery lectures, Covert Theatre.
-4. **Movies & Film:** Academy Cinemas (`academycinemas.co.nz`), The Hollywood Avondale (`hollywoodavondale.nz`), Auckland Film Society, Eventfinda Film.
-5. **Sport & Big Games:** Auckland FC (`aucklandfc.co.nz`), One NZ Warriors (`warriors.kiwi`), Go Media Stadium (`aucklandstadiums.co.nz`), Eden Park (`edenpark.co.nz`), Spark Arena / BNZ Breakers, ASB Classic.
-6. **Bars & Food Openings:** The Denizen (`thedenizen.co.nz/new-opening/`), local suburb gems (`K' Rd`, `Grey Lynn`, `Ponsonby`, `Kingsland`, `CBD`, `Morningside`).
-7. **Scenic Walks & Local Pulse:** `r/auckland`, DOC Auckland tracks, Auckland Council paths, moon/tide/weather-timed dusk walks + FormGate reader tip-offs (`fg_aucklandia_com_934b101d`).
+1. **Music & Gigs (`music`):**
+   - **The Hollywood Avondale** (`hollywoodavondale.nz`) — live concerts and special screenings
+   - **The Powerstation** (`powerstation.net.nz`) — Mt Eden Rd live shows
+   - **Goblin** (134 Ponsonby Rd — `undertheradar.co.nz/venue/6541/Goblin-Akl.utr`, Resident Advisor, Humanitix)
+   - UnderTheRadar Auckland (`undertheradar.co.nz/utr/gigRegion/Auckland`), 95bFM Gig Guide, Whammy / Double Whammy, BIG FAN.
+2. **Art & Galleries (`art`):**
+   - **Objectspace** (`objectspace.org.nz`) — 13 Rose Rd, Ponsonby
+   - **Gow Langsford Gallery** (`gowlangsfordgallery.co.nz`) — Lorne St (CBD) & Onehunga
+   - Auckland Art Gallery Toi o Tāmaki (`aucklandartgallery.com`), Artspace Aotearoa (`artspace-aotearoa.nz`), Te Uru, Gus Fisher Gallery.
+3. **Talks & Comedy (`talks`):**
+   - **Auckland Live** (`aucklandlive.co.nz`) — Auckland Town Hall, The Civic, Aotea Centre, Bruce Mason Centre (cultural talks, visiting podcasters, lectures, comedy)
+   - Auckland Art Gallery public lectures, Covert Theatre.
+4. **Film (`film`):**
+   - **The Hollywood Avondale** (`hollywoodavondale.nz`) — 35mm, repertory, and special film nights
+   - Academy Cinemas (`academycinemas.co.nz` — including \$5 Wednesdays), Eventfinda Film.
+5. **Sport (`sport`):**
+   - **Auckland FC** (`aucklandfc.co.nz`), **One NZ Warriors** (`warriors.kiwi`)
+   - Go Media Stadium (`aucklandstadiums.co.nz`), Eden Park (`edenpark.co.nz`), Spark Arena / BNZ Breakers, major Auckland sporting fixtures.
+6. **Bars, Pubs, Kai & Pop-Ups (`food`):**
+   - **Monthly Rotating Always-Good Bars & Pubs:** **Galbraith's Alehouse** (`alehouse.co.nz`, Grafton), **Northcote Tavern** (`northcotetavern.co.nz`, Northcote Point), plus top rooftop bars (**Sunset Bar** at Sudima, **Queens Rooftop & Wineshop** at Commercial Bay, **The Glass Goose**, **Rooftop at QT**, **The Churchill**) — rotate featured picks monthly.
+   - **Pop-Ups & New Openings:** Watch The Denizen (`thedenizen.co.nz`), Britomart, Humanitix, and Discover Auckland for one-off pop-up bars, night markets, and notable new openings.
+7. **Scenic Walks (`walks`):**
+   - DOC Auckland tracks, Auckland Council regional parks, coastal & maunga walks (Waitākere, Rangitoto, Te Henga, Maungawhau, North Head), plus `r/auckland` and reader tip-offs via FormGate (`fg_aucklandia_com_934b101d`).
 
 ---
 
-## Automated Update Workflow (5 Minutes End-to-End)
+## Twice-Weekly Update Workflow
 
-Every Monday at 4:00pm NZT and Thursday at 7:30am NZT (via a recurring Antigravity `/schedule` trigger):
-1. **Harvest & Verify:** Research the next 14 days across the 7 pillars above + check reader tip-offs in FormGate Admin.
-2. **Roll `content.js` Forward:** Set `calendarStart` to today's date (`YYYY-MM-DD`), prune past dates, add verified new `events` (1–3 crisp items per day), refresh `bookAhead` & `anytime` highlights, and update `updated`.
-3. **Editorial Polish:** Write sharp, specific collective-"we" verdicts & "Order / Do This" insider tips (strictly zero Sky Tower / "hidden gem" clichés).
-4. **Validate & Open PR:** Run `node --check content.js`, push to `update/aucklandia-YYYY-MM-DD`, and open a Pull Request on `frasay/aucklandia` for a quick 1-click review & merge (or auto-merge if preferred).
+1. Pull latest `main` and compute today's NZ date (`TZ=Pacific/Auckland date +%Y-%m-%d`).
+2. Harvest verified upcoming events across all 7 pillars for the next 14 days (`Week 1` + `Week 2`).
+3. Update `content.js`: set `calendarStart` to today's NZ date, prune expired events, populate Week 1 and Week 2, refresh `bookAhead`, and rotate monthly bar/rooftop/pop-up picks in `anytime`.
+4. Run `node --check content.js && node --check app.js` and verify zero past dates, valid categories, and zero demographic/age/race copy.
+5. Open a PR (`update/aucklandia-YYYY-MM-DD`) and merge to `main`.
