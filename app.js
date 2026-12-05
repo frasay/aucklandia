@@ -393,7 +393,7 @@
      ========================================================================= */
   const FORMGATE_CONFIG = {
     endpoint: 'https://formgate-worker.formgate-worker.workers.dev/submit',
-    siteKey: 'aucklandia'
+    siteKey: 'fg_aucklandia_com_934b101d'
   };
 
   const contactForm = $('#ak-contact-form');
