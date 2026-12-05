@@ -17,6 +17,7 @@
 
   <link rel="stylesheet" href="tokens.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -36,6 +37,7 @@
         <a href="./#journal">Musings</a>
         <a href="./#cinema">Cinema</a>
         <a href="./#about">About</a>
+        <a href="./#contact">Tip-Off</a>
       </nav>
 
       <div class="header-actions">
@@ -210,8 +212,86 @@
                 No Sky Tower clip art, no five-star widget clutter, and no "hidden gem" listicle fluff. Just a place to pay attention to a city that rewards a second look.
               </p>
               <div class="about-actions">
-                <a href="#edit" class="btn btn-primary">Back to The Edit ↑</a>
+                <a href="#contact" class="btn btn-primary">Send a Tip-Off ↓</a>
                 <a href="https://frasay.github.io/guyfraser/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Sister Site: Guy Fraser ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. TIP-OFF & CONTACT — FORMGATE -->
+      <section id="contact" class="section-band" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="grid-12 contact-grid">
+            <div class="contact-left">
+              <span class="eyebrow">05 / TIP-OFFS &amp; NOTES</span>
+              <h2 id="contact-heading" class="section-title">
+                Heard about a gig or a <em>great new bar?</em>
+              </h2>
+              <p class="section-lead">
+                Send the Aucklandia editors a gig listing, a neighbourhood opening worth checking out, a 35mm screening, or just say hello.
+              </p>
+
+              <div class="contact-meta">
+                <div>MAILBOX · AUCKLANDIA.COM (FORMGATE)</div>
+                <div>PROTECTION · CLOUDFLARE TURNSTILE + HONEYPOT</div>
+                <div>RESPONSE · EDITORIAL DESK · TĀMAKI MAKAURAU</div>
+              </div>
+            </div>
+
+            <div class="contact-right">
+              <div class="contact-card">
+                <form id="ak-contact-form" novalidate>
+                  <!-- Honeypot field -->
+                  <div class="hp-field" aria-hidden="true">
+                    <label for="ak-website">Website</label>
+                    <input type="text" id="ak-website" name="website" tabindex="-1" autocomplete="off" />
+                  </div>
+
+                  <div class="topic-row" role="group" aria-label="Quick topic selector">
+                    <span class="suburb-label">TOPIC:</span>
+                    <button type="button" class="topic-chip" data-topic="Gig or Live Music Tip-Off">Gig / Music</button>
+                    <button type="button" class="topic-chip" data-topic="New Bar or Food Opening">Bar / Food</button>
+                    <button type="button" class="topic-chip" data-topic="Film Screening or Culture Pick">Film / Culture</button>
+                    <button type="button" class="topic-chip" data-topic="Note for Aucklandia Editors">General Note</button>
+                  </div>
+
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ak-name">Your Name <span class="req">*</span></label>
+                      <input type="text" id="ak-name" name="name" placeholder="Sam Taylor" required minlength="2" maxlength="100" autocomplete="name" />
+                      <span class="field-error" data-error-for="name"></span>
+                    </div>
+
+                    <div class="field">
+                      <label for="ak-email">Email Address <span class="req">*</span></label>
+                      <input type="email" id="ak-email" name="email" placeholder="sam@example.com" required maxlength="254" autocomplete="email" />
+                      <span class="field-error" data-error-for="email"></span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="ak-subject">Subject</label>
+                    <input type="text" id="ak-subject" name="subject" placeholder="Gig, bar opening, or local tip-off" maxlength="150" />
+                    <span class="field-error" data-error-for="subject"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="ak-message">Details <span class="req">*</span></label>
+                    <textarea id="ak-message" name="message" rows="5" placeholder="Drop the venue, date, suburb, or link — and why people should care." required minlength="5" maxlength="5000"></textarea>
+                    <span class="field-error" data-error-for="message"></span>
+                  </div>
+
+                  <div class="turnstile-wrap">
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXxYi45DsrmvA7Y" data-theme="auto"></div>
+                    <span class="field-error" data-error-for="turnstile"></span>
+                  </div>
+
+                  <button type="submit" id="ak-submit" class="btn btn-primary">Send Tip-Off →</button>
+
+                  <div id="ak-status" class="form-status" role="status" aria-live="polite" hidden></div>
+                </form>
               </div>
             </div>
           </div>

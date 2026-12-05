@@ -387,4 +387,113 @@
     if (!raf) { raf = true; requestAnimationFrame(updateProgress); }
   }, { passive: true });
   updateProgress();
+
+  /* =========================================================================
+     6. FORMGATE CONTACT & TIP-OFF HANDLER (siteKey: "aucklandia")
+     ========================================================================= */
+  const FORMGATE_CONFIG = {
+    endpoint: 'https://formgate-worker.formgate-worker.workers.dev/submit',
+    siteKey: 'fg_aucklandia_com_934b101d'
+  };
+
+  const contactForm = $('#ak-contact-form');
+  const submitBtn = $('#ak-submit');
+  const statusBox = $('#ak-status');
+  const subjectInput = $('#ak-subject');
+
+  document.querySelectorAll('[data-topic]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-topic]').forEach(b => b.classList.toggle('active', b === btn));
+      if (subjectInput) {
+        subjectInput.value = btn.dataset.topic;
+        subjectInput.focus();
+      }
+    });
+  });
+
+  if (contactForm) {
+    const clearErrors = () => {
+      contactForm.querySelectorAll('.field-error').forEach(el => { el.textContent = ''; });
+      statusBox.hidden = true;
+      statusBox.className = 'form-status';
+      statusBox.textContent = '';
+    };
+    const showErrors = (fields = {}) => {
+      for (const [k, msg] of Object.entries(fields)) {
+        const el = contactForm.querySelector(`[data-error-for="${k}"]`);
+        if (el) el.textContent = msg;
+      }
+    };
+    const showStatus = (type, msg) => {
+      statusBox.hidden = false;
+      statusBox.className = `form-status ${type}`;
+      statusBox.textContent = msg;
+    };
+    const resetTurnstile = () => {
+      if (window.turnstile && typeof window.turnstile.reset === 'function') {
+        window.turnstile.reset();
+      }
+    };
+
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const fd = new FormData(contactForm);
+      const name = String(fd.get('name') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const subject = String(fd.get('subject') || '').trim();
+      const message = String(fd.get('message') || '').trim();
+      const website = String(fd.get('website') || '');
+      const turnstileToken = String(fd.get('cf-turnstile-response') || '');
+
+      const errs = {};
+      if (name.length < 2) errs.name = 'Please enter your name (at least 2 characters).';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errs.email = 'Please enter a valid email address.';
+      if (message.length < 5) errs.message = 'Please add a short note or tip-off (at least 5 characters).';
+      if (!turnstileToken) errs.turnstile = 'Please wait for the verification check to complete.';
+
+      if (Object.keys(errs).length > 0) {
+        showErrors(errs);
+        showStatus('error', 'Please check the highlighted fields before sending.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(FORMGATE_CONFIG.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            site_key: FORMGATE_CONFIG.siteKey,
+            name,
+            email,
+            subject: subject || 'Tip-off from aucklandia.com',
+            message,
+            website,
+            turnstile_token: turnstileToken
+          })
+        });
+
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.ok) {
+          showStatus('success', result.message || 'Tip-off received — cheers for sending it through.');
+          contactForm.reset();
+          document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('active'));
+          resetTurnstile();
+        } else {
+          if (result.fields) showErrors(result.fields);
+          if (result.turnstile_reset) resetTurnstile();
+          showStatus('error', result.error || 'Could not send right now. Please try again.');
+        }
+      } catch {
+        showStatus('error', 'Could not reach FormGate right now. Please check your connection.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Tip-Off →';
+      }
+    });
+  }
 })();
