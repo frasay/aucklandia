@@ -27,7 +27,36 @@
     return (CATS[catKey] && CATS[catKey].short) || catKey;
   }
 
-  /* Build rolling N-day date sequence from calendarStart */
+  /* Current date in Pacific/Auckland (YYYY-MM-DD) so the calendar rolls forward daily */
+  function getAucklandTodayIso() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-NZ', {
+        timeZone: 'Pacific/Auckland',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const y = parts.find(p => p.type === 'year')?.value;
+      const m = parts.find(p => p.type === 'month')?.value;
+      const d = parts.find(p => p.type === 'day')?.value;
+      if (y && m && d) return `${y}-${m}-${d}`;
+    } catch (_) {}
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  const TODAY_NZ_ISO = getAucklandTodayIso();
+
+  /* Build rolling N-day date sequence, advancing past expired days automatically in NZT */
+  function resolveCalendarStart() {
+    const base = data.calendarStart || TODAY_NZ_ISO;
+    const eventDates = (data.events || []).map(e => e.date).filter(Boolean).sort();
+    const latestEventDate = eventDates[eventDates.length - 1] || base;
+    if (TODAY_NZ_ISO > base && TODAY_NZ_ISO <= latestEventDate) {
+      return TODAY_NZ_ISO;
+    }
+    return base;
+  }
+
   function buildDateRange(startIso, count) {
     const [y, m, d] = startIso.split('-').map(Number);
     const out = [];
@@ -43,13 +72,15 @@
         dayNum: dt.getUTCDate(),
         month: monNames[dt.getUTCMonth()],
         isWeekend: dowIdx === 0 || dowIdx === 6,
+        isToday: iso === TODAY_NZ_ISO,
         isFirst: i === 0
       });
     }
     return out;
   }
 
-  const ALL_DAYS = buildDateRange(data.calendarStart || '2026-12-05', data.calendarDays || 14);
+  const EFFECTIVE_START = resolveCalendarStart();
+  const ALL_DAYS = buildDateRange(EFFECTIVE_START, data.calendarDays || 14);
 
   /* Lookup map for opening Quick-View modal from any event / bookAhead / anytime card */
   const ITEM_BY_ID = new Map();
@@ -97,7 +128,8 @@
      ========================================================================= */
   let miniWeekIdx = 0; // 0 = days 0..6, 1 = days 7..13
   let miniCat = 'all';
-  let selectedDayIso = ALL_DAYS[0]?.iso || '2026-12-05';
+  const todayEntry = ALL_DAYS.find(d => d.isToday);
+  let selectedDayIso = (todayEntry && todayEntry.iso) || (ALL_DAYS[0] && ALL_DAYS[0].iso) || TODAY_NZ_ISO;
 
   function renderMiniCatBar() {
     const bar = $('#mini-cat-bar');
@@ -220,7 +252,8 @@
     const countEl = $('#calendar-count');
     if (!squaresMount || !cardsMount) return;
 
-    const filteredEvents = (data.events || []).filter(ev => mainCat === 'all' || ev.category === mainCat);
+    const activeSet = new Set(ALL_DAYS.map(d => d.iso));
+    const filteredEvents = (data.events || []).filter(ev => activeSet.has(ev.date) && (mainCat === 'all' || ev.category === mainCat));
     if (countEl) {
       countEl.textContent = `${String(filteredEvents.length).padStart(2, '0')} DATED EVENTS ACROSS 14 DAYS`;
     }
@@ -234,14 +267,15 @@
       // When filtering to a specific category, collapse empty squares cleanly
       if (mainCat !== 'all' && dayEvents.length === 0) return '';
 
+      const showToday = day.isToday || (!ALL_DAYS.some(d => d.isToday) && day.isFirst);
       return `
-        <div class="cal-square ${day.isWeekend ? 'is-weekend' : ''} ${day.isFirst ? 'is-today' : ''} ${dayEvents.length === 0 ? 'is-empty' : ''}">
+        <div class="cal-square ${day.isWeekend ? 'is-weekend' : ''} ${showToday ? 'is-today' : ''} ${dayEvents.length === 0 ? 'is-empty' : ''}">
           <div class="cal-sq-head">
             <div>
               <div class="cal-sq-dow">${day.dow} ${day.month}</div>
               <div class="cal-sq-num">${day.dayNum}</div>
             </div>
-            ${day.isFirst ? '<span class="cal-today-tag">TODAY</span>' : ''}
+            ${showToday ? '<span class="cal-today-tag">TODAY</span>' : ''}
           </div>
           <div class="cal-sq-events">
             ${dayEvents.length ? dayEvents.map(ev => `
