@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Maungawhau volcanic contours">
+  <path d="M22 60 C24 30, 62 18, 96 22 C128 26, 144 46, 138 68 C132 90, 92 96, 56 92 C30 88, 20 76, 22 60 Z"/>
+  <path d="M38 58 C40 38, 68 30, 94 33 C116 36, 126 50, 122 64 C118 78, 88 83, 62 80 C44 78, 36 69, 38 58 Z"/>
+  <path d="M54 57 C56 46, 74 41, 90 43 C104 45, 110 53, 108 61 C105 69, 86 72, 70 70 C58 68, 53 63, 54 57 Z"/>
+  <ellipse cx="81" cy="56" rx="11" ry="6.5"/>
+  <circle cx="81" cy="56" r="2.6" fill="#C8461B" stroke="none"/>
+</svg>

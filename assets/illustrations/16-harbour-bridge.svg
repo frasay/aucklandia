@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Harbour Bridge span">
+  <path d="M16 74 H144"/>
+  <path d="M36 74 C48 28, 112 28, 124 74"/>
+  <path d="M46 74 C56 40, 104 40, 114 74"/>
+  <path d="M56 74 V50 M68 74 V41 M80 74 V38 M92 74 V41 M104 74 V50"/>
+  <path d="M42 74 V88 M118 74 V88"/>
+  <circle cx="80" cy="32" r="2.2" fill="#C8461B" stroke="none"/>
+  <path d="M24 94 H136 M40 101 H120" opacity="0.5"/>
+</svg>

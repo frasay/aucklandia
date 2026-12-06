@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Snapper (Tāmure)">
+  <path d="M24 58 C36 36, 70 28, 102 42 C114 47, 122 54, 128 56 L144 40 C140 52, 140 62, 144 74 L128 60 C118 68, 96 80, 68 80 C46 80, 31 70, 24 58 Z"/>
+  <path d="M56 35 C68 22, 92 24, 106 42"/>
+  <path d="M64 33 L66 26 M74 32 L76 25 M84 33 L87 27 M94 36 L97 31"/>
+  <path d="M54 44 C50 53, 50 63, 55 71"/>
+  <path d="M62 64 C70 67, 78 72, 82 78"/>
+  <path d="M72 50 Q76 54 72 58 M82 48 Q86 52 82 56 M92 50 Q96 54 92 58" opacity="0.6"/>
+  <circle cx="40" cy="52" r="2.6"/>
+  <circle cx="40" cy="52" r="1.2" fill="#C8461B" stroke="none"/>
+  <path d="M26 62 L35 62"/>
+</svg>

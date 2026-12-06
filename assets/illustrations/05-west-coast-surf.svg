@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="West Coast surf and headland">
+  <path d="M14 58 L38 42 L56 46 L72 58"/>
+  <path d="M18 74 C38 74, 52 58, 70 58 C82 58, 86 67, 79 72 C73 75, 67 71, 70 66"/>
+  <path d="M46 82 C72 82, 92 52, 114 52 C128 52, 134 64, 125 71 C118 75, 111 70, 114 63"/>
+  <path d="M16 90 Q52 84 88 90 T146 88"/>
+  <path d="M28 98 Q66 93 104 98 T138 96" opacity="0.55"/>
+  <circle cx="128" cy="28" r="4.5" fill="#C8461B" stroke="none"/>
+</svg>

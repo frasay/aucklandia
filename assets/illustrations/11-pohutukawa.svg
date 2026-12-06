@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pōhutukawa blossom">
+  <path d="M24 90 C54 78, 86 68, 126 62"/>
+  <path d="M54 78 C42 66, 36 56, 44 50 C52 54, 58 66, 54 78 Z"/>
+  <path d="M98 67 C110 78, 120 82, 126 74 C120 66, 108 64, 98 67 Z"/>
+  <g stroke="#C8461B">
+    <path d="M84 64 L66 36 M84 64 L74 28 M84 64 L84 24 M84 64 L94 28 M84 64 L104 34 M84 64 L112 44 M84 64 L58 46"/>
+  </g>
+  <g fill="#C8461B" stroke="none">
+    <circle cx="66" cy="36" r="1.8"/><circle cx="74" cy="28" r="1.8"/><circle cx="84" cy="24" r="1.8"/>
+    <circle cx="94" cy="28" r="1.8"/><circle cx="104" cy="34" r="1.8"/><circle cx="112" cy="44" r="1.8"/><circle cx="58" cy="46" r="1.8"/>
+  </g>
+</svg>

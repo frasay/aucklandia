@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Waitākere track sign">
+  <line x1="62" y1="20" x2="62" y2="92"/>
+  <path d="M62 28 H108 L116 35 L108 42 H62"/>
+  <path d="M62 48 H30 L22 54 L30 60 H62"/>
+  <circle cx="104" cy="35" r="2.2" fill="#C8461B" stroke="none"/>
+  <path d="M22 92 C48 82, 74 88, 98 76 C114 68, 128 74, 142 92"/>
+  <path d="M84 92 C98 84, 114 82, 130 92" opacity="0.5"/>
+</svg>
