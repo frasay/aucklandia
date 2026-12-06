@@ -9,6 +9,12 @@
   const CATS = data.categories || {};
   const CAT_KEYS = Object.keys(CATS);
 
+  function trackEvent(name, params = {}) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params);
+    }
+  }
+
   /* Bespoke Minimalist NZ Line Icon Set (24x24 grid, 1.6px round stroke) */
   const ICONS = {
     all:   '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="14" width="7" height="6.5" rx="1.5"/><rect x="13.5" y="14" width="7" height="6.5" rx="1.5"/></svg>',
@@ -133,6 +139,12 @@
       .join('');
 
     venueDialog.showModal();
+    trackEvent('view_event_detail', {
+      event_id: item.id,
+      event_title: item.title,
+      event_category: item.category,
+      suburb: item.suburb || ''
+    });
   }
 
   if (venueDialog) {
@@ -284,6 +296,7 @@
         b.setAttribute('aria-pressed', String(on));
       });
       renderMainCalendar();
+      trackEvent('switch_calendar_week', { week_number: activeWeekIdx + 1 });
     });
   });
 
@@ -296,6 +309,7 @@
         b.setAttribute('aria-pressed', String(on));
       });
       renderMainCalendar();
+      trackEvent('switch_calendar_view', { view_mode: calView });
     });
   });
 
@@ -307,6 +321,7 @@
       mainCat = btn.dataset.mainCat;
       renderMainCatFilters();
       renderMainCalendar();
+      trackEvent('filter_category', { category: mainCat });
     });
   }
 
@@ -389,6 +404,7 @@
     const commit = () => {
       applyTheme(next);
       try { localStorage.setItem('ak-theme', next); } catch {}
+      trackEvent('toggle_theme', { theme: next });
     };
     if (!document.startViewTransition || reduced.matches) { commit(); return; }
     const x = event?.clientX ?? window.innerWidth * 0.88;
@@ -548,6 +564,8 @@
         });
         const result = await res.json().catch(() => ({}));
         if (res.ok && result.ok) {
+          const activeChip = contactForm.querySelector('.topic-chip.active');
+          trackEvent('submit_tip_off', { topic: activeChip ? activeChip.dataset.topic : 'general' });
           showStatus('success', result.message || 'Tip-off received. Thank you for sending it through.');
           contactForm.reset();
           document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('active'));
