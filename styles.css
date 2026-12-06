@@ -130,13 +130,14 @@ img { max-width: 100%; height: auto; display: block; }
   transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
 }
 .tempo-btn:hover {
-  border-color: var(--ak-ink-primary);
+  border-color: var(--ak-accent-primary);
+  color: var(--ak-accent-primary);
   background: var(--ak-bg-putty);
   transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   01. SUBTROPICAL PAPER HERO + RIGHT-SIDE a. MONOGRAM & BOTANICAL LINE ART
+   01. SUBTROPICAL PAPER HERO + RIGHT-SIDE RANGITOTO & CLOUDS
    ========================================================================== */
 .hero {
   padding-block: clamp(1.75rem, 3.2vw, 2.75rem) clamp(1.5rem, 2.8vw, 2.4rem);
@@ -169,8 +170,8 @@ img { max-width: 100%; height: auto; display: block; }
   display: inline-block;
   padding: 3px 10px;
   border-radius: var(--ak-radius-pill);
-  background: var(--ak-ink-primary);
-  color: var(--ak-bg-canvas);
+  background: var(--ak-accent-pop-btn);
+  color: var(--ak-accent-pop-ink);
   font-size: 12px; font-weight: 700; letter-spacing: 0.01em;
 }
 .meta-dot-sep { color: var(--ak-ink-muted); opacity: 0.65; }
@@ -191,72 +192,28 @@ img { max-width: 100%; height: auto; display: block; }
   line-height: 1.58;
 }
 
-/* Right-Side 04 Rangitoto & Clouds + Monogram */
+/* Right-Side 04 Rangitoto & Clouds Illustration */
 .hero-right-mark {
   display: flex;
   align-items: center;
-  gap: 16px;
   flex-shrink: 0;
-  align-self: flex-end;
+  align-self: flex-start;
 }
 @media (min-width: 780px) {
-  .hero-right-mark { align-self: center; gap: 22px; }
+  .hero-right-mark { align-self: center; }
 }
 
 .hero-rangitoto {
   color: var(--ak-ink-primary);
-  opacity: 0.56;
+  opacity: 0.72;
+  width: 148px;
+  height: auto;
   will-change: transform;
-  display: none;
-}
-@media (min-width: 640px) { .hero-rangitoto { display: block; } }
-
-.hero-brand-icon {
-  width: 82px;
-  height: 82px;
-  border-radius: 18px;
-  background: var(--ak-bg-putty);
-  border: 1px solid var(--ak-border-hairline);
-  color: var(--ak-ink-primary);
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: center;
-  padding-top: 10px;
-  gap: 3px;
-  box-shadow: var(--ak-shadow-soft);
-  user-select: none;
-  transition: transform 0.25s var(--ak-ease-editorial), box-shadow 0.25s var(--ak-ease-editorial);
-}
-.hero-brand-icon:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--ak-shadow-hover);
+  display: block;
 }
 @media (min-width: 780px) {
-  .hero-brand-icon {
-    width: 104px;
-    height: 104px;
-    border-radius: 22px;
-    padding-top: 14px;
-  }
+  .hero-rangitoto { width: 196px; }
 }
-.brand-icon-a {
-  font-family: var(--ak-font-display);
-  font-size: 56px;
-  font-weight: 800;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-@media (min-width: 780px) { .brand-icon-a { font-size: 70px; } }
-.brand-icon-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--ak-accent-pop);
-  flex-shrink: 0;
-  transform: translateY(-2px);
-}
-@media (min-width: 780px) { .brand-icon-dot { width: 13px; height: 13px; } }
 
 /* ==========================================================================
    SHARED SECTION TYPOGRAPHY & BUTTONS
@@ -337,10 +294,10 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--ak-ink-secondary);
   transition: background-color 0.16s ease, color 0.16s ease;
 }
-.seg-btn:hover { background: var(--ak-bg-putty); color: var(--ak-ink-primary); }
+.seg-btn:hover { background: var(--ak-bg-putty); color: var(--ak-accent-primary); }
 .seg-btn.active {
-  background: var(--ak-ink-primary);
-  color: var(--ak-bg-canvas);
+  background: var(--ak-accent-primary);
+  color: var(--ak-accent-primary-ink);
 }
 
 .frosted-dock-wrap {
@@ -366,7 +323,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .frosted-dock-wrap.is-stuck .frosted-dock {
   box-shadow: var(--ak-shadow-float);
-  border-color: color-mix(in srgb, var(--ak-ink-primary) 26%, var(--ak-border-hairline));
+  border-color: color-mix(in srgb, var(--ak-accent-primary) 30%, var(--ak-border-hairline));
 }
 
 .cat-filter-row {
@@ -402,20 +359,21 @@ img { max-width: 100%; height: auto; display: block; }
 .cat-pill:hover,
 .filter-pill:hover {
   background: var(--ak-bg-putty);
-  color: var(--ak-ink-primary);
+  border-color: color-mix(in srgb, var(--ak-accent-primary) 38%, transparent);
+  color: var(--ak-accent-primary);
 }
 .cat-pill.active,
 .filter-pill.active {
-  background: var(--ak-ink-primary);
-  color: var(--ak-bg-canvas);
-  border-color: var(--ak-ink-primary);
+  background: var(--ak-accent-primary);
+  color: var(--ak-accent-primary-ink);
+  border-color: var(--ak-accent-primary);
 }
 
 .cat-dot {
   width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
 }
 .cat-pill.active .cat-dot {
-  box-shadow: 0 0 0 2px var(--ak-bg-canvas);
+  box-shadow: 0 0 0 2px var(--ak-accent-primary-ink);
 }
 .cat-ico {
   width: 15px; height: 15px; flex-shrink: 0; opacity: 0.85;
@@ -773,11 +731,20 @@ img { max-width: 100%; height: auto; display: block; }
   background: var(--ak-bg-surface);
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.topic-chip:hover,
+.topic-chip:hover {
+  background: var(--ak-bg-putty);
+  border-color: var(--ak-accent-pop-btn);
+  color: var(--ak-accent-pop-text);
+}
 .topic-chip.active {
-  background: var(--ak-ink-primary);
-  color: var(--ak-bg-canvas);
-  border-color: var(--ak-ink-primary);
+  background: var(--ak-accent-pop-btn);
+  color: var(--ak-accent-pop-ink);
+  border-color: var(--ak-accent-pop-btn);
+}
+.topic-chip.active:hover {
+  background: var(--ak-accent-pop-btn-hover);
+  border-color: var(--ak-accent-pop-btn-hover);
+  color: var(--ak-accent-pop-ink);
 }
 
 .field-row { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -911,7 +878,7 @@ dialog.ak-quickview::backdrop {
   border-radius: var(--ak-radius-pill);
   font-size: 13px; font-weight: 600; color: var(--ak-ink-primary);
 }
-.dialog-close:hover { background: var(--ak-bg-putty); border-color: var(--ak-ink-primary); }
+.dialog-close:hover { background: var(--ak-bg-putty); border-color: var(--ak-accent-primary); color: var(--ak-accent-primary); }
 
 .dialog-body { padding: 22px 20px 24px; }
 .venue-dialog-title { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 6px; }
