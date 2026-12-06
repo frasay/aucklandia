@@ -1,13 +1,29 @@
 (() => {
   'use strict';
 
-  const data = window.AUCKLANDIA || { categories: {}, events: [], bookAhead: [], anytime: [], articles: [], videos: [] };
+  const data = window.AUCKLANDIA || { categories: {}, events: [], bookAhead: [], anytime: [], articles: [] };
   const $ = (sel) => document.querySelector(sel);
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const CATS = data.categories || {};
   const CAT_KEYS = Object.keys(CATS);
+
+  /* Bespoke Minimalist NZ Line Icon Set (24x24 grid, 1.6px round stroke) */
+  const ICONS = {
+    all:   '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="14" width="7" height="6.5" rx="1.5"/><rect x="13.5" y="14" width="7" height="6.5" rx="1.5"/></svg>',
+    music: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>',
+    art:   '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5 9.5 10l4 4 2.5-2.5L20 15.5"/><circle cx="15" cy="8.5" r="1.2"/></svg>',
+    talks: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>',
+    film:  '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg>',
+    sport: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M5.5 7.5c2.2 2.5 2.2 6.5 0 9M18.5 7.5c-2.2 2.5-2.2 6.5 0 9M12 3.5v17"/></svg>',
+    food:  '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>',
+    walks: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>'
+  };
+
+  function iconSvg(key, cls = 'cat-ico') {
+    return (ICONS[key] || ICONS.all).replace('class="cat-ico"', `class="${cls}"`);
+  }
 
   function isNightMode() {
     return root.getAttribute('data-theme') === 'afterhours';
@@ -65,10 +81,12 @@
       const dt = new Date(Date.UTC(y, m - 1, d + i));
       const iso = dt.toISOString().slice(0, 10);
       const dowIdx = dt.getUTCDay();
+      const dayNum = dt.getUTCDate();
       out.push({
         iso,
         dow: dowNames[dowIdx],
-        dayNum: dt.getUTCDate(),
+        dayNum,
+        dayPad: String(dayNum).padStart(2, '0'),
         month: monNames[dt.getUTCMonth()],
         isWeekend: dowIdx === 0 || dowIdx === 6,
         isToday: iso === TODAY_NZ_ISO,
@@ -123,7 +141,7 @@
   }
 
   /* =========================================================================
-     2. SINGLE EXPANDED 7-DAY INTERACTIVE CALENDAR (WEEK 1 / WEEK 2 + CALENDAR / CARDS)
+     2. FLOATING FROSTED FILTER BAR + OVERSIZED SWISS 7-DAY CALENDAR
      ========================================================================= */
   let activeWeekIdx = 0; // 0 = days 0..6, 1 = days 7..13
   let mainCat = 'all';
@@ -142,10 +160,10 @@
     const el = $('#main-cat-filters');
     if (!el) return;
     el.innerHTML = [
-      `<button type="button" class="cat-pill ${mainCat === 'all' ? 'active' : ''}" data-main-cat="all" aria-pressed="${mainCat === 'all'}">All topics</button>`,
+      `<button type="button" class="cat-pill ${mainCat === 'all' ? 'active' : ''}" data-main-cat="all" aria-pressed="${mainCat === 'all'}">${iconSvg('all')}All</button>`,
       ...CAT_KEYS.map(k => `
         <button type="button" class="cat-pill ${mainCat === k ? 'active' : ''}" data-main-cat="${k}" aria-pressed="${mainCat === k}">
-          <span class="cat-dot" style="background:${catColor(k)};"></span>${CATS[k].label}
+          <span class="cat-dot" style="background:${catColor(k)};"></span>${iconSvg(k)}${CATS[k].label}
         </button>
       `)
     ].join('');
@@ -168,8 +186,8 @@
     }
 
     if (countEl) {
-      const label = weekEvents.length === 1 ? '1 event this week' : `${weekEvents.length} events this week`;
-      countEl.textContent = mainCat === 'all' ? label : `${label} · ${catLabel(mainCat)}`;
+      const label = weekEvents.length === 1 ? '1 listing' : `${weekEvents.length} listings`;
+      countEl.textContent = mainCat === 'all' ? label : `${label} in ${catLabel(mainCat)}`;
     }
 
     /* Strictly one view at a time — never Calendar and Cards simultaneously */
@@ -177,25 +195,26 @@
     cardsMount.hidden = calView !== 'cards';
 
     if (calView === 'squares') {
-      const renderedSquares = weekDays.map(day => {
+      let colIdx = 0;
+      const renderedCols = weekDays.map(day => {
         const dayEvents = weekEvents.filter(ev => ev.date === day.iso);
         if (mainCat !== 'all' && dayEvents.length === 0) return '';
 
-        const showToday = day.isToday;
+        const idx = colIdx++;
         return `
-          <div class="cal-square ${day.isWeekend ? 'is-weekend' : ''} ${showToday ? 'is-today' : ''}">
-            <div class="cal-sq-head">
-              <div>
-                <div class="cal-sq-dow">${day.dow} ${day.month}</div>
-                <div class="cal-sq-num">${day.dayNum}</div>
+          <div class="swiss-col ${day.isWeekend ? 'is-weekend' : ''} ${day.isToday ? 'is-today' : ''}" style="--col-i:${idx};">
+            <div class="swiss-col-head">
+              <div class="swiss-col-meta">
+                <span class="swiss-dow">${day.dow} · ${day.month}</span>
+                ${day.isToday ? '<span class="swiss-today-tag">Today</span>' : ''}
               </div>
-              ${showToday ? '<span class="cal-today-tag">Today</span>' : ''}
+              <div class="swiss-date-num">${day.dayPad}</div>
             </div>
-            <div class="cal-sq-events">
+            <div class="swiss-col-events">
               ${dayEvents.length ? dayEvents.map(ev => `
                 <button type="button" class="cal-chip" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
                   <div class="cal-chip-top">
-                    <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${catShort(ev.category)}</span>
+                    <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${catShort(ev.category)}</span>
                     <span>${ev.time}</span>
                   </div>
                   <div class="cal-chip-title">${ev.title}</div>
@@ -207,7 +226,7 @@
         `;
       }).join('');
 
-      squaresMount.innerHTML = renderedSquares || `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings in this week. Try switching to Week ${activeWeekIdx === 0 ? '2' : '1'} or selecting All topics.</div>`;
+      squaresMount.innerHTML = renderedCols || `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings this week. Try switching to Week ${activeWeekIdx === 0 ? '2' : '1'} or selecting All.</div>`;
       cardsMount.innerHTML = '';
     } else {
       squaresMount.innerHTML = '';
@@ -218,7 +237,7 @@
           <article class="guide-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
             <div>
               <div class="guide-card-top">
-                <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${catLabel(ev.category)}</span>
+                <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${catLabel(ev.category)}</span>
                 <span class="guide-suburb">${ev.suburb} · ${ev.price}</span>
               </div>
               <h3>${ev.title}</h3>
@@ -231,7 +250,7 @@
             </div>
           </article>
         `;
-      }).join('') : `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings in this week. Try switching weeks or selecting All topics.</div>`;
+      }).join('') : `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings this week. Try switching weeks or selecting All.</div>`;
     }
   }
 
@@ -242,7 +261,7 @@
       <article class="ahead-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
         <div>
           <div class="ahead-top">
-            <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${catShort(ev.category)}</span>
+            <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${catShort(ev.category)}</span>
             <span class="ahead-date">${ev.dateLabel}</span>
           </div>
           <h4 class="ahead-title">${ev.title}</h4>
@@ -292,7 +311,7 @@
   }
 
   /* =========================================================================
-     3. ALWAYS GOOD (MONTHLY BARS/PUBS/ROOFTOPS, GALLERIES & WALKS)
+     3. ALWAYS GOOD (MONTHLY PUBS, BREWERIES, ROOFTOPS, GALLERIES & WALKS)
      ========================================================================= */
   let anyFilter = 'all';
 
@@ -304,7 +323,7 @@
       <article class="guide-card" role="button" tabindex="0" data-open-id="${item.id}" style="--chip-color:${catColor(item.category)};">
         <div>
           <div class="guide-card-top">
-            <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${catLabel(item.category)}</span>
+            <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(item.category, 'cat-tag-ico')}${catLabel(item.category)}</span>
             <span class="guide-suburb">${item.suburb} · ${item.price}</span>
           </div>
           <h3>${item.title}</h3>
@@ -331,7 +350,7 @@
     });
   });
 
-  /* Delegated quick-view trigger for all event & anytime items */
+  /* Delegated quick-view trigger for all items */
   document.addEventListener('click', e => {
     const trigger = e.target.closest('[data-open-id]');
     if (!trigger) return;
@@ -349,7 +368,7 @@
   });
 
   /* =========================================================================
-     4. DUAL-MODE THEME SWITCHER (DAYLIGHT <-> AFTER-HOURS)
+     4. DUAL-MODE THEME SWITCHER (01 SUBTROPICAL PAPER <-> 04 BASALT)
      ========================================================================= */
   const tempoBtn = $('#tempo-toggle');
   const metaTheme = $('#meta-theme-color');
@@ -357,8 +376,8 @@
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     const night = theme === 'afterhours';
-    if (tempoBtn) tempoBtn.textContent = night ? 'Daylight mode' : 'After-Hours mode';
-    if (metaTheme) metaTheme.setAttribute('content', night ? '#0E1116' : '#F5F3EE');
+    if (tempoBtn) tempoBtn.textContent = night ? 'Daylight' : 'After-Hours';
+    if (metaTheme) metaTheme.setAttribute('content', night ? '#12151B' : '#F4EFE6');
     renderMainCatFilters();
     renderMainCalendar();
     renderBookAhead();
@@ -386,7 +405,7 @@
   if (tempoBtn) tempoBtn.addEventListener('click', flipTheme);
 
   /* =========================================================================
-     5. MUSINGS & STORY READER
+     5. SINGLE WEEKLY ROUNDUP & STORY READER
      ========================================================================= */
   function renderArticles() {
     const mount = $('#articles');
@@ -397,10 +416,10 @@
           <img src="${a.image}" alt="${a.imageAlt || ''}" loading="lazy" decoding="async" />
         </div>
         <div class="card-body">
-          <div class="card-meta">${a.date || 'Archive'} · ${a.minutes} min read</div>
+          <div class="card-meta">${a.date || 'This week'} · ${a.minutes} min read</div>
           <h3 class="card-title">${a.title}</h3>
           <p class="card-excerpt">${a.excerpt}</p>
-          <span class="card-read">Read article</span>
+          <span class="card-read">Read weekly roundup →</span>
         </div>
       </a>
     `).join('');
@@ -422,8 +441,8 @@
 
     document.title = `${article.title} — aucklandia`;
     view.innerHTML = `
-      <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">Back to weekly roundup</a>
-      <div class="story-meta">${article.date || 'Archive'} · ${article.minutes} min read</div>
+      <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly roundup</a>
+      <div class="story-meta">${article.date || 'This week'} · ${article.minutes} min read</div>
       <h1>${article.title}</h1>
       <p class="story-lede">${article.excerpt}</p>
       <img class="story-image" src="${article.image}" alt="${article.imageAlt || ''}" />
@@ -547,16 +566,63 @@
   }
 
   /* =========================================================================
-     7. READING PROGRESS, CLOCK & INIT
+     7. CHILLED SCROLL CHOREOGRAPHY (MASTHEAD, FROSTED DOCK, REVEALS, PARALLAX)
      ========================================================================= */
   const bar = $('.reading-progress');
-  const updateProgress = () => {
-    if (!bar) return;
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : '0%';
-  };
-  window.addEventListener('scroll', updateProgress, { passive: true });
+  const headerEl = $('#site-header');
+  const dockWrap = $('#frosted-dock');
+  const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+  let ticking = false;
 
+  function onScrollFrame() {
+    ticking = false;
+    const y = window.scrollY || 0;
+
+    if (bar) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? `${Math.min(100, (y / h) * 100)}%` : '0%';
+    }
+    if (headerEl) {
+      headerEl.classList.toggle('is-scrolled', y > 20);
+    }
+    if (dockWrap) {
+      const top = dockWrap.getBoundingClientRect().top;
+      dockWrap.classList.toggle('is-stuck', top <= 68 && y > 100);
+    }
+    if (!reduced.matches && parallaxEls.length) {
+      const progress = Math.min(1, y / 520);
+      parallaxEls.forEach(el => {
+        const amp = Number(el.dataset.parallax) || 12;
+        el.style.transform = `translate3d(0, ${(progress * amp).toFixed(1)}px, 0)`;
+      });
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onScrollFrame);
+    }
+  }, { passive: true });
+  onScrollFrame();
+
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    root.classList.add('js-motion');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal-band').forEach(el => io.observe(el));
+  }
+
+  /* =========================================================================
+     8. CLOCK & INIT
+     ========================================================================= */
   const localTimeEl = $('#local-time');
   const updateClock = () => {
     if (!localTimeEl) return;

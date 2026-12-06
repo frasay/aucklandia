@@ -1,98 +1,102 @@
 /* ==========================================================================
-   aucklandia.com — Design Tokens (WCAG AA/AAA High-Contrast Edition)
-   Direction: Modern Accessible Civic & Culture Guide (Daylight <-> After-Hours)
-   Typography Rule: NEVER italic in headings — bold (700/800) or regular only.
+   aucklandia.com — Design Tokens (v4 Agency Synthesis)
+   Daylight: 01 Subtropical Paper + 03 Swiss Grid + 02 Frosted Filter Dock
+   After-Hours: 04 Basalt Listening Bar
+   Rules: Non-serif wordmark/icon, zero italic headings, zero card side bars.
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  /* --- Daylight Auckland (Default) — High Contrast Warm Stone & White --- */
-  --ak-bg-canvas: #F5F3EE;          /* Calm warm stone background */
-  --ak-bg-surface: #FFFFFF;         /* Crisp white cards & calendar squares */
-  --ak-bg-subtle: #EAE6DC;          /* Gentle contrast band */
+  /* --- Daylight Auckland (Default): Warm Uncoated Subtropical Paper --- */
+  --ak-bg-canvas: #F4EFE6;                /* Warm linen paper (Direction 01) */
+  --ak-bg-surface: #FCFBF8;               /* Crisp warm cotton card stock */
+  --ak-bg-putty: #EAE4D8;                 /* Subtle weekend column & icon tile wash */
+  --ak-bg-subtle: #E5DED0;                /* Hover & active secondary surface */
+  --ak-bg-glass: rgba(252, 251, 248, 0.78); /* Frosted floating pill dock (Direction 02) */
 
-  --ak-ink-primary: #111412;        /* 17.5:1 on white */
-  --ak-ink-secondary: #2E3430;      /* 12.2:1 on white */
-  --ak-ink-muted: #4C534E;          /* 7.6:1 AAA on white, 6.8:1 on canvas */
+  --ak-ink-primary: #141614;              /* Deep black-sand ink (16.8:1 on surface) */
+  --ak-ink-secondary: #2F342F;            /* Editorial body (11.5:1 on surface) */
+  --ak-ink-muted: #505650;                /* Dates, venues, meta (7.0:1 AAA on surface) */
 
-  --ak-border-hairline: #C7C2B6;    /* Clear structural border */
-  --ak-border-strong: #111412;      /* High-contrast rule */
+  --ak-border-hairline: #D4CDC0;          /* Fine 1px Swiss column rule */
+  --ak-border-strong: #141614;            /* Architectural header/calendar rule */
 
-  --ak-accent-primary: #145239;     /* Kauri Green — 9.1:1 with white ink */
+  --ak-accent-primary: #145239;           /* Kauri Green — 9.1:1 with white ink */
   --ak-accent-primary-hover: #0E3D2A;
   --ak-accent-primary-ink: #FFFFFF;
-  --ak-accent-pop: #B53810;         /* Persimmon — 6.1:1 with white ink */
-  --ak-accent-pop-text: #9E300C;    /* 7.4:1 on white */
-  --ak-accent-ochre: #8A5A00;       /* Kōwhai Ochre */
-  --ak-accent-riso: #08709E;        /* Hauraki Cerulean */
-  --ak-accent-radar: #145239;       /* Live indicator */
-  --ak-focus-ring: #FFBF47;         /* GOV.UK-inspired unmistakable focus ring */
-  --ak-focus-outline: #111412;
+  --ak-accent-pop: #C8461B;               /* Pōhutukawa Rust dot */
+  --ak-accent-pop-text: #9E300C;          /* 7.3:1 on surface */
+  --ak-accent-ochre: #8A5A00;             /* Kōwhai Ochre */
+  --ak-accent-cerulean: #08709E;          /* Hauraki Cerulean */
+  --ak-focus-ring: #FFBF47;               /* Unmistakable keyboard focus ring */
+  --ak-focus-outline: #141614;
 
-  /* --- Typography Stacks (No italics in headings) --- */
+  /* --- Typography Stacks (Never italic in headings) --- */
   --ak-font-display: 'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
   --ak-font-serif: 'Newsreader', Georgia, serif;
   --ak-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ak-font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
 
-  /* --- Accessible Type Scale --- */
-  --ak-text-masthead: clamp(1.75rem, 3.2vw, 2.5rem);
-  --ak-text-h1: clamp(1.75rem, 3vw, 2.5rem);
-  --ak-text-h2: clamp(1.45rem, 2.2vw, 1.95rem);
-  --ak-text-card: 1.0625rem;
+  /* --- Fluid Editorial Scale --- */
+  --ak-text-h1: clamp(2rem, 3.6vw, 3.1rem);
+  --ak-text-h2: clamp(1.5rem, 2.3vw, 2.05rem);
+  --ak-text-date: clamp(2.1rem, 3.1vw, 2.85rem); /* Direction 03 oversized Swiss numerals */
   --ak-text-body: 1rem;
   --ak-text-essay: 1.125rem;
-  --ak-text-meta: 0.8125rem;        /* 13px minimum for comfortable scanning */
 
-  /* --- Shared 12-Col Grid Spine --- */
-  --ak-container-max: 90rem;        /* 1440px */
+  /* --- Grid & Radii --- */
+  --ak-container-max: 90rem;              /* 1440px */
   --ak-gutter: clamp(1rem, 1.8vw, 1.5rem);
-  --ak-margin-x: clamp(1rem, 3.5vw, 3.5rem);
-  --ak-radius-sharp: 4px;
-  --ak-radius-card: 8px;
+  --ak-margin-x: clamp(1rem, 3.8vw, 3.75rem);
+  --ak-radius-sharp: 6px;
+  --ak-radius-card: 10px;
+  --ak-radius-pill: 999px;
 
-  /* --- Motion --- */
+  /* --- Motion & Elevation --- */
   --ak-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ak-ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
-  --ak-dur-fast: 160ms;
-  --ak-dur-base: 320ms;
-  --ak-shadow-card: 0 2px 8px rgba(17, 20, 18, 0.06);
-  --ak-shadow-hover: 0 6px 18px rgba(17, 20, 18, 0.12);
+  --ak-dur-fast: 180ms;
+  --ak-dur-base: 380ms;
+  --ak-shadow-soft: 0 2px 10px rgba(20, 22, 20, 0.045);
+  --ak-shadow-float: 0 12px 30px rgba(20, 22, 20, 0.09);
+  --ak-shadow-hover: 0 8px 22px rgba(20, 22, 20, 0.10);
 }
 
-/* --- After-Hours Auckland — High Contrast Dark Mode --- */
+/* --- After-Hours Auckland (Direction 04): Basalt Listening Bar --- */
 [data-theme="afterhours"] {
   color-scheme: dark;
 
-  --ak-bg-canvas: #0E1116;          /* Volcanic basalt */
-  --ak-bg-surface: #161B23;         /* Clean elevated surface */
-  --ak-bg-subtle: #1F2632;          /* Secondary surface */
+  --ak-bg-canvas: #12151B;                /* Volcanic basalt */
+  --ak-bg-surface: #1A1F28;               /* Elevated listening-bar slate */
+  --ak-bg-putty: #202733;                 /* Weekend column slate wash */
+  --ak-bg-subtle: #252D3B;                /* Hover surface */
+  --ak-bg-glass: rgba(26, 31, 40, 0.80);  /* Frosted dark glass pill dock */
 
-  --ak-ink-primary: #F7F5EF;        /* 16.5:1 on surface */
-  --ak-ink-secondary: #D4DAE4;      /* 12.1:1 on surface */
-  --ak-ink-muted: #A6B0C0;          /* 7.6:1 AAA on surface */
+  --ak-ink-primary: #F7F4EC;              /* Warm alabaster (15.8:1 on surface) */
+  --ak-ink-secondary: #D4DAE4;            /* Readable night body (11.6:1) */
+  --ak-ink-muted: #A4AEBF;                /* Metadata (7.2:1 AAA) */
 
-  --ak-border-hairline: #343E4F;    /* Clear dark hairline */
-  --ak-border-strong: #F7F5EF;
+  --ak-border-hairline: #2E3645;          /* Crisp dark Swiss rule */
+  --ak-border-strong: #F7F4EC;
 
-  --ak-accent-primary: #F5B44B;     /* Sodium Amber — 10.4:1 with dark ink */
+  --ak-accent-primary: #F5B44B;           /* Sodium Amber — 10.4:1 with dark ink */
   --ak-accent-primary-hover: #FFC76A;
-  --ak-accent-primary-ink: #0E1116;
-  --ak-accent-pop: #FF7857;         /* 6.9:1 on surface */
-  --ak-accent-pop-text: #FF8F73;    /* 7.8:1 on surface */
+  --ak-accent-primary-ink: #12151B;
+  --ak-accent-pop: #FF7857;               /* Rust-coral glow */
+  --ak-accent-pop-text: #FF8F73;
   --ak-accent-ochre: #F5B44B;
-  --ak-accent-riso: #8BB4FF;        /* 8.4:1 on surface */
-  --ak-accent-radar: #4CE0AA;       /* 10.6:1 on surface */
+  --ak-accent-cerulean: #8BB4FF;
   --ak-focus-ring: #F5B44B;
-  --ak-focus-outline: #0E1116;
+  --ak-focus-outline: #12151B;
 
-  --ak-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.32);
-  --ak-shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.48);
+  --ak-shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --ak-shadow-float: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --ak-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.44);
 }
 
 /* ==========================================================================
-   Interactive Primitives (View Transitions & Quick-View <dialog>)
+   View Transitions & Native <dialog> Primitives
    ========================================================================== */
 
 ::view-transition-old(root),
@@ -103,7 +107,7 @@
 
 ::view-transition-new(root) {
   clip-path: circle(0% at var(--vt-x, 88%) var(--vt-y, 4%));
-  animation: ak-daynight-wipe 520ms var(--ak-ease-editorial) forwards;
+  animation: ak-daynight-wipe 560ms var(--ak-ease-editorial) forwards;
 }
 
 @keyframes ak-daynight-wipe {
@@ -114,7 +118,7 @@
 
 dialog.ak-quickview {
   opacity: 0;
-  transform: translateY(10px) scale(0.99);
+  transform: translateY(12px) scale(0.985);
   transition:
     opacity var(--ak-dur-base) var(--ak-ease-editorial),
     transform var(--ak-dur-base) var(--ak-ease-editorial),
@@ -122,11 +126,12 @@ dialog.ak-quickview {
     overlay var(--ak-dur-base) allow-discrete;
 }
 dialog.ak-quickview[open] { opacity: 1; transform: translateY(0) scale(1); }
-@starting-style { dialog.ak-quickview[open] { opacity: 0; transform: translateY(10px) scale(0.99); } }
+@starting-style { dialog.ak-quickview[open] { opacity: 0; transform: translateY(12px) scale(0.985); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
