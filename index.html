@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#F4EFE6" id="meta-theme-color" />
+  <meta name="theme-color" content="#F8F4DF" id="meta-theme-color" />
   <meta name="description" content="aucklandia — weekly guide to live music, art galleries, talks, film, sport, pubs, breweries, rooftop bars, markets, pop-ups, and walks in Tāmaki Makaurau." />
   <meta property="og:title" content="aucklandia — Good things happen when you go outside." />
   <meta property="og:description" content="Weekly calendar and roundup of gigs, galleries, talks, sport, pubs, breweries, markets, pop-ups, and walks around Auckland. Updated Mondays and Thursdays." />
@@ -116,12 +116,6 @@
                 <button type="button" id="week-1-btn" class="seg-btn active" data-week-idx="0" aria-pressed="true">This week</button>
                 <button type="button" id="week-2-btn" class="seg-btn" data-week-idx="1" aria-pressed="false">Next week</button>
               </div>
-
-              <!-- Calendar vs Card View Toggle (mutually exclusive) -->
-              <div class="segmented-control" role="group" aria-label="Display mode">
-                <button type="button" class="seg-btn active" data-cal-view="squares" aria-pressed="true">Calendar</button>
-                <button type="button" class="seg-btn" data-cal-view="cards" aria-pressed="false">Cards</button>
-              </div>
             </div>
           </div>
 
@@ -132,11 +126,8 @@
             </div>
           </div>
 
-          <!-- Default View: Direction 03 Oversized Swiss Calendar Columns -->
+          <!-- Oversized Swiss 7-Day Calendar Columns -->
           <div id="calendar-squares" class="swiss-calendar"></div>
-
-          <!-- Alternate View: Event Cards (hidden by default) -->
-          <div id="calendar-cards" class="guide-grid" hidden></div>
 
           <!-- Book Ahead Strip -->
           <div class="book-ahead-wrap reveal-band">

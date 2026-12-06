@@ -863,7 +863,7 @@ dialog.ak-quickview {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 dialog.ak-quickview::backdrop {
-  background: rgba(18, 21, 27, 0.62);
+  background: rgba(13, 27, 46, 0.64);
   backdrop-filter: blur(5px);
 }
 .dialog-bar {
