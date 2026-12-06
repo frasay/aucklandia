@@ -112,9 +112,11 @@
      1. ACCESSIBLE QUICK-VIEW <dialog>
      ========================================================================= */
   const venueDialog = $('#venue-dialog');
+  let activeQuickViewItem = null;
 
   function openQuickView(item) {
     if (!venueDialog || !item) return;
+    activeQuickViewItem = item;
     const dObj = item.date ? ALL_DAYS.find(d => d.iso === item.date) : null;
     const whenText = item.date
       ? `${dObj ? `${dObj.dow} ${dObj.dayNum} ${dObj.month}` : item.date} · ${item.time || ''}`
@@ -150,6 +152,19 @@
   if (venueDialog) {
     $('#close-venue').addEventListener('click', () => venueDialog.close());
     venueDialog.addEventListener('click', e => { if (e.target === venueDialog) venueDialog.close(); });
+    const venueLink = $('#venue-link');
+    if (venueLink) {
+      venueLink.addEventListener('click', () => {
+        if (!activeQuickViewItem) return;
+        trackEvent('click_tickets_info', {
+          event_id: activeQuickViewItem.id,
+          event_title: activeQuickViewItem.title,
+          event_category: activeQuickViewItem.category,
+          suburb: activeQuickViewItem.suburb || '',
+          link_url: activeQuickViewItem.url || ''
+        });
+      });
+    }
   }
 
   /* =========================================================================
@@ -362,6 +377,7 @@
         b.setAttribute('aria-pressed', String(on));
       });
       renderAnytime();
+      trackEvent('filter_always_good', { group: anyFilter });
     });
   });
 
