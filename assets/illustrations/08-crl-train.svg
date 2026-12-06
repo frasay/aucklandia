@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="City Rail Link underground train">
+  <path d="M32 82 V50 A48 42 0 0 1 128 50 V82"/>
+  <path d="M42 82 V52 A38 33 0 0 1 118 52 V82" opacity="0.45"/>
+  <rect x="56" y="34" width="48" height="44" rx="10"/>
+  <path d="M62 46 H98 V59 H62 Z"/>
+  <line x1="80" y1="46" x2="80" y2="59"/>
+  <circle cx="66" cy="69" r="2.4" fill="#C8461B" stroke="none"/>
+  <circle cx="94" cy="69" r="2.4" fill="#C8461B" stroke="none"/>
+  <path d="M62 78 L46 98 M98 78 L114 98"/>
+  <path d="M55 86 H105 M50 93 H110"/>
+</svg>

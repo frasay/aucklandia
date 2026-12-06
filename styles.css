@@ -191,25 +191,25 @@ img { max-width: 100%; height: auto; display: block; }
   line-height: 1.58;
 }
 
-/* Direction 01 Right-Side Monogram & Delicate Botanical Sprig */
+/* Right-Side 04 Rangitoto & Clouds + Monogram */
 .hero-right-mark {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   flex-shrink: 0;
   align-self: flex-end;
 }
 @media (min-width: 780px) {
-  .hero-right-mark { align-self: center; gap: 20px; }
+  .hero-right-mark { align-self: center; gap: 22px; }
 }
 
-.botanical-sprig {
-  color: var(--ak-ink-muted);
-  opacity: 0.42;
+.hero-rangitoto {
+  color: var(--ak-ink-primary);
+  opacity: 0.56;
   will-change: transform;
   display: none;
 }
-@media (min-width: 600px) { .botanical-sprig { display: block; } }
+@media (min-width: 640px) { .hero-rangitoto { display: block; } }
 
 .hero-brand-icon {
   width: 82px;
@@ -743,10 +743,10 @@ img { max-width: 100%; height: auto; display: block; }
 .contact-facts dt { font-size: 13px; font-weight: 700; color: var(--ak-ink-muted); }
 .contact-facts dd { font-size: 15px; color: var(--ak-ink-primary); margin-top: 2px; }
 
-.botanical-divider {
-  margin-top: 14px;
-  color: var(--ak-ink-muted);
-  opacity: 0.45;
+.contact-motif {
+  margin-top: 10px;
+  color: var(--ak-ink-primary);
+  opacity: 0.46;
 }
 
 .contact-card {
@@ -814,6 +814,52 @@ img { max-width: 100%; height: auto; display: block; }
   border: 1.5px solid var(--ak-accent-pop-text);
   background: color-mix(in srgb, var(--ak-accent-pop) 10%, var(--ak-bg-surface));
   color: var(--ak-ink-primary);
+}
+
+/* ==========================================================================
+   OFFICIAL 8-PIECE AUCKLAND FINE-LINE MOTIF STRIP
+   ========================================================================== */
+.auckland-motifs-band {
+  padding-block: 26px;
+  border-bottom: 1px solid var(--ak-border-hairline);
+  background: var(--ak-bg-canvas);
+}
+
+.motifs-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 10px;
+  align-items: end;
+}
+@media (min-width: 960px) {
+  .motifs-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.motif-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--ak-ink-primary);
+  opacity: 0.48;
+  transition: opacity 0.2s ease, transform 0.2s var(--ak-ease-editorial);
+}
+.motif-item:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+.motif-item svg {
+  width: 84px;
+  height: 58px;
+}
+.motif-item figcaption {
+  font-family: var(--ak-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--ak-ink-muted);
 }
 
 /* ==========================================================================
