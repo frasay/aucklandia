@@ -17,13 +17,30 @@ window.AUCKLANDIA = {
     talks: { label: 'Talks & comedy', short: 'Talks', light: '#8A5A00', dark: '#F5B44B' },           /* Kōwhai Ochre */
     film:  { label: 'Film', short: 'Film', light: '#9E2144', dark: '#FF84A5' },                      /* Pūriri Berry */
     sport: { label: 'Sport', short: 'Sport', light: '#444C54', dark: '#56DFCF' },                    /* Iron Sand Basalt */
-    food:  { label: 'Bars, kai & pop-ups', short: 'Bars & kai', light: '#703468', dark: '#58DF9D' }, /* Kūmara / Pinot Plum */
-    walks: { label: 'Walks & maunga', short: 'Walks', light: '#3B5E1A', dark: '#A9DF5E' }            /* Kawakawa Leaf */
+    food:    { label: 'Bars & kai', short: 'Bars & kai', light: '#703468', dark: '#58DF9D' },          /* Kūmara / Pinot Plum */
+    markets: { label: 'Markets & pop-ups', short: 'Markets', light: '#0F6B5B', dark: '#C4A1FF' },      /* Pounamu Teal */
+    walks:   { label: 'Walks & maunga', short: 'Walks', light: '#3B5E1A', dark: '#A9DF5E' }            /* Kawakawa Leaf */
   },
 
-  /* 14-day rolling calendar: Week 1 (6–12 Dec) & Week 2 (13–19 Dec) */
+  /* 14-day rolling calendar: This week (6–12 Dec) & Next week (13–19 Dec) */
   events: [
-    /* --- WEEK 1: SUN 6 DEC – SAT 12 DEC --- */
+    /* --- THIS WEEK: SUN 6 DEC – SAT 12 DEC --- */
+    {
+      id: 'clevedon-farmers-market-w1',
+      date: '2026-12-06',
+      time: '8:00am–1:00pm',
+      category: 'markets',
+      title: 'Clevedon Village Farmers Market',
+      venue: 'Clevedon A&P Showgrounds, 107 Monument Rd',
+      suburb: 'Clevedon',
+      price: 'Free entry',
+      blurb: 'Weekly Sunday farmers market with South Auckland growers, artisan cheese, pastries, and fresh produce.',
+      verdict: 'Worth the 35-minute drive south for honest seasonal produce, local baking, and an unhurried country morning.',
+      tip: 'Arrive before 10am for the best pastry and produce selection, then stop at Hallertau Clevedon nearby for lunch.',
+      stamps: ['Every Sunday', 'Farmers market', 'Free entry'],
+      source: 'Clevedon Village Farmers Market',
+      url: 'https://www.clevedonfarmersmarket.co.nz/'
+    },
     {
       id: 'jubilation-hollywood',
       date: '2026-12-06',
@@ -204,7 +221,7 @@ window.AUCKLANDIA = {
       id: 'panacea-curio-popup',
       date: '2026-12-10',
       time: '6:00pm–late',
-      category: 'food',
+      category: 'markets',
       title: 'Panacea × Curio Pop-Up',
       venue: 'Curio, Karangahape Rd',
       suburb: 'K’ Rd',
@@ -300,7 +317,7 @@ window.AUCKLANDIA = {
       id: 'downtown-popup-market',
       date: '2026-12-12',
       time: '10:00am–3:00pm',
-      category: 'food',
+      category: 'markets',
       title: 'Downtown Pop-Up Market',
       venue: 'Lower Queen St / Te Komititanga',
       suburb: 'City Centre',
@@ -312,8 +329,56 @@ window.AUCKLANDIA = {
       source: 'Discover Auckland',
       url: 'https://www.aucklandnz.com/events/all-events/downtown-christmas-market'
     },
+    {
+      id: 'waiheke-ostend-market-w1',
+      date: '2026-12-12',
+      time: '8:00am–1:00pm',
+      category: 'markets',
+      title: 'Waiheke Ostend Saturday Market',
+      venue: 'Waiheke War Memorial Hall & Anzac Reserve, 76 Ostend Rd',
+      suburb: 'Waiheke Island',
+      price: 'Free entry',
+      blurb: 'Waiheke’s weekly Saturday island market with fresh baking, local produce, vintage finds, and live music.',
+      verdict: 'A proper local island market rather than a tourist trap — great coffee, sourdough, and second-hand stalls.',
+      tip: 'Catch an early Fullers ferry from Downtown Pier and hop on the Waiheke bus straight to Ostend.',
+      stamps: ['Every Saturday', 'Waiheke Island', 'Free entry'],
+      source: 'Waiheke Ostend Market',
+      url: 'https://www.waihekeostendmarket.co.nz/'
+    },
+    {
+      id: 'central-flea-nathan-homestead',
+      date: '2026-12-12',
+      time: '8:00am–1:00pm',
+      category: 'markets',
+      title: 'Central Flea on Tour (Saturday Edition)',
+      venue: 'Nathan Homestead, 70 Hill Rd',
+      suburb: 'Manurewa',
+      price: 'Free entry',
+      blurb: 'Special Saturday tour edition of Balmoral’s Central Flea with vintage clothing, vinyl, recycled furniture, and street kai.',
+      verdict: 'The same tightly curated second-hand and vintage stallholders from Balmoral, set out on the Nathan Homestead lawns.',
+      tip: 'Bring cash as a backup and check centralflea.com — Central Flea returns to 170 Balmoral Rd on Sunday 20 December.',
+      stamps: ['Central Flea', 'Vintage & kai', 'Special Saturday'],
+      source: 'Central Flea Market',
+      url: 'https://www.centralflea.com/'
+    },
 
-    /* --- WEEK 2: SUN 13 DEC – SAT 19 DEC --- */
+    /* --- NEXT WEEK: SUN 13 DEC – SAT 19 DEC --- */
+    {
+      id: 'clevedon-farmers-market-w2',
+      date: '2026-12-13',
+      time: '8:00am–1:00pm',
+      category: 'markets',
+      title: 'Clevedon Village Farmers Market',
+      venue: 'Clevedon A&P Showgrounds, 107 Monument Rd',
+      suburb: 'Clevedon',
+      price: 'Free entry',
+      blurb: 'Weekly Sunday farmers market with South Auckland growers, artisan cheese, pastries, and fresh produce.',
+      verdict: 'Consistent Sunday morning staple south of the city with fresh berries, local baking, and wide-open showgrounds.',
+      tip: 'Bring a chilly bag for dairy and produce, then swing past Hallertau Clevedon on the way back.',
+      stamps: ['Every Sunday', 'Farmers market', 'Free entry'],
+      source: 'Clevedon Village Farmers Market',
+      url: 'https://www.clevedonfarmersmarket.co.nz/'
+    },
     {
       id: 'miles-warren-closing',
       date: '2026-12-13',
@@ -430,7 +495,7 @@ window.AUCKLANDIA = {
       id: 'catalina-bay-popup',
       date: '2026-12-17',
       time: '5:00pm–9:00pm',
-      category: 'food',
+      category: 'markets',
       title: 'Catalina Bay Christmas Night Market Pop-Up',
       venue: 'Catalina Bay, Hobsonville Point',
       suburb: 'Hobsonville Point',
@@ -473,6 +538,22 @@ window.AUCKLANDIA = {
       stamps: ['Rooftop bar', 'Wine bar', 'Friday pick'],
       source: 'Sunset Bar / The Denizen',
       url: 'https://sunsetbar.co.nz/'
+    },
+    {
+      id: 'waiheke-ostend-market-w2',
+      date: '2026-12-19',
+      time: '8:00am–1:00pm',
+      category: 'markets',
+      title: 'Waiheke Ostend Saturday Market',
+      venue: 'Waiheke War Memorial Hall & Anzac Reserve, 76 Ostend Rd',
+      suburb: 'Waiheke Island',
+      price: 'Free entry',
+      blurb: 'Waiheke’s weekly Saturday island market with fresh baking, local produce, vintage finds, and live music.',
+      verdict: 'Easy Saturday ferry escape — grab coffee and pastries at the stalls, then walk or bus down to Palm Beach or Onetangi.',
+      tip: 'Runs rain or shine, with stalls moving inside the War Memorial Hall in wet weather.',
+      stamps: ['Every Saturday', 'Waiheke Island', 'Free entry'],
+      source: 'Waiheke Ostend Market',
+      url: 'https://www.waihekeostendmarket.co.nz/'
     },
     {
       id: 'northcote-tavern-sat',
@@ -663,6 +744,54 @@ window.AUCKLANDIA = {
       stamps: ['Craft brewery', 'Two locations', 'Biergarten'],
       source: 'Hallertau Brewery',
       url: 'https://hallertau.co.nz/'
+    },
+    {
+      id: 'market-central-flea',
+      category: 'markets',
+      group: 'markets',
+      when: 'Fortnightly Sundays · 8:00am–1:00pm',
+      title: 'Central Flea Market (Balmoral)',
+      venue: '170 Balmoral Rd, Balmoral',
+      suburb: 'Balmoral',
+      price: 'Free entry',
+      blurb: 'Curated vintage clothing, recycled furniture, vinyl, and street kai — strictly second-hand and handmade stallholders.',
+      verdict: 'One of Auckland’s sharpest flea markets, with genuine vintage and recycled finds rather than mass-produced stalls.',
+      tip: 'Runs most Sundays through summer (plus occasional Saturday tour dates) — check centralflea.com for exact dates.',
+      stamps: ['Vintage & vinyl', 'Balmoral', 'Free entry'],
+      source: 'Central Flea Market',
+      url: 'https://www.centralflea.com/'
+    },
+    {
+      id: 'market-clevedon',
+      category: 'markets',
+      group: 'markets',
+      when: 'Every Sunday · 8:00am–1:00pm',
+      title: 'Clevedon Village Farmers Market',
+      venue: 'Clevedon A&P Showgrounds, 107 Monument Rd',
+      suburb: 'Clevedon',
+      price: 'Free entry',
+      blurb: 'South Auckland growers, artisan cheese, sourdough, pastries, and fresh produce under the trees.',
+      verdict: 'Easy Sunday drive out of the city for genuine local produce and kai, with plenty of free parking.',
+      tip: 'Go early before the best loaves sell out, then pair with lunch at Hallertau Clevedon down the road.',
+      stamps: ['Every Sunday', 'Farmers market', 'Free entry'],
+      source: 'Clevedon Village Farmers Market',
+      url: 'https://www.clevedonfarmersmarket.co.nz/'
+    },
+    {
+      id: 'market-waiheke-ostend',
+      category: 'markets',
+      group: 'markets',
+      when: 'Every Saturday · 8:00am–1:00pm',
+      title: 'Waiheke Ostend Saturday Market',
+      venue: 'Waiheke War Memorial Hall & Anzac Reserve, 76 Ostend Rd',
+      suburb: 'Waiheke Island',
+      price: 'Free entry',
+      blurb: 'Weekly Waiheke island market mixing fresh produce, baking, vintage goods, and live local music.',
+      verdict: 'Worth catching an early Saturday ferry for — relaxed island pace with indoor and outdoor stalls.',
+      tip: 'Runs rain or shine; take the island bus straight from Matiatia Wharf to Ostend.',
+      stamps: ['Every Saturday', 'Waiheke Island', 'Free entry'],
+      source: 'Waiheke Ostend Market',
+      url: 'https://www.waihekeostendmarket.co.nz/'
     },
     {
       id: 'gallery-objectspace',

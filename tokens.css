@@ -8,18 +8,18 @@
 :root {
   color-scheme: light dark;
 
-  /* --- Daylight Auckland (Default): Warm Uncoated Subtropical Paper --- */
-  --ak-bg-canvas: #F4EFE6;                /* Warm linen paper (Direction 01) */
-  --ak-bg-surface: #FCFBF8;               /* Crisp warm cotton card stock */
-  --ak-bg-putty: #EAE4D8;                 /* Subtle weekend column & icon tile wash */
-  --ak-bg-subtle: #E5DED0;                /* Hover & active secondary surface */
-  --ak-bg-glass: rgba(252, 251, 248, 0.78); /* Frosted floating pill dock (Direction 02) */
+  /* --- Daylight Auckland (Default): Faint Kōwhai Cream Paper --- */
+  --ak-bg-canvas: #F8F4DF;                /* Faint Kōwhai Cream canvas */
+  --ak-bg-surface: #FDFCF6;               /* Crisp warm cream-cotton card stock */
+  --ak-bg-putty: #EFE9C8;                 /* Subtle weekend column wash */
+  --ak-bg-subtle: #E9E2BA;                /* Hover & active secondary surface */
+  --ak-bg-glass: rgba(253, 252, 246, 0.80); /* Frosted floating pill dock (Direction 02) */
 
   --ak-ink-primary: #141614;              /* Deep black-sand ink (16.8:1 on surface) */
   --ak-ink-secondary: #2F342F;            /* Editorial body (11.5:1 on surface) */
   --ak-ink-muted: #505650;                /* Dates, venues, meta (7.0:1 AAA on surface) */
 
-  --ak-border-hairline: #D4CDC0;          /* Fine 1px Swiss column rule */
+  --ak-border-hairline: #DBD4B4;          /* Fine 1px Swiss column rule */
   --ak-border-strong: #141614;            /* Architectural header/calendar rule */
 
   --ak-accent-primary: #145239;           /* Kauri Green — 9.1:1 with white ink */
@@ -66,39 +66,39 @@
   --ak-shadow-hover: 0 8px 22px rgba(20, 22, 20, 0.10);
 }
 
-/* --- After-Hours Auckland (Direction 04): Basalt Listening Bar --- */
+/* --- After-Hours Auckland: Deep Waitematā Navy --- */
 [data-theme="afterhours"] {
   color-scheme: dark;
 
-  --ak-bg-canvas: #12151B;                /* Volcanic basalt */
-  --ak-bg-surface: #1A1F28;               /* Elevated listening-bar slate */
-  --ak-bg-putty: #202733;                 /* Weekend column slate wash */
-  --ak-bg-subtle: #252D3B;                /* Hover surface */
-  --ak-bg-glass: rgba(26, 31, 40, 0.80);  /* Frosted dark glass pill dock */
+  --ak-bg-canvas: #0D1B2E;                /* Deep Waitematā navy canvas */
+  --ak-bg-surface: #142640;               /* Elevated midnight navy columns & cards */
+  --ak-bg-putty: #1B3152;                 /* Weekend column navy wash */
+  --ak-bg-subtle: #213B61;                /* Hover surface */
+  --ak-bg-glass: rgba(20, 38, 64, 0.82);  /* Frosted dark navy pill dock */
 
-  --ak-ink-primary: #F7F4EC;              /* Warm alabaster (15.8:1 on surface) */
-  --ak-ink-secondary: #D4DAE4;            /* Readable night body (11.6:1) */
-  --ak-ink-muted: #A4AEBF;                /* Metadata (7.2:1 AAA) */
+  --ak-ink-primary: #F7F4EC;              /* Warm alabaster (13.5:1 AAA on surface) */
+  --ak-ink-secondary: #D6E1F0;            /* Readable moonlit copy (10.9:1 AAA) */
+  --ak-ink-muted: #A4B7D1;                /* Metadata (7.0:1 AAA) */
 
-  --ak-border-hairline: #2E3645;          /* Crisp dark Swiss rule */
+  --ak-border-hairline: #2A4469;          /* Crisp steel-navy Swiss rule */
   --ak-border-strong: #F7F4EC;
 
-  --ak-accent-primary: #F5B44B;           /* Sodium Amber — 10.4:1 with dark ink */
+  --ak-accent-primary: #F5B44B;           /* Sodium Amber — 9.5:1 with navy ink */
   --ak-accent-primary-hover: #FFC76A;
-  --ak-accent-primary-ink: #12151B;
+  --ak-accent-primary-ink: #0D1B2E;
   --ak-accent-pop: #FF7857;               /* Rust-coral glow */
-  --ak-accent-pop-btn: #FF7857;           /* Rust-coral pill fill — 7.5:1 with dark ink */
+  --ak-accent-pop-btn: #FF7857;           /* Rust-coral pill fill — 6.9:1 with navy ink */
   --ak-accent-pop-btn-hover: #FF8F73;
-  --ak-accent-pop-ink: #12151B;
+  --ak-accent-pop-ink: #0D1B2E;
   --ak-accent-pop-text: #FF8F73;
   --ak-accent-ochre: #F5B44B;
   --ak-accent-cerulean: #8BB4FF;
   --ak-focus-ring: #F5B44B;
-  --ak-focus-outline: #12151B;
+  --ak-focus-outline: #0D1B2E;
 
-  --ak-shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.28);
-  --ak-shadow-float: 0 14px 34px rgba(0, 0, 0, 0.45);
-  --ak-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.44);
+  --ak-shadow-soft: 0 2px 12px rgba(4, 10, 20, 0.34);
+  --ak-shadow-float: 0 14px 34px rgba(4, 10, 20, 0.50);
+  --ak-shadow-hover: 0 10px 26px rgba(4, 10, 20, 0.48);
 }
 
 /* ==========================================================================

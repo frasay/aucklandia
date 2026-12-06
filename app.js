@@ -23,8 +23,9 @@
     talks: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>',
     film:  '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg>',
     sport: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M5.5 7.5c2.2 2.5 2.2 6.5 0 9M18.5 7.5c-2.2 2.5-2.2 6.5 0 9M12 3.5v17"/></svg>',
-    food:  '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>',
-    walks: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>'
+    food:    '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>',
+    markets: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.83 2.83 0 0 0 5.66 0 2.84 2.84 0 0 0 5.68 0 2.83 2.83 0 0 0 5.66 0"/><path d="M5.5 12v7.5h13V12"/><path d="M9.5 19.5V15h5v4.5"/></svg>',
+    walks:   '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>'
   };
 
   function iconSvg(key, cls = 'cat-ico') {
@@ -172,15 +173,20 @@
      ========================================================================= */
   let activeWeekIdx = 0; // 0 = days 0..6, 1 = days 7..13
   let mainCat = 'all';
-  let calView = 'squares'; // 'squares' (default) | 'cards'
 
   function updateWeekButtonLabels() {
     const w1 = ALL_DAYS.slice(0, 7);
     const w2 = ALL_DAYS.slice(7, 14);
     const b1 = $('#week-1-btn');
     const b2 = $('#week-2-btn');
-    if (b1 && w1.length) b1.textContent = `Week 1 (${w1[0].dayNum}–${w1[w1.length - 1].dayNum} ${w1[w1.length - 1].month})`;
-    if (b2 && w2.length) b2.textContent = `Week 2 (${w2[0].dayNum}–${w2[w2.length - 1].dayNum} ${w2[w2.length - 1].month})`;
+    const formatSpan = (days) => {
+      const first = days[0], last = days[days.length - 1];
+      return first.month === last.month
+        ? `${first.dayNum}–${last.dayNum} ${last.month}`
+        : `${first.dayNum} ${first.month}–${last.dayNum} ${last.month}`;
+    };
+    if (b1 && w1.length) b1.textContent = `This week (${formatSpan(w1)})`;
+    if (b2 && w2.length) b2.textContent = `Next week (${formatSpan(w2)})`;
   }
 
   function renderMainCatFilters() {
@@ -198,10 +204,9 @@
 
   function renderMainCalendar() {
     const squaresMount = $('#calendar-squares');
-    const cardsMount = $('#calendar-cards');
     const countEl = $('#calendar-count');
     const rangeEl = $('#week-range-label');
-    if (!squaresMount || !cardsMount) return;
+    if (!squaresMount) return;
 
     const weekDays = ALL_DAYS.slice(activeWeekIdx * 7, activeWeekIdx * 7 + 7);
     const weekSet = new Set(weekDays.map(d => d.iso));
@@ -217,68 +222,38 @@
       countEl.textContent = mainCat === 'all' ? label : `${label} in ${catLabel(mainCat)}`;
     }
 
-    /* Strictly one view at a time — never Calendar and Cards simultaneously */
-    squaresMount.hidden = calView !== 'squares';
-    cardsMount.hidden = calView !== 'cards';
+    let colIdx = 0;
+    const renderedCols = weekDays.map(day => {
+      const dayEvents = weekEvents.filter(ev => ev.date === day.iso);
+      if (mainCat !== 'all' && dayEvents.length === 0) return '';
 
-    if (calView === 'squares') {
-      let colIdx = 0;
-      const renderedCols = weekDays.map(day => {
-        const dayEvents = weekEvents.filter(ev => ev.date === day.iso);
-        if (mainCat !== 'all' && dayEvents.length === 0) return '';
-
-        const idx = colIdx++;
-        return `
-          <div class="swiss-col ${day.isWeekend ? 'is-weekend' : ''} ${day.isToday ? 'is-today' : ''}" style="--col-i:${idx};">
-            <div class="swiss-col-head">
-              <div class="swiss-col-meta">
-                <span class="swiss-dow">${day.dow} · ${day.month}</span>
-                ${day.isToday ? '<span class="swiss-today-tag">Today</span>' : ''}
-              </div>
-              <div class="swiss-date-num">${day.dayPad}</div>
+      const idx = colIdx++;
+      return `
+        <div class="swiss-col ${day.isWeekend ? 'is-weekend' : ''} ${day.isToday ? 'is-today' : ''}" style="--col-i:${idx};">
+          <div class="swiss-col-head">
+            <div class="swiss-col-meta">
+              <span class="swiss-dow">${day.dow} · ${day.month}</span>
+              ${day.isToday ? '<span class="swiss-today-tag">Today</span>' : ''}
             </div>
-            <div class="swiss-col-events">
-              ${dayEvents.length ? dayEvents.map(ev => `
-                <button type="button" class="cal-chip" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
-                  <div class="cal-chip-top">
-                    <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${catShort(ev.category)}</span>
-                    <span>${ev.time}</span>
-                  </div>
-                  <div class="cal-chip-title">${ev.title}</div>
-                  <div class="cal-chip-sub">${ev.suburb} · ${ev.price}</div>
-                </button>
-              `).join('') : '<div class="cal-empty-note">Quiet day — try a place from Always good below.</div>'}
-            </div>
+            <div class="swiss-date-num">${day.dayPad}</div>
           </div>
-        `;
-      }).join('');
+          <div class="swiss-col-events">
+            ${dayEvents.length ? dayEvents.map(ev => `
+              <button type="button" class="cal-chip" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
+                <div class="cal-chip-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${catShort(ev.category)}</span>
+                  <span>${ev.time}</span>
+                </div>
+                <div class="cal-chip-title">${ev.title}</div>
+                <div class="cal-chip-sub">${ev.suburb} · ${ev.price}</div>
+              </button>
+            `).join('') : '<div class="cal-empty-note">Quiet day — try a place from Always good below.</div>'}
+          </div>
+        </div>
+      `;
+    }).join('');
 
-      squaresMount.innerHTML = renderedCols || `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings this week. Try switching to Week ${activeWeekIdx === 0 ? '2' : '1'} or selecting All.</div>`;
-      cardsMount.innerHTML = '';
-    } else {
-      squaresMount.innerHTML = '';
-      cardsMount.innerHTML = weekEvents.length ? weekEvents.map(ev => {
-        const dObj = weekDays.find(d => d.iso === ev.date);
-        const dateStr = dObj ? `${dObj.dow} ${dObj.dayNum} ${dObj.month} · ${ev.time}` : ev.time;
-        return `
-          <article class="guide-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
-            <div>
-              <div class="guide-card-top">
-                <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${catLabel(ev.category)}</span>
-                <span class="guide-suburb">${ev.suburb} · ${ev.price}</span>
-              </div>
-              <h3>${ev.title}</h3>
-              <div class="guide-when">${dateStr}</div>
-              <p class="guide-blurb">${ev.blurb}</p>
-            </div>
-            <div class="guide-card-foot">
-              <span>${ev.venue}</span>
-              <span class="guide-cta">Details</span>
-            </div>
-          </article>
-        `;
-      }).join('') : `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings this week. Try switching weeks or selecting All.</div>`;
-    }
+    squaresMount.innerHTML = renderedCols || `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings this week. Try switching to ${activeWeekIdx === 0 ? 'Next week' : 'This week'} or selecting All.</div>`;
   }
 
   function renderBookAhead() {
@@ -312,19 +287,6 @@
       });
       renderMainCalendar();
       trackEvent('switch_calendar_week', { week_number: activeWeekIdx + 1 });
-    });
-  });
-
-  document.querySelectorAll('[data-cal-view]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      calView = btn.dataset.calView;
-      document.querySelectorAll('[data-cal-view]').forEach(b => {
-        const on = b.dataset.calView === calView;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      renderMainCalendar();
-      trackEvent('switch_calendar_view', { view_mode: calView });
     });
   });
 
@@ -408,7 +370,7 @@
     root.setAttribute('data-theme', theme);
     const night = theme === 'afterhours';
     if (tempoBtn) tempoBtn.textContent = night ? 'Daylight' : 'After-Hours';
-    if (metaTheme) metaTheme.setAttribute('content', night ? '#12151B' : '#F4EFE6');
+    if (metaTheme) metaTheme.setAttribute('content', night ? '#0D1B2E' : '#F8F4DF');
     renderMainCatFilters();
     renderMainCalendar();
     renderBookAhead();
