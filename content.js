@@ -743,14 +743,14 @@ window.AUCKLANDIA = {
       image: 'assets/harbour.svg',
       imageAlt: 'Graphic illustration of Rangitoto silhouette, volcanic maunga contours, and a warm orange sun over the Waitematā.',
       visual: 'harbour',
-      excerpt: 'Live shows at The Powerstation and The Hollywood Avondale, free contemporary art, Auckland FC at home, and an easy west coast walk. Good things happen when you go out.',
+      excerpt: 'Live shows at The Powerstation and The Hollywood Avondale, free contemporary art, Auckland FC at home, and an easy west coast walk. Good things happen when you go outside.',
       paragraphs: [
         'If you are working out what to do around Tāmaki Makaurau over the next seven days, there is a strong mix of live music, ngā toi, sport, kai, and outdoor time spread across the city. Here is a quick overview of the week from the aucklandia.com calendar.',
         'Live music leads the midweek line-up. The Powerstation on Mt Eden Rd has back-to-back nights with Bilmuri on Wednesday 9 December and The Pharcyde on Thursday 10 December. Out west, The Hollywood Avondale hosts Jubilation with Tami Neilson, Annie and Will Crummer on Sunday, followed by the Strange Universe Tiny Film Festival on Thursday night. On Ponsonby Rd, Goblin has the DAYBUS Jazz Orchestra in its listening room on Sunday evening.',
         'For quieter daytime or early-evening plans, Gow Langsford on Lorne St is showing André Hemer’s new paintings and sculptures (free entry until 24 December), and Auckland Art Gallery is hosting a free Tuesday evening kōrero with visiting curator Hamza Walker. Academy Cinemas also keeps its reliable $5 Wednesday programme running all day.',
         'Saturday 12 December is the busiest day of the week. You can catch a 5pm kick-off for Auckland FC vs Sydney FC at Go Media Stadium, head up to Karangahape Rd for the 95bFM Christmas Party, or choose a seated evening with Nadia Reid at Pitt St Methodist Church. Earlier in the day, the Downtown Pop-Up Market brings local makers and street kai down by the moana.',
         'If you would rather skip tickets altogether, walk the one-hour Mercer Bay Loop in the late afternoon, grab a cold beer in the garden at Galbraith’s or Hallertau in Riverhead or Clevedon, or take the ferry over to Northcote Tavern.',
-        'Good things happen when you go out. Browse the full calendar on aucklandia.com, filter by topic, and send us a tip-off if you hear about something good coming up.'
+        'Good things happen when you go outside. Browse the full calendar on aucklandia.com, filter by topic, and send us a tip-off if you hear about something good coming up.'
       ]
     }
   ]

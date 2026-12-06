@@ -26,6 +26,9 @@
   --ak-accent-primary-hover: #0E3D2A;
   --ak-accent-primary-ink: #FFFFFF;
   --ak-accent-pop: #C8461B;               /* Pōhutukawa Rust dot */
+  --ak-accent-pop-btn: #B53810;           /* Pōhutukawa Rust pill fill — 6.1:1 with white ink */
+  --ak-accent-pop-btn-hover: #962C0B;
+  --ak-accent-pop-ink: #FFFFFF;
   --ak-accent-pop-text: #9E300C;          /* 7.3:1 on surface */
   --ak-accent-ochre: #8A5A00;             /* Kōwhai Ochre */
   --ak-accent-cerulean: #08709E;          /* Hauraki Cerulean */
@@ -84,6 +87,9 @@
   --ak-accent-primary-hover: #FFC76A;
   --ak-accent-primary-ink: #12151B;
   --ak-accent-pop: #FF7857;               /* Rust-coral glow */
+  --ak-accent-pop-btn: #FF7857;           /* Rust-coral pill fill — 7.5:1 with dark ink */
+  --ak-accent-pop-btn-hover: #FF8F73;
+  --ak-accent-pop-ink: #12151B;
   --ak-accent-pop-text: #FF8F73;
   --ak-accent-ochre: #F5B44B;
   --ak-accent-cerulean: #8BB4FF;
