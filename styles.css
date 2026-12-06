@@ -191,25 +191,16 @@ img { max-width: 100%; height: auto; display: block; }
   line-height: 1.58;
 }
 
-/* Direction 01 Right-Side Monogram & Delicate Botanical Sprig */
+/* Right-Side Monogram */
 .hero-right-mark {
   display: flex;
   align-items: center;
-  gap: 14px;
   flex-shrink: 0;
   align-self: flex-end;
 }
 @media (min-width: 780px) {
-  .hero-right-mark { align-self: center; gap: 20px; }
+  .hero-right-mark { align-self: center; }
 }
-
-.botanical-sprig {
-  color: var(--ak-ink-muted);
-  opacity: 0.42;
-  will-change: transform;
-  display: none;
-}
-@media (min-width: 600px) { .botanical-sprig { display: block; } }
 
 .hero-brand-icon {
   width: 82px;
@@ -742,12 +733,6 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .contact-facts dt { font-size: 13px; font-weight: 700; color: var(--ak-ink-muted); }
 .contact-facts dd { font-size: 15px; color: var(--ak-ink-primary); margin-top: 2px; }
-
-.botanical-divider {
-  margin-top: 14px;
-  color: var(--ak-ink-muted);
-  opacity: 0.45;
-}
 
 .contact-card {
   background: var(--ak-bg-surface);
