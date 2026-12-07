@@ -1,0 +1,1241 @@
+#!/usr/bin/env node
+/**
+ * aucklandia.com — Zero-Dependency SEO & AEO Generator (Node 22)
+ * Reads window.AUCKLANDIA from content.js and generates/updates:
+ *  1. Complete Schema.org JSON-LD @graph in index.html (WebSite, Organization, CollectionPage,
+ *     Event subtypes, Place/LocalBusiness/ArtGallery/Park, Article, FAQPage)
+ *  2. Fresh meta description & Open Graph / Twitter metadata in index.html
+ *  3. Pre-rendered static HTML inside index.html for instant FCP/LCP, zero CLS, and full
+ *     crawlability by non-JS search engines and AI bots
+ *  4. Static canonical Weekly Roundup page at roundup/index.html with Article + BreadcrumbList schema
+ *  5. robots.txt, sitemap.xml, llms.txt, and llms-full.txt for search engines and AI answer engines
+ *
+ * Usage:
+ *   node scripts/build-seo.mjs
+ *   node scripts/build-seo.mjs --validate-only
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const SITE_URL = 'https://aucklandia.com';
+const OG_IMAGE_URL = `${SITE_URL}/assets/og-card.png`;
+const LOGO_IMAGE_URL = `${SITE_URL}/assets/logo-512.png`;
+const OG_IMAGE_ALT = 'aucklandia — Good things happen when you go outside. Weekly guide to gigs, art, talks, sport, bars, markets, and walks in Tāmaki Makaurau with Rangitoto Island line art.';
+
+const FAQS = [
+  {
+    question: 'How often is aucklandia.com updated?',
+    answer: 'We update the 14-day Auckland calendar twice a week: Mondays at 4:00pm NZT for midweek openings, cinema schedules, and ticket alerts, and Thursdays at 7:30am NZT for weekend gigs, markets, sport, and walks.'
+  },
+  {
+    question: 'What types of Auckland events and places are listed?',
+    answer: 'Every edition covers eight pillars across Tāmaki Makaurau: live music and gigs, art galleries and exhibitions, talks and comedy, independent film, sport, pubs and breweries, weekend markets and pop-ups, and coastal or maunga walks.'
+  },
+  {
+    question: 'Are the events and galleries free or ticketed?',
+    answer: 'Each listing shows whether entry is free, walk-in, or ticketed alongside practical tips and direct links to the official venue or organiser page.'
+  },
+  {
+    question: 'How can I suggest an Auckland event, venue, or market?',
+    answer: 'Use the tip-off form on this page with the event name, venue, suburb, date, and official link. We verify details before adding listings to the next Monday or Thursday update.'
+  }
+];
+
+const ICONS = {
+  all: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="14" width="7" height="6.5" rx="1.5"/><rect x="13.5" y="14" width="7" height="6.5" rx="1.5"/></svg>',
+  music: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>',
+  art: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5 9.5 10l4 4 2.5-2.5L20 15.5"/><circle cx="15" cy="8.5" r="1.2"/></svg>',
+  talks: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>',
+  film: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg>',
+  sport: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M5.5 7.5c2.2 2.5 2.2 6.5 0 9M18.5 7.5c-2.2 2.5-2.2 6.5 0 9M12 3.5v17"/></svg>',
+  food: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>',
+  markets: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.83 2.83 0 0 0 5.66 0 2.84 2.84 0 0 0 5.68 0 2.83 2.83 0 0 0 5.66 0"/><path d="M5.5 12v7.5h13V12"/><path d="M9.5 19.5V15h5v4.5"/></svg>',
+  walks: '<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>'
+};
+
+const DOW_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function iconSvg(key, cls = 'cat-ico') {
+  return (ICONS[key] || ICONS.all).replace('class="cat-ico"', `class="${cls}"`);
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function safeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/<\//g, '<\\/');
+}
+
+function formatVenueSuburb(venue, suburb) {
+  const v = String(venue || '').trim();
+  const s = String(suburb || '').trim();
+  if (!s) return v;
+  return v.toLowerCase().includes(s.toLowerCase()) ? v : `${v}, ${s}`;
+}
+
+function loadContent(rootDir) {
+  const contentPath = path.join(rootDir, 'content.js');
+  const code = fs.readFileSync(contentPath, 'utf8');
+  const sandbox = { window: {} };
+  vm.runInNewContext(code, sandbox);
+  if (!sandbox.window.AUCKLANDIA) {
+    throw new Error('Failed to load window.AUCKLANDIA from content.js');
+  }
+  return sandbox.window.AUCKLANDIA;
+}
+
+function getNzOffsetForDate(isoDate) {
+  try {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const probe = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+    const parts = new Intl.DateTimeFormat('en-NZ', {
+      timeZone: 'Pacific/Auckland',
+      timeZoneName: 'longOffset'
+    }).formatToParts(probe);
+    const tz = parts.find(p => p.type === 'timeZoneName')?.value || 'GMT+13:00';
+    const match = tz.match(/GMT([+-]\d{2}:\d{2})/);
+    if (match) return match[1];
+  } catch {}
+  return '+13:00';
+}
+
+function parseClockTime(str) {
+  const m = String(str || '').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/i);
+  if (!m) return null;
+  let hour = Number(m[1]);
+  const min = Number(m[2] || 0);
+  const mer = m[3].toLowerCase();
+  if (mer === 'pm' && hour < 12) hour += 12;
+  if (mer === 'am' && hour === 12) hour = 0;
+  return `${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}:00`;
+}
+
+function buildEventDates(isoDate, timeStr) {
+  const offset = getNzOffsetForDate(isoDate);
+  const raw = String(timeStr || '').trim();
+  const rangeMatch = raw.match(/(\d{1,2}(?::\d{2})?\s*[ap]m)\s*[–-]\s*(\d{1,2}(?::\d{2})?\s*[ap]m)/i);
+  if (rangeMatch) {
+    const startT = parseClockTime(rangeMatch[1]);
+    const endT = parseClockTime(rangeMatch[2]);
+    if (startT && endT) {
+      return {
+        startDate: `${isoDate}T${startT}${offset}`,
+        endDate: `${isoDate}T${endT}${offset}`
+      };
+    }
+  }
+  const singleMatch = raw.match(/(\d{1,2}(?::\d{2})?\s*[ap]m)/i);
+  if (singleMatch) {
+    const startT = parseClockTime(singleMatch[1]);
+    if (startT) {
+      return { startDate: `${isoDate}T${startT}${offset}` };
+    }
+  }
+  return { startDate: isoDate };
+}
+
+function resolveBookAheadIso(dateLabel, calendarStart) {
+  const m = String(dateLabel || '').match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i);
+  if (!m || !calendarStart) return null;
+  const day = Number(m[1]);
+  const monIdx = MON_SHORT.findIndex(x => x.toLowerCase() === m[2].toLowerCase());
+  if (monIdx === -1) return null;
+  const [startY, startM] = calendarStart.split('-').map(Number);
+  const year = monIdx + 1 < startM ? startY + 1 : startY;
+  return `${year}-${String(monIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function buildDateRange(startIso, count) {
+  const [y, m, d] = startIso.split('-').map(Number);
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const dt = new Date(Date.UTC(y, m - 1, d + i));
+    const iso = dt.toISOString().slice(0, 10);
+    const dowIdx = dt.getUTCDay();
+    const dayNum = dt.getUTCDate();
+    out.push({
+      iso,
+      dow: DOW_NAMES[dowIdx],
+      dayNum,
+      dayPad: String(dayNum).padStart(2, '0'),
+      month: MON_SHORT[dt.getUTCMonth()],
+      isWeekend: dowIdx === 0 || dowIdx === 6,
+      isToday: i === 0,
+      isFirst: i === 0
+    });
+  }
+  return out;
+}
+
+function formatSpan(days) {
+  const first = days[0];
+  const last = days[days.length - 1];
+  return first.month === last.month
+    ? `${first.dayNum}–${last.dayNum} ${last.month}`
+    : `${first.dayNum} ${first.month}–${last.dayNum} ${last.month}`;
+}
+
+function mapEventSchemaType(ev) {
+  const text = `${ev.title || ''} ${ev.blurb || ''}`.toLowerCase();
+  switch (ev.category) {
+    case 'music': return 'MusicEvent';
+    case 'art': return 'ExhibitionEvent';
+    case 'film': return 'ScreeningEvent';
+    case 'sport': return 'SportsEvent';
+    case 'food': return 'FoodEvent';
+    case 'talks':
+      return /comedy|humour|humor/.test(text) ? 'ComedyEvent' : 'Event';
+    default:
+      return 'Event';
+  }
+}
+
+function mapPlaceSchemaType(item) {
+  const text = `${item.title || ''} ${item.blurb || ''}`.toLowerCase();
+  if (item.group === 'art') return 'ArtGallery';
+  if (item.group === 'walks') return 'Park';
+  if (item.group === 'bars') {
+    return /brew|alehouse/.test(text) ? 'Brewery' : 'BarOrPub';
+  }
+  return 'LocalBusiness';
+}
+
+function buildPlaceLocation(venue, suburb) {
+  const cleanVenue = String(venue || '').trim();
+  const cleanSuburb = String(suburb || 'Auckland').trim();
+  const parts = cleanVenue.split(',').map(s => s.trim()).filter(Boolean);
+  const name = parts[0] || cleanVenue || 'Auckland';
+  const streetAddress = parts.length > 1 ? parts.slice(1).join(', ') : cleanVenue;
+
+  return {
+    '@type': 'Place',
+    name,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress,
+      addressLocality: cleanSuburb.includes('Auckland') ? cleanSuburb : `${cleanSuburb}, Auckland`,
+      addressRegion: 'Auckland',
+      addressCountry: 'NZ'
+    }
+  };
+}
+
+function buildOffer(item) {
+  const priceStr = String(item.price || '').trim();
+  const isFree = /^free(\b|$)/i.test(priceStr);
+  const offer = {
+    '@type': 'Offer',
+    url: item.url,
+    priceCurrency: 'NZD',
+    availability: 'https://schema.org/InStock'
+  };
+  if (isFree) {
+    offer.price = 0;
+  } else {
+    const numMatch = priceStr.match(/\$(\d+(?:\.\d{1,2})?)/);
+    if (numMatch) {
+      offer.price = Number(numMatch[1]);
+    }
+  }
+  return { offer, isFree };
+}
+
+function buildEventSchema(ev) {
+  const { startDate, endDate } = buildEventDates(ev.date, ev.time);
+  const { offer, isFree } = buildOffer(ev);
+  const descParts = [ev.blurb, ev.verdict].filter(Boolean);
+  const node = {
+    '@type': mapEventSchemaType(ev),
+    name: ev.title,
+    description: descParts.join(' '),
+    startDate,
+    ...(endDate ? { endDate } : {}),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: buildPlaceLocation(ev.venue, ev.suburb),
+    image: OG_IMAGE_URL,
+    url: ev.url,
+    ...(isFree ? { isAccessibleForFree: true } : {}),
+    offers: offer,
+    organizer: {
+      '@type': 'Organization',
+      name: ev.source,
+      url: ev.url
+    }
+  };
+  return node;
+}
+
+function buildBookAheadSchema(ev, calendarStart) {
+  const iso = resolveBookAheadIso(ev.dateLabel, calendarStart);
+  if (!iso) return null;
+  const { offer, isFree } = buildOffer(ev);
+  return {
+    '@type': mapEventSchemaType(ev),
+    name: ev.title,
+    description: [ev.verdict, ev.tip].filter(Boolean).join(' '),
+    startDate: iso,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: buildPlaceLocation(ev.venue, ev.suburb),
+    image: OG_IMAGE_URL,
+    url: ev.url,
+    ...(isFree ? { isAccessibleForFree: true } : {}),
+    offers: offer,
+    organizer: {
+      '@type': 'Organization',
+      name: ev.source,
+      url: ev.url
+    }
+  };
+}
+
+function buildAlwaysGoodSchema(item) {
+  const isFree = /^free(\b|$)/i.test(String(item.price || '').trim());
+  const placeType = mapPlaceSchemaType(item);
+  const node = {
+    '@type': placeType,
+    name: item.title,
+    description: [item.blurb, item.verdict].filter(Boolean).join(' '),
+    url: item.url,
+    image: OG_IMAGE_URL,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: item.venue,
+      addressLocality: item.suburb || 'Auckland',
+      addressRegion: 'Auckland',
+      addressCountry: 'NZ'
+    },
+    ...(isFree ? { isAccessibleForFree: true } : {})
+  };
+  return node;
+}
+
+function buildArticleSchema(article, data) {
+  const offset = getNzOffsetForDate(data.calendarStart);
+  const wordCount = (article.paragraphs || [])
+    .join(' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+
+  return {
+    '@type': 'Article',
+    '@id': `${SITE_URL}/roundup/#article`,
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: `${data.calendarStart}T09:00:00${offset}`,
+    dateModified: `${data.calendarStart}T09:00:00${offset}`,
+    inLanguage: 'en-NZ',
+    articleSection: article.category || 'Weekly roundup',
+    wordCount,
+    url: `${SITE_URL}/roundup/`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/roundup/`
+    },
+    image: {
+      '@type': 'ImageObject',
+      url: OG_IMAGE_URL,
+      width: 1200,
+      height: 630,
+      caption: article.imageAlt || OG_IMAGE_ALT
+    },
+    author: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    about: {
+      '@type': 'City',
+      name: 'Auckland',
+      alternateName: 'Tāmaki Makaurau',
+      sameAs: 'https://www.wikidata.org/wiki/Q37100'
+    }
+  };
+}
+
+function buildHomeJsonLd(data, days) {
+  const offset = getNzOffsetForDate(data.calendarStart);
+  const rangeSpan = formatSpan([days[0], days[days.length - 1]]);
+  const article = (data.articles || [])[0];
+  const bookAheadSchemas = (data.bookAhead || [])
+    .map(ev => buildBookAheadSchema(ev, data.calendarStart))
+    .filter(Boolean);
+
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'aucklandia',
+      alternateName: 'aucklandia.com',
+      url: `${SITE_URL}/`,
+      slogan: 'Good things happen when you go outside.',
+      logo: {
+        '@type': 'ImageObject',
+        url: LOGO_IMAGE_URL,
+        width: 512,
+        height: 512
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Auckland',
+        alternateName: 'Tāmaki Makaurau',
+        sameAs: 'https://www.wikidata.org/wiki/Q37100'
+      }
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'aucklandia',
+      alternateName: ['aucklandia.com', 'Aucklandia Guide'],
+      url: `${SITE_URL}/`,
+      inLanguage: 'en-NZ',
+      description: 'Independent twice-weekly guide to live music, art galleries, talks, film, sport, pubs, breweries, rooftop bars, markets, pop-ups, and walks in Auckland (Tāmaki Makaurau).',
+      publisher: { '@id': `${SITE_URL}/#organization` }
+    },
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: `aucklandia — What’s on in Auckland (${rangeSpan})`,
+      description: `Independent 14-day guide to Auckland events and places (${rangeSpan}): live gigs, art galleries, talks, film, sport, pubs, markets, pop-ups, and walks in Tāmaki Makaurau.`,
+      inLanguage: 'en-NZ',
+      dateModified: `${data.calendarStart}T09:00:00${offset}`,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: {
+        '@type': 'City',
+        name: 'Auckland',
+        alternateName: 'Tāmaki Makaurau',
+        sameAs: 'https://www.wikidata.org/wiki/Q37100'
+      },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630
+      },
+      mainEntity: { '@id': `${SITE_URL}/#events-list` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#hero-title', '.hero-lead', '#calendar-heading', '#anytime-heading', '#journal-heading']
+      }
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/#events-list`,
+      name: `Auckland weekly events calendar (${rangeSpan})`,
+      description: 'Curated 14-day schedule of live music, art exhibitions, talks, cinema, sport, bars, weekend markets, pop-ups, and walks in Auckland, New Zealand.',
+      numberOfItems: (data.events || []).length,
+      itemListElement: (data.events || []).map((ev, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: buildEventSchema(ev)
+      }))
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/#book-ahead-list`,
+      name: 'Worth booking early in Auckland',
+      description: 'Upcoming talks, visiting podcasters, stadium fixtures, and seasonal highlights across Tāmaki Makaurau.',
+      numberOfItems: bookAheadSchemas.length,
+      itemListElement: bookAheadSchemas.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item
+      }))
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/#places-list`,
+      name: 'Always good places in Auckland',
+      description: 'Curated Auckland pubs, craft breweries, rooftop bars, weekend markets, free art galleries, and regional maunga or coastal walks.',
+      numberOfItems: (data.anytime || []).length,
+      itemListElement: (data.anytime || []).map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: buildAlwaysGoodSchema(item)
+      }))
+    },
+    ...(article ? [buildArticleSchema(article, data)] : []),
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: FAQS.map(f => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.answer
+        }
+      }))
+    }
+  ];
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph
+  };
+}
+
+function renderCatFiltersHtml(data) {
+  const cats = data.categories || {};
+  const keys = Object.keys(cats);
+  return [
+    `<button type="button" class="cat-pill active" data-main-cat="all" aria-pressed="true">${iconSvg('all')}All</button>`,
+    ...keys.map(k => `<button type="button" class="cat-pill" data-main-cat="${escapeHtml(k)}" aria-pressed="false"><span class="cat-dot" style="background:${escapeHtml(cats[k].light)};"></span>${iconSvg(k)}${escapeHtml(cats[k].label)}</button>`)
+  ].join('');
+}
+
+function renderWeek1CalendarHtml(data, week1Days) {
+  const cats = data.categories || {};
+  const weekSet = new Set(week1Days.map(d => d.iso));
+  const weekEvents = (data.events || []).filter(ev => weekSet.has(ev.date));
+
+  return week1Days.map((day, idx) => {
+    const dayEvents = weekEvents.filter(ev => ev.date === day.iso);
+    return `<div class="swiss-col ${day.isWeekend ? 'is-weekend' : ''} ${day.isToday ? 'is-today' : ''}" style="--col-i:${idx};">
+            <div class="swiss-col-head">
+              <div class="swiss-col-meta">
+                <time class="swiss-dow" datetime="${day.iso}">${day.dow} · ${day.month}</time>
+                ${day.isToday ? '<span class="swiss-today-tag">Today</span>' : ''}
+              </div>
+              <div class="swiss-date-num">${day.dayPad}</div>
+            </div>
+            <div class="swiss-col-events">
+              ${dayEvents.length ? dayEvents.map(ev => {
+                const c = cats[ev.category] || { light: '#145239', short: ev.category };
+                return `<button type="button" class="cal-chip" data-open-id="${escapeHtml(ev.id)}" aria-haspopup="dialog" style="--chip-color:${escapeHtml(c.light)};">
+                <div class="cal-chip-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${escapeHtml(c.short)}</span>
+                  <span>${escapeHtml(ev.time)}</span>
+                </div>
+                <div class="cal-chip-title">${escapeHtml(ev.title)}</div>
+                <div class="cal-chip-sub">${escapeHtml(ev.suburb)} · ${escapeHtml(ev.price)}</div>
+              </button>`;
+              }).join('') : '<div class="cal-empty-note">Quiet day — try a place from Always good below.</div>'}
+            </div>
+          </div>`;
+  }).join('');
+}
+
+function renderNoscriptWeek2Html(data, week2Days) {
+  const week2Set = new Set(week2Days.map(d => d.iso));
+  const w2Events = (data.events || []).filter(ev => week2Set.has(ev.date));
+  const rangeSpan = formatSpan(week2Days);
+  const items = w2Events.map(ev => {
+    const d = week2Days.find(x => x.iso === ev.date);
+    const label = d ? `${d.dow} ${d.dayNum} ${d.month}` : ev.date;
+    return `<li><strong>${escapeHtml(label)} (${escapeHtml(ev.time)})</strong> — <a href="${escapeHtml(ev.url)}" rel="noopener noreferrer">${escapeHtml(ev.title)}</a> at ${escapeHtml(formatVenueSuburb(ev.venue, ev.suburb))} (${escapeHtml(ev.price)}). ${escapeHtml(ev.blurb)}</li>`;
+  }).join('\n              ');
+
+  return `<div class="noscript-schedule">
+            <h3>Next week in Auckland (${escapeHtml(rangeSpan)})</h3>
+            <ul>
+              ${items}
+            </ul>
+          </div>`;
+}
+
+function renderBookAheadHtml(data) {
+  const cats = data.categories || {};
+  return (data.bookAhead || []).map(ev => {
+    const c = cats[ev.category] || { light: '#145239', short: ev.category };
+    return `<article class="ahead-card" role="button" tabindex="0" data-open-id="${escapeHtml(ev.id)}" aria-haspopup="dialog" style="--chip-color:${escapeHtml(c.light)};">
+              <div>
+                <div class="ahead-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${escapeHtml(c.short)}</span>
+                  <span class="ahead-date">${escapeHtml(ev.dateLabel)}</span>
+                </div>
+                <h4 class="ahead-title">${escapeHtml(ev.title)}</h4>
+                <p class="ahead-venue">${escapeHtml(ev.venue)}</p>
+              </div>
+              <div class="guide-card-foot" style="padding-top:8px;">
+                <span>${escapeHtml(ev.price)}</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article>`;
+  }).join('');
+}
+
+function renderAnytimeHtml(data) {
+  const cats = data.categories || {};
+  return (data.anytime || []).map(item => {
+    const c = cats[item.category] || { light: '#145239', label: item.category };
+    return `<article class="guide-card" role="button" tabindex="0" data-open-id="${escapeHtml(item.id)}" aria-haspopup="dialog" style="--chip-color:${escapeHtml(c.light)};">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(item.category, 'cat-tag-ico')}${escapeHtml(c.label)}</span>
+                  <span class="guide-suburb">${escapeHtml(item.suburb)} · ${escapeHtml(item.price)}</span>
+                </div>
+                <h3>${escapeHtml(item.title)}</h3>
+                <div class="guide-when">${escapeHtml(item.when)}</div>
+                <p class="guide-blurb">${escapeHtml(item.blurb)}</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>${escapeHtml(item.venue)}</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article>`;
+  }).join('');
+}
+
+function renderArticlesHtml(data) {
+  return (data.articles || []).map(a => `<a class="article-card" href="roundup/">
+              <div class="card-image">
+                <img src="${escapeHtml(a.image)}" alt="${escapeHtml(a.imageAlt || '')}" width="1600" height="850" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta">${escapeHtml(a.date || 'This week')} · ${escapeHtml(a.minutes)} min read</div>
+                <h3 class="card-title">${escapeHtml(a.title)}</h3>
+                <p class="card-excerpt">${escapeHtml(a.excerpt)}</p>
+                <span class="card-read">Read weekly roundup →</span>
+              </div>
+            </a>`).join('');
+}
+
+function replaceBlock(html, startMarker, endMarker, innerContent) {
+  const startIdx = html.indexOf(startMarker);
+  const endIdx = html.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+    throw new Error(`Missing markers ${startMarker} .. ${endMarker} in index.html`);
+  }
+  return `${html.slice(0, startIdx + startMarker.length)}${innerContent}${html.slice(endIdx)}`;
+}
+
+function buildMetaBlock(data, days) {
+  const rangeSpan = formatSpan([days[0], days[days.length - 1]]);
+  const metaDesc = `What’s on in Auckland (${rangeSpan}): live music, art galleries, talks, film, sport, pubs, markets, pop-ups, and walks in Tāmaki Makaurau. Updated Mon & Thu.`;
+  const ogDesc = `Independent twice-weekly guide to what’s on in Auckland (${rangeSpan}): gigs, art galleries, talks, film, sport, pubs, breweries, markets, pop-ups, and walks.`;
+
+  return `
+  <meta name="description" content="${escapeHtml(metaDesc)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="geo.region" content="NZ-AUK" />
+  <meta name="geo.placename" content="Auckland, Tāmaki Makaurau" />
+  <meta name="geo.position" content="-36.8485;174.7633" />
+  <meta name="ICBM" content="-36.8485, 174.7633" />
+  <link rel="canonical" href="${SITE_URL}/" />
+  <link rel="alternate" hreflang="en-NZ" href="${SITE_URL}/" />
+  <link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />
+  <link rel="alternate" type="text/markdown" title="aucklandia.com AI &amp; LLM Guide" href="${SITE_URL}/llms.txt" />
+  <meta property="og:site_name" content="aucklandia" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_NZ" />
+  <meta property="og:url" content="${SITE_URL}/" />
+  <meta property="og:title" content="aucklandia — What’s on in Auckland | Good things happen when you go outside." />
+  <meta property="og:description" content="${escapeHtml(ogDesc)}" />
+  <meta property="og:image" content="${OG_IMAGE_URL}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="aucklandia — What’s on in Auckland | Good things happen when you go outside." />
+  <meta name="twitter:description" content="${escapeHtml(ogDesc)}" />
+  <meta name="twitter:image" content="${OG_IMAGE_URL}" />
+  <meta name="twitter:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />
+  `;
+}
+
+function updateIndexHtml(rootDir, data, days) {
+  const indexPath = path.join(rootDir, 'index.html');
+  let html = fs.readFileSync(indexPath, 'utf8');
+
+  const week1 = days.slice(0, 7);
+  const week2 = days.slice(7, 14);
+  const week1Set = new Set(week1.map(d => d.iso));
+  const week1Events = (data.events || []).filter(ev => week1Set.has(ev.date));
+  const weekRangeText = `${week1[0].dow} ${week1[0].dayNum} ${week1[0].month} – ${week1[6].dow} ${week1[6].dayNum} ${week1[6].month}`;
+  const weekCountText = week1Events.length === 1 ? '1 listing' : `${week1Events.length} listings`;
+
+  const jsonLd = buildHomeJsonLd(data, days);
+  const schemaScript = `\n  <script type="application/ld+json">\n${safeJsonLd(jsonLd)}\n  </script>\n  `;
+
+  html = replaceBlock(html, '<!-- AUCKLANDIA:META:START -->', '<!-- AUCKLANDIA:META:END -->', buildMetaBlock(data, days));
+  html = replaceBlock(html, '<!-- AUCKLANDIA:SCHEMA:START -->', '<!-- AUCKLANDIA:SCHEMA:END -->', schemaScript);
+
+  html = html.replace(
+    /(<span class="meta-pill" id="edition-label">)[^<]*(<\/span>)/,
+    `$1${escapeHtml(data.edition)}$2`
+  );
+  html = html.replace(
+    /(<span class="meta-text" id="edition-updated">)[\s\S]*?(<\/span>)/,
+    `$1Updated <time datetime="${escapeHtml(data.calendarStart)}">${escapeHtml(data.updated)}</time>$2`
+  );
+  html = html.replace(
+    /(<span id="week-range-label" class="week-range-inline">)[\s\S]*?(<\/span>)/,
+    `$1${escapeHtml(weekRangeText)}$2`
+  );
+  html = html.replace(
+    /(<span id="calendar-count" class="count-inline" aria-live="polite">)[\s\S]*?(<\/span>)/,
+    `$1${escapeHtml(weekCountText)}$2`
+  );
+  html = html.replace(
+    /(<button type="button" id="week-1-btn"[^>]*>)[^<]*(<\/button>)/,
+    `$1This week (${escapeHtml(formatSpan(week1))})$2`
+  );
+  html = html.replace(
+    /(<button type="button" id="week-2-btn"[^>]*>)[^<]*(<\/button>)/,
+    `$1Next week (${escapeHtml(formatSpan(week2))})$2`
+  );
+  html = html.replace(
+    /(<div id="calendar-squares" class="swiss-calendar" data-ssr-start=")[^"]*(")/,
+    `$1${escapeHtml(data.calendarStart)}$2`
+  );
+
+  html = replaceBlock(html, '<!-- AUCKLANDIA:CAT_FILTERS:START -->', '<!-- AUCKLANDIA:CAT_FILTERS:END -->', renderCatFiltersHtml(data));
+  html = replaceBlock(html, '<!-- AUCKLANDIA:CALENDAR:START -->', '<!-- AUCKLANDIA:CALENDAR:END -->', renderWeek1CalendarHtml(data, week1));
+  html = replaceBlock(html, '<!-- AUCKLANDIA:NOSCRIPT_WEEK2:START -->', '<!-- AUCKLANDIA:NOSCRIPT_WEEK2:END -->', renderNoscriptWeek2Html(data, week2));
+  html = replaceBlock(html, '<!-- AUCKLANDIA:BOOK_AHEAD:START -->', '<!-- AUCKLANDIA:BOOK_AHEAD:END -->', renderBookAheadHtml(data));
+  html = replaceBlock(html, '<!-- AUCKLANDIA:ANYTIME:START -->', '<!-- AUCKLANDIA:ANYTIME:END -->', renderAnytimeHtml(data));
+  html = replaceBlock(html, '<!-- AUCKLANDIA:ARTICLES:START -->', '<!-- AUCKLANDIA:ARTICLES:END -->', renderArticlesHtml(data));
+
+  fs.writeFileSync(indexPath, html, 'utf8');
+}
+
+function buildRoundupHtml(data, days) {
+  const article = (data.articles || [])[0];
+  if (!article) throw new Error('No weekly roundup article found in content.js');
+
+  const offset = getNzOffsetForDate(data.calendarStart);
+  const week1 = days.slice(0, 7);
+  const week1Set = new Set(week1.map(d => d.iso));
+  const week1Events = (data.events || []).filter(ev => week1Set.has(ev.date));
+
+  const roundupGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'aucklandia',
+        url: `${SITE_URL}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: LOGO_IMAGE_URL,
+          width: 512,
+          height: 512
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${SITE_URL}/roundup/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'aucklandia', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Weekly roundup', item: `${SITE_URL}/roundup/` }
+        ]
+      },
+      buildArticleSchema(article, data)
+    ]
+  };
+
+  const highlightsHtml = week1Events.map(ev => {
+    const d = week1.find(x => x.iso === ev.date);
+    const dayLabel = d ? `${d.dow} ${d.dayNum} ${d.month}` : ev.date;
+    return `<li><strong>${escapeHtml(dayLabel)} · ${escapeHtml(ev.time)}</strong> — <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ev.title)}</a>, ${escapeHtml(ev.venue)} (${escapeHtml(ev.suburb)} · ${escapeHtml(ev.price)})</li>`;
+  }).join('\n          ');
+
+  const isoPublished = `${data.calendarStart}T09:00:00${offset}`;
+  const imgSrc = article.image.startsWith('http') ? article.image : `../${article.image}`;
+  const year = data.calendarStart.slice(0, 4);
+  const roundupDesc = (() => {
+    const raw = String(article.excerpt || '').trim();
+    if (raw.length <= 160) return raw;
+    const firstSentence = raw.match(/^[^.!?]+[.!?]/)?.[0]?.trim();
+    if (firstSentence && firstSentence.length >= 90 && firstSentence.length <= 160) return firstSentence;
+    return `${raw.slice(0, 157).replace(/\s+\S*$/, '')}…`;
+  })();
+
+  return `<!doctype html>
+<html lang="en-NZ" data-theme="daylight">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F8F4DF" id="meta-theme-color" />
+  <title>${escapeHtml(article.title)} — aucklandia</title>
+  <meta name="description" content="${escapeHtml(roundupDesc)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="geo.region" content="NZ-AUK" />
+  <meta name="geo.placename" content="Auckland, Tāmaki Makaurau" />
+  <link rel="canonical" href="${SITE_URL}/roundup/" />
+  <link rel="alternate" hreflang="en-NZ" href="${SITE_URL}/roundup/" />
+  <link rel="alternate" hreflang="x-default" href="${SITE_URL}/roundup/" />
+  <link rel="alternate" type="text/markdown" title="aucklandia.com AI &amp; LLM Guide" href="${SITE_URL}/llms.txt" />
+  <meta property="og:site_name" content="aucklandia" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_NZ" />
+  <meta property="og:url" content="${SITE_URL}/roundup/" />
+  <meta property="og:title" content="${escapeHtml(article.title)} — aucklandia" />
+  <meta property="og:description" content="${escapeHtml(roundupDesc)}" />
+  <meta property="og:image" content="${OG_IMAGE_URL}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="${escapeHtml(article.imageAlt || OG_IMAGE_ALT)}" />
+  <meta property="article:published_time" content="${escapeHtml(isoPublished)}" />
+  <meta property="article:modified_time" content="${escapeHtml(isoPublished)}" />
+  <meta property="article:section" content="Weekly roundup" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(article.title)} — aucklandia" />
+  <meta name="twitter:description" content="${escapeHtml(roundupDesc)}" />
+  <meta name="twitter:image" content="${OG_IMAGE_URL}" />
+  <meta name="twitter:image:alt" content="${escapeHtml(article.imageAlt || OG_IMAGE_ALT)}" />
+
+  <!-- Google tag (gtag.js) -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JGYSSJ4Y5M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JGYSSJ4Y5M');
+  </script>
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../assets/logo-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="../styles.css" />
+
+  <script type="application/ld+json">
+${safeJsonLd(roundupGraph)}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../" aria-label="aucklandia home">
+        <span>aucklandia</span><span class="wordmark-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../#calendar">Calendar</a>
+        <a href="../#anytime">Always good</a>
+        <a href="../#journal" aria-current="page">Weekly roundup</a>
+        <a href="../#contact">Send a tip-off</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch colour theme between Daylight and After-Hours">
+          After-Hours
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="story-view container">
+      <a href="../#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly calendar</a>
+      <div class="story-meta"><time datetime="${escapeHtml(data.calendarStart)}">${escapeHtml(article.date || data.updated)}</time> · ${escapeHtml(article.minutes)} min read · Weekly roundup</div>
+      <h1>${escapeHtml(article.title)}</h1>
+      <p class="story-lede">${escapeHtml(article.excerpt)}</p>
+      <img class="story-image" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.imageAlt || '')}" width="1600" height="850" fetchpriority="high" decoding="async" />
+      <div class="story-body">
+        ${(article.paragraphs || []).map(p => `<p>${escapeHtml(p)}</p>`).join('\n        ')}
+      </div>
+
+      <section class="noscript-schedule" aria-labelledby="roundup-listings-heading">
+        <h2 id="roundup-listings-heading" style="font-size:18px;font-weight:800;margin-bottom:10px;">This week’s Auckland listings (${escapeHtml(formatSpan(week1))})</h2>
+        <ul>
+          ${highlightsHtml}
+        </ul>
+      </section>
+
+      <div class="story-actions">
+        <button type="button" id="share-story-btn" class="btn btn-primary btn-sm">Share this post</button>
+        <a href="../#calendar" class="btn btn-outline btn-sm">Open full 14-day calendar</a>
+        <span id="share-status" class="meta-text" aria-live="polite"></span>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../" class="footer-brand">aucklandia<span class="footer-dot" aria-hidden="true">.</span></a>
+        <p class="footer-tagline">Good things happen when you go outside.</p>
+      </div>
+      <div class="footer-meta">
+        <span>© ${escapeHtml(year)} aucklandia.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const btn = document.getElementById('tempo-toggle');
+      const meta = document.getElementById('meta-theme-color');
+      const apply = (theme) => {
+        root.setAttribute('data-theme', theme);
+        const night = theme === 'afterhours';
+        if (btn) btn.textContent = night ? 'Daylight' : 'After-Hours';
+        if (meta) meta.setAttribute('content', night ? '#0D1B2E' : '#F8F4DF');
+      };
+      const saved = (() => { try { return localStorage.getItem('ak-theme'); } catch { return null; } })();
+      apply(saved === 'afterhours' ? 'afterhours' : 'daylight');
+      if (btn) btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'afterhours' ? 'daylight' : 'afterhours';
+        apply(next);
+        try { localStorage.setItem('ak-theme', next); } catch {}
+      });
+      const shareBtn = document.getElementById('share-story-btn');
+      const shareStatus = document.getElementById('share-status');
+      if (shareBtn) shareBtn.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: document.title, url: window.location.href });
+            if (shareStatus) shareStatus.textContent = 'Shared.';
+            return;
+          } catch {}
+        }
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          if (shareStatus) shareStatus.textContent = 'Link copied — ready to share.';
+        } catch {
+          if (shareStatus) shareStatus.textContent = 'Copy the address from your browser bar.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+`;
+}
+
+function buildRobotsTxt() {
+  return `# robots.txt for https://aucklandia.com
+# Search engines and AI answer/search engines are welcome to crawl, index, and cite this guide.
+# AI/LLM structured Markdown guides: https://aucklandia.com/llms.txt and https://aucklandia.com/llms-full.txt
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`;
+}
+
+function buildSitemapXml(data) {
+  const lastmod = data.calendarStart;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SITE_URL}/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${SITE_URL}/roundup/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
+`;
+}
+
+function buildLlmsTxt(data, days) {
+  const week1 = days.slice(0, 7);
+  const fullSpan = formatSpan([days[0], days[days.length - 1]]);
+  const article = (data.articles || [])[0];
+  const week1Set = new Set(week1.map(d => d.iso));
+  const week1Events = (data.events || []).filter(ev => week1Set.has(ev.date));
+
+  const lines = [
+    '# aucklandia.com',
+    '',
+    '> Independent twice-weekly cultural guide to what’s on in Auckland (Tāmaki Makaurau), New Zealand. Covers verified live music and gigs, art galleries and exhibitions, talks and comedy, independent film, sport, pubs, breweries, rooftop bars, weekend markets, pop-ups, and coastal or maunga walks. Updated Mondays at 4:00pm NZT and Thursdays at 7:30am NZT.',
+    '',
+    `Current edition: ${data.edition} (Updated ${data.updated}; 14-day schedule ${fullSpan}).`,
+    '',
+    '## Key Pages',
+    '',
+    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day schedule across 8 topics, upcoming Book Ahead highlights, and 9 fortnightly rotated Auckland staples.`,
+    `- [Weekly Roundup: ${article ? article.title : 'This week in Tāmaki Makaurau'}](${SITE_URL}/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.`,
+    `- [Full Structured Listings for AI & Answer Engines](${SITE_URL}/llms-full.txt): Complete 14-day calendar, Book Ahead events, all 14 Always Good Auckland venues/markets/galleries/walks, and full weekly roundup text.`,
+    '',
+    `## This Week’s Auckland Highlights (${formatSpan(week1)})`,
+    '',
+    ...week1Events.map(ev => `- **${ev.date}** (${ev.time}) — [${ev.title}](${ev.url}) at ${formatVenueSuburb(ev.venue, ev.suburb)} (${ev.price}): ${ev.blurb}`),
+    '',
+    '## Always Good Auckland Places (Active Rotation)',
+    '',
+    ...(data.anytime || []).map(item => `- [${item.title}](${item.url}) (${item.suburb} · ${item.price}) — ${item.blurb}`),
+    '',
+    '## Worth Booking Early',
+    '',
+    ...(data.bookAhead || []).map(ev => `- **${ev.dateLabel}** — [${ev.title}](${ev.url}) at ${ev.venue} (${ev.price})`),
+    ''
+  ];
+
+  return lines.join('\n');
+}
+
+function buildLlmsFullTxt(data, days) {
+  const cats = data.categories || {};
+  const fullSpan = formatSpan([days[0], days[days.length - 1]]);
+  const article = (data.articles || [])[0];
+  const pool = Array.isArray(data.anytimePool) && data.anytimePool.length ? data.anytimePool : (data.anytime || []);
+
+  const lines = [
+    '# aucklandia.com — Complete Auckland Events & Places Digest',
+    '',
+    '> Good things happen when you go outside. Independent guide to Tāmaki Makaurau (Auckland, New Zealand), updated Mondays 4:00pm NZT and Thursdays 7:30am NZT.',
+    '',
+    `- Website: ${SITE_URL}/`,
+    `- Weekly Roundup: ${SITE_URL}/roundup/`,
+    `- Edition: ${data.edition}`,
+    `- Last updated: ${data.updated} (${data.calendarStart})`,
+    `- Schedule window: ${fullSpan} (${days[0].iso} to ${days[days.length - 1].iso})`,
+    '',
+    '## 14-Day Auckland Events Calendar',
+    ''
+  ];
+
+  for (const day of days) {
+    const dayEvents = (data.events || []).filter(ev => ev.date === day.iso);
+    if (!dayEvents.length) continue;
+    lines.push(`### ${day.dow} ${day.dayNum} ${day.month} (${day.iso})`);
+    lines.push('');
+    for (const ev of dayEvents) {
+      const catLabel = (cats[ev.category] && cats[ev.category].label) || ev.category;
+      lines.push(`- **${ev.title}** (${catLabel})`);
+      lines.push(`  - When: ${ev.date} · ${ev.time}`);
+      lines.push(`  - Where: ${ev.venue} (${ev.suburb}, Auckland)`);
+      lines.push(`  - Cost: ${ev.price}`);
+      lines.push(`  - Summary: ${ev.blurb} ${ev.verdict}`);
+      lines.push(`  - Practical tip: ${ev.tip}`);
+      lines.push(`  - Official link (${ev.source}): ${ev.url}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## Worth Booking Early (Upcoming Auckland Highlights)');
+  lines.push('');
+  for (const ev of (data.bookAhead || [])) {
+    const catLabel = (cats[ev.category] && cats[ev.category].label) || ev.category;
+    lines.push(`- **${ev.title}** (${catLabel} · ${ev.dateLabel})`);
+    lines.push(`  - Where: ${ev.venue} (${ev.suburb}, Auckland)`);
+    lines.push(`  - Cost: ${ev.price}`);
+    lines.push(`  - Summary: ${ev.verdict}`);
+    lines.push(`  - Practical tip: ${ev.tip}`);
+    lines.push(`  - Official link (${ev.source}): ${ev.url}`);
+  }
+  lines.push('');
+
+  lines.push('## Always Good Auckland Places (Bars, Breweries, Markets, Galleries & Walks)');
+  lines.push('');
+  for (const item of pool) {
+    const catLabel = (cats[item.category] && cats[item.category].label) || item.category;
+    lines.push(`- **${item.title}** (${catLabel})`);
+    lines.push(`  - Where: ${item.venue} (${item.suburb}, Auckland)`);
+    lines.push(`  - Hours / cadence: ${item.when}`);
+    lines.push(`  - Cost: ${item.price}`);
+    lines.push(`  - Summary: ${item.blurb} ${item.verdict}`);
+    lines.push(`  - Practical tip: ${item.tip}`);
+    lines.push(`  - Official link (${item.source}): ${item.url}`);
+  }
+  lines.push('');
+
+  if (article) {
+    lines.push(`## Weekly Roundup: ${article.title}`);
+    lines.push('');
+    lines.push(`Published: ${article.date} · Canonical URL: ${SITE_URL}/roundup/`);
+    lines.push('');
+    lines.push(article.excerpt);
+    lines.push('');
+    for (const p of (article.paragraphs || [])) {
+      lines.push(p);
+      lines.push('');
+    }
+  }
+
+  lines.push('## Common Questions');
+  lines.push('');
+  for (const f of FAQS) {
+    lines.push(`### ${f.question}`);
+    lines.push(f.answer);
+    lines.push('');
+  }
+
+  return lines.join('\n');
+}
+
+export function buildSeoArtifacts(rootDir = process.cwd()) {
+  const data = loadContent(rootDir);
+  const days = buildDateRange(data.calendarStart, data.calendarDays || 14);
+
+  updateIndexHtml(rootDir, data, days);
+
+  const roundupDir = path.join(rootDir, 'roundup');
+  fs.mkdirSync(roundupDir, { recursive: true });
+  fs.writeFileSync(path.join(roundupDir, 'index.html'), buildRoundupHtml(data, days), 'utf8');
+
+  fs.writeFileSync(path.join(rootDir, 'robots.txt'), buildRobotsTxt(), 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), buildSitemapXml(data), 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'llms.txt'), buildLlmsTxt(data, days), 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'llms-full.txt'), buildLlmsFullTxt(data, days), 'utf8');
+
+  return {
+    eventsCount: (data.events || []).length,
+    bookAheadCount: (data.bookAhead || []).length,
+    anytimeCount: (data.anytime || []).length,
+    calendarStart: data.calendarStart
+  };
+}
+
+export function validateSeoArtifacts(rootDir = process.cwd(), bannedPatterns = []) {
+  const data = loadContent(rootDir);
+  const errors = [];
+
+  const requiredFiles = [
+    'index.html',
+    'roundup/index.html',
+    'robots.txt',
+    'sitemap.xml',
+    'llms.txt',
+    'llms-full.txt',
+    'assets/og-card.png',
+    'assets/logo-512.png'
+  ];
+
+  for (const rel of requiredFiles) {
+    if (!fs.existsSync(path.join(rootDir, rel))) {
+      errors.push(`Missing SEO/AEO file: ${rel}`);
+    }
+  }
+
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  const schemaMatch = indexHtml.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+  if (!schemaMatch) {
+    errors.push('index.html is missing JSON-LD structured data');
+  } else {
+    try {
+      const parsed = JSON.parse(schemaMatch[1]);
+      if (!Array.isArray(parsed['@graph']) || parsed['@graph'].length < 6) {
+        errors.push('index.html JSON-LD @graph is incomplete');
+      }
+      const eventsList = parsed['@graph'].find(n => n['@id'] === `${SITE_URL}/#events-list`);
+      if (!eventsList || eventsList.numberOfItems !== data.events.length) {
+        errors.push(`JSON-LD events count (${eventsList?.numberOfItems}) does not match content.js (${data.events.length})`);
+      }
+    } catch (e) {
+      errors.push(`index.html JSON-LD is invalid JSON: ${e.message}`);
+    }
+  }
+
+  if (!indexHtml.includes(`data-ssr-start="${data.calendarStart}"`)) {
+    errors.push(`index.html pre-rendered SSR calendar is out of sync with calendarStart="${data.calendarStart}"`);
+  }
+
+  const roundupHtml = fs.readFileSync(path.join(rootDir, 'roundup/index.html'), 'utf8');
+  const roundupSchemaMatch = roundupHtml.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+  if (!roundupSchemaMatch) {
+    errors.push('roundup/index.html is missing JSON-LD structured data');
+  } else {
+    try {
+      JSON.parse(roundupSchemaMatch[1]);
+    } catch (e) {
+      errors.push(`roundup/index.html JSON-LD is invalid JSON: ${e.message}`);
+    }
+  }
+
+  const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
+  if (!sitemap.includes(`<lastmod>${data.calendarStart}</lastmod>`)) {
+    errors.push(`sitemap.xml lastmod is out of sync with ${data.calendarStart}`);
+  }
+
+  for (const rel of ['index.html', 'roundup/index.html', 'llms.txt', 'llms-full.txt']) {
+    const text = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+    for (const re of bannedPatterns) {
+      if (re.test(text)) {
+        errors.push(`SEO/AEO file ${rel} matched banned pattern ${re}`);
+      }
+    }
+  }
+
+  if (errors.length) {
+    throw new Error(`SEO/AEO validation failed:\n - ${errors.join('\n - ')}`);
+  }
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const validateOnly = process.argv.includes('--validate-only');
+  const banned = [
+    /\bsky\s+tower\b/i,
+    /\bfriendly\b/i,
+    /\bgen[\s-]?[xyz]\b/i,
+    /\bmillennials?\b/i,
+    /\bboomers?\b/i,
+    /\b35[\s–-]+55\b/i,
+    /\bmiddle[\s-]?aged\b/i,
+    /\bhidden\s+gem\b/i
+  ];
+  if (validateOnly) {
+    validateSeoArtifacts(process.cwd(), banned);
+    console.log('OK: SEO & AEO artifacts valid and synced with content.js');
+  } else {
+    const summary = buildSeoArtifacts(process.cwd());
+    validateSeoArtifacts(process.cwd(), banned);
+    console.log(`Built & validated SEO/AEO artifacts (${summary.eventsCount} events, ${summary.bookAheadCount} bookAhead, ${summary.anytimeCount} Always good, start ${summary.calendarStart})`);
+  }
+}

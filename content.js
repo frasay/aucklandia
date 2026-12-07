@@ -1066,7 +1066,7 @@ window.AUCKLANDIA = {
       date: '7 December 2026',
       label: 'Weekly roundup',
       image: 'assets/harbour.svg',
-      imageAlt: 'Graphic illustration of Rangitoto silhouette, volcanic maunga contours, and a warm orange sun over the Waitematā.',
+      imageAlt: 'Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.',
       visual: 'harbour',
       excerpt: 'Back-to-back nights at The Powerstation, free contemporary art and kōrero in the city, Auckland FC at home, and weekend markets from Waiheke to Clevedon. Good things happen when you go outside.',
       paragraphs: [

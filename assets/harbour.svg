@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" role="img" aria-label="Abstract volcanic maunga, subtropical botanical arch, and Hauraki harbour contours in warm paper, kauri green, and persimmon tones.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" role="img" aria-labelledby="harbour-title">
+  <title id="harbour-title">Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau</title>
   <rect width="1600" height="850" fill="#F2EFE7"/>
   <!-- Warm Persimmon Sun -->
   <circle cx="1180" cy="220" r="118" fill="#D95326"/>

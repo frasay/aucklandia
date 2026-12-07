@@ -18,10 +18,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { buildSeoArtifacts, validateSeoArtifacts } from './build-seo.mjs';
 
 const ROOT = process.cwd();
 const CONTENT_PATH = path.join(ROOT, 'content.js');
-const INDEX_PATH = path.join(ROOT, 'index.html');
 const PLAYBOOK_PATH = path.join(ROOT, 'UPDATE_PLAYBOOK.md');
 
 const VALIDATE_ONLY = process.argv.includes('--validate-only');
@@ -355,7 +355,7 @@ ADDITIONAL HARD RULES:
    - title: "This week in Tāmaki Makaurau: ${nz.week1Label}"
    - category: "Weekly roundup", minutes: 3, author: "aucklandia", date: "${nz.updatedLong}", label: "Weekly roundup"
    - image: "assets/harbour.svg"
-   - imageAlt: "Graphic illustration of Rangitoto silhouette, volcanic maunga contours, and a warm orange sun over the Waitematā."
+   - imageAlt: "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau."
    - visual: "harbour"
    - excerpt: 1–2 plain sentences ending with "Good things happen when you go outside."
    - paragraphs: 5–6 concise GOV.UK-plain-English paragraphs highlighting this week's real calendar picks, with light natural te reo Māori, NEVER using the word "friendly", NEVER mentioning demographics/ages/races, NEVER mentioning "Sky Tower" or "hidden gem", and starting the final paragraph with "Good things happen when you go outside."
@@ -383,17 +383,6 @@ window.AUCKLANDIA = `;
   fs.writeFileSync(CONTENT_PATH, out, 'utf8');
 }
 
-function updateIndexFallbackDate(nz) {
-  const html = fs.readFileSync(INDEX_PATH, 'utf8');
-  const next = html.replace(
-    /(<span class="meta-text" id="edition-updated">)Updated [^<]+(<\/span>)/,
-    `$1Updated ${nz.updatedShort}$2`
-  );
-  if (next !== html) {
-    fs.writeFileSync(INDEX_PATH, next, 'utf8');
-  }
-}
-
 async function main() {
   const existing = loadExistingContent();
   const requiredCats = Object.keys(existing.categories);
@@ -404,7 +393,8 @@ async function main() {
     const [y, m, d] = start.split('-').map(Number);
     const end = new Date(Date.UTC(y, m - 1, d + (existing.calendarDays || 14) - 1)).toISOString().slice(0, 10);
     validatePayload(existing, start, end, requiredCats);
-    console.log(`OK: content.js valid (${existing.events.length} events across ${start}..${end}, ${existing.anytime.length} Always good cards, updated ${existing.updated})`);
+    validateSeoArtifacts(ROOT, BANNED_PATTERNS);
+    console.log(`OK: content.js & SEO/AEO artifacts valid (${existing.events.length} events across ${start}..${end}, ${existing.anytime.length} Always good cards, updated ${existing.updated})`);
     return;
   }
 
@@ -435,9 +425,10 @@ async function main() {
 
   validatePayload(merged, nz.todayIso, nz.endIso, requiredCats);
   writeContentJs(merged, nz);
-  updateIndexFallbackDate(nz);
+  buildSeoArtifacts(ROOT);
+  validateSeoArtifacts(ROOT, BANNED_PATTERNS);
 
-  console.log(`Updated content.js cleanly: ${merged.events.length} events (${nz.todayIso}..${nz.endIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards (fortnightly rotation), 1 weekly roundup.`);
+  console.log(`Updated content.js and SEO/AEO artifacts cleanly: ${merged.events.length} events (${nz.todayIso}..${nz.endIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards (fortnightly rotation), 1 weekly roundup.`);
 }
 
 main().catch(err => {

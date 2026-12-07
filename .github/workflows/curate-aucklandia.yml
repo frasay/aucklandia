@@ -55,12 +55,14 @@ jobs:
           node scripts/curate.mjs
           node --check content.js
           node --check app.js
+          node --check scripts/curate.mjs
+          node --check scripts/build-seo.mjs
           node scripts/curate.mjs --validate-only
 
       - name: Check for changes
         id: diff
         run: |
-          if git diff --quiet content.js index.html; then
+          if git diff --quiet content.js index.html roundup/index.html sitemap.xml robots.txt llms.txt llms-full.txt; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -74,7 +76,7 @@ jobs:
         run: |
           git config user.name "aucklandia-curator[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add content.js index.html
+          git add content.js index.html roundup/index.html sitemap.xml robots.txt llms.txt llms-full.txt
           git commit -m "Scheduled curation update (${{ steps.diff.outputs.nz_date }} NZT)"
           git push origin HEAD:main
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
@@ -88,7 +90,7 @@ jobs:
           git config user.name "aucklandia-curator[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add content.js index.html
+          git add content.js index.html roundup/index.html sitemap.xml robots.txt llms.txt llms-full.txt
           git commit -m "Automated curation update (${{ steps.diff.outputs.nz_date }} NZT)"
           git push -u origin "$BRANCH" --force-with-lease
           gh pr create \

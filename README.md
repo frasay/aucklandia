@@ -15,12 +15,15 @@ An independent, twice-weekly cultural guide to what's on in Tāmaki Makaurau / A
 | `styles.css` | Responsive 12-column Swiss layout, compressing frosted masthead, sticky frosted filter dock, oversized Swiss calendar columns, and accessible keyboard focus rings. |
 | `app.js` | Daily `Pacific/Auckland` calendar rolling (`This week` / `Next week`), 8-pillar category & Always Good filtering, native `<dialog>` quick-view, theme switcher, FormGate submission (`fg_aucklandia_com_934b101d`), and privacy-safe GA4 events. |
 | `content.js` | Structured data (`window.AUCKLANDIA`): 14-day events across 8 pillars, `bookAhead`, 14-item `anytimePool` + active 9-card `anytime` slice, and the single weekly roundup article. |
-| `scripts/curate.mjs` | Zero-dependency Node 22 curator that fetches live HTML from 9 locked-in Auckland venues/guides, calls Gemini, enforces strict schema/date/tone guardrails, rotates Always Good fortnightly to 9 cards, and updates `content.js` & `index.html`. |
+| `scripts/curate.mjs` | Zero-dependency Node 22 curator that fetches live HTML from 9 locked-in Auckland venues/guides, calls Gemini, enforces strict schema/date/tone guardrails, rotates Always Good fortnightly to 9 cards, updates `content.js`, and runs `scripts/build-seo.mjs`. |
+| `scripts/build-seo.mjs` | Zero-dependency SEO & AEO generator that injects Schema.org JSON-LD (`@graph`), refreshes meta descriptions and pre-rendered HTML in `index.html`, builds the static canonical `roundup/index.html`, and updates `robots.txt`, `sitemap.xml`, `llms.txt`, and `llms-full.txt`. |
+| `roundup/index.html` | Pre-rendered canonical Weekly Roundup page (`/roundup/`) with `Article` + `BreadcrumbList` JSON-LD and full semantic listings. |
+| `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | Search engine crawl directives, XML sitemap, and structured AI/LLM Markdown digests kept automatically in sync with `content.js`. |
 | `.github/workflows/curate-aucklandia.yml` | Twice-weekly GitHub Actions automation (Mon 4:00pm NZDT & Thu 7:30am NZDT) + manual `workflow_dispatch` (`direct` or `pr` mode). |
 | `DESIGN_SYSTEM.md` | Locked brand, colour, typography, iconography, and tone spec (synced with Google Drive `/Style guides/aucklandia`). |
 | `UPDATE_PLAYBOOK.md` | Editorial voice rules, locked-in Auckland sources across all 8 pillars, and update checklist. |
 | `CNAME` & `.nojekyll` | Custom domain (`aucklandia.com`) and static GitHub Pages configuration. |
-| `assets/` | Tab-only `favicon.svg` (`a.` + rust dot), Weekly Roundup `harbour.svg`, and the official 8-piece Auckland fine-line illustration suite (`assets/illustrations/`). |
+| `assets/` | Tab-only `favicon.svg` (`a.` + rust dot), `og-card.png` (`1200×630` social/schema card), `logo-512.png`, Weekly Roundup `harbour.svg`, and the official 8-piece Auckland fine-line illustration suite (`assets/illustrations/`). |
 
 ---
 

@@ -232,14 +232,14 @@
         <div class="swiss-col ${day.isWeekend ? 'is-weekend' : ''} ${day.isToday ? 'is-today' : ''}" style="--col-i:${idx};">
           <div class="swiss-col-head">
             <div class="swiss-col-meta">
-              <span class="swiss-dow">${day.dow} · ${day.month}</span>
+              <time class="swiss-dow" datetime="${day.iso}">${day.dow} · ${day.month}</time>
               ${day.isToday ? '<span class="swiss-today-tag">Today</span>' : ''}
             </div>
             <div class="swiss-date-num">${day.dayPad}</div>
           </div>
           <div class="swiss-col-events">
             ${dayEvents.length ? dayEvents.map(ev => `
-              <button type="button" class="cal-chip" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
+              <button type="button" class="cal-chip" data-open-id="${ev.id}" aria-haspopup="dialog" style="--chip-color:${catColor(ev.category)};">
                 <div class="cal-chip-top">
                   <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${catShort(ev.category)}</span>
                   <span>${ev.time}</span>
@@ -260,7 +260,7 @@
     const mount = $('#book-ahead-grid');
     if (!mount) return;
     mount.innerHTML = (data.bookAhead || []).map(ev => `
-      <article class="ahead-card" role="button" tabindex="0" data-open-id="${ev.id}" style="--chip-color:${catColor(ev.category)};">
+      <article class="ahead-card" role="button" tabindex="0" data-open-id="${ev.id}" aria-haspopup="dialog" style="--chip-color:${catColor(ev.category)};">
         <div>
           <div class="ahead-top">
             <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(ev.category, 'cat-tag-ico')}${catShort(ev.category)}</span>
@@ -312,7 +312,7 @@
     if (!mount) return;
     const list = (data.anytime || []).filter(item => anyFilter === 'all' || item.group === anyFilter);
     mount.innerHTML = list.map(item => `
-      <article class="guide-card" role="button" tabindex="0" data-open-id="${item.id}" style="--chip-color:${catColor(item.category)};">
+      <article class="guide-card" role="button" tabindex="0" data-open-id="${item.id}" aria-haspopup="dialog" style="--chip-color:${catColor(item.category)};">
         <div>
           <div class="guide-card-top">
             <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(item.category, 'cat-tag-ico')}${catLabel(item.category)}</span>
@@ -366,15 +366,17 @@
   const tempoBtn = $('#tempo-toggle');
   const metaTheme = $('#meta-theme-color');
 
-  function applyTheme(theme) {
+  function applyTheme(theme, skipRerender = false) {
     root.setAttribute('data-theme', theme);
     const night = theme === 'afterhours';
     if (tempoBtn) tempoBtn.textContent = night ? 'Daylight' : 'After-Hours';
     if (metaTheme) metaTheme.setAttribute('content', night ? '#0D1B2E' : '#F8F4DF');
-    renderMainCatFilters();
-    renderMainCalendar();
-    renderBookAhead();
-    renderAnytime();
+    if (!skipRerender) {
+      renderMainCatFilters();
+      renderMainCalendar();
+      renderBookAhead();
+      renderAnytime();
+    }
   }
 
   function flipTheme(event) {
@@ -401,13 +403,18 @@
   /* =========================================================================
      5. SINGLE WEEKLY ROUNDUP & STORY READER
      ========================================================================= */
+  function setMetaContent(selector, value) {
+    const el = document.querySelector(selector);
+    if (el && value) el.setAttribute('content', value);
+  }
+
   function renderArticles() {
     const mount = $('#articles');
     if (!mount) return;
     mount.innerHTML = (data.articles || []).map(a => `
-      <a class="article-card" href="?story=${encodeURIComponent(a.slug)}">
+      <a class="article-card" href="roundup/">
         <div class="card-image">
-          <img src="${a.image}" alt="${a.imageAlt || ''}" loading="lazy" decoding="async" />
+          <img src="${a.image}" alt="${a.imageAlt || ''}" width="1600" height="850" loading="lazy" decoding="async" />
         </div>
         <div class="card-body">
           <div class="card-meta">${a.date || 'This week'} · ${a.minutes} min read</div>
@@ -434,12 +441,22 @@
     }
 
     document.title = `${article.title} — aucklandia`;
+    setMetaContent('meta[name="description"]', article.excerpt);
+    setMetaContent('meta[property="og:title"]', `${article.title} — aucklandia`);
+    setMetaContent('meta[property="og:description"]', article.excerpt);
+    setMetaContent('meta[property="og:type"]', 'article');
+    setMetaContent('meta[property="og:url"]', 'https://aucklandia.com/roundup/');
+    setMetaContent('meta[name="twitter:title"]', `${article.title} — aucklandia`);
+    setMetaContent('meta[name="twitter:description"]', article.excerpt);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', 'https://aucklandia.com/roundup/');
+
     view.innerHTML = `
       <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly roundup</a>
       <div class="story-meta">${article.date || 'This week'} · ${article.minutes} min read</div>
       <h1>${article.title}</h1>
       <p class="story-lede">${article.excerpt}</p>
-      <img class="story-image" src="${article.image}" alt="${article.imageAlt || ''}" />
+      <img class="story-image" src="${article.image}" alt="${article.imageAlt || ''}" width="1600" height="850" fetchpriority="high" decoding="async" />
       <div class="story-body">${article.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>
       <div class="story-actions">
         <button type="button" id="share-story-btn" class="btn btn-primary btn-sm">Share this post</button>
@@ -475,6 +492,33 @@
 
   const contactForm = $('#ak-contact-form');
   if (contactForm) {
+    let turnstileLoaded = false;
+    const loadTurnstile = () => {
+      if (turnstileLoaded || window.turnstile) return;
+      turnstileLoaded = true;
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      s.async = true;
+      s.defer = true;
+      document.head.appendChild(s);
+    };
+
+    const contactSection = $('#contact');
+    if (window.location.hash === '#contact') {
+      loadTurnstile();
+    } else if (contactSection && 'IntersectionObserver' in window) {
+      const tio = new IntersectionObserver((entries) => {
+        if (entries.some(en => en.isIntersecting)) {
+          loadTurnstile();
+          tio.disconnect();
+        }
+      }, { rootMargin: '450px 0px' });
+      tio.observe(contactSection);
+    } else {
+      loadTurnstile();
+    }
+    contactForm.addEventListener('focusin', loadTurnstile, { once: true });
+
     const submitBtn = $('#ak-submit');
     const statusBox = $('#ak-status');
     const subjectInput = $('#ak-subject');
@@ -603,6 +647,14 @@
   onScrollFrame();
 
   if (!reduced.matches && 'IntersectionObserver' in window) {
+    const hashTarget = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    const bands = Array.from(document.querySelectorAll('.reveal-band'));
+    bands.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if ((r.top < window.innerHeight && r.bottom > 0) || (hashTarget && (el === hashTarget || el.contains(hashTarget)))) {
+        el.classList.add('is-visible');
+      }
+    });
     root.classList.add('js-motion');
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -613,7 +665,9 @@
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-    document.querySelectorAll('.reveal-band').forEach(el => io.observe(el));
+    bands.forEach(el => {
+      if (!el.classList.contains('is-visible')) io.observe(el);
+    });
   }
 
   /* =========================================================================
@@ -631,12 +685,24 @@
   setInterval(updateClock, 30000);
 
   if ($('#edition-label') && data.edition) $('#edition-label').textContent = data.edition;
-  if ($('#edition-updated') && data.updated) $('#edition-updated').textContent = `Updated ${data.updated}`;
+  if ($('#edition-updated') && data.updated) {
+    $('#edition-updated').innerHTML = `Updated <time datetime="${data.calendarStart || TODAY_NZ_ISO}">${data.updated}</time>`;
+  }
   if ($('#year')) $('#year').textContent = String(new Date().getFullYear());
 
   const storySlug = new URLSearchParams(window.location.search).get('story');
+  const initialTheme = root.getAttribute('data-theme') || 'daylight';
+  const isSsrFresh = Boolean(
+    $('#calendar-squares')?.dataset.ssrStart === EFFECTIVE_START &&
+    $('#calendar-squares')?.children.length > 0 &&
+    $('#main-cat-filters')?.children.length > 0 &&
+    $('#book-ahead-grid')?.children.length > 0 &&
+    $('#anytime-grid')?.children.length > 0 &&
+    initialTheme === 'daylight'
+  );
+
   updateWeekButtonLabels();
-  applyTheme(root.getAttribute('data-theme') || 'daylight');
-  renderArticles();
+  applyTheme(initialTheme, isSsrFresh);
+  if (!$('#articles')?.children.length) renderArticles();
   if (storySlug) renderStory(storySlug);
 })();
