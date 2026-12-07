@@ -192,8 +192,8 @@ function validatePayload(data, expectedStart, expectedEnd, requiredCatKeys) {
   if (!Array.isArray(data.bookAhead) || data.bookAhead.length < 4) {
     errors.push(`bookAhead must have at least 4 upcoming items (got ${data.bookAhead?.length ?? 0})`);
   }
-  if (!Array.isArray(data.anytime) || data.anytime.length < 10) {
-    errors.push(`anytime (Always good) must have at least 10 items (got ${data.anytime?.length ?? 0})`);
+  if (!Array.isArray(data.anytime) || data.anytime.length !== 9) {
+    errors.push(`anytime (Always good) must contain exactly 9 cards (got ${data.anytime?.length ?? 0})`);
   }
   if (!Array.isArray(data.articles) || data.articles.length !== 1) {
     errors.push(`articles must contain exactly 1 weekly roundup post (got ${data.articles?.length ?? 0})`);
@@ -217,6 +217,34 @@ function validatePayload(data, expectedStart, expectedEnd, requiredCatKeys) {
   if (errors.length) {
     throw new Error(`Validation failed:\n - ${errors.join('\n - ')}`);
   }
+}
+
+/* Deterministic fortnightly 9-card selector (3 bars, 2 markets, 2 art galleries, 2 walks)
+   anchored at 2026-12-07 so each 14-day window smoothly rotates the Always Good pool. */
+function selectFortnightlyAnytime(pool, todayIso) {
+  const anchorMs = Date.UTC(2026, 11, 7); // 2026-12-07
+  const [y, m, d] = todayIso.split('-').map(Number);
+  const todayMs = Date.UTC(y, m - 1, d);
+  const diffDays = Math.max(0, Math.floor((todayMs - anchorMs) / 86400000));
+  const fortnightIdx = Math.floor(diffDays / 14);
+
+  const pickFromGroup = (group, count) => {
+    const items = pool.filter(it => it.group === group);
+    if (items.length <= count) return items.slice();
+    const start = (fortnightIdx * count) % items.length;
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      out.push(items[(start + i) % items.length]);
+    }
+    return out;
+  };
+
+  return [
+    ...pickFromGroup('bars', 3),
+    ...pickFromGroup('markets', 2),
+    ...pickFromGroup('art', 2),
+    ...pickFromGroup('walks', 2)
+  ].slice(0, 9);
 }
 
 function extractJsonObject(text) {
@@ -320,7 +348,7 @@ ADDITIONAL HARD RULES:
    - Waiheke Ostend Saturday Market (every Saturday 8:00am–1:00pm, 76 Ostend Rd, Waiheke Island, https://www.waihekeostendmarket.co.nz/)
    - Central Flea Market (170 Balmoral Rd, only on dates explicitly listed in the Central Flea snapshot below)
    - Academy Cinemas $5 Wednesday (every Wednesday, 44 Lorne St, https://www.academycinemas.co.nz/)
-   - Scenic Auckland walks (Mercer Bay Loop, Rangitoto Summit, Te Henga Walkway, Maungauika/North Head) and locked-in pubs (Galbraith's Alehouse, Northcote Tavern, Hallertau Riverhead/Clevedon) if any weekend day needs balance.
+   - Scenic Auckland walks (Mercer Bay Loop, Rangitoto Summit, Te Henga Walkway, Maungauika/North Head) and locked-in pubs (Urbanaut Brewing Co., Galbraith's Alehouse, Northcote Tavern, Hallertau Riverhead/Clevedon) if any weekend day needs balance.
 5. "bookAhead": 5 curated upcoming highlights AFTER ${nz.endIso} (preserve valid future items from CURRENT_BOOK_AHEAD and add any newly announced shows from the live snapshots).
 6. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}":
    - slug: "this-week-in-tamaki-makaurau-${nz.todayIso}"
@@ -348,7 +376,7 @@ function writeContentJs(data, nz) {
    Updated Mondays 4:00pm NZT and Thursdays 7:30am NZT.
    Tone: Plain, direct English (GOV.UK style) with natural te reo Māori.
    Rule: No demographic, age, or race labels anywhere on site.
-   See UPDATE_PLAYBOOK.md for locked-in venues and monthly bar rotation.
+   See UPDATE_PLAYBOOK.md for locked-in venues and fortnightly Always Good rotation.
 */
 window.AUCKLANDIA = `;
   const out = `${header}${JSON.stringify(data, null, 2)};\n`;
@@ -376,7 +404,7 @@ async function main() {
     const [y, m, d] = start.split('-').map(Number);
     const end = new Date(Date.UTC(y, m - 1, d + (existing.calendarDays || 14) - 1)).toISOString().slice(0, 10);
     validatePayload(existing, start, end, requiredCats);
-    console.log(`OK: content.js valid (${existing.events.length} events across ${start}..${end}, updated ${existing.updated})`);
+    console.log(`OK: content.js valid (${existing.events.length} events across ${start}..${end}, ${existing.anytime.length} Always good cards, updated ${existing.updated})`);
     return;
   }
 
@@ -387,6 +415,11 @@ async function main() {
   const responseText = await callGeminiWithFallback(prompt);
   const fresh = extractJsonObject(responseText);
 
+  const pool = Array.isArray(existing.anytimePool) && existing.anytimePool.length >= 9
+    ? existing.anytimePool
+    : existing.anytime;
+  const rotatedAnytime = selectFortnightlyAnytime(pool, nz.todayIso);
+
   const merged = {
     edition: nz.edition,
     updated: nz.updatedShort,
@@ -395,7 +428,8 @@ async function main() {
     categories: existing.categories,
     events: (fresh.events || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')),
     bookAhead: fresh.bookAhead || existing.bookAhead,
-    anytime: existing.anytime,
+    anytimePool: pool,
+    anytime: rotatedAnytime,
     articles: fresh.articles || existing.articles
   };
 
@@ -403,7 +437,7 @@ async function main() {
   writeContentJs(merged, nz);
   updateIndexFallbackDate(nz);
 
-  console.log(`Updated content.js cleanly: ${merged.events.length} events (${nz.todayIso}..${nz.endIso}), ${merged.bookAhead.length} bookAhead, 1 weekly roundup.`);
+  console.log(`Updated content.js cleanly: ${merged.events.length} events (${nz.todayIso}..${nz.endIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards (fortnightly rotation), 1 weekly roundup.`);
 }
 
 main().catch(err => {
