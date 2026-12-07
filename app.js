@@ -303,7 +303,7 @@
   }
 
   /* =========================================================================
-     3. ALWAYS GOOD (MONTHLY PUBS, BREWERIES, ROOFTOPS, GALLERIES & WALKS)
+     3. ALWAYS GOOD (FORTNIGHTLY 9-CARD ROTATION: BARS, MARKETS, GALLERIES & WALKS)
      ========================================================================= */
   let anyFilter = 'all';
 
@@ -361,7 +361,7 @@
   });
 
   /* =========================================================================
-     4. DUAL-MODE THEME SWITCHER (01 SUBTROPICAL PAPER <-> 04 BASALT)
+     4. DUAL-MODE THEME SWITCHER (FAINT KŌWHAI CREAM <-> DEEP WAITEMATĀ NAVY)
      ========================================================================= */
   const tempoBtn = $('#tempo-toggle');
   const metaTheme = $('#meta-theme-color');
