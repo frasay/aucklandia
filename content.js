@@ -6,8 +6,8 @@
 */
 window.AUCKLANDIA = {
   edition: 'December 2026',
-  updated: '6 Dec 2026',
-  calendarStart: '2026-12-06',
+  updated: '7 Dec 2026',
+  calendarStart: '2026-12-07',
   calendarDays: 14,
 
   /* Aotearoa nature Daylight palette + preserved After-Hours night palette */
@@ -22,73 +22,9 @@ window.AUCKLANDIA = {
     walks:   { label: 'Walks & maunga', short: 'Walks', light: '#3B5E1A', dark: '#A9DF5E' }            /* Kawakawa Leaf */
   },
 
-  /* 14-day rolling calendar: This week (6–12 Dec) & Next week (13–19 Dec) */
+  /* 14-day rolling calendar: This week (7–13 Dec) & Next week (14–20 Dec) */
   events: [
-    /* --- THIS WEEK: SUN 6 DEC – SAT 12 DEC --- */
-    {
-      id: 'clevedon-farmers-market-w1',
-      date: '2026-12-06',
-      time: '8:00am–1:00pm',
-      category: 'markets',
-      title: 'Clevedon Village Farmers Market',
-      venue: 'Clevedon A&P Showgrounds, 107 Monument Rd',
-      suburb: 'Clevedon',
-      price: 'Free entry',
-      blurb: 'Weekly Sunday farmers market with South Auckland growers, artisan cheese, pastries, and fresh produce.',
-      verdict: 'Worth the 35-minute drive south for honest seasonal produce, local baking, and an unhurried country morning.',
-      tip: 'Arrive before 10am for the best pastry and produce selection, then stop at Hallertau Clevedon nearby for lunch.',
-      stamps: ['Every Sunday', 'Farmers market', 'Free entry'],
-      source: 'Clevedon Village Farmers Market',
-      url: 'https://www.clevedonfarmersmarket.co.nz/'
-    },
-    {
-      id: 'jubilation-hollywood',
-      date: '2026-12-06',
-      time: '4:00pm & 7:30pm',
-      category: 'music',
-      title: 'Jubilation with Tami Neilson, Annie & Will Crummer',
-      venue: 'The Hollywood Avondale, 20 St Georges Rd',
-      suburb: 'Avondale',
-      price: 'Ticketed',
-      blurb: 'A capella choir and guest vocalists inside Auckland’s 1930s single-screen cinema.',
-      verdict: 'The Hollywood Avondale has warm room acoustics and a neighbourhood feel you do not get in larger venues. Both the matinee and evening shows work well.',
-      tip: 'Book the matinee if you want an early Sunday finish, or grab kai on Great North Rd before the evening set.',
-      stamps: ['The Hollywood Avondale', 'Live music', 'Matinee & evening'],
-      source: 'UnderTheRadar / The Hollywood Avondale',
-      url: 'https://www.hollywoodavondale.nz/'
-    },
-    {
-      id: 'daybus-goblin',
-      date: '2026-12-06',
-      time: '6:00pm–8:00pm',
-      category: 'music',
-      title: 'DAYBUS Jazz Orchestra at Goblin',
-      venue: 'Goblin, 134 Ponsonby Rd',
-      suburb: 'Ponsonby',
-      price: '$15–$25',
-      blurb: 'Live jazz ensemble at Ponsonby’s high-fidelity listening bar and tavern.',
-      verdict: 'Goblin focuses on crisp sound and an unhurried room. A strong early-evening Sunday option that finishes before 8:30pm.',
-      tip: 'Arrive 15 minutes before 6pm for a seat near the bar.',
-      stamps: ['Goblin', 'Ponsonby Rd', 'Live jazz'],
-      source: 'Goblin / Eventfinda',
-      url: 'https://www.undertheradar.co.nz/venue/6541/Goblin-Akl.utr'
-    },
-    {
-      id: 'mercer-bay-sunday',
-      date: '2026-12-06',
-      time: 'Late afternoon',
-      category: 'walks',
-      title: 'Mercer Bay Loop walk',
-      venue: 'Log Race Rd carpark, Piha',
-      suburb: 'Waitākere Ranges',
-      price: 'Free',
-      blurb: 'One-hour clifftop loop with wide views along the west coast and Tasman moana.',
-      verdict: 'Short, well-maintained track with steep sea-cliff views for modest effort. Clear views back to Piha and Te Ahua.',
-      tip: 'Go 90 minutes before sunset and bring a windproof layer. Check footwear at the kauri dieback wash station.',
-      stamps: ['1 hr loop', 'West coast', 'Free'],
-      source: 'DOC / Auckland Council',
-      url: 'https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/aklpaths/Pages/path-detail.aspx?ItemId=120'
-    },
+    /* --- THIS WEEK: MON 7 DEC – SUN 13 DEC --- */
     {
       id: 'gow-langsford-hemer',
       date: '2026-12-07',
@@ -234,6 +170,22 @@ window.AUCKLANDIA = {
       url: 'https://www.thedenizen.co.nz/'
     },
     {
+      id: 'uncle-acid-tuning-fork',
+      date: '2026-12-10',
+      time: '7:00pm',
+      category: 'music',
+      title: 'Uncle Acid & The Deadbeats',
+      venue: 'The Tuning Fork, 42 Mahuhu Cres',
+      suburb: 'City Centre',
+      price: 'Ticketed',
+      blurb: 'UK heavy psychedelic rock outfit playing an intimate Auckland club show.',
+      verdict: 'Rare small-room date for a band built for loud, fuzz-heavy guitar sets.',
+      tip: 'Doors open at 7pm — grab dinner down at Britomart or Parnell Rise beforehand.',
+      stamps: ['The Tuning Fork', 'UK tour', 'Live music'],
+      source: 'The Tuning Fork / UnderTheRadar',
+      url: 'https://www.tuningfork.co.nz/'
+    },
+    {
       id: 'breakers-spark-arena',
       date: '2026-12-11',
       time: '7:30pm',
@@ -248,6 +200,22 @@ window.AUCKLANDIA = {
       stamps: ['Spark Arena', 'Basketball', '7:30pm tip-off'],
       source: 'Spark Arena / NBL',
       url: 'https://www.sparkarena.co.nz/'
+    },
+    {
+      id: 'ipo-old-folks',
+      date: '2026-12-11',
+      time: '7:30pm',
+      category: 'art',
+      title: 'IPO by Tru Paraha (Sound Design by Frances Libeau)',
+      venue: 'Auckland Old Folks Association, 8 Gundry St',
+      suburb: 'Newton / K’ Rd',
+      price: 'Ticketed',
+      blurb: 'Contemporary performance and live sound work inside Newton’s historic wooden hall.',
+      verdict: 'An intimate, atmospheric K’ Rd precinct performance with live sound design by Frances Libeau.',
+      tip: 'Easy walk up from Karangahape Rd — pair with a pre-show drink nearby.',
+      stamps: ['Ngā toi', 'Old Folks Ass.', 'K’ Rd'],
+      source: 'UnderTheRadar',
+      url: 'https://www.undertheradar.co.nz/gig/106129/IPO-By-Tru-Paraha-With-Sound-Design-By-Frances-Libeau.utr'
     },
     {
       id: 'yurt-party-psc',
@@ -586,6 +554,54 @@ window.AUCKLANDIA = {
       stamps: ['Coastal track', 'West coast', 'Free'],
       source: 'DOC Auckland',
       url: 'https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waitakere-ranges/tracks/te-henga-walkway/'
+    },
+    {
+      id: 'central-flea-balmoral-dec20',
+      date: '2026-12-20',
+      time: '8:00am–1:00pm',
+      category: 'markets',
+      title: 'Central Flea Market (Balmoral)',
+      venue: '170 Balmoral Rd, Balmoral',
+      suburb: 'Balmoral',
+      price: 'Free entry',
+      blurb: 'Pre-Christmas Sunday edition of Balmoral’s curated vintage, vinyl, recycled furniture, and street kai flea market.',
+      verdict: 'Strict second-hand and handmade policy keeps the stalls sharp — ideal for last-minute vintage gifts and Sunday morning kai.',
+      tip: 'Arrive before 10am for the best clothing and vinyl picks, and bring cash as a backup.',
+      stamps: ['Central Flea', 'Balmoral', 'Free entry'],
+      source: 'Central Flea Market',
+      url: 'https://www.centralflea.com/'
+    },
+    {
+      id: 'clevedon-farmers-market-dec20',
+      date: '2026-12-20',
+      time: '8:00am–1:00pm',
+      category: 'markets',
+      title: 'Clevedon Village Farmers Market',
+      venue: 'Clevedon A&P Showgrounds, 107 Monument Rd',
+      suburb: 'Clevedon',
+      price: 'Free entry',
+      blurb: 'Final pre-Christmas Sunday market with seasonal berries, artisan cheese, sourdough, and South Auckland growers.',
+      verdict: 'Busy, upbeat Sunday morning out south — worth heading down early to stock up on fresh summer produce.',
+      tip: 'Bring a chilly bag for berries and dairy, then pair with lunch at Hallertau Clevedon nearby.',
+      stamps: ['Every Sunday', 'Farmers market', 'Free entry'],
+      source: 'Clevedon Village Farmers Market',
+      url: 'https://www.clevedonfarmersmarket.co.nz/'
+    },
+    {
+      id: 'qotsa-spark-arena',
+      date: '2026-12-20',
+      time: '6:35pm',
+      category: 'music',
+      title: 'Queens of the Stone Age',
+      venue: 'Spark Arena, 42 Mahuhu Cres',
+      suburb: 'City Centre',
+      price: 'Ticketed',
+      blurb: 'Josh Homme and co. bring their heavy desert-rock catalogue back to Auckland’s arena stage.',
+      verdict: 'One of the tightest live rock bands touring — big sound, sharp setlist, and a Sunday evening start.',
+      tip: 'Take the train or ferry to Waitematā Station (Britomart) to skip arena traffic.',
+      stamps: ['Spark Arena', 'International tour', 'Live music'],
+      source: 'Ticketmaster NZ / Spark Arena',
+      url: 'https://www.ticketmaster.co.nz/discover/auckland'
     }
   ],
 
@@ -607,7 +623,7 @@ window.AUCKLANDIA = {
     },
     {
       id: 'auckland-fc-jan1',
-      dateLabel: 'Thu 1 Jan',
+      dateLabel: 'Fri 1 Jan',
       category: 'sport',
       title: 'Auckland FC vs Adelaide United',
       venue: 'Go Media Stadium, Penrose',
@@ -862,23 +878,23 @@ window.AUCKLANDIA = {
   /* Single weekly roundup post (updated each week, using Rangitoto + orange sun image) */
   articles: [
     {
-      slug: 'this-week-in-tamaki-makaurau-dec-6-12',
-      title: 'This week in Tāmaki Makaurau: 6–12 December',
+      slug: 'this-week-in-tamaki-makaurau-dec-7-13',
+      title: 'This week in Tāmaki Makaurau: 7–13 December',
       category: 'Weekly roundup',
       minutes: 3,
       author: 'aucklandia',
-      date: '6 December 2026',
+      date: '7 December 2026',
       label: 'Weekly roundup',
       image: 'assets/harbour.svg',
       imageAlt: 'Graphic illustration of Rangitoto silhouette, volcanic maunga contours, and a warm orange sun over the Waitematā.',
       visual: 'harbour',
-      excerpt: 'Live shows at The Powerstation and The Hollywood Avondale, free contemporary art, Auckland FC at home, and an easy west coast walk. Good things happen when you go outside.',
+      excerpt: 'Back-to-back nights at The Powerstation, free contemporary art and kōrero in the city, Auckland FC at home, and weekend markets from Waiheke to Clevedon. Good things happen when you go outside.',
       paragraphs: [
-        'If you are working out what to do around Tāmaki Makaurau over the next seven days, there is a strong mix of live music, ngā toi, sport, kai, and outdoor time spread across the city. Here is a quick overview of the week from the aucklandia.com calendar.',
-        'Live music leads the midweek line-up. The Powerstation on Mt Eden Rd has back-to-back nights with Bilmuri on Wednesday 9 December and The Pharcyde on Thursday 10 December. Out west, The Hollywood Avondale hosts Jubilation with Tami Neilson, Annie and Will Crummer on Sunday, followed by the Strange Universe Tiny Film Festival on Thursday night. On Ponsonby Rd, Goblin has the DAYBUS Jazz Orchestra in its listening room on Sunday evening.',
-        'For quieter daytime or early-evening plans, Gow Langsford on Lorne St is showing André Hemer’s new paintings and sculptures (free entry until 24 December), and Auckland Art Gallery is hosting a free Tuesday evening kōrero with visiting curator Hamza Walker. Academy Cinemas also keeps its reliable $5 Wednesday programme running all day.',
-        'Saturday 12 December is the busiest day of the week. You can catch a 5pm kick-off for Auckland FC vs Sydney FC at Go Media Stadium, head up to Karangahape Rd for the 95bFM Christmas Party, or choose a seated evening with Nadia Reid at Pitt St Methodist Church. Earlier in the day, the Downtown Pop-Up Market brings local makers and street kai down by the moana.',
-        'If you would rather skip tickets altogether, walk the one-hour Mercer Bay Loop in the late afternoon, grab a cold beer in the garden at Galbraith’s or Hallertau in Riverhead or Clevedon, or take the ferry over to Northcote Tavern.',
+        'Tāmaki Makaurau has a packed seven days ahead across live music, ngā toi, sport, weekend markets, and coastal walks. Here is a quick overview of what stands out on the aucklandia.com calendar from Monday 7 to Sunday 13 December.',
+        'Early-week daytime plans are strong and free. Gow Langsford on Lorne St is showing André Hemer’s new paintings and sculptures, Auckland Aces host Wellington in the Plunket Shield on the grass banks beside Eden Park (Monday to Thursday), and Auckland Art Gallery has a free Tuesday evening kōrero with visiting US curator Hamza Walker. Academy Cinemas also keeps its $5 Wednesday programme running all day.',
+        'Midweek live music peaks on Wednesday and Thursday. The Powerstation hosts Bilmuri on Wednesday 9 December and The Pharcyde on Thursday 10 December, while Uncle Acid & The Deadbeats play an intimate room at The Tuning Fork the same night. Out west, The Hollywood Avondale screens the Strange Universe Tiny Film Festival on Thursday, and Panacea teams up with Curio for a one-night K’ Rd pop-up. On Friday, catch BNZ Breakers vs Sydney Kings at Spark Arena or contemporary sound-and-performance work IPO at the Auckland Old Folks Association.',
+        'Saturday 12 December is the headline day. Start early at Waiheke’s Ostend Saturday Market, the Downtown Pop-Up Market by the ferry terminal, or Central Flea’s special Saturday tour edition at Nathan Homestead. Later, Auckland FC take on Sydney FC at Go Media Stadium (5pm kick-off), 95bFM throws its annual Christmas Party on K’ Rd, and Nadia Reid plays a seated acoustic evening at Pitt St Methodist Church.',
+        'Sunday 13 December slows back down cleanly: head south for the Clevedon Village Farmers Market, catch the final day of Miles Warren’s watercolours at Objectspace in Ponsonby, or jump on the morning ferry to climb Rangitoto Summit and explore the lava caves.',
         'Good things happen when you go outside. Browse the full calendar on aucklandia.com, filter by topic, and send us a tip-off if you hear about something good coming up.'
       ]
     }
