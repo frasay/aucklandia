@@ -40,12 +40,12 @@
    - **Auckland FC** (`aucklandfc.co.nz`), **One NZ Warriors** (`warriors.kiwi`)
    - Go Media Stadium (`aucklandstadiums.co.nz`), Eden Park (`edenpark.co.nz`), Spark Arena / BNZ Breakers, major Auckland sporting fixtures.
 6. **Bars & Kai (`food`):**
-   - **Monthly Rotating Always-Good Bars & Pubs:** **Galbraith's Alehouse** (`alehouse.co.nz`, Grafton), **Northcote Tavern** (`northcotetavern.co.nz`, Northcote Point), **Hallertau Brewery & Biergarten** (`hallertau.co.nz`, Riverhead & Clevedon), plus top rooftop bars (**Sunset Bar** at Sudima, **Queens Rooftop & Wineshop** at Commercial Bay, **Rooftop at QT**, **The Churchill**) — rotate featured picks monthly.
+   - **Fortnightly Rotating Always-Good Bars, Breweries & Rooftops:** **Urbanaut Brewing Co.** (`urbanautbeer.com`, 597 New North Rd, Kingsland + Burgernaut Fort St), **Galbraith's Alehouse** (`alehouse.co.nz`, Grafton), **Northcote Tavern** (`northcotetavern.co.nz`, Northcote Point), **Hallertau Brewery & Biergarten** (`hallertau.co.nz`, Riverhead & Clevedon), **Sunset Bar** (Sudima Rooftop), and **Queens Rooftop & Wineshop** (Commercial Bay).
 7. **Markets & Pop-Ups (`markets`):**
    - **Regular Auckland Markets:** **Central Flea Market** (`centralflea.com`, 170 Balmoral Rd — fortnightly/summer Sundays + tour dates), **Clevedon Village Farmers Market** (`clevedonfarmersmarket.co.nz`, every Sunday 8am–1pm), **Waiheke Ostend Saturday Market** (`waihekeostendmarket.co.nz`, every Saturday 8am–1pm).
    - **Pop-Ups & Night Markets:** Watch The Denizen (`thedenizen.co.nz`), Britomart, Humanitix, and Discover Auckland for one-off pop-up bars, night markets, and notable openings.
 8. **Walks & Maunga (`walks`):**
-   - DOC Auckland tracks, Auckland Council regional parks, coastal & maunga walks (Waitākere, Rangitoto, Te Henga, Maungawhau, North Head), plus `r/auckland` and reader tip-offs via FormGate (`fg_aucklandia_com_934b101d`).
+   - DOC Auckland tracks, Auckland Council regional parks, coastal & maunga walks (Waitākere / Mercer Bay Loop, Rangitoto, Te Henga, Maungawhau, North Head), plus `r/auckland` and reader tip-offs via FormGate (`fg_aucklandia_com_934b101d`).
 
 ---
 
@@ -53,6 +53,6 @@
 
 1. Pull latest `main` and compute today's NZ date (`TZ=Pacific/Auckland date +%Y-%m-%d`).
 2. Harvest verified upcoming events across all 8 pillars for the next 14 days (`This week` + `Next week`).
-3. Update `content.js`: set `calendarStart` and `updated` to today's NZ date, prune expired events, populate This week and Next week, refresh `bookAhead`, rotate monthly bar/brewery/rooftop picks in `anytime`, and replace the single weekly roundup post in `articles` with a fresh overview of the week (using `assets/harbour.svg`, warm and grounded tone without over-hyping, closing with *Good things happen when you go outside.*).
-4. Run `node --check content.js && node --check app.js` and verify zero past dates, valid categories, and zero demographic/age/race copy.
-5. Open a PR (`update/aucklandia-YYYY-MM-DD`) and merge to `main`.
+3. Update `content.js`: set `calendarStart` and `updated` to today's NZ date, prune expired events, populate This week and Next week, refresh `bookAhead`, deterministically rotate `anytime` (Always good) fortnightly from `anytimePool` so there are **always exactly 9 cards** (3 bars/breweries/rooftops, 2 markets, 2 art galleries, 2 walks), and replace the single weekly roundup post in `articles` with a fresh overview of the week (using `assets/harbour.svg`, warm and grounded tone without over-hyping, closing with *Good things happen when you go outside.*).
+4. Run `node --check content.js && node --check app.js && node scripts/curate.mjs --validate-only` and verify zero past dates, valid categories, exactly 9 Always good cards, and zero demographic/age/race copy.
+5. Push directly to `main` on scheduled runs (or open a PR on manual `pr` test runs) and trigger GitHub Pages build.
