@@ -46,10 +46,11 @@ jobs:
             exit 1
           fi
 
-      - name: Run curation refresh with Gemini + Google Search grounding
+      - name: Fetch live Auckland sources & run Gemini curation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
+          ENABLE_SEARCH_GROUNDING: ${{ vars.ENABLE_SEARCH_GROUNDING || 'false' }}
         run: |
           node scripts/curate.mjs
           node --check content.js
