@@ -1,0 +1,97 @@
+name: Twice-Weekly Aucklandia Curation
+
+on:
+  schedule:
+    # Monday 4:00pm NZDT (UTC+13) = Monday 03:00 UTC (3:00pm NZST in winter)
+    - cron: '0 3 * * 1'
+    # Thursday 7:30am NZDT (UTC+13) = Wednesday 18:30 UTC (6:30am NZST in winter)
+    - cron: '30 18 * * 3'
+  workflow_dispatch:
+    inputs:
+      publish_mode:
+        description: 'How to publish curated updates'
+        type: choice
+        default: direct
+        options:
+          - direct
+          - pr
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+concurrency:
+  group: aucklandia-curation
+  cancel-in-progress: false
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify GEMINI_API_KEY secret is configured
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY secret is not set. Add it under Settings -> Secrets and variables -> Actions -> New repository secret (name: GEMINI_API_KEY)."
+            exit 1
+          fi
+
+      - name: Run curation refresh with Gemini + Google Search grounding
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          node scripts/curate.mjs
+          node --check content.js
+          node --check app.js
+          node scripts/curate.mjs --validate-only
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet content.js index.html; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "nz_date=$(TZ=Pacific/Auckland date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit & deploy directly to main
+        if: steps.diff.outputs.changed == 'true' && (github.event_name == 'schedule' || inputs.publish_mode != 'pr')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "aucklandia-curator[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content.js index.html
+          git commit -m "Scheduled curation update (${{ steps.diff.outputs.nz_date }} NZT)"
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Open Pull Request (when manual publish_mode == pr)
+        if: steps.diff.outputs.changed == 'true' && github.event_name == 'workflow_dispatch' && inputs.publish_mode == 'pr'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="update/aucklandia-${{ steps.diff.outputs.nz_date }}"
+          git config user.name "aucklandia-curator[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add content.js index.html
+          git commit -m "Automated curation update (${{ steps.diff.outputs.nz_date }} NZT)"
+          git push -u origin "$BRANCH" --force-with-lease
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Curation update (${{ steps.diff.outputs.nz_date }} NZT)" \
+            --body "Automated curation refresh generated via \`scripts/curate.mjs\` following \`UPDATE_PLAYBOOK.md\`."
