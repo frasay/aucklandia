@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
 import { buildSeoArtifacts, validateSeoArtifacts } from './build-seo.mjs';
 
 const ROOT = process.cwd();
@@ -25,6 +26,8 @@ const CONTENT_PATH = path.join(ROOT, 'content.js');
 const PLAYBOOK_PATH = path.join(ROOT, 'UPDATE_PLAYBOOK.md');
 
 const VALIDATE_ONLY = process.argv.includes('--validate-only');
+const VISIBLE_DAYS = 14;
+const HORIZON_DAYS = 21; // 14 visible days + 7 pre-staged runway days revealed daily at NZ midnight
 const MODEL_CANDIDATES = [
   process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
   'gemini-3.8-flash',
@@ -42,6 +45,11 @@ const LIVE_SOURCES = [
   { name: 'Auckland FC Home Season', url: 'https://www.aucklandstadiums.co.nz/event/auckland-fc-20262027-home-a-league-season', limit: 3000 },
   { name: 'Auckland Art Gallery Exhibitions', url: 'https://www.aucklandartgallery.com/visit/exhibitions', limit: 3500 }
 ];
+
+function addDaysIso(isoDate, offsetDays) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + offsetDays)).toISOString().slice(0, 10);
+}
 
 function getNzDateInfo(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-NZ', {
@@ -65,15 +73,19 @@ function getNzDateInfo(now = new Date()) {
 
   const pad = (n) => String(n).padStart(2, '0');
   const todayIso = `${y}-${pad(m)}-${pad(d)}`;
-  const endDt = new Date(Date.UTC(y, m - 1, d + 13));
-  const endIso = endDt.toISOString().slice(0, 10);
+  const visibleEndIso = addDaysIso(todayIso, VISIBLE_DAYS - 1);
+  const runwayStartIso = addDaysIso(todayIso, VISIBLE_DAYS);
+  const horizonEndIso = addDaysIso(todayIso, HORIZON_DAYS - 1);
   const week1EndDt = new Date(Date.UTC(y, m - 1, d + 6));
   const week1EndDay = week1EndDt.getUTCDate();
   const week1EndMonLong = monLong[week1EndDt.getUTCMonth()];
 
   return {
     todayIso,
-    endIso,
+    visibleEndIso,
+    runwayStartIso,
+    horizonEndIso,
+    endIso: horizonEndIso,
     weekday,
     edition: `${monLong[m - 1]} ${y}`,
     updatedShort: `${d} ${monShort[m - 1]} ${y}`,
@@ -147,15 +159,267 @@ const BANNED_PATTERNS = [
   /\bhidden\s+gem\b/i
 ];
 
-function validatePayload(data, expectedStart, expectedEnd, requiredCatKeys) {
+const MON_SHORT_MAP = {
+  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+  jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12
+};
+
+export function resolveBookAheadIso(ev, refIso) {
+  if (ev && typeof ev.isoDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ev.isoDate)) {
+    return ev.isoDate;
+  }
+  const m = String(ev?.dateLabel || '').match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i);
+  if (!m || !refIso) return null;
+  const day = Number(m[1]);
+  const mon = MON_SHORT_MAP[m[2].toLowerCase()];
+  if (!mon) return null;
+  const [startY, startM] = refIso.split('-').map(Number);
+  const year = mon < startM ? startY + 1 : startY;
+  return `${year}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+export function normalizeBookAhead(items, refIso) {
+  return (items || []).map(ev => {
+    const isoDate = resolveBookAheadIso(ev, refIso);
+    return isoDate ? { ...ev, isoDate } : { ...ev };
+  });
+}
+
+function parseUntilDateIso(whenStr) {
+  const m = String(whenStr || '').match(/until\s+(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})/i);
+  if (!m) return null;
+  const day = Number(m[1]);
+  const mon = MON_SHORT_MAP[m[2].toLowerCase()];
+  const year = Number(m[3]);
+  if (!mon || !year) return null;
+  return `${year}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function getRecurringFixturesForDate(isoDate, dow) {
+  const mmdd = isoDate.slice(5);
+  const fixtures = [];
+
+  if (dow === 3 && mmdd !== '12-25' && mmdd !== '01-01') {
+    fixtures.push({
+      matchRe: /academy\s+cinemas/i,
+      event: {
+        id: `academy-5-wed-${isoDate}`,
+        date: isoDate,
+        time: 'All sessions',
+        category: 'film',
+        title: 'Academy Cinemas $5 Wednesdays',
+        venue: 'Academy Cinemas, 44 Lorne St',
+        suburb: 'City Centre',
+        price: '$5',
+        blurb: 'Every arthouse and independent screening costs $5 all day beneath the Central City Library.',
+        verdict: 'Consistent midweek cinema curation with festival releases, classics, and comfortable seating.',
+        tip: 'Book evening seats online by midday — popular sessions regularly sell out.',
+        stamps: ['$5 tickets', 'Lorne St', 'Film'],
+        source: 'Academy Cinemas',
+        url: 'https://www.academycinemas.co.nz/'
+      }
+    });
+  }
+
+  if (dow === 6 && mmdd !== '12-25' && mmdd !== '12-26' && mmdd !== '01-01') {
+    fixtures.push({
+      matchRe: /waiheke\s+ostend/i,
+      event: {
+        id: `waiheke-ostend-market-${isoDate}`,
+        date: isoDate,
+        time: '8:00am–1:00pm',
+        category: 'markets',
+        title: 'Waiheke Ostend Saturday Market',
+        venue: 'Waiheke War Memorial Hall & Anzac Reserve, 76 Ostend Rd',
+        suburb: 'Waiheke Island',
+        price: 'Free entry',
+        blurb: 'Waiheke’s weekly Saturday island market with fresh baking, local produce, vintage finds, and live music.',
+        verdict: 'Easy Saturday ferry trip — grab coffee and pastries at the stalls, then head to Palm Beach or Onetangi.',
+        tip: 'Runs rain or shine, with stalls moving inside the War Memorial Hall in wet weather.',
+        stamps: ['Every Saturday', 'Waiheke Island', 'Free entry'],
+        source: 'Waiheke Ostend Market',
+        url: 'https://www.waihekeostendmarket.co.nz/'
+      }
+    });
+  }
+
+  if (dow === 0 && mmdd !== '12-25' && mmdd !== '01-01') {
+    fixtures.push({
+      matchRe: /clevedon\s+village\s+farmers/i,
+      event: {
+        id: `clevedon-farmers-market-${isoDate}`,
+        date: isoDate,
+        time: '8:00am–1:00pm',
+        category: 'markets',
+        title: 'Clevedon Village Farmers Market',
+        venue: 'Clevedon A&P Showgrounds, 107 Monument Rd',
+        suburb: 'Clevedon',
+        price: 'Free entry',
+        blurb: 'Weekly Sunday farmers market with South Auckland growers, artisan cheese, sourdough, and seasonal produce.',
+        verdict: 'Consistent Sunday morning staple south of the city with wide-open showgrounds and free parking.',
+        tip: 'Bring a chilly bag for dairy and produce, then swing past Hallertau Clevedon nearby.',
+        stamps: ['Every Sunday', 'Farmers market', 'Free entry'],
+        source: 'Clevedon Village Farmers Market',
+        url: 'https://www.clevedonfarmersmarket.co.nz/'
+      }
+    });
+  }
+
+  return fixtures;
+}
+
+function isPoolItemOpenOnDate(item, isoDate, dow) {
+  const mmdd = isoDate.slice(5);
+  const isMajorHoliday = mmdd === '12-25' || mmdd === '01-01';
+  if (isMajorHoliday) return item.group === 'walks';
+  if (item.group === 'markets') return false; // Handled explicitly by verified market fixtures
+  if (item.id === 'gallery-objectspace' && dow === 1) return false;
+  if (item.id === 'gallery-gow-langsford' && (dow === 0 || mmdd === '12-26')) return false;
+  const untilIso = parseUntilDateIso(item.when);
+  if (untilIso && isoDate > untilIso) return false;
+  return true;
+}
+
+function buildRunwayEventFromPool(poolItem, isoDate, usedIds) {
+  let id = `runway-${poolItem.id}-${isoDate}`;
+  let suffix = 2;
+  while (usedIds.has(id)) {
+    id = `runway-${poolItem.id}-${isoDate}-${suffix++}`;
+  }
+  const time = poolItem.group === 'walks'
+    ? 'Open all day'
+    : poolItem.group === 'art'
+      ? '10:00am–5:00pm'
+      : poolItem.id === 'bar-urbanaut'
+        ? 'From 4:00pm'
+        : 'From 12:00pm';
+
+  return {
+    id,
+    date: isoDate,
+    time,
+    category: poolItem.category,
+    title: poolItem.title,
+    venue: poolItem.venue,
+    suburb: poolItem.suburb,
+    price: poolItem.price,
+    blurb: poolItem.blurb,
+    verdict: poolItem.verdict,
+    tip: poolItem.tip,
+    stamps: Array.isArray(poolItem.stamps) && poolItem.stamps.length ? poolItem.stamps.slice(0, 3) : ['Always good', poolItem.suburb || 'Auckland', poolItem.price || 'Walk-in'],
+    source: poolItem.source,
+    url: poolItem.url
+  };
+}
+
+/**
+ * Deterministic safety net: guarantees every single day across the full 21-day horizon
+ * has at least `minPerDay` verified listings (default 2), preventing any "Quiet day" gaps
+ * as the 14-day calendar rolls forward daily between Monday and Thursday runs.
+ */
+export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZON_DAYS, anytimePool = [], minPerDay = 2) {
+  const endIso = addDaysIso(startIso, horizonDays - 1);
+  const usedIds = new Set();
+  const kept = [];
+
+  for (const ev of (events || [])) {
+    if (!ev || !ev.date || ev.date < startIso || ev.date > endIso) continue;
+    let id = String(ev.id || '').trim() || `event-${ev.date}-${kept.length + 1}`;
+    let n = 2;
+    while (usedIds.has(id)) {
+      id = `${ev.id}-${n++}`;
+    }
+    usedIds.add(id);
+    kept.push({ ...ev, id });
+  }
+
+  const byDate = new Map();
+  for (let i = 0; i < horizonDays; i++) {
+    byDate.set(addDaysIso(startIso, i), []);
+  }
+  for (const ev of kept) {
+    if (byDate.has(ev.date)) byDate.get(ev.date).push(ev);
+  }
+
+  const lastUsedDayIdx = new Map();
+  let poolCursor = 0;
+
+  for (let dayIdx = 0; dayIdx < horizonDays; dayIdx++) {
+    const isoDate = addDaysIso(startIso, dayIdx);
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const dayList = byDate.get(isoDate);
+
+    // Step 1: Ensure verified recurring weekly staples exist on matching days if day is light
+    if (dayList.length < minPerDay) {
+      for (const fixture of getRecurringFixturesForDate(isoDate, dow)) {
+        if (dayList.length >= minPerDay) break;
+        const alreadyThere = dayList.some(ev => fixture.matchRe.test(`${ev.title} ${ev.venue}`));
+        if (!alreadyThere) {
+          let id = fixture.event.id;
+          let n = 2;
+          while (usedIds.has(id)) id = `${fixture.event.id}-${n++}`;
+          usedIds.add(id);
+          const item = { ...fixture.event, id };
+          dayList.push(item);
+          kept.push(item);
+        }
+      }
+    }
+
+    // Step 2: Fill remaining runway slots from day-safe anytimePool items without weekly repeats
+    const safePool = (anytimePool || []).filter(item => isPoolItemOpenOnDate(item, isoDate, dow));
+    let guard = 0;
+    while (dayList.length < minPerDay && safePool.length > 0 && guard < safePool.length * 2) {
+      guard++;
+      const sortedCandidates = safePool
+        .map((item, idx) => ({
+          item,
+          order: (idx - (poolCursor % safePool.length) + safePool.length) % safePool.length,
+          lastDay: lastUsedDayIdx.has(item.id) ? lastUsedDayIdx.get(item.id) : -999
+        }))
+        .filter(({ item }) => {
+          const titleKey = item.title.toLowerCase();
+          return !dayList.some(ev =>
+            (ev.title || '').toLowerCase().includes(titleKey) ||
+            titleKey.includes((ev.title || '').toLowerCase()) ||
+            (ev.url && item.url && ev.url === item.url)
+          );
+        });
+
+      if (!sortedCandidates.length) break;
+
+      // Prefer items not used within the last 6 days, then rotate cleanly
+      const freshCandidates = sortedCandidates.filter(c => dayIdx - c.lastDay >= 6);
+      const bucket = freshCandidates.length ? freshCandidates : sortedCandidates;
+      bucket.sort((a, b) => a.lastDay - b.lastDay || a.order - b.order);
+
+      const chosen = bucket[0].item;
+      const synth = buildRunwayEventFromPool(chosen, isoDate, usedIds);
+      usedIds.add(synth.id);
+      dayList.push(synth);
+      kept.push(synth);
+      lastUsedDayIdx.set(chosen.id, dayIdx);
+      poolCursor++;
+    }
+  }
+
+  return kept.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.id || '').localeCompare(b.id || ''));
+}
+
+export function validatePayload(data, expectedStart, expectedHorizonEnd, requiredCatKeys, expectedHorizonDays = HORIZON_DAYS) {
   const errors = [];
   if (!data || typeof data !== 'object') throw new Error('Payload is not an object');
 
   if (data.calendarStart !== expectedStart) {
     errors.push(`calendarStart is "${data.calendarStart}", expected "${expectedStart}"`);
   }
-  if (data.calendarDays !== 14) {
-    errors.push(`calendarDays must be 14 (got ${data.calendarDays})`);
+  if (data.calendarDays !== VISIBLE_DAYS) {
+    errors.push(`calendarDays must be ${VISIBLE_DAYS} (got ${data.calendarDays})`);
+  }
+  const actualHorizon = data.horizonDays || data.calendarDays || VISIBLE_DAYS;
+  if (actualHorizon < expectedHorizonDays) {
+    errors.push(`horizonDays must be at least ${expectedHorizonDays} for zero-gap runway buffering (got ${actualHorizon})`);
   }
 
   const catKeys = Object.keys(data.categories || {});
@@ -163,8 +427,10 @@ function validatePayload(data, expectedStart, expectedEnd, requiredCatKeys) {
     if (!catKeys.includes(k)) errors.push(`Missing required category "${k}"`);
   }
 
-  if (!Array.isArray(data.events) || data.events.length < 18) {
-    errors.push(`events must have at least 18 listings across 14 days (got ${data.events?.length ?? 0})`);
+  const minEvents = Math.max(24, expectedHorizonDays);
+  const eventsByDate = new Map();
+  if (!Array.isArray(data.events) || data.events.length < minEvents) {
+    errors.push(`events must have at least ${minEvents} listings across ${expectedHorizonDays} days (got ${data.events?.length ?? 0})`);
   } else {
     const seenIds = new Set();
     for (const ev of data.events) {
@@ -172,8 +438,10 @@ function validatePayload(data, expectedStart, expectedEnd, requiredCatKeys) {
       seenIds.add(ev.id);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) {
         errors.push(`Invalid date format on ${ev.id}: ${ev.date}`);
-      } else if (ev.date < expectedStart || ev.date > expectedEnd) {
-        errors.push(`Event ${ev.id} date ${ev.date} outside ${expectedStart}..${expectedEnd}`);
+      } else if (ev.date < expectedStart || ev.date > expectedHorizonEnd) {
+        errors.push(`Event ${ev.id} date ${ev.date} outside ${expectedStart}..${expectedHorizonEnd}`);
+      } else {
+        eventsByDate.set(ev.date, (eventsByDate.get(ev.date) || 0) + 1);
       }
       if (!requiredCatKeys.includes(ev.category)) {
         errors.push(`Invalid category "${ev.category}" on ${ev.id}`);
@@ -185,6 +453,14 @@ function validatePayload(data, expectedStart, expectedEnd, requiredCatKeys) {
       }
       if (ev.url && !/^https?:\/\//.test(ev.url)) {
         errors.push(`Event ${ev.id} has non-http(s) url: ${ev.url}`);
+      }
+    }
+
+    // Hard zero-quiet-day guardrail across every single day of the curated horizon
+    for (let i = 0; i < expectedHorizonDays; i++) {
+      const iso = addDaysIso(expectedStart, i);
+      if (!eventsByDate.get(iso)) {
+        errors.push(`Zero events scheduled for ${iso} — every day in the ${expectedHorizonDays}-day horizon must have at least 1 listing`);
       }
     }
   }
@@ -320,15 +596,17 @@ async function callGeminiWithFallback(prompt) {
 }
 
 function buildPrompt(existing, playbook, nz, liveSnapshot) {
-  const keptEvents = (existing.events || []).filter(e => e.date >= nz.todayIso && e.date <= nz.endIso);
+  const keptEvents = (existing.events || []).filter(e => e.date >= nz.todayIso && e.date <= nz.horizonEndIso);
   const editionFocus = nz.weekday === 'Thursday'
-    ? 'Thursday 7:30am NZT — Weekend Radar (confirm Fri–Sun gigs, markets, matchdays, pop-ups & walks)'
-    : 'Monday 4:00pm NZT — Midweek, Openings & Ticket Alerts (new midweek shows, galleries, Academy $5 Wed, upcoming weekend markets & early bookings)';
+    ? 'Thursday 7:30am NZT — Weekend Radar (confirm Fri–Sun gigs, markets, matchdays, pop-ups & walks, plus stage the 7-day trailing runway)'
+    : 'Monday 4:00pm NZT — Midweek, Openings & Ticket Alerts (new midweek shows, galleries, Academy $5 Wed, upcoming weekend markets, early bookings & 7-day trailing runway)';
 
   return `You are the editor of aucklandia.com, an independent weekly guide to Tāmaki Makaurau (Auckland, New Zealand).
-Produce the refreshed 14-day schedule using ONLY verified facts from CURRENT_UPCOMING_EVENTS, LIVE_AUCKLAND_SOURCE_SNAPSHOTS below, and verified recurring Auckland institutions:
+Produce the refreshed 21-day schedule (14 visible calendar days + 7 pre-staged runway days revealed automatically at NZ midnight) using ONLY verified facts from CURRENT_UPCOMING_EVENTS, CURRENT_BOOK_AHEAD, LIVE_AUCKLAND_SOURCE_SNAPSHOTS below, and verified recurring Auckland institutions:
 - Today (Pacific/Auckland): ${nz.weekday}, ${nz.updatedLong} (${nz.todayIso})
-- Rolling 14-day window: ${nz.todayIso} through ${nz.endIso}
+- Visible 14-day calendar: ${nz.todayIso} through ${nz.visibleEndIso} (rich coverage: 2–4+ listings per day)
+- Hidden 7-day runway buffer: ${nz.runwayStartIso} through ${nz.horizonEndIso} (pre-stage at least 2 verified listings per day so the rolling calendar NEVER shows a quiet day between Monday and Thursday updates)
+- Full curated horizon: ${nz.todayIso} through ${nz.horizonEndIso} (${HORIZON_DAYS} days total — ZERO empty days allowed)
 - Run focus: ${editionFocus}
 
 STRICT EDITORIAL & TECHNICAL CONTRACT (follow UPDATE_PLAYBOOK.md below):
@@ -339,17 +617,17 @@ ADDITIONAL HARD RULES:
    "events", "bookAhead", "articles"
 2. Every item in "events" MUST have:
    - "id" (unique kebab-case string)
-   - "date" ("YYYY-MM-DD" strictly between "${nz.todayIso}" and "${nz.endIso}")
+   - "date" ("YYYY-MM-DD" strictly between "${nz.todayIso}" and "${nz.horizonEndIso}")
    - "time", "category" (one of: music, art, talks, film, sport, food, markets, walks)
    - "title", "venue", "suburb", "price", "blurb", "verdict", "tip", "stamps" (array of 3 short strings), "source", "url" (real https:// URL)
-3. Preserve all valid, still-upcoming events from CURRENT_UPCOMING_EVENTS below (do NOT invent fake concerts or fake dates), prune expired dates (< ${nz.todayIso}), and add newly verified events found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below (target 26–42 quality listings across all 14 days and all 8 categories).
-4. Always include these verified recurring Auckland listings on their matching days inside ${nz.todayIso}..${nz.endIso}:
+3. Preserve all valid, still-upcoming events from CURRENT_UPCOMING_EVENTS below (do NOT invent fake concerts or fake dates), prune expired dates (< ${nz.todayIso}), promote any CURRENT_BOOK_AHEAD items whose date falls inside ${nz.todayIso}..${nz.horizonEndIso} into "events", and add newly verified events found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below (target 42–60 quality listings across all 21 days and all 8 categories, with EVERY single date from ${nz.todayIso} to ${nz.horizonEndIso} having at least 2 listings).
+4. Always include these verified recurring Auckland listings on their matching days inside ${nz.todayIso}..${nz.horizonEndIso} (skipping indoor venues/markets on Christmas Day 25 Dec or New Year's Day 1 Jan — use always-open maunga and coastal walks on major public holidays):
    - Clevedon Village Farmers Market (every Sunday 8:00am–1:00pm, Clevedon A&P Showgrounds, 107 Monument Rd, https://www.clevedonfarmersmarket.co.nz/)
    - Waiheke Ostend Saturday Market (every Saturday 8:00am–1:00pm, 76 Ostend Rd, Waiheke Island, https://www.waihekeostendmarket.co.nz/)
    - Central Flea Market (170 Balmoral Rd, only on dates explicitly listed in the Central Flea snapshot below)
    - Academy Cinemas $5 Wednesday (every Wednesday, 44 Lorne St, https://www.academycinemas.co.nz/)
-   - Scenic Auckland walks (Mercer Bay Loop, Rangitoto Summit, Te Henga Walkway, Maungauika/North Head) and locked-in pubs (Urbanaut Brewing Co., Galbraith's Alehouse, Northcote Tavern, Hallertau Riverhead/Clevedon) if any weekend day needs balance.
-5. "bookAhead": 5 curated upcoming highlights AFTER ${nz.endIso} (preserve valid future items from CURRENT_BOOK_AHEAD and add any newly announced shows from the live snapshots).
+   - Verified multi-week exhibitions (Gow Langsford, Objectspace, Auckland Art Gallery), scenic Auckland walks (Mercer Bay Loop, Rangitoto Summit, Te Henga Walkway, Maungauika/North Head), and locked-in pubs (Urbanaut Brewing Co., Galbraith's Alehouse, Northcote Tavern, Hallertau Riverhead/Clevedon, Queens Rooftop, Sunset Bar) to ensure quieter Mondays/Tuesdays and runway days are well-balanced without repeating the same venue within a week.
+5. "bookAhead": 5 curated upcoming highlights AFTER ${nz.visibleEndIso} (preserve valid future items from CURRENT_BOOK_AHEAD and add newly announced shows from the live snapshots). Include "isoDate": "YYYY-MM-DD" alongside "dateLabel" on every bookAhead item so the front-end automatically graduates items onto the calendar once they enter the visible 14-day window.
 6. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}":
    - slug: "this-week-in-tamaki-makaurau-${nz.todayIso}"
    - title: "This week in Tāmaki Makaurau: ${nz.week1Label}"
@@ -360,7 +638,7 @@ ADDITIONAL HARD RULES:
    - excerpt: 1–2 plain sentences ending with "Good things happen when you go outside."
    - paragraphs: 5–6 concise GOV.UK-plain-English paragraphs highlighting this week's real calendar picks, with light natural te reo Māori, NEVER using the word "friendly", NEVER mentioning demographics/ages/races, NEVER mentioning "Sky Tower" or "hidden gem", and starting the final paragraph with "Good things happen when you go outside."
 
-CURRENT_UPCOMING_EVENTS (${keptEvents.length} valid items inside ${nz.todayIso}..${nz.endIso}):
+CURRENT_UPCOMING_EVENTS (${keptEvents.length} valid items inside ${nz.todayIso}..${nz.horizonEndIso}):
 ${JSON.stringify(keptEvents, null, 2)}
 
 CURRENT_BOOK_AHEAD:
@@ -374,6 +652,7 @@ ${liveSnapshot || '(No live snapshots returned — preserve existing verified ev
 function writeContentJs(data, nz) {
   const header = `/* AUCKLANDIA CONTENT DESK — ${nz.edition.toUpperCase()}
    Updated Mondays 4:00pm NZT and Thursdays 7:30am NZT.
+   Visible rolling calendar: 14 days; curated runway horizon: 21 days (revealed daily at NZ midnight).
    Tone: Plain, direct English (GOV.UK style) with natural te reo Māori.
    Rule: No demographic, age, or race labels anywhere on site.
    See UPDATE_PLAYBOOK.md for locked-in venues and fortnightly Always Good rotation.
@@ -390,15 +669,15 @@ async function main() {
 
   if (VALIDATE_ONLY) {
     const start = existing.calendarStart;
-    const [y, m, d] = start.split('-').map(Number);
-    const end = new Date(Date.UTC(y, m - 1, d + (existing.calendarDays || 14) - 1)).toISOString().slice(0, 10);
-    validatePayload(existing, start, end, requiredCats);
+    const horizonDays = existing.horizonDays || existing.calendarDays || VISIBLE_DAYS;
+    const end = addDaysIso(start, horizonDays - 1);
+    validatePayload(existing, start, end, requiredCats, HORIZON_DAYS);
     validateSeoArtifacts(ROOT, BANNED_PATTERNS);
-    console.log(`OK: content.js & SEO/AEO artifacts valid (${existing.events.length} events across ${start}..${end}, ${existing.anytime.length} Always good cards, updated ${existing.updated})`);
+    console.log(`OK: content.js & SEO/AEO artifacts valid (${existing.events.length} events across ${horizonDays}-day horizon ${start}..${end}, ${existing.anytime.length} Always good cards, updated ${existing.updated})`);
     return;
   }
 
-  console.log(`Running Aucklandia curation for ${nz.weekday} ${nz.updatedLong} (${nz.todayIso}..${nz.endIso})...`);
+  console.log(`Running Aucklandia curation for ${nz.weekday} ${nz.updatedLong} (visible ${nz.todayIso}..${nz.visibleEndIso}, full ${HORIZON_DAYS}-day horizon through ${nz.horizonEndIso})...`);
   const playbook = fs.readFileSync(PLAYBOOK_PATH, 'utf8');
   const liveSnapshot = await fetchLiveAucklandSources();
   const prompt = buildPrompt(existing, playbook, nz, liveSnapshot);
@@ -409,30 +688,36 @@ async function main() {
     ? existing.anytimePool
     : existing.anytime;
   const rotatedAnytime = selectFortnightlyAnytime(pool, nz.todayIso);
+  const fullEvents = ensureFullHorizonCoverage(fresh.events || [], nz.todayIso, HORIZON_DAYS, pool, 2);
+  const normalizedBookAhead = normalizeBookAhead(fresh.bookAhead || existing.bookAhead, nz.todayIso);
 
   const merged = {
     edition: nz.edition,
     updated: nz.updatedShort,
     calendarStart: nz.todayIso,
-    calendarDays: 14,
+    calendarDays: VISIBLE_DAYS,
+    horizonDays: HORIZON_DAYS,
     categories: existing.categories,
-    events: (fresh.events || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')),
-    bookAhead: fresh.bookAhead || existing.bookAhead,
+    events: fullEvents,
+    bookAhead: normalizedBookAhead,
     anytimePool: pool,
     anytime: rotatedAnytime,
     articles: fresh.articles || existing.articles
   };
 
-  validatePayload(merged, nz.todayIso, nz.endIso, requiredCats);
+  validatePayload(merged, nz.todayIso, nz.horizonEndIso, requiredCats, HORIZON_DAYS);
   writeContentJs(merged, nz);
   buildSeoArtifacts(ROOT);
   validateSeoArtifacts(ROOT, BANNED_PATTERNS);
 
-  console.log(`Updated content.js and SEO/AEO artifacts cleanly: ${merged.events.length} events (${nz.todayIso}..${nz.endIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards (fortnightly rotation), 1 weekly roundup.`);
+  console.log(`Updated content.js and SEO/AEO artifacts cleanly: ${merged.events.length} events across ${HORIZON_DAYS}-day horizon (${nz.todayIso}..${nz.horizonEndIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards (fortnightly rotation), 1 weekly roundup.`);
 }
 
-main().catch(err => {
-  const msg = String(err?.message || err).replace(/\r?\n/g, ' | ');
-  console.error(`::error::${msg}`);
-  process.exit(1);
-});
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  main().catch(err => {
+    const msg = String(err?.message || err).replace(/\r?\n/g, ' | ');
+    console.error(`::error::${msg}`);
+    process.exit(1);
+  });
+}

@@ -105,9 +105,67 @@
 
   const EFFECTIVE_START = resolveCalendarStart();
   const ALL_DAYS = buildDateRange(EFFECTIVE_START, data.calendarDays || 14);
+  const LAST_VISIBLE_ISO = ALL_DAYS[ALL_DAYS.length - 1]?.iso || EFFECTIVE_START;
 
   const ITEM_BY_ID = new Map();
-  [...(data.events || []), ...(data.bookAhead || []), ...(data.anytime || [])].forEach(it => ITEM_BY_ID.set(it.id, it));
+  [...(data.events || []), ...(data.bookAhead || []), ...(data.anytimePool || []), ...(data.anytime || [])].forEach(it => ITEM_BY_ID.set(it.id, it));
+
+  const MON_SHORT_IDX = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+
+  function resolveBookAheadIso(ev, refIso) {
+    if (ev && typeof ev.isoDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ev.isoDate)) {
+      return ev.isoDate;
+    }
+    const m = String(ev?.dateLabel || '').match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i);
+    if (!m || !refIso) return null;
+    const day = Number(m[1]);
+    const mon = MON_SHORT_IDX[m[2].toLowerCase()];
+    if (!mon) return null;
+    const [startY, startM] = refIso.split('-').map(Number);
+    const year = mon < startM ? startY + 1 : startY;
+    return `${year}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  }
+
+  /* Belt-and-suspenders client fallback if automated updates are ever offline >7 days */
+  function getFallbackEventsForDay(day) {
+    const pool = (Array.isArray(data.anytimePool) && data.anytimePool.length) ? data.anytimePool : (data.anytime || []);
+    if (!pool.length) return [];
+    const mmdd = day.iso.slice(5);
+    const isMajorHoliday = mmdd === '12-25' || mmdd === '01-01';
+    const candidates = pool.filter(it => {
+      if (isMajorHoliday) return it.group === 'walks';
+      if (it.group === 'markets') {
+        if (day.dow === 'Sat' && it.id === 'market-waiheke-ostend' && mmdd !== '12-26') return true;
+        if (day.dow === 'Sun' && it.id === 'market-clevedon') return true;
+        return false;
+      }
+      if (it.id === 'gallery-objectspace' && day.dow === 'Mon') return false;
+      if (it.id === 'gallery-gow-langsford' && (day.dow === 'Sun' || mmdd === '12-26')) return false;
+      return true;
+    });
+    const list = candidates.length ? candidates : pool.filter(it => it.group === 'walks');
+    if (!list.length) return [];
+    const [y, m, d] = day.iso.split('-').map(Number);
+    const epochDay = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+    const pick = list[Math.abs(epochDay) % list.length];
+    const fallbackId = `fallback-${pick.id}-${day.iso}`;
+    if (!ITEM_BY_ID.has(fallbackId)) {
+      const timeLabel = pick.group === 'walks'
+        ? 'Open all day'
+        : pick.group === 'markets'
+          ? '8:00am–1:00pm'
+          : pick.group === 'art'
+            ? '10:00am–5:00pm'
+            : 'Open today';
+      ITEM_BY_ID.set(fallbackId, {
+        ...pick,
+        id: fallbackId,
+        date: day.iso,
+        time: timeLabel
+      });
+    }
+    return [ITEM_BY_ID.get(fallbackId)];
+  }
 
   /* =========================================================================
      1. ACCESSIBLE QUICK-VIEW <dialog>
@@ -212,19 +270,26 @@
     const weekSet = new Set(weekDays.map(d => d.iso));
     const weekEvents = (data.events || []).filter(ev => weekSet.has(ev.date) && (mainCat === 'all' || ev.category === mainCat));
 
+    const dayBuckets = weekDays.map(day => {
+      const matched = weekEvents.filter(ev => ev.date === day.iso);
+      const events = (matched.length === 0 && mainCat === 'all') ? getFallbackEventsForDay(day) : matched;
+      return { day, events };
+    });
+
+    const totalShown = dayBuckets.reduce((sum, b) => sum + b.events.length, 0);
+
     if (rangeEl && weekDays.length) {
       const first = weekDays[0], last = weekDays[weekDays.length - 1];
       rangeEl.textContent = `${first.dow} ${first.dayNum} ${first.month} – ${last.dow} ${last.dayNum} ${last.month}`;
     }
 
     if (countEl) {
-      const label = weekEvents.length === 1 ? '1 listing' : `${weekEvents.length} listings`;
+      const label = totalShown === 1 ? '1 listing' : `${totalShown} listings`;
       countEl.textContent = mainCat === 'all' ? label : `${label} in ${catLabel(mainCat)}`;
     }
 
     let colIdx = 0;
-    const renderedCols = weekDays.map(day => {
-      const dayEvents = weekEvents.filter(ev => ev.date === day.iso);
+    const renderedCols = dayBuckets.map(({ day, events: dayEvents }) => {
       if (mainCat !== 'all' && dayEvents.length === 0) return '';
 
       const idx = colIdx++;
@@ -259,7 +324,11 @@
   function renderBookAhead() {
     const mount = $('#book-ahead-grid');
     if (!mount) return;
-    mount.innerHTML = (data.bookAhead || []).map(ev => `
+    const visibleBookAhead = (data.bookAhead || []).filter(ev => {
+      const iso = resolveBookAheadIso(ev, EFFECTIVE_START);
+      return !iso || iso > LAST_VISIBLE_ISO;
+    });
+    mount.innerHTML = visibleBookAhead.map(ev => `
       <article class="ahead-card" role="button" tabindex="0" data-open-id="${ev.id}" aria-haspopup="dialog" style="--chip-color:${catColor(ev.category)};">
         <div>
           <div class="ahead-top">

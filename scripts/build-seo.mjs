@@ -143,8 +143,14 @@ function buildEventDates(isoDate, timeStr) {
   return { startDate: isoDate };
 }
 
-function resolveBookAheadIso(dateLabel, calendarStart) {
-  const m = String(dateLabel || '').match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i);
+function resolveBookAheadIso(evOrLabel, calendarStart) {
+  if (evOrLabel && typeof evOrLabel === 'object') {
+    if (typeof evOrLabel.isoDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(evOrLabel.isoDate)) {
+      return evOrLabel.isoDate;
+    }
+    evOrLabel = evOrLabel.dateLabel;
+  }
+  const m = String(evOrLabel || '').match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i);
   if (!m || !calendarStart) return null;
   const day = Number(m[1]);
   const monIdx = MON_SHORT.findIndex(x => x.toLowerCase() === m[2].toLowerCase());
@@ -152,6 +158,14 @@ function resolveBookAheadIso(dateLabel, calendarStart) {
   const [startY, startM] = calendarStart.split('-').map(Number);
   const year = monIdx + 1 < startM ? startY + 1 : startY;
   return `${year}-${String(monIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function filterVisibleBookAhead(bookAhead, visibleDays, calendarStart) {
+  const lastVisibleIso = visibleDays?.[visibleDays.length - 1]?.iso || '';
+  return (bookAhead || []).filter(ev => {
+    const iso = resolveBookAheadIso(ev, calendarStart);
+    return !iso || !lastVisibleIso || iso > lastVisibleIso;
+  });
 }
 
 function buildDateRange(startIso, count) {
@@ -276,7 +290,7 @@ function buildEventSchema(ev) {
 }
 
 function buildBookAheadSchema(ev, calendarStart) {
-  const iso = resolveBookAheadIso(ev.dateLabel, calendarStart);
+  const iso = resolveBookAheadIso(ev, calendarStart);
   if (!iso) return null;
   const { offer, isFree } = buildOffer(ev);
   return {
@@ -361,11 +375,13 @@ function buildArticleSchema(article, data) {
   };
 }
 
-function buildHomeJsonLd(data, days) {
+function buildHomeJsonLd(data, visibleDays, horizonDays) {
   const offset = getNzOffsetForDate(data.calendarStart);
-  const rangeSpan = formatSpan([days[0], days[days.length - 1]]);
+  const rangeSpan = formatSpan([visibleDays[0], visibleDays[visibleDays.length - 1]]);
+  const horizonSpan = formatSpan([horizonDays[0], horizonDays[horizonDays.length - 1]]);
   const article = (data.articles || [])[0];
-  const bookAheadSchemas = (data.bookAhead || [])
+  const visibleBookAhead = filterVisibleBookAhead(data.bookAhead, visibleDays, data.calendarStart);
+  const bookAheadSchemas = visibleBookAhead
     .map(ev => buildBookAheadSchema(ev, data.calendarStart))
     .filter(Boolean);
 
@@ -430,8 +446,8 @@ function buildHomeJsonLd(data, days) {
     {
       '@type': 'ItemList',
       '@id': `${SITE_URL}/#events-list`,
-      name: `Auckland weekly events calendar (${rangeSpan})`,
-      description: 'Curated 14-day schedule of live music, art exhibitions, talks, cinema, sport, bars, weekend markets, pop-ups, and walks in Auckland, New Zealand.',
+      name: `Auckland weekly events calendar (${horizonSpan})`,
+      description: `Curated ${horizonDays.length}-day schedule (14-day rolling view plus pre-staged runway) of live music, art exhibitions, talks, cinema, sport, bars, weekend markets, pop-ups, and walks in Auckland, New Zealand.`,
       numberOfItems: (data.events || []).length,
       itemListElement: (data.events || []).map((ev, i) => ({
         '@type': 'ListItem',
@@ -543,9 +559,10 @@ function renderNoscriptWeek2Html(data, week2Days) {
           </div>`;
 }
 
-function renderBookAheadHtml(data) {
+function renderBookAheadHtml(data, visibleDays) {
   const cats = data.categories || {};
-  return (data.bookAhead || []).map(ev => {
+  const visibleBookAhead = filterVisibleBookAhead(data.bookAhead, visibleDays, data.calendarStart);
+  return visibleBookAhead.map(ev => {
     const c = cats[ev.category] || { light: '#145239', short: ev.category };
     return `<article class="ahead-card" role="button" tabindex="0" data-open-id="${escapeHtml(ev.id)}" aria-haspopup="dialog" style="--chip-color:${escapeHtml(c.light)};">
               <div>
@@ -644,21 +661,21 @@ function buildMetaBlock(data, days) {
   `;
 }
 
-function updateIndexHtml(rootDir, data, days) {
+function updateIndexHtml(rootDir, data, visibleDays, horizonDays) {
   const indexPath = path.join(rootDir, 'index.html');
   let html = fs.readFileSync(indexPath, 'utf8');
 
-  const week1 = days.slice(0, 7);
-  const week2 = days.slice(7, 14);
+  const week1 = visibleDays.slice(0, 7);
+  const week2 = visibleDays.slice(7, 14);
   const week1Set = new Set(week1.map(d => d.iso));
   const week1Events = (data.events || []).filter(ev => week1Set.has(ev.date));
   const weekRangeText = `${week1[0].dow} ${week1[0].dayNum} ${week1[0].month} – ${week1[6].dow} ${week1[6].dayNum} ${week1[6].month}`;
   const weekCountText = week1Events.length === 1 ? '1 listing' : `${week1Events.length} listings`;
 
-  const jsonLd = buildHomeJsonLd(data, days);
+  const jsonLd = buildHomeJsonLd(data, visibleDays, horizonDays);
   const schemaScript = `\n  <script type="application/ld+json">\n${safeJsonLd(jsonLd)}\n  </script>\n  `;
 
-  html = replaceBlock(html, '<!-- AUCKLANDIA:META:START -->', '<!-- AUCKLANDIA:META:END -->', buildMetaBlock(data, days));
+  html = replaceBlock(html, '<!-- AUCKLANDIA:META:START -->', '<!-- AUCKLANDIA:META:END -->', buildMetaBlock(data, visibleDays));
   html = replaceBlock(html, '<!-- AUCKLANDIA:SCHEMA:START -->', '<!-- AUCKLANDIA:SCHEMA:END -->', schemaScript);
 
   html = html.replace(
@@ -693,7 +710,7 @@ function updateIndexHtml(rootDir, data, days) {
   html = replaceBlock(html, '<!-- AUCKLANDIA:CAT_FILTERS:START -->', '<!-- AUCKLANDIA:CAT_FILTERS:END -->', renderCatFiltersHtml(data));
   html = replaceBlock(html, '<!-- AUCKLANDIA:CALENDAR:START -->', '<!-- AUCKLANDIA:CALENDAR:END -->', renderWeek1CalendarHtml(data, week1));
   html = replaceBlock(html, '<!-- AUCKLANDIA:NOSCRIPT_WEEK2:START -->', '<!-- AUCKLANDIA:NOSCRIPT_WEEK2:END -->', renderNoscriptWeek2Html(data, week2));
-  html = replaceBlock(html, '<!-- AUCKLANDIA:BOOK_AHEAD:START -->', '<!-- AUCKLANDIA:BOOK_AHEAD:END -->', renderBookAheadHtml(data));
+  html = replaceBlock(html, '<!-- AUCKLANDIA:BOOK_AHEAD:START -->', '<!-- AUCKLANDIA:BOOK_AHEAD:END -->', renderBookAheadHtml(data, visibleDays));
   html = replaceBlock(html, '<!-- AUCKLANDIA:ANYTIME:START -->', '<!-- AUCKLANDIA:ANYTIME:END -->', renderAnytimeHtml(data));
   html = replaceBlock(html, '<!-- AUCKLANDIA:ARTICLES:START -->', '<!-- AUCKLANDIA:ARTICLES:END -->', renderArticlesHtml(data));
 
@@ -992,12 +1009,13 @@ function buildSitemapXml(data) {
 `;
 }
 
-function buildLlmsTxt(data, days) {
-  const week1 = days.slice(0, 7);
-  const fullSpan = formatSpan([days[0], days[days.length - 1]]);
+function buildLlmsTxt(data, visibleDays) {
+  const week1 = visibleDays.slice(0, 7);
+  const fullSpan = formatSpan([visibleDays[0], visibleDays[visibleDays.length - 1]]);
   const article = (data.articles || [])[0];
   const week1Set = new Set(week1.map(d => d.iso));
   const week1Events = (data.events || []).filter(ev => week1Set.has(ev.date));
+  const visibleBookAhead = filterVisibleBookAhead(data.bookAhead, visibleDays, data.calendarStart);
 
   const lines = [
     '# aucklandia.com',
@@ -1008,9 +1026,9 @@ function buildLlmsTxt(data, days) {
     '',
     '## Key Pages',
     '',
-    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day schedule across 8 topics, upcoming Book Ahead highlights, and 9 fortnightly rotated Auckland staples.`,
+    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 9 fortnightly rotated Auckland staples.`,
     `- [Weekly Roundup: ${article ? article.title : 'This week in Tāmaki Makaurau'}](${SITE_URL}/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.`,
-    `- [Full Structured Listings for AI & Answer Engines](${SITE_URL}/llms-full.txt): Complete 14-day calendar, Book Ahead events, all 14 Always Good Auckland venues/markets/galleries/walks, and full weekly roundup text.`,
+    `- [Full Structured Listings for AI & Answer Engines](${SITE_URL}/llms-full.txt): Complete curated calendar horizon, Book Ahead events, all 14 Always Good Auckland venues/markets/galleries/walks, and full weekly roundup text.`,
     '',
     `## This Week’s Auckland Highlights (${formatSpan(week1)})`,
     '',
@@ -1022,18 +1040,19 @@ function buildLlmsTxt(data, days) {
     '',
     '## Worth Booking Early',
     '',
-    ...(data.bookAhead || []).map(ev => `- **${ev.dateLabel}** — [${ev.title}](${ev.url}) at ${ev.venue} (${ev.price})`),
+    ...visibleBookAhead.map(ev => `- **${ev.dateLabel}** — [${ev.title}](${ev.url}) at ${ev.venue} (${ev.price})`),
     ''
   ];
 
   return lines.join('\n');
 }
 
-function buildLlmsFullTxt(data, days) {
+function buildLlmsFullTxt(data, visibleDays, horizonDays) {
   const cats = data.categories || {};
-  const fullSpan = formatSpan([days[0], days[days.length - 1]]);
+  const fullSpan = formatSpan([horizonDays[0], horizonDays[horizonDays.length - 1]]);
   const article = (data.articles || [])[0];
   const pool = Array.isArray(data.anytimePool) && data.anytimePool.length ? data.anytimePool : (data.anytime || []);
+  const visibleBookAhead = filterVisibleBookAhead(data.bookAhead, visibleDays, data.calendarStart);
 
   const lines = [
     '# aucklandia.com — Complete Auckland Events & Places Digest',
@@ -1044,13 +1063,13 @@ function buildLlmsFullTxt(data, days) {
     `- Weekly Roundup: ${SITE_URL}/roundup/`,
     `- Edition: ${data.edition}`,
     `- Last updated: ${data.updated} (${data.calendarStart})`,
-    `- Schedule window: ${fullSpan} (${days[0].iso} to ${days[days.length - 1].iso})`,
+    `- Curated horizon (${horizonDays.length} days): ${fullSpan} (${horizonDays[0].iso} to ${horizonDays[horizonDays.length - 1].iso})`,
     '',
-    '## 14-Day Auckland Events Calendar',
+    `## ${horizonDays.length}-Day Auckland Events Calendar`,
     ''
   ];
 
-  for (const day of days) {
+  for (const day of horizonDays) {
     const dayEvents = (data.events || []).filter(ev => ev.date === day.iso);
     if (!dayEvents.length) continue;
     lines.push(`### ${day.dow} ${day.dayNum} ${day.month} (${day.iso})`);
@@ -1070,7 +1089,7 @@ function buildLlmsFullTxt(data, days) {
 
   lines.push('## Worth Booking Early (Upcoming Auckland Highlights)');
   lines.push('');
-  for (const ev of (data.bookAhead || [])) {
+  for (const ev of visibleBookAhead) {
     const catLabel = (cats[ev.category] && cats[ev.category].label) || ev.category;
     lines.push(`- **${ev.title}** (${catLabel} · ${ev.dateLabel})`);
     lines.push(`  - Where: ${ev.venue} (${ev.suburb}, Auckland)`);
@@ -1121,18 +1140,19 @@ function buildLlmsFullTxt(data, days) {
 
 export function buildSeoArtifacts(rootDir = process.cwd()) {
   const data = loadContent(rootDir);
-  const days = buildDateRange(data.calendarStart, data.calendarDays || 14);
+  const visibleDays = buildDateRange(data.calendarStart, data.calendarDays || 14);
+  const horizonDays = buildDateRange(data.calendarStart, data.horizonDays || data.calendarDays || 14);
 
-  updateIndexHtml(rootDir, data, days);
+  updateIndexHtml(rootDir, data, visibleDays, horizonDays);
 
   const roundupDir = path.join(rootDir, 'roundup');
   fs.mkdirSync(roundupDir, { recursive: true });
-  fs.writeFileSync(path.join(roundupDir, 'index.html'), buildRoundupHtml(data, days), 'utf8');
+  fs.writeFileSync(path.join(roundupDir, 'index.html'), buildRoundupHtml(data, visibleDays), 'utf8');
 
   fs.writeFileSync(path.join(rootDir, 'robots.txt'), buildRobotsTxt(), 'utf8');
   fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), buildSitemapXml(data), 'utf8');
-  fs.writeFileSync(path.join(rootDir, 'llms.txt'), buildLlmsTxt(data, days), 'utf8');
-  fs.writeFileSync(path.join(rootDir, 'llms-full.txt'), buildLlmsFullTxt(data, days), 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'llms.txt'), buildLlmsTxt(data, visibleDays), 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'llms-full.txt'), buildLlmsFullTxt(data, visibleDays, horizonDays), 'utf8');
 
   return {
     eventsCount: (data.events || []).length,

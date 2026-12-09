@@ -6,9 +6,9 @@ Current edition: December 2026 (Updated 7 Dec 2026; 14-day schedule 7–20 Dec).
 
 ## Key Pages
 
-- [Auckland 14-Day Events Calendar & Always Good Guide](https://aucklandia.com/): Live 14-day schedule across 8 topics, upcoming Book Ahead highlights, and 9 fortnightly rotated Auckland staples.
+- [Auckland 14-Day Events Calendar & Always Good Guide](https://aucklandia.com/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 9 fortnightly rotated Auckland staples.
 - [Weekly Roundup: This week in Tāmaki Makaurau: 7–13 December](https://aucklandia.com/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.
-- [Full Structured Listings for AI & Answer Engines](https://aucklandia.com/llms-full.txt): Complete 14-day calendar, Book Ahead events, all 14 Always Good Auckland venues/markets/galleries/walks, and full weekly roundup text.
+- [Full Structured Listings for AI & Answer Engines](https://aucklandia.com/llms-full.txt): Complete curated calendar horizon, Book Ahead events, all 14 Always Good Auckland venues/markets/galleries/walks, and full weekly roundup text.
 
 ## This Week’s Auckland Highlights (7–13 Dec)
 
