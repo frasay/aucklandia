@@ -564,7 +564,7 @@ async function requestGemini({ model, prompt, useSearch }) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(90000)
+      signal: AbortSignal.timeout(55000)
     });
 
     if (!res.ok) {
@@ -572,7 +572,7 @@ async function requestGemini({ model, prompt, useSearch }) {
       const err = new Error(`Gemini (${model}, search=${useSearch}) HTTP ${res.status}: ${errText.slice(0, 300)}`);
       err.status = res.status;
       if ((res.status === 503 || res.status === 429) && attempt < maxTransientAttempts) {
-        const delayMs = attempt * 6000;
+        const delayMs = attempt * 5000;
         console.log(`Transient HTTP ${res.status} on ${model}, retrying in ${delayMs / 1000}s...`);
         await sleep(delayMs);
         continue;
@@ -621,6 +621,12 @@ async function callGeminiWithFallback(prompt) {
   throw new Error(`All Gemini attempts failed:\n${attempts.join('\n')}`);
 }
 
+const VALID_CATEGORIES = new Set(['music', 'art', 'talks', 'film', 'sport', 'food', 'markets', 'walks']);
+
+function cleanStr(v) {
+  return typeof v === 'string' ? v.trim() : '';
+}
+
 export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = HORIZON_DAYS) {
   const endIso = addDaysIso(startIso, horizonDays - 1);
   const removeSet = new Set(Array.isArray(fresh?.removeEventIds) ? fresh.removeEventIds : []);
@@ -634,19 +640,55 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
     : (Array.isArray(fresh?.events) ? fresh.events : []);
 
   const merged = [...preserved];
-  const seenKeys = new Set(merged.map(ev => `${ev.date}|${String(ev.title || '').trim().toLowerCase()}`));
+  const seenKeys = new Set(merged.map(ev => `${ev.date}|${cleanStr(ev.title).toLowerCase()}`));
   const seenIds = new Set(merged.map(ev => ev.id));
 
-  for (const ev of incoming) {
-    if (!ev || !ev.date || ev.date < startIso || ev.date > endIso) continue;
-    const titleKey = `${ev.date}|${String(ev.title || '').trim().toLowerCase()}`;
+  for (const raw of incoming) {
+    if (!raw || typeof raw !== 'object') continue;
+    const date = cleanStr(raw.date);
+    const title = cleanStr(raw.title);
+    const venue = cleanStr(raw.venue);
+    const category = cleanStr(raw.category);
+    const url = cleanStr(raw.url);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < startIso || date > endIso) continue;
+    if (!title || !venue || !VALID_CATEGORIES.has(category) || !/^https?:\/\//.test(url)) continue;
+
+    const titleKey = `${date}|${title.toLowerCase()}`;
     if (seenKeys.has(titleKey)) continue;
-    let id = String(ev.id || '').trim() || `event-${ev.date}-${merged.length + 1}`;
+
+    let id = cleanStr(raw.id) || `event-${date}-${merged.length + 1}`;
     let n = 2;
-    while (seenIds.has(id)) id = `${ev.id}-${n++}`;
+    while (seenIds.has(id)) id = `${cleanStr(raw.id) || `event-${date}`}-${n++}`;
+
+    const verdict = cleanStr(raw.verdict) || cleanStr(raw.blurb) || cleanStr(raw.description) || `${title} at ${venue}.`;
+    const blurb = cleanStr(raw.blurb) || cleanStr(raw.summary) || cleanStr(raw.description) || verdict;
+    const tip = cleanStr(raw.tip) || 'Check the official link for hours and tickets before heading out.';
+    const time = cleanStr(raw.time) || 'Check venue hours';
+    const suburb = cleanStr(raw.suburb) || 'Auckland';
+    const price = cleanStr(raw.price) || 'Check link';
+    const source = cleanStr(raw.source) || venue;
+    const stamps = Array.isArray(raw.stamps) && raw.stamps.length
+      ? raw.stamps.map(s => cleanStr(s)).filter(Boolean).slice(0, 3)
+      : [suburb, price, category];
+
     seenIds.add(id);
     seenKeys.add(titleKey);
-    merged.push({ ...ev, id });
+    merged.push({
+      id,
+      date,
+      time,
+      category,
+      title,
+      venue,
+      suburb,
+      price,
+      blurb,
+      verdict,
+      tip,
+      stamps,
+      source,
+      url
+    });
   }
 
   return merged;
@@ -691,7 +733,8 @@ ADDITIONAL HARD RULES:
 2. "addEvents": array of ONLY NEW verified events (typically 6–14 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
    - Add newly announced verified gigs/shows/exhibitions/matches found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below that are NOT already in EXISTING_PRESERVED_EVENTS.
    - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings (skipping indoor venues/markets on Christmas Day 25 Dec or New Year's Day 1 Jan — use always-open maunga/coastal walks on major public holidays).
-   - Every item in "addEvents" MUST have: "id" (unique kebab-case), "date" ("YYYY-MM-DD" in ${nz.todayIso}..${nz.horizonEndIso}), "time", "category" (music|art|talks|film|sport|food|markets|walks), "title", "venue", "suburb", "price", "blurb", "verdict", "tip", "stamps" (3 short strings), "source", "url" (real https:// URL). Keep blurb/verdict/tip to 1 crisp sentence each.
+   - Every item in "addEvents" MUST include ALL fields in this exact shape (including non-empty "blurb", "verdict", and "tip"):
+     {"id":"kebab-id","date":"YYYY-MM-DD","time":"7:30pm","category":"music","title":"Event Name","venue":"Venue, Street","suburb":"Suburb","price":"Free","blurb":"One short factual sentence.","verdict":"One short editorial sentence.","tip":"One practical tip.","stamps":["Tag 1","Tag 2","Tag 3"],"source":"Venue","url":"https://..."}
 3. "removeEventIds": array of IDs from EXISTING_PRESERVED_EVENTS to remove ONLY if confirmed cancelled or moved (normally []).
 4. "bookAhead": 5 curated upcoming highlights AFTER ${nz.visibleEndIso} (preserve valid future items from CURRENT_BOOK_AHEAD and add newly announced future shows from the live snapshots). Every item MUST include "isoDate": "YYYY-MM-DD" alongside "dateLabel".
 5. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}":
