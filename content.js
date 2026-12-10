@@ -383,24 +383,24 @@ window.AUCKLANDIA = {
       "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/"
     },
     {
-      "id": "objectspace-tewavare-dec14",
+      "id": "gow-langsford-hemer-mon14",
       "date": "2026-12-14",
-      "time": "10:00am",
+      "time": "10:00am–5:00pm",
       "category": "art",
-      "title": "Tē vāväre: the nothing, the everything at Objectspace",
-      "venue": "Objectspace, 13 Rose Rd",
-      "suburb": "Ponsonby",
+      "title": "André Hemer: To touch a cloud while standing on the ground",
+      "venue": "Gow Langsford Gallery, 26 Lorne St",
+      "suburb": "City Centre",
       "price": "Free",
-      "blurb": "Contemporary craft and design exhibition running through summer in Ponsonby.",
-      "verdict": "A thoughtful showcase exploring spatial connections and material practices.",
-      "tip": "Stop by the gallery library on your way out.",
+      "blurb": "Large-scale textured paintings and sculptures at Gow Langsford’s central Lorne St room.",
+      "verdict": "Sharp contemporary ngā toi that pairs cleanly with a Monday visit across the road to Auckland Art Gallery.",
+      "tip": "Open Monday to Saturday until 24 December; free walk-in entry.",
       "stamps": [
-        "Free",
-        "Objectspace",
-        "Craft & Design"
+        "Gow Langsford",
+        "Ngā toi",
+        "Free entry"
       ],
-      "source": "Objectspace",
-      "url": "https://www.objectspace.org.nz/"
+      "source": "Gow Langsford Gallery",
+      "url": "https://gowlangsfordgallery.co.nz/exhibitions/543-to-touch-a-cloud-while-standing-on-the-andre-hemer/"
     },
     {
       "id": "picasso-paul-smith-day",
@@ -1696,13 +1696,13 @@ window.AUCKLANDIA = {
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "Live gigs, weekend markets, and outdoor summer events fill the calendar across Tāmaki Makaurau this week. Good things happen when you go outside.",
+      "excerpt": "Back-to-back Thursday gigs, Friday basketball and K’ Rd performance, a stacked Saturday of sport, markets, and live music, and a calmer Sunday on the moana. Good things happen when you go outside.",
       "paragraphs": [
-        "Summer in Tāmaki Makaurau brings a packed schedule of live music, art openings, and open-air markets as the city moves outdoors under flowering pōhutukawa trees. This week offers plenty of ways to explore local ngā toi, food, and neighborhood gatherings across the central suburbs and beyond.",
-        "Music lovers have major fixtures to choose from, starting with The Pharcyde at The Powerstation on Wednesday night and Uncle Acid & The Deadbeats at The Tuning Fork. Later in the week, St Kevin’s Arcade hosts the annual 95bFM Christmas Party across Whammy, Double Whammy, and the Wine Cellar, while Nadia Reid performs an intimate set at Pitt St Methodist Church.",
-        "Art spaces across the city center and Ponsonby are running key exhibitions. Objectspace features Miles Warren watercolours through Saturday alongside new summer design programming, and Auckland Art Gallery continues its major Picasso collaboration with Paul Smith alongside free collection displays.",
-        "Weekend markets offer strong options for kai and local craft, including the Clevedon Village Farmers Market on Sunday morning, the Waiheke Ostend Saturday Market, and the Central Flea making a special weekend stop at Nathan Homestead. For coastal air, a Sunday ferry across the Waitematā leads straight to the walking tracks of Rangitoto.",
-        "Good things happen when you go outside. Check the daily calendar for full timings, ticket links, and weather updates before heading out to enjoy the city."
+        "Tāmaki Makaurau heads into mid-December with four busy days of live music, sport, ngā toi, and summer markets from Thursday 10 to Wednesday 16 December. Every listing below is on the main calendar with times, venues, and official links.",
+        "Thursday 10 December opens strong across town. The Pharcyde play The Powerstation on Mt Eden Rd at 8pm, Uncle Acid & The Deadbeats bring heavy psychedelic rock to The Tuning Fork at 7pm, The Hollywood Avondale screens the Strange Universe Tiny Film Festival at 7:30pm, and Panacea joins Curio for a one-night drinks pop-up on Karangahape Rd. On Friday 11 December, catch BNZ Breakers vs Sydney Kings at Spark Arena, contemporary sound work IPO by Tru Paraha at Auckland Old Folks Association, or Balkan brass group Yurt Party at Ponsonby Social Club.",
+        "Saturday 12 December is the fullest day of the week. Start the morning at Waiheke Ostend Saturday Market, the Downtown Pop-Up Market by the ferry terminal, or Central Flea on Tour at Nathan Homestead in Manurewa. In the afternoon, Auckland FC host Sydney FC at Go Media Stadium (5pm kick-off), followed in the evening by the annual 95bFM Christmas Party across Whammy, Double Whammy, and Wine Cellar, or Nadia Reid playing a seated acoustic show at Pitt St Methodist Church.",
+        "Sunday 13 December slows the pace cleanly: drive south for Clevedon Village Farmers Market, visit Objectspace in Ponsonby for the final day of Miles Warren’s architectural watercolours, or take the 9:15am ferry across the Waitematā to climb Rangitoto Summit. Early next week brings quieter gallery days — Picasso: Designed by Paul Smith at Auckland Art Gallery and André Hemer at Gow Langsford on Monday, Artspace Aotearoa on Tuesday, and Academy Cinemas $5 Wednesdays paired with a pint at Galbraith’s Alehouse on Wednesday 16 December.",
+        "Good things happen when you go outside. Browse the daily calendar on aucklandia.com for full details, filter by topic, and send a tip-off if you spot something worth adding."
       ]
     }
   ]

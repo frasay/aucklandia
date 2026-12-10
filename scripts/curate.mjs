@@ -47,9 +47,26 @@ const LIVE_SOURCES = [
   { name: 'Auckland Art Gallery Exhibitions', url: 'https://www.aucklandartgallery.com/visit/exhibitions', limit: 3500 }
 ];
 
+const DOW_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DOW_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MON_SHORT_LIST = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 function addDaysIso(isoDate, offsetDays) {
   const [y, m, d] = isoDate.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d + offsetDays)).toISOString().slice(0, 10);
+}
+
+function getDowIndex(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+}
+
+function formatIsoWithDow(isoDate, longDow = false) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const dow = longDow ? DOW_LONG[dt.getUTCDay()] : DOW_SHORT[dt.getUTCDay()];
+  const mon = MON_SHORT_LIST[dt.getUTCMonth()];
+  return `${dow} ${dt.getUTCDate()} ${mon} (${isoDate})`;
 }
 
 function getNzDateInfo(now = new Date()) {
@@ -408,6 +425,184 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
   return kept.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.id || '').localeCompare(b.id || ''));
 }
 
+const GENERIC_ANCHOR_WORDS = new Set([
+  'auckland', 'tamaki', 'makaurau', 'summer', 'winter', 'spring', 'autumn',
+  'market', 'markets', 'gallery', 'galleries', 'walk', 'walks', 'stroll', 'track',
+  'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
+  'opening', 'programme', 'program', 'exhibition', 'exhibitions', 'event', 'events',
+  'final', 'day', 'night', 'morning', 'afternoon', 'evening', 'weekend', 'edition',
+  'music', 'live', 'craft', 'design', 'film', 'art', 'sport', 'free', 'show',
+  'objectspace', 'gow langsford', 'gow langsford gallery', 'auckland art gallery',
+  'artspace aotearoa', 'the powerstation', 'spark arena', 'eden park', 'academy cinemas'
+]);
+
+const NZ_ENGLISH_US_SPELLING_CHECKS = [
+  { re: /\bneighborhoods?\b/i, fix: 'neighbourhood' },
+  { re: /\b(?:city|town|arts?|community|shopping)\s+centers?\b/i, fix: 'centre' },
+  { re: /\bcolors?\b/i, fix: 'colour' },
+  { re: /\bharbors?\b/i, fix: 'harbour' }
+];
+
+function normalizeMatchText(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .toLowerCase();
+}
+
+export function checkVenueScheduleRules(ev) {
+  if (!ev || !/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) return null;
+  const dow = getDowIndex(ev.date);
+  const dowName = DOW_LONG[dow];
+  const combined = `${ev.title || ''} ${ev.venue || ''}`;
+
+  if (/\bobjectspace\b/i.test(combined) && dow === 1) {
+    return `Event ${ev.id} schedules Objectspace on ${dowName} (${ev.date}), but Objectspace is closed on Mondays (open Tue–Sun)`;
+  }
+  if (/\bartspace\s+aotearoa\b/i.test(combined) && (dow === 0 || dow === 1)) {
+    return `Event ${ev.id} schedules Artspace Aotearoa on ${dowName} (${ev.date}), but Artspace is closed Sundays and Mondays (open Tue–Sat)`;
+  }
+  if (/\bgow\s+langsford\b/i.test(combined) && dow === 0) {
+    return `Event ${ev.id} schedules Gow Langsford on ${dowName} (${ev.date}), but Gow Langsford is closed on Sundays`;
+  }
+  if (/academy\s+cinemas\s+\$5\s+wednesday/i.test(combined) && dow !== 3) {
+    return `Event ${ev.id} schedules Academy Cinemas $5 Wednesdays on ${dowName} (${ev.date}) instead of Wednesday`;
+  }
+  if (/waiheke\s+ostend\s+saturday\s+market/i.test(combined) && dow !== 6) {
+    return `Event ${ev.id} schedules Waiheke Ostend Saturday Market on ${dowName} (${ev.date}) instead of Saturday`;
+  }
+  if (/clevedon\s+village\s+farmers/i.test(combined) && dow !== 0) {
+    return `Event ${ev.id} schedules Clevedon Village Farmers Market on ${dowName} (${ev.date}) instead of Sunday`;
+  }
+  return null;
+}
+
+function extractEventAnchors(title) {
+  const cleaned = String(title || '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\b(at|in|on)\s+the\s+[a-z0-9'’\s]+$/i, '')
+    .trim();
+
+  const segments = cleaned
+    .split(/[:|—–]|\s+(?:at|vs\.?|by|with|×)\s+/i)
+    .map(s => s.replace(/\blive\b$/i, '').replace(/^(?:the\s+)/i, '').trim())
+    .filter(Boolean);
+
+  const anchors = new Set();
+  for (const seg of [cleaned, ...segments]) {
+    const norm = normalizeMatchText(seg).replace(/[^a-z0-9'&\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (norm.length < 5 || GENERIC_ANCHOR_WORDS.has(norm)) continue;
+    anchors.add(norm);
+    // Also add concise 2-word lead for multi-word artist/event names like "miles warren watercolours" -> "miles warren"
+    const words = norm.split(' ');
+    if (words.length >= 3) {
+      const lead2 = words.slice(0, 2).join(' ');
+      if (lead2.length >= 7 && !GENERIC_ANCHOR_WORDS.has(lead2)) {
+        anchors.add(lead2);
+      }
+    }
+  }
+  return [...anchors];
+}
+
+/**
+ * Fact-checks the Weekly Roundup article against the actual calendar events:
+ * 1. Verifies every weekday ("Monday".."Sunday") and explicit date ("12 December")
+ *    paired with an event in the same clause matches the event's real NZ calendar date.
+ * 2. Enforces New Zealand English spelling in roundup prose.
+ */
+export function validateRoundupAccuracy(data) {
+  const errors = [];
+  const art = data?.articles?.[0];
+  if (!art) return errors;
+
+  const proseBlocks = [art.title || '', art.excerpt || '', ...(art.paragraphs || [])];
+  const fullProse = proseBlocks.join(' ');
+
+  // 1. Check NZ English spelling in roundup prose
+  for (const { re, fix } of NZ_ENGLISH_US_SPELLING_CHECKS) {
+    const m = fullProse.match(re);
+    if (m) {
+      errors.push(`Weekly roundup uses US spelling "${m[0]}" — use NZ English "${fix}"`);
+    }
+  }
+
+  // 2. Build anchor -> valid weekdays & day-of-month sets across all scheduled events
+  const anchorMap = new Map();
+  for (const ev of (data.events || [])) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) continue;
+    const dow = DOW_LONG[getDowIndex(ev.date)].toLowerCase();
+    const dayNum = Number(ev.date.slice(8, 10));
+    const monShort = MON_SHORT_LIST[Number(ev.date.slice(5, 7)) - 1].toLowerCase();
+
+    for (const anchor of extractEventAnchors(ev.title)) {
+      if (!anchorMap.has(anchor)) {
+        anchorMap.set(anchor, {
+          sampleTitle: ev.title,
+          validDows: new Set(),
+          validDates: new Set(),
+          validDayMons: new Set()
+        });
+      }
+      const entry = anchorMap.get(anchor);
+      entry.validDows.add(dow);
+      entry.validDates.add(ev.date);
+      entry.validDayMons.add(`${dayNum} ${monShort}`);
+    }
+  }
+
+  const weekdayRe = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi;
+  const dateNumRe = /\b(\d{1,2})\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/gi;
+
+  // Inspect paragraph & excerpt clauses
+  const bodyBlocks = [art.excerpt || '', ...(art.paragraphs || [])];
+  const reported = new Set();
+
+  for (const block of bodyBlocks) {
+    const sentences = String(block).split(/(?<=[.!?])\s+/);
+    for (const sentence of sentences) {
+      const clauses = sentence.split(/[,;—–]|\b(?:and|while|before|after|then)\b/i);
+      for (const rawClause of clauses) {
+        const clause = normalizeMatchText(rawClause);
+        if (!clause.trim()) continue;
+
+        const foundDows = [...clause.matchAll(weekdayRe)].map(m => m[1].toLowerCase());
+        const foundDates = [...clause.matchAll(dateNumRe)].map(m => `${Number(m[1])} ${m[2].slice(0, 3).toLowerCase()}`);
+        if (!foundDows.length && !foundDates.length) continue;
+
+        for (const [anchor, info] of anchorMap.entries()) {
+          const escaped = anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const anchorRe = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`);
+          if (!anchorRe.test(clause)) continue;
+
+          if (foundDows.length && !foundDows.some(d => info.validDows.has(d))) {
+            const key = `dow|${info.sampleTitle}|${foundDows.join(',')}`;
+            if (!reported.has(key)) {
+              reported.add(key);
+              const expected = [...info.validDows].map(d => d[0].toUpperCase() + d.slice(1)).join('/');
+              const dates = [...info.validDates].join(', ');
+              errors.push(`Weekly roundup weekday mismatch: "${info.sampleTitle}" is on ${expected} (${dates}), but clause says "${rawClause.trim()}"`);
+            }
+          }
+
+          if (foundDates.length && !foundDates.some(dm => info.validDayMons.has(dm))) {
+            const key = `date|${info.sampleTitle}|${foundDates.join(',')}`;
+            if (!reported.has(key)) {
+              reported.add(key);
+              const dates = [...info.validDates].join(', ');
+              errors.push(`Weekly roundup date mismatch: "${info.sampleTitle}" is on ${dates}, but clause says "${rawClause.trim()}"`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return errors;
+}
+
 export function validatePayload(data, expectedStart, expectedHorizonEnd, requiredCatKeys, expectedHorizonDays = HORIZON_DAYS) {
   const errors = [];
   if (!data || typeof data !== 'object') throw new Error('Payload is not an object');
@@ -455,6 +650,8 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
       if (ev.url && !/^https?:\/\//.test(ev.url)) {
         errors.push(`Event ${ev.id} has non-http(s) url: ${ev.url}`);
       }
+      const venueErr = checkVenueScheduleRules(ev);
+      if (venueErr) errors.push(venueErr);
     }
 
     // Hard zero-quiet-day guardrail across every single day of the curated horizon
@@ -482,6 +679,7 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
     if (!Array.isArray(art.paragraphs) || art.paragraphs.length < 4) {
       errors.push('articles[0].paragraphs must have at least 4 paragraphs');
     }
+    errors.push(...validateRoundupAccuracy(data));
   }
 
   const serialized = JSON.stringify(data);
@@ -595,26 +793,40 @@ async function requestGemini({ model, prompt, useSearch }) {
   }
 }
 
-async function callGeminiWithFallback(prompt) {
+async function callGeminiWithFallback(prompt, validateCandidate) {
   const attempts = [];
   const preferSearch = process.env.ENABLE_SEARCH_GROUNDING === 'true';
 
   for (const model of MODEL_CANDIDATES) {
     const modes = preferSearch ? [true, false] : [false];
     for (const useSearch of modes) {
-      try {
-        console.log(`Calling Gemini model=${model} search=${useSearch}...`);
-        const responseText = await requestGemini({ model, prompt, useSearch });
-        const parsed = extractJsonObject(responseText);
-        const hasEventPayload = Array.isArray(parsed?.addEvents) || Array.isArray(parsed?.events);
-        const hasArticle = Array.isArray(parsed?.articles) && parsed.articles.length === 1;
-        if (!parsed || !hasEventPayload || !hasArticle) {
-          throw new Error(`Parsed JSON from ${model} missing addEvents/events or articles[0]`);
+      let currentPrompt = prompt;
+      for (let fixAttempt = 0; fixAttempt < 2; fixAttempt++) {
+        try {
+          console.log(`Calling Gemini model=${model} search=${useSearch}${fixAttempt ? ' (correction retry)' : ''}...`);
+          const responseText = await requestGemini({ model, prompt: currentPrompt, useSearch });
+          const parsed = extractJsonObject(responseText);
+          const hasEventPayload = Array.isArray(parsed?.addEvents) || Array.isArray(parsed?.events);
+          const hasArticle = Array.isArray(parsed?.articles) && parsed.articles.length === 1;
+          if (!parsed || !hasEventPayload || !hasArticle) {
+            throw new Error(`Parsed JSON from ${model} missing addEvents/events or articles[0]`);
+          }
+          if (typeof validateCandidate === 'function') {
+            return validateCandidate(parsed);
+          }
+          return parsed;
+        } catch (err) {
+          const msg = err.message || String(err);
+          console.log(`Attempt failed (${model}, search=${useSearch}): ${msg}`);
+          attempts.push(`${model} (search=${useSearch}): ${msg}`);
+
+          // If JSON parsed cleanly but tripped editorial/roundup fact-check validation, give the same model one targeted self-correction pass
+          if (fixAttempt === 0 && msg.startsWith('Validation failed:')) {
+            currentPrompt = `${prompt}\n\nIMPORTANT — YOUR PREVIOUS DRAFT FAILED FACT-CHECK VALIDATION:\n${msg}\n\nFix every single error listed above using the exact weekdays from WEEK_1_ROUNDUP_TRUTH_TABLE and New Zealand English spelling, then output ONLY the corrected compact JSON object.`;
+            continue;
+          }
+          break;
         }
-        return parsed;
-      } catch (err) {
-        console.log(`Attempt failed (${model}, search=${useSearch}): ${err.message}`);
-        attempts.push(`${model} (search=${useSearch}): ${err.message}`);
       }
     }
   }
@@ -652,6 +864,9 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
     const url = cleanStr(raw.url);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < startIso || date > endIso) continue;
     if (!title || !venue || !VALID_CATEGORIES.has(category) || !/^https?:\/\//.test(url)) continue;
+
+    // Skip any incoming addition that violates known fixed Auckland venue closed days
+    if (checkVenueScheduleRules({ id: raw.id || title, date, title, venue })) continue;
 
     const titleKey = `${date}|${title.toLowerCase()}`;
     if (seenKeys.has(titleKey)) continue;
@@ -705,11 +920,22 @@ function buildPrompt(existing, playbook, nz, liveSnapshot) {
   }
   const datesNeedingEvents = [...countsByDate.entries()]
     .filter(([, count]) => count < 2)
-    .map(([iso, count]) => `${iso} (currently ${count})`);
+    .map(([iso, count]) => `${formatIsoWithDow(iso)} (currently ${count})`);
 
   const existingSummary = keptEvents
-    .map(ev => `- ${ev.date} | ${ev.id} | ${ev.category} | ${ev.title} (${ev.venue})`)
+    .map(ev => `- ${formatIsoWithDow(ev.date)} | ${ev.id} | ${ev.category} | ${ev.time} | ${ev.title} (${ev.venue})`)
     .join('\n');
+
+  const week1Lines = [];
+  for (let i = 0; i < 7; i++) {
+    const iso = addDaysIso(nz.todayIso, i);
+    const dayEvs = keptEvents.filter(ev => ev.date === iso);
+    const items = dayEvs.length
+      ? dayEvs.map(ev => `${ev.title} [${ev.time}, ${ev.venue}]`).join('; ')
+      : '(none yet — check addEvents)';
+    week1Lines.push(`- ${formatIsoWithDow(iso, true)}: ${items}`);
+  }
+  const week1TruthTable = week1Lines.join('\n');
 
   const editionFocus = nz.weekday === 'Thursday'
     ? 'Thursday 7:30am NZT — Weekend Radar (confirm Fri–Sun gigs, markets, matchdays, pop-ups & walks, plus stage the trailing runway)'
@@ -719,8 +945,8 @@ function buildPrompt(existing, playbook, nz, liveSnapshot) {
 We ALREADY preserve all valid upcoming events in EXISTING_PRESERVED_EVENTS below automatically in code — DO NOT repeat or copy them!
 Return ONLY a compact JSON delta containing NEW verified events to add, updated bookAhead, and 1 fresh weekly roundup:
 - Today (Pacific/Auckland): ${nz.weekday}, ${nz.updatedLong} (${nz.todayIso})
-- Visible 14-day calendar: ${nz.todayIso} through ${nz.visibleEndIso}
-- Hidden 7-day runway buffer: ${nz.runwayStartIso} through ${nz.horizonEndIso}
+- Visible 14-day calendar: ${formatIsoWithDow(nz.todayIso)} through ${formatIsoWithDow(nz.visibleEndIso)}
+- Hidden 7-day runway buffer: ${formatIsoWithDow(nz.runwayStartIso)} through ${formatIsoWithDow(nz.horizonEndIso)}
 - Full curated horizon: ${nz.todayIso} through ${nz.horizonEndIso} (${HORIZON_DAYS} days total)
 - Run focus: ${editionFocus}
 
@@ -732,7 +958,7 @@ ADDITIONAL HARD RULES:
    "addEvents", "removeEventIds", "bookAhead", "articles"
 2. "addEvents": array of ONLY NEW verified events (typically 6–14 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
    - Add newly announced verified gigs/shows/exhibitions/matches found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below that are NOT already in EXISTING_PRESERVED_EVENTS.
-   - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings (skipping indoor venues/markets on Christmas Day 25 Dec or New Year's Day 1 Jan — use always-open maunga/coastal walks on major public holidays).
+   - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings. Respect venue opening days (Objectspace is closed Mondays; Artspace Aotearoa is closed Sun–Mon; Gow Langsford is closed Sundays; on Christmas Day 25 Dec and New Year's Day 1 Jan use always-open maunga/coastal walks).
    - Every item in "addEvents" MUST include ALL fields in this exact shape (including non-empty "blurb", "verdict", and "tip"):
      {"id":"kebab-id","date":"YYYY-MM-DD","time":"7:30pm","category":"music","title":"Event Name","venue":"Venue, Street","suburb":"Suburb","price":"Free","blurb":"One short factual sentence.","verdict":"One short editorial sentence.","tip":"One practical tip.","stamps":["Tag 1","Tag 2","Tag 3"],"source":"Venue","url":"https://..."}
 3. "removeEventIds": array of IDs from EXISTING_PRESERVED_EVENTS to remove ONLY if confirmed cancelled or moved (normally []).
@@ -745,7 +971,10 @@ ADDITIONAL HARD RULES:
    - imageAlt: "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau."
    - visual: "harbour"
    - excerpt: 1–2 plain sentences ending with "Good things happen when you go outside."
-   - paragraphs: 5 concise GOV.UK-plain-English paragraphs highlighting this week's real calendar picks (${nz.week1Label}), with light natural te reo Māori, NEVER using the word "friendly", NEVER mentioning demographics/ages/races, NEVER mentioning "Sky Tower" or "hidden gem", and starting the final paragraph with "Good things happen when you go outside."
+   - paragraphs: 5 concise GOV.UK-plain-English paragraphs in **New Zealand English** (centre, neighbourhood, programme, colour, harbour) highlighting this week's real calendar picks (${nz.week1Label}) strictly from WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess or calculate weekdays mentally — copy the exact weekday shown for each event), with light natural te reo Māori, NEVER using the word "friendly", NEVER mentioning demographics/ages/races, NEVER mentioning "Sky Tower" or "hidden gem", and starting the final paragraph with "Good things happen when you go outside."
+
+WEEK_1_ROUNDUP_TRUTH_TABLE (authoritative NZ weekdays for the Weekly Roundup — DO NOT contradict these days):
+${week1TruthTable}
 
 DATES_NEEDING_EVENTS (< 2 listings currently):
 ${datesNeedingEvents.length ? datesNeedingEvents.join(', ') : '(All 21 dates already have 2+ events — add only newly verified shows/openings.)'}
@@ -793,31 +1022,35 @@ async function main() {
   const playbook = fs.readFileSync(PLAYBOOK_PATH, 'utf8');
   const liveSnapshot = await fetchLiveAucklandSources();
   const prompt = buildPrompt(existing, playbook, nz, liveSnapshot);
-  const fresh = await callGeminiWithFallback(prompt);
 
   const pool = Array.isArray(existing.anytimePool) && existing.anytimePool.length >= 9
     ? existing.anytimePool
     : existing.anytime;
   const rotatedAnytime = selectFortnightlyAnytime(pool, nz.todayIso);
-  const combinedEvents = mergeDeltaEvents(existing.events || [], fresh, nz.todayIso, HORIZON_DAYS);
-  const fullEvents = ensureFullHorizonCoverage(combinedEvents, nz.todayIso, HORIZON_DAYS, pool, 2);
-  const normalizedBookAhead = normalizeBookAhead(fresh.bookAhead || existing.bookAhead, nz.todayIso);
 
-  const merged = {
-    edition: nz.edition,
-    updated: nz.updatedShort,
-    calendarStart: nz.todayIso,
-    calendarDays: VISIBLE_DAYS,
-    horizonDays: HORIZON_DAYS,
-    categories: existing.categories,
-    events: fullEvents,
-    bookAhead: normalizedBookAhead,
-    anytimePool: pool,
-    anytime: rotatedAnytime,
-    articles: fresh.articles || existing.articles
-  };
+  const merged = await callGeminiWithFallback(prompt, (fresh) => {
+    const combinedEvents = mergeDeltaEvents(existing.events || [], fresh, nz.todayIso, HORIZON_DAYS);
+    const fullEvents = ensureFullHorizonCoverage(combinedEvents, nz.todayIso, HORIZON_DAYS, pool, 2);
+    const normalizedBookAhead = normalizeBookAhead(fresh.bookAhead || existing.bookAhead, nz.todayIso);
 
-  validatePayload(merged, nz.todayIso, nz.horizonEndIso, requiredCats, HORIZON_DAYS);
+    const candidate = {
+      edition: nz.edition,
+      updated: nz.updatedShort,
+      calendarStart: nz.todayIso,
+      calendarDays: VISIBLE_DAYS,
+      horizonDays: HORIZON_DAYS,
+      categories: existing.categories,
+      events: fullEvents,
+      bookAhead: normalizedBookAhead,
+      anytimePool: pool,
+      anytime: rotatedAnytime,
+      articles: fresh.articles || existing.articles
+    };
+
+    validatePayload(candidate, nz.todayIso, nz.horizonEndIso, requiredCats, HORIZON_DAYS);
+    return candidate;
+  });
+
   writeContentJs(merged, nz);
   buildSeoArtifacts(ROOT);
   validateSeoArtifacts(ROOT, BANNED_PATTERNS);
