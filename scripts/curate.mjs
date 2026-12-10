@@ -31,7 +31,8 @@ const HORIZON_DAYS = 21; // 14 visible days + 7 pre-staged runway days revealed 
 const MODEL_CANDIDATES = [
   process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
   'gemini-3.8-flash',
-  'gemini-3.5-flash-lite'
+  'gemini-3.5-flash-lite',
+  'gemini-2.5-flash'
 ].filter((v, i, a) => v && a.indexOf(v) === i);
 
 const LIVE_SOURCES = [
@@ -535,6 +536,10 @@ function extractJsonObject(text) {
   return JSON.parse(raw.slice(firstBrace, lastBrace + 1));
 }
 
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 async function requestGemini({ model, prompt, useSearch }) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error('GEMINI_API_KEY is not set.');
@@ -544,7 +549,7 @@ async function requestGemini({ model, prompt, useSearch }) {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
     generationConfig: {
       temperature: 0.25,
-      maxOutputTokens: 32768
+      maxOutputTokens: 16384
     }
   };
   if (useSearch) {
@@ -553,32 +558,41 @@ async function requestGemini({ model, prompt, useSearch }) {
     body.generationConfig.responseMimeType = 'application/json';
   }
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(120000)
-  });
+  const maxTransientAttempts = 2;
+  for (let attempt = 1; attempt <= maxTransientAttempts; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(90000)
+    });
 
-  if (!res.ok) {
-    const errText = await res.text();
-    const err = new Error(`Gemini (${model}, search=${useSearch}) HTTP ${res.status}: ${errText.slice(0, 400)}`);
-    err.status = res.status;
-    throw err;
-  }
+    if (!res.ok) {
+      const errText = await res.text();
+      const err = new Error(`Gemini (${model}, search=${useSearch}) HTTP ${res.status}: ${errText.slice(0, 300)}`);
+      err.status = res.status;
+      if ((res.status === 503 || res.status === 429) && attempt < maxTransientAttempts) {
+        const delayMs = attempt * 6000;
+        console.log(`Transient HTTP ${res.status} on ${model}, retrying in ${delayMs / 1000}s...`);
+        await sleep(delayMs);
+        continue;
+      }
+      throw err;
+    }
 
-  const json = await res.json();
-  const candidate = json?.candidates?.[0];
-  const finishReason = candidate?.finishReason || 'UNKNOWN';
-  const parts = candidate?.content?.parts || [];
-  const text = parts.map(p => p.text || '').join('\n');
-  if (!text.trim()) {
-    throw new Error(`Empty response from ${model} (finishReason=${finishReason}): ${JSON.stringify(json).slice(0, 400)}`);
+    const json = await res.json();
+    const candidate = json?.candidates?.[0];
+    const finishReason = candidate?.finishReason || 'UNKNOWN';
+    const parts = candidate?.content?.parts || [];
+    const text = parts.map(p => p.text || '').join('\n');
+    if (!text.trim()) {
+      throw new Error(`Empty response from ${model} (finishReason=${finishReason}): ${JSON.stringify(json).slice(0, 300)}`);
+    }
+    if (finishReason === 'MAX_TOKENS') {
+      throw new Error(`Truncated response from ${model} (finishReason=MAX_TOKENS, chars=${text.length})`);
+    }
+    return text;
   }
-  if (finishReason === 'MAX_TOKENS') {
-    throw new Error(`Truncated response from ${model} (finishReason=MAX_TOKENS, chars=${text.length})`);
-  }
-  return text;
 }
 
 async function callGeminiWithFallback(prompt) {
@@ -592,8 +606,10 @@ async function callGeminiWithFallback(prompt) {
         console.log(`Calling Gemini model=${model} search=${useSearch}...`);
         const responseText = await requestGemini({ model, prompt, useSearch });
         const parsed = extractJsonObject(responseText);
-        if (!parsed || !Array.isArray(parsed.events) || parsed.events.length === 0) {
-          throw new Error(`Parsed JSON from ${model} missing non-empty events array`);
+        const hasEventPayload = Array.isArray(parsed?.addEvents) || Array.isArray(parsed?.events);
+        const hasArticle = Array.isArray(parsed?.articles) && parsed.articles.length === 1;
+        if (!parsed || !hasEventPayload || !hasArticle) {
+          throw new Error(`Parsed JSON from ${model} missing addEvents/events or articles[0]`);
         }
         return parsed;
       } catch (err) {
@@ -605,41 +621,80 @@ async function callGeminiWithFallback(prompt) {
   throw new Error(`All Gemini attempts failed:\n${attempts.join('\n')}`);
 }
 
+export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = HORIZON_DAYS) {
+  const endIso = addDaysIso(startIso, horizonDays - 1);
+  const removeSet = new Set(Array.isArray(fresh?.removeEventIds) ? fresh.removeEventIds : []);
+  const preserved = (existingEvents || []).filter(ev =>
+    ev && ev.date >= startIso && ev.date <= endIso && !removeSet.has(ev.id)
+  );
+
+  // Support both compact delta mode (addEvents) and legacy full-list mode (events)
+  const incoming = Array.isArray(fresh?.addEvents)
+    ? fresh.addEvents
+    : (Array.isArray(fresh?.events) ? fresh.events : []);
+
+  const merged = [...preserved];
+  const seenKeys = new Set(merged.map(ev => `${ev.date}|${String(ev.title || '').trim().toLowerCase()}`));
+  const seenIds = new Set(merged.map(ev => ev.id));
+
+  for (const ev of incoming) {
+    if (!ev || !ev.date || ev.date < startIso || ev.date > endIso) continue;
+    const titleKey = `${ev.date}|${String(ev.title || '').trim().toLowerCase()}`;
+    if (seenKeys.has(titleKey)) continue;
+    let id = String(ev.id || '').trim() || `event-${ev.date}-${merged.length + 1}`;
+    let n = 2;
+    while (seenIds.has(id)) id = `${ev.id}-${n++}`;
+    seenIds.add(id);
+    seenKeys.add(titleKey);
+    merged.push({ ...ev, id });
+  }
+
+  return merged;
+}
+
 function buildPrompt(existing, playbook, nz, liveSnapshot) {
   const keptEvents = (existing.events || []).filter(e => e.date >= nz.todayIso && e.date <= nz.horizonEndIso);
+  const countsByDate = new Map();
+  for (let i = 0; i < HORIZON_DAYS; i++) {
+    countsByDate.set(addDaysIso(nz.todayIso, i), 0);
+  }
+  for (const ev of keptEvents) {
+    if (countsByDate.has(ev.date)) countsByDate.set(ev.date, countsByDate.get(ev.date) + 1);
+  }
+  const datesNeedingEvents = [...countsByDate.entries()]
+    .filter(([, count]) => count < 2)
+    .map(([iso, count]) => `${iso} (currently ${count})`);
+
+  const existingSummary = keptEvents
+    .map(ev => `- ${ev.date} | ${ev.id} | ${ev.category} | ${ev.title} (${ev.venue})`)
+    .join('\n');
+
   const editionFocus = nz.weekday === 'Thursday'
-    ? 'Thursday 7:30am NZT — Weekend Radar (confirm Fri–Sun gigs, markets, matchdays, pop-ups & walks, plus stage the 7-day trailing runway)'
-    : 'Monday 4:00pm NZT — Midweek, Openings & Ticket Alerts (new midweek shows, galleries, Academy $5 Wed, upcoming weekend markets, early bookings & 7-day trailing runway)';
+    ? 'Thursday 7:30am NZT — Weekend Radar (confirm Fri–Sun gigs, markets, matchdays, pop-ups & walks, plus stage the trailing runway)'
+    : 'Monday 4:00pm NZT — Midweek, Openings & Ticket Alerts (new midweek shows, galleries, Academy $5 Wed, upcoming weekend markets, early bookings & trailing runway)';
 
   return `You are the editor of aucklandia.com, an independent weekly guide to Tāmaki Makaurau (Auckland, New Zealand).
-Produce the refreshed 21-day schedule (14 visible calendar days + 7 pre-staged runway days revealed automatically at NZ midnight) using ONLY verified facts from CURRENT_UPCOMING_EVENTS, CURRENT_BOOK_AHEAD, LIVE_AUCKLAND_SOURCE_SNAPSHOTS below, and verified recurring Auckland institutions:
+We ALREADY preserve all valid upcoming events in EXISTING_PRESERVED_EVENTS below automatically in code — DO NOT repeat or copy them!
+Return ONLY a compact JSON delta containing NEW verified events to add, updated bookAhead, and 1 fresh weekly roundup:
 - Today (Pacific/Auckland): ${nz.weekday}, ${nz.updatedLong} (${nz.todayIso})
-- Visible 14-day calendar: ${nz.todayIso} through ${nz.visibleEndIso} (rich coverage: 2–4 listings per day)
-- Hidden 7-day runway buffer: ${nz.runwayStartIso} through ${nz.horizonEndIso} (pre-stage 2 verified listings per day so the rolling calendar NEVER shows a quiet day between Monday and Thursday updates)
-- Full curated horizon: ${nz.todayIso} through ${nz.horizonEndIso} (${HORIZON_DAYS} days total — ZERO empty days allowed)
+- Visible 14-day calendar: ${nz.todayIso} through ${nz.visibleEndIso}
+- Hidden 7-day runway buffer: ${nz.runwayStartIso} through ${nz.horizonEndIso}
+- Full curated horizon: ${nz.todayIso} through ${nz.horizonEndIso} (${HORIZON_DAYS} days total)
 - Run focus: ${editionFocus}
 
 STRICT EDITORIAL & TECHNICAL CONTRACT (follow UPDATE_PLAYBOOK.md below):
 ${playbook}
 
 ADDITIONAL HARD RULES:
-1. Output ONLY a single compact valid JSON object (no markdown fences, no prose before or after) with keys:
-   "events", "bookAhead", "articles"
-2. Every item in "events" MUST have:
-   - "id" (unique kebab-case string)
-   - "date" ("YYYY-MM-DD" strictly between "${nz.todayIso}" and "${nz.horizonEndIso}")
-   - "time", "category" (one of: music, art, talks, film, sport, food, markets, walks)
-   - "title", "venue", "suburb", "price", "blurb", "verdict", "tip", "stamps" (array of 3 short strings), "source", "url" (real https:// URL)
-   Keep blurb, verdict, and tip crisp (1 short sentence each) so the full 21-day JSON stays clean and compact.
-3. Preserve all valid, still-upcoming events from CURRENT_UPCOMING_EVENTS below (do NOT invent fake concerts or fake dates), prune expired dates (< ${nz.todayIso}), promote any CURRENT_BOOK_AHEAD items whose date falls inside ${nz.todayIso}..${nz.horizonEndIso} into "events", and add newly verified events found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below (target 36–48 quality listings across all 21 days and all 8 categories, with EVERY single date from ${nz.todayIso} to ${nz.horizonEndIso} having at least 2 listings).
-4. Always include these verified recurring Auckland listings on their matching days inside ${nz.todayIso}..${nz.horizonEndIso} (skipping indoor venues/markets on Christmas Day 25 Dec or New Year's Day 1 Jan — use always-open maunga and coastal walks on major public holidays):
-   - Clevedon Village Farmers Market (every Sunday 8:00am–1:00pm, Clevedon A&P Showgrounds, 107 Monument Rd, https://www.clevedonfarmersmarket.co.nz/)
-   - Waiheke Ostend Saturday Market (every Saturday 8:00am–1:00pm, 76 Ostend Rd, Waiheke Island, https://www.waihekeostendmarket.co.nz/)
-   - Central Flea Market (170 Balmoral Rd, only on dates explicitly listed in the Central Flea snapshot below)
-   - Academy Cinemas $5 Wednesday (every Wednesday, 44 Lorne St, https://www.academycinemas.co.nz/)
-   - Verified multi-week exhibitions (Gow Langsford, Objectspace, Auckland Art Gallery), scenic Auckland walks (Mercer Bay Loop, Rangitoto Summit, Te Henga Walkway, Maungauika/North Head), and locked-in pubs (Urbanaut Brewing Co., Galbraith's Alehouse, Northcote Tavern, Hallertau Riverhead/Clevedon, Queens Rooftop, Sunset Bar) to ensure quieter Mondays/Tuesdays and runway days are well-balanced without repeating the same venue within a week.
-5. "bookAhead": 5 curated upcoming highlights AFTER ${nz.visibleEndIso} (preserve valid future items from CURRENT_BOOK_AHEAD and add newly announced shows from the live snapshots). Include "isoDate": "YYYY-MM-DD" alongside "dateLabel" on every bookAhead item so the front-end automatically graduates items onto the calendar once they enter the visible 14-day window.
-6. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}":
+1. Output ONLY a single compact valid JSON object (no markdown fences, no prose) with keys:
+   "addEvents", "removeEventIds", "bookAhead", "articles"
+2. "addEvents": array of ONLY NEW verified events (typically 6–14 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
+   - Add newly announced verified gigs/shows/exhibitions/matches found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below that are NOT already in EXISTING_PRESERVED_EVENTS.
+   - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings (skipping indoor venues/markets on Christmas Day 25 Dec or New Year's Day 1 Jan — use always-open maunga/coastal walks on major public holidays).
+   - Every item in "addEvents" MUST have: "id" (unique kebab-case), "date" ("YYYY-MM-DD" in ${nz.todayIso}..${nz.horizonEndIso}), "time", "category" (music|art|talks|film|sport|food|markets|walks), "title", "venue", "suburb", "price", "blurb", "verdict", "tip", "stamps" (3 short strings), "source", "url" (real https:// URL). Keep blurb/verdict/tip to 1 crisp sentence each.
+3. "removeEventIds": array of IDs from EXISTING_PRESERVED_EVENTS to remove ONLY if confirmed cancelled or moved (normally []).
+4. "bookAhead": 5 curated upcoming highlights AFTER ${nz.visibleEndIso} (preserve valid future items from CURRENT_BOOK_AHEAD and add newly announced future shows from the live snapshots). Every item MUST include "isoDate": "YYYY-MM-DD" alongside "dateLabel".
+5. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}":
    - slug: "this-week-in-tamaki-makaurau-${nz.todayIso}"
    - title: "This week in Tāmaki Makaurau: ${nz.week1Label}"
    - category: "Weekly roundup", minutes: 3, author: "aucklandia", date: "${nz.updatedLong}", label: "Weekly roundup"
@@ -647,16 +702,19 @@ ADDITIONAL HARD RULES:
    - imageAlt: "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau."
    - visual: "harbour"
    - excerpt: 1–2 plain sentences ending with "Good things happen when you go outside."
-   - paragraphs: 5–6 concise GOV.UK-plain-English paragraphs highlighting this week's real calendar picks, with light natural te reo Māori, NEVER using the word "friendly", NEVER mentioning demographics/ages/races, NEVER mentioning "Sky Tower" or "hidden gem", and starting the final paragraph with "Good things happen when you go outside."
+   - paragraphs: 5 concise GOV.UK-plain-English paragraphs highlighting this week's real calendar picks (${nz.week1Label}), with light natural te reo Māori, NEVER using the word "friendly", NEVER mentioning demographics/ages/races, NEVER mentioning "Sky Tower" or "hidden gem", and starting the final paragraph with "Good things happen when you go outside."
 
-CURRENT_UPCOMING_EVENTS (${keptEvents.length} valid items inside ${nz.todayIso}..${nz.horizonEndIso}):
-${JSON.stringify(keptEvents, null, 2)}
+DATES_NEEDING_EVENTS (< 2 listings currently):
+${datesNeedingEvents.length ? datesNeedingEvents.join(', ') : '(All 21 dates already have 2+ events — add only newly verified shows/openings.)'}
+
+EXISTING_PRESERVED_EVENTS (${keptEvents.length} items already kept automatically — do NOT repeat in addEvents):
+${existingSummary || '(None)'}
 
 CURRENT_BOOK_AHEAD:
 ${JSON.stringify(existing.bookAhead || [], null, 2)}
 
 LIVE_AUCKLAND_SOURCE_SNAPSHOTS (fetched right now):
-${liveSnapshot || '(No live snapshots returned — preserve existing verified events and verified recurring schedules.)'}
+${liveSnapshot || '(No live snapshots returned — add verified recurring/runway listings for DATES_NEEDING_EVENTS only.)'}
 `;
 }
 
@@ -698,7 +756,8 @@ async function main() {
     ? existing.anytimePool
     : existing.anytime;
   const rotatedAnytime = selectFortnightlyAnytime(pool, nz.todayIso);
-  const fullEvents = ensureFullHorizonCoverage(fresh.events || [], nz.todayIso, HORIZON_DAYS, pool, 2);
+  const combinedEvents = mergeDeltaEvents(existing.events || [], fresh, nz.todayIso, HORIZON_DAYS);
+  const fullEvents = ensureFullHorizonCoverage(combinedEvents, nz.todayIso, HORIZON_DAYS, pool, 2);
   const normalizedBookAhead = normalizeBookAhead(fresh.bookAhead || existing.bookAhead, nz.todayIso);
 
   const merged = {
