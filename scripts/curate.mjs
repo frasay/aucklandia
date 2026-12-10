@@ -197,10 +197,12 @@ export function resolveBookAheadIso(ev, refIso) {
 }
 
 export function normalizeBookAhead(items, refIso) {
-  return (items || []).map(ev => {
-    const isoDate = resolveBookAheadIso(ev, refIso);
-    return isoDate ? { ...ev, isoDate } : { ...ev };
-  });
+  return (items || [])
+    .map(ev => {
+      const isoDate = resolveBookAheadIso(ev, refIso);
+      return isoDate ? { ...ev, isoDate } : { ...ev };
+    })
+    .filter(ev => !ev.isoDate || !refIso || ev.isoDate >= refIso);
 }
 
 function parseUntilDateIso(whenStr) {
@@ -839,7 +841,7 @@ function cleanStr(v) {
   return typeof v === 'string' ? v.trim() : '';
 }
 
-export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = HORIZON_DAYS) {
+export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = HORIZON_DAYS, bookAheadItems = []) {
   const endIso = addDaysIso(startIso, horizonDays - 1);
   const removeSet = new Set(Array.isArray(fresh?.removeEventIds) ? fresh.removeEventIds : []);
   const preserved = (existingEvents || []).filter(ev =>
@@ -855,30 +857,31 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
   const seenKeys = new Set(merged.map(ev => `${ev.date}|${cleanStr(ev.title).toLowerCase()}`));
   const seenIds = new Set(merged.map(ev => ev.id));
 
-  for (const raw of incoming) {
-    if (!raw || typeof raw !== 'object') continue;
+  const appendNormalized = (raw, fallbackIdPrefix = 'event') => {
+    if (!raw || typeof raw !== 'object') return;
     const date = cleanStr(raw.date);
     const title = cleanStr(raw.title);
     const venue = cleanStr(raw.venue);
     const category = cleanStr(raw.category);
     const url = cleanStr(raw.url);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < startIso || date > endIso) continue;
-    if (!title || !venue || !VALID_CATEGORIES.has(category) || !/^https?:\/\//.test(url)) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < startIso || date > endIso) return;
+    if (!title || !venue || !VALID_CATEGORIES.has(category) || !/^https?:\/\//.test(url)) return;
 
     // Skip any incoming addition that violates known fixed Auckland venue closed days
-    if (checkVenueScheduleRules({ id: raw.id || title, date, title, venue })) continue;
+    if (checkVenueScheduleRules({ id: raw.id || title, date, title, venue })) return;
 
     const titleKey = `${date}|${title.toLowerCase()}`;
-    if (seenKeys.has(titleKey)) continue;
+    if (seenKeys.has(titleKey)) return;
 
-    let id = cleanStr(raw.id) || `event-${date}-${merged.length + 1}`;
+    const baseId = cleanStr(raw.id) || `${fallbackIdPrefix}-${date}-${merged.length + 1}`;
+    let id = baseId;
     let n = 2;
-    while (seenIds.has(id)) id = `${cleanStr(raw.id) || `event-${date}`}-${n++}`;
+    while (seenIds.has(id)) id = `${baseId}-${n++}`;
 
     const verdict = cleanStr(raw.verdict) || cleanStr(raw.blurb) || cleanStr(raw.description) || `${title} at ${venue}.`;
     const blurb = cleanStr(raw.blurb) || cleanStr(raw.summary) || cleanStr(raw.description) || verdict;
     const tip = cleanStr(raw.tip) || 'Check the official link for hours and tickets before heading out.';
-    const time = cleanStr(raw.time) || 'Check venue hours';
+    const time = cleanStr(raw.time) || 'Check event times';
     const suburb = cleanStr(raw.suburb) || 'Auckland';
     const price = cleanStr(raw.price) || 'Check link';
     const source = cleanStr(raw.source) || venue;
@@ -904,6 +907,26 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
       source,
       url
     });
+  };
+
+  for (const raw of incoming) {
+    appendNormalized(raw, 'event');
+  }
+
+  // Deterministically auto-promote any bookAhead highlight whose isoDate has entered the 21-day horizon
+  for (const ba of (bookAheadItems || [])) {
+    if (!ba || typeof ba !== 'object') continue;
+    const isoDate = resolveBookAheadIso(ba, startIso);
+    if (!isoDate || isoDate < startIso || isoDate > endIso) continue;
+    const promotedId = `promoted-${cleanStr(ba.id) || isoDate}`;
+    if (removeSet.has(ba.id) || removeSet.has(promotedId)) continue;
+    appendNormalized({
+      ...ba,
+      id: promotedId,
+      date: isoDate,
+      time: cleanStr(ba.time) || 'Check event times',
+      blurb: cleanStr(ba.blurb) || cleanStr(ba.verdict)
+    }, 'promoted');
   }
 
   return merged;
@@ -942,7 +965,7 @@ function buildPrompt(existing, playbook, nz, liveSnapshot) {
     : 'Monday 4:00pm NZT — Midweek, Openings & Ticket Alerts (new midweek shows, galleries, Academy $5 Wed, upcoming weekend markets, early bookings & trailing runway)';
 
   return `You are the editor of aucklandia.com, an independent weekly guide to Tāmaki Makaurau (Auckland, New Zealand).
-We ALREADY preserve all valid upcoming events in EXISTING_PRESERVED_EVENTS below automatically in code — DO NOT repeat or copy them!
+We ALREADY preserve all valid upcoming events in EXISTING_PRESERVED_EVENTS (and auto-promote any CURRENT_BOOK_AHEAD items entering the 21-day horizon) automatically in code — DO NOT repeat or copy them!
 Return ONLY a compact JSON delta containing NEW verified events to add, updated bookAhead, and 1 fresh weekly roundup:
 - Today (Pacific/Auckland): ${nz.weekday}, ${nz.updatedLong} (${nz.todayIso})
 - Visible 14-day calendar: ${formatIsoWithDow(nz.todayIso)} through ${formatIsoWithDow(nz.visibleEndIso)}
@@ -1029,7 +1052,8 @@ async function main() {
   const rotatedAnytime = selectFortnightlyAnytime(pool, nz.todayIso);
 
   const merged = await callGeminiWithFallback(prompt, (fresh) => {
-    const combinedEvents = mergeDeltaEvents(existing.events || [], fresh, nz.todayIso, HORIZON_DAYS);
+    const allBookAhead = [...(existing.bookAhead || []), ...(fresh.bookAhead || [])];
+    const combinedEvents = mergeDeltaEvents(existing.events || [], fresh, nz.todayIso, HORIZON_DAYS, allBookAhead);
     const fullEvents = ensureFullHorizonCoverage(combinedEvents, nz.todayIso, HORIZON_DAYS, pool, 2);
     const normalizedBookAhead = normalizeBookAhead(fresh.bookAhead || existing.bookAhead, nz.todayIso);
 
