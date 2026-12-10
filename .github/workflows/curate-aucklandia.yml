@@ -2,10 +2,14 @@ name: Twice-Weekly Aucklandia Curation
 
 on:
   schedule:
-    # Monday 4:00pm NZDT (UTC+13) = Monday 03:00 UTC (3:00pm NZST in winter)
-    - cron: '0 3 * * 1'
-    # Thursday 7:30am NZDT (UTC+13) = Wednesday 18:30 UTC (6:30am NZST in winter)
-    - cron: '30 18 * * 3'
+    # Monday primary ~4:17pm NZDT (UTC+13) = Monday 03:17 UTC (3:17pm NZST in winter)
+    - cron: '17 3 * * 1'
+    # Monday +1h backup ~5:29pm NZDT (skips automatically if primary already updated today)
+    - cron: '29 4 * * 1'
+    # Thursday primary ~7:23am NZDT (UTC+13) = Wednesday 18:23 UTC (6:23am NZST in winter)
+    - cron: '23 18 * * 3'
+    # Thursday +1h backup ~8:37am NZDT (skips automatically if primary already updated today)
+    - cron: '37 19 * * 3'
   workflow_dispatch:
     inputs:
       publish_mode:
@@ -37,7 +41,25 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Skip backup schedule if already curated today (NZT)
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          TODAY_NZ=$(TZ=Pacific/Auckland date +%Y-%m-%d)
+          CURRENT_START=$(node -e "const fs=require('node:fs'),vm=require('node:vm');const s={window:{}};vm.runInNewContext(fs.readFileSync('content.js','utf8'),s);console.log(s.window.AUCKLANDIA?.calendarStart || '');")
+          echo "Today NZT: $TODAY_NZ | Current calendarStart: $CURRENT_START"
+          if [ "$CURRENT_START" = "$TODAY_NZ" ]; then
+            echo "Already curated for $TODAY_NZ NZT — skipping backup schedule run."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Verify GEMINI_API_KEY secret is configured
+        if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -47,6 +69,7 @@ jobs:
           fi
 
       - name: Fetch live Auckland sources & run Gemini curation
+        if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
@@ -60,6 +83,7 @@ jobs:
           node scripts/curate.mjs --validate-only
 
       - name: Check for changes
+        if: steps.guard.outputs.skip != 'true'
         id: diff
         run: |
           if git diff --quiet content.js index.html roundup/index.html sitemap.xml robots.txt llms.txt llms-full.txt; then
@@ -70,7 +94,7 @@ jobs:
           fi
 
       - name: Commit & deploy directly to main
-        if: steps.diff.outputs.changed == 'true' && (github.event_name == 'schedule' || inputs.publish_mode != 'pr')
+        if: steps.guard.outputs.skip != 'true' && steps.diff.outputs.changed == 'true' && (github.event_name == 'schedule' || inputs.publish_mode != 'pr')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -82,7 +106,7 @@ jobs:
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
 
       - name: Open Pull Request (when manual publish_mode == pr)
-        if: steps.diff.outputs.changed == 'true' && github.event_name == 'workflow_dispatch' && inputs.publish_mode == 'pr'
+        if: steps.guard.outputs.skip != 'true' && steps.diff.outputs.changed == 'true' && github.event_name == 'workflow_dispatch' && inputs.publish_mode == 'pr'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

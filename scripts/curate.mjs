@@ -543,8 +543,8 @@ async function requestGemini({ model, prompt, useSearch }) {
   const body = {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
     generationConfig: {
-      temperature: 0.3,
-      maxOutputTokens: 16384
+      temperature: 0.25,
+      maxOutputTokens: 32768
     }
   };
   if (useSearch) {
@@ -557,7 +557,7 @@ async function requestGemini({ model, prompt, useSearch }) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(90000)
+    signal: AbortSignal.timeout(120000)
   });
 
   if (!res.ok) {
@@ -568,10 +568,15 @@ async function requestGemini({ model, prompt, useSearch }) {
   }
 
   const json = await res.json();
-  const parts = json?.candidates?.[0]?.content?.parts || [];
+  const candidate = json?.candidates?.[0];
+  const finishReason = candidate?.finishReason || 'UNKNOWN';
+  const parts = candidate?.content?.parts || [];
   const text = parts.map(p => p.text || '').join('\n');
   if (!text.trim()) {
-    throw new Error(`Empty response from ${model}: ${JSON.stringify(json).slice(0, 400)}`);
+    throw new Error(`Empty response from ${model} (finishReason=${finishReason}): ${JSON.stringify(json).slice(0, 400)}`);
+  }
+  if (finishReason === 'MAX_TOKENS') {
+    throw new Error(`Truncated response from ${model} (finishReason=MAX_TOKENS, chars=${text.length})`);
   }
   return text;
 }
@@ -585,10 +590,15 @@ async function callGeminiWithFallback(prompt) {
     for (const useSearch of modes) {
       try {
         console.log(`Calling Gemini model=${model} search=${useSearch}...`);
-        return await requestGemini({ model, prompt, useSearch });
+        const responseText = await requestGemini({ model, prompt, useSearch });
+        const parsed = extractJsonObject(responseText);
+        if (!parsed || !Array.isArray(parsed.events) || parsed.events.length === 0) {
+          throw new Error(`Parsed JSON from ${model} missing non-empty events array`);
+        }
+        return parsed;
       } catch (err) {
-        console.log(`Attempt failed: ${err.message}`);
-        attempts.push(err.message);
+        console.log(`Attempt failed (${model}, search=${useSearch}): ${err.message}`);
+        attempts.push(`${model} (search=${useSearch}): ${err.message}`);
       }
     }
   }
@@ -604,8 +614,8 @@ function buildPrompt(existing, playbook, nz, liveSnapshot) {
   return `You are the editor of aucklandia.com, an independent weekly guide to Tāmaki Makaurau (Auckland, New Zealand).
 Produce the refreshed 21-day schedule (14 visible calendar days + 7 pre-staged runway days revealed automatically at NZ midnight) using ONLY verified facts from CURRENT_UPCOMING_EVENTS, CURRENT_BOOK_AHEAD, LIVE_AUCKLAND_SOURCE_SNAPSHOTS below, and verified recurring Auckland institutions:
 - Today (Pacific/Auckland): ${nz.weekday}, ${nz.updatedLong} (${nz.todayIso})
-- Visible 14-day calendar: ${nz.todayIso} through ${nz.visibleEndIso} (rich coverage: 2–4+ listings per day)
-- Hidden 7-day runway buffer: ${nz.runwayStartIso} through ${nz.horizonEndIso} (pre-stage at least 2 verified listings per day so the rolling calendar NEVER shows a quiet day between Monday and Thursday updates)
+- Visible 14-day calendar: ${nz.todayIso} through ${nz.visibleEndIso} (rich coverage: 2–4 listings per day)
+- Hidden 7-day runway buffer: ${nz.runwayStartIso} through ${nz.horizonEndIso} (pre-stage 2 verified listings per day so the rolling calendar NEVER shows a quiet day between Monday and Thursday updates)
 - Full curated horizon: ${nz.todayIso} through ${nz.horizonEndIso} (${HORIZON_DAYS} days total — ZERO empty days allowed)
 - Run focus: ${editionFocus}
 
@@ -613,14 +623,15 @@ STRICT EDITORIAL & TECHNICAL CONTRACT (follow UPDATE_PLAYBOOK.md below):
 ${playbook}
 
 ADDITIONAL HARD RULES:
-1. Output ONLY a single valid JSON object (no prose before or after) with keys:
+1. Output ONLY a single compact valid JSON object (no markdown fences, no prose before or after) with keys:
    "events", "bookAhead", "articles"
 2. Every item in "events" MUST have:
    - "id" (unique kebab-case string)
    - "date" ("YYYY-MM-DD" strictly between "${nz.todayIso}" and "${nz.horizonEndIso}")
    - "time", "category" (one of: music, art, talks, film, sport, food, markets, walks)
    - "title", "venue", "suburb", "price", "blurb", "verdict", "tip", "stamps" (array of 3 short strings), "source", "url" (real https:// URL)
-3. Preserve all valid, still-upcoming events from CURRENT_UPCOMING_EVENTS below (do NOT invent fake concerts or fake dates), prune expired dates (< ${nz.todayIso}), promote any CURRENT_BOOK_AHEAD items whose date falls inside ${nz.todayIso}..${nz.horizonEndIso} into "events", and add newly verified events found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below (target 42–60 quality listings across all 21 days and all 8 categories, with EVERY single date from ${nz.todayIso} to ${nz.horizonEndIso} having at least 2 listings).
+   Keep blurb, verdict, and tip crisp (1 short sentence each) so the full 21-day JSON stays clean and compact.
+3. Preserve all valid, still-upcoming events from CURRENT_UPCOMING_EVENTS below (do NOT invent fake concerts or fake dates), prune expired dates (< ${nz.todayIso}), promote any CURRENT_BOOK_AHEAD items whose date falls inside ${nz.todayIso}..${nz.horizonEndIso} into "events", and add newly verified events found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below (target 36–48 quality listings across all 21 days and all 8 categories, with EVERY single date from ${nz.todayIso} to ${nz.horizonEndIso} having at least 2 listings).
 4. Always include these verified recurring Auckland listings on their matching days inside ${nz.todayIso}..${nz.horizonEndIso} (skipping indoor venues/markets on Christmas Day 25 Dec or New Year's Day 1 Jan — use always-open maunga and coastal walks on major public holidays):
    - Clevedon Village Farmers Market (every Sunday 8:00am–1:00pm, Clevedon A&P Showgrounds, 107 Monument Rd, https://www.clevedonfarmersmarket.co.nz/)
    - Waiheke Ostend Saturday Market (every Saturday 8:00am–1:00pm, 76 Ostend Rd, Waiheke Island, https://www.waihekeostendmarket.co.nz/)
@@ -681,8 +692,7 @@ async function main() {
   const playbook = fs.readFileSync(PLAYBOOK_PATH, 'utf8');
   const liveSnapshot = await fetchLiveAucklandSources();
   const prompt = buildPrompt(existing, playbook, nz, liveSnapshot);
-  const responseText = await callGeminiWithFallback(prompt);
-  const fresh = extractJsonObject(responseText);
+  const fresh = await callGeminiWithFallback(prompt);
 
   const pool = Array.isArray(existing.anytimePool) && existing.anytimePool.length >= 9
     ? existing.anytimePool
