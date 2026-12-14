@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aucklandia-cron-trigger",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "triggers": {
+    "crons": [
+      // Mondays ~4:17pm NZDT (03:17 UTC) + 1h idempotent backup ~5:17pm NZDT (04:17 UTC)
+      "17 3,4 * * 1",
+      // Thursdays ~7:23am NZDT (Wed 18:23 UTC) + 1h idempotent backup ~8:23am NZDT (Wed 19:23 UTC)
+      "23 18,19 * * 3"
+    ]
+  },
+  "vars": {
+    "GITHUB_OWNER": "frasay",
+    "GITHUB_REPO": "aucklandia",
+    "GITHUB_WORKFLOW": "curate-aucklandia.yml",
+    "GITHUB_REF": "main"
+  }
+  // Required secret (set via Cloudflare Dashboard or `wrangler secret put GITHUB_TOKEN`):
+  //   GITHUB_TOKEN — fine-grained GitHub PAT with Actions: Read and write on frasay/aucklandia
+}

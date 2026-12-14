@@ -19,7 +19,8 @@ An independent, twice-weekly cultural guide to what's on in Tāmaki Makaurau / A
 | `scripts/build-seo.mjs` | Zero-dependency SEO & AEO generator that injects Schema.org JSON-LD (`@graph`), refreshes meta descriptions and pre-rendered HTML in `index.html`, builds the static canonical `roundup/index.html`, and updates `robots.txt`, `sitemap.xml`, `llms.txt`, and `llms-full.txt`. |
 | `roundup/index.html` | Pre-rendered canonical Weekly Roundup page (`/roundup/`) with `Article` + `BreadcrumbList` JSON-LD and full semantic listings. |
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | Search engine crawl directives, XML sitemap, and structured AI/LLM Markdown digests kept automatically in sync with `content.js`. |
-| `.github/workflows/curate-aucklandia.yml` | Twice-weekly GitHub Actions automation with off-peak crons + 1-hour idempotent backup runs + manual `workflow_dispatch` (`direct` or `pr` mode). |
+| `.github/workflows/curate-aucklandia.yml` | Twice-weekly GitHub Actions curation workflow (triggered reliably by `aucklandia-cron-trigger` via `workflow_dispatch`, with backup GitHub crons and manual `direct` / `pr` runs). |
+| `workers/cron-trigger/` | Free-tier Cloudflare Worker (`aucklandia-cron-trigger`) that triggers `curate-aucklandia.yml` via GitHub `workflow_dispatch` on Mon & Thu NZT (uses 2 of 5 Free Tier Cron Trigger slots with built-in +1h idempotent checks). |
 | `DESIGN_SYSTEM.md` | Locked brand, colour, typography, iconography, and tone spec (synced with Google Drive `/Style guides/aucklandia`). |
 | `UPDATE_PLAYBOOK.md` | Editorial voice rules, locked-in Auckland sources across all 8 pillars, and update checklist. |
 | `CNAME` & `.nojekyll` | Custom domain (`aucklandia.com`) and static GitHub Pages configuration. |
@@ -29,15 +30,16 @@ An independent, twice-weekly cultural guide to what's on in Tāmaki Makaurau / A
 
 ## Automated Twice-Weekly Curation
 
-The workflow in `.github/workflows/curate-aucklandia.yml` runs on off-peak minutes with an automatic +1h backup run (which skips in ~2s if `content.js` already matches today's NZ date):
-- **Mondays:** primary ~4:17pm NZDT (`17 3 * * 1` UTC) + backup ~5:29pm NZDT (`29 4 * * 1` UTC) — midweek openings, cinema schedules, and early ticket drops.
-- **Thursdays:** primary ~7:23am NZDT (`23 18 * * 3` UTC) + backup ~8:37am NZDT (`37 19 * * 3` UTC) — weekend radar (Fri–Sun gigs, markets, matchdays, walks).
+Because GitHub Actions' built-in `schedule` trigger can silently drop runs, a free-tier Cloudflare Worker (`aucklandia-cron-trigger`, source in `workers/cron-trigger/`) dispatches `.github/workflows/curate-aucklandia.yml` via GitHub's `workflow_dispatch` API on:
+- **Mondays:** `17 3,4 * * 1` UTC (~4:17pm NZDT primary + ~5:17pm NZDT +1h idempotent backup) — midweek openings, cinema schedules, and early ticket drops.
+- **Thursdays:** `23 18,19 * * 3` UTC (~7:23am NZDT primary + ~8:23am NZDT +1h idempotent backup) — weekend radar (Fri–Sun gigs, markets, matchdays, walks).
 
-On scheduled runs, the workflow:
-1. Checks whether `calendarStart` in `content.js` already equals today's NZ date (`Pacific/Auckland`) and skips duplicate backup runs.
-2. Runs `node scripts/curate.mjs` to fetch live schedules, merge new verified events across the **21-day horizon** (14 visible days + 7 hidden runway days revealed daily at NZ midnight), auto-promote `bookAhead` items entering the horizon, guarantee zero empty days, fact-check Weekly Roundup weekdays/dates/NZ English + venue closed days, and rotate `anytime` to **exactly 9 cards** every 14 days from `anytimePool`.
-3. Validates syntax, schema, and SEO/AEO artifacts (`node --check` + `node scripts/curate.mjs --validate-only`).
-4. Commits directly to `main` and triggers a GitHub Pages rebuild.
+Before dispatching, the Worker checks recent workflow runs and skips automatically if a run is already in progress or succeeded within the last 3 hours.
+
+On each run, the GitHub Action:
+1. Runs `node scripts/curate.mjs` to fetch live schedules, merge new verified events across the **21-day horizon** (14 visible days + 7 hidden runway days revealed daily at NZ midnight), auto-promote `bookAhead` items entering the horizon, guarantee zero empty days, fact-check Weekly Roundup weekdays/dates/NZ English + venue closed days, and rotate `anytime` to **exactly 9 cards** every 14 days from `anytimePool`.
+2. Validates syntax, schema, and SEO/AEO artifacts (`node --check` + `node scripts/curate.mjs --validate-only`).
+3. Commits directly to `main` and triggers a GitHub Pages rebuild.
 
 ### Repository Secrets & Optional Variables
 - **Required Secret:** `GEMINI_API_KEY` (Google AI Studio key). Runs on the Free Tier using `gemini-4-hydrogen` with automatic retry/fallback across `gemini-3.8-flash`, `gemini-3.5-flash-lite`, and `gemini-2.5-flash`.
