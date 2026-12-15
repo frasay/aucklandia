@@ -25,6 +25,7 @@ const ROOT = process.cwd();
 const CONTENT_PATH = path.join(ROOT, 'content.js');
 const PLAYBOOK_PATH = path.join(ROOT, 'UPDATE_PLAYBOOK.md');
 const TONE_GUIDE_PATH = path.join(ROOT, 'TONE_OF_VOICE.md');
+const BUZZBANK_PATH = path.join(ROOT, 'buzzbank.json');
 
 const VALIDATE_ONLY = process.argv.includes('--validate-only');
 const VISIBLE_DAYS = 14;
@@ -532,7 +533,7 @@ const SHORT_TO_LONG_DOW = {
  * 2. Verifies every weekday ("Monday".."Sunday" and day-bullet headings like "**Tue 15 Dec — ...:**")
  *    and explicit date ("12 December") paired with an event matches the event's real NZ calendar date.
  */
-export function validateRoundupAccuracy(data) {
+export function validateRoundupAccuracy(data, buzzbank = null) {
   const errors = [];
   const art = data?.articles?.[0];
   if (!art) return errors;
@@ -674,10 +675,204 @@ export function validateRoundupAccuracy(data) {
     }
   }
 
+  // 3. Ensure previously retired buzzwords are never reused
+  if (buzzbank && Array.isArray(buzzbank.used)) {
+    for (const item of buzzbank.used) {
+      if (!item?.term) continue;
+      // Allow the term used on the currently published edition's own date during --validate-only
+      if (item.usedDate && item.usedDate === data.calendarStart) continue;
+      if (buzzwordMatchesText(item.term, fullProse)) {
+        errors.push(`Weekly roundup reuses retired buzzword "${item.term}" (already used on ${item.usedDate || 'an earlier edition'}) — pick an unused term from buzzbank.json`);
+      }
+    }
+  }
+
   return errors;
 }
 
-export function validatePayload(data, expectedStart, expectedHorizonEnd, requiredCatKeys, expectedHorizonDays = HORIZON_DAYS) {
+/* ============================================================================
+   AUTO-ROTATING DEADPAN BUZZWORD BANK (buzzbank.json <-> TONE_OF_VOICE.md)
+   ============================================================================ */
+
+export function daysBetweenIso(isoA, isoB) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoA || '') || !/^\d{4}-\d{2}-\d{2}$/.test(isoB || '')) return 999;
+  const [ya, ma, da] = isoA.split('-').map(Number);
+  const [yb, mb, db] = isoB.split('-').map(Number);
+  return Math.floor((Date.UTC(yb, mb - 1, db) - Date.UTC(ya, ma - 1, da)) / 86400000);
+}
+
+export function loadBuzzbank(bankPath = BUZZBANK_PATH) {
+  if (!fs.existsSync(bankPath)) {
+    return { lastReplenishedIso: '', targetSize: 8, maxUnusedDays: 90, available: [], used: [] };
+  }
+  const parsed = JSON.parse(fs.readFileSync(bankPath, 'utf8'));
+  return {
+    lastReplenishedIso: String(parsed.lastReplenishedIso || ''),
+    targetSize: Number(parsed.targetSize) || 8,
+    maxUnusedDays: Number(parsed.maxUnusedDays) || 90,
+    available: Array.isArray(parsed.available) ? parsed.available : [],
+    used: Array.isArray(parsed.used) ? parsed.used : []
+  };
+}
+
+export function buzzwordMatchesText(term, text) {
+  const cleanTerm = String(term || '').trim();
+  const haystack = String(text || '');
+  if (!cleanTerm || !haystack) return false;
+  if (cleanTerm.startsWith('-')) {
+    const suffix = cleanTerm.slice(1).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\b[a-z0-9]+-?${suffix}\\b`, 'i').test(haystack);
+  }
+  const escaped = cleanTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(haystack);
+}
+
+export function detectUsedBuzzwords(available, article) {
+  if (!Array.isArray(available) || !article) return [];
+  const text = [article.title || '', article.excerpt || '', ...(article.paragraphs || [])].join(' ');
+  return available.filter(item => buzzwordMatchesText(item.term, text));
+}
+
+export function needsBuzzbankReplenish(bank, todayIso) {
+  const target = bank.targetSize || 8;
+  const weeklyDue = !bank.lastReplenishedIso || daysBetweenIso(bank.lastReplenishedIso, todayIso) >= 7;
+  const projectedRemaining = Math.max(0, (bank.available?.length || 0) - 1);
+  if (weeklyDue) {
+    // Runs twice a week (Mon & Thu), so weekly replenishment adds at least 2 fresh terms
+    // (or enough to return to targetSize) so the bank never runs dry or goes stale.
+    const countNeeded = Math.min(4, Math.max(2, target - projectedRemaining));
+    return { shouldReplenish: true, weeklyDue: true, countNeeded };
+  }
+  if (projectedRemaining < target - 1) {
+    const countNeeded = Math.min(3, Math.max(1, target - projectedRemaining));
+    return { shouldReplenish: true, weeklyDue: false, countNeeded };
+  }
+  return { shouldReplenish: false, weeklyDue: false, countNeeded: 0 };
+}
+
+export function updateBuzzbankAfterRun(bank, fresh, article, nz) {
+  const next = {
+    lastReplenishedIso: bank.lastReplenishedIso || nz.todayIso,
+    targetSize: bank.targetSize || 8,
+    maxUnusedDays: bank.maxUnusedDays || 90,
+    available: (bank.available || []).map(x => ({ ...x })),
+    used: (bank.used || []).map(x => ({ ...x }))
+  };
+
+  // 1. Auto-remove any buzzword used in this issue (declared by Gemini OR detected in prose)
+  const declared = cleanStr(fresh?.usedBuzzword).toLowerCase();
+  const detectedTerms = new Set(detectUsedBuzzwords(next.available, article).map(x => x.term.toLowerCase()));
+  if (declared) detectedTerms.add(declared);
+
+  const removedTerms = [];
+  next.available = next.available.filter(item => {
+    const low = String(item.term || '').toLowerCase();
+    if (detectedTerms.has(low)) {
+      removedTerms.push(item.term);
+      if (!next.used.some(u => String(u.term || '').toLowerCase() === low)) {
+        next.used.unshift({
+          term: item.term,
+          usedDate: nz.todayIso,
+          edition: nz.week1Label
+        });
+      }
+      return false;
+    }
+    return true;
+  });
+
+  // 2. Retire stale unused terms (> maxUnusedDays) on weekly refresh so the bank stays current
+  const { shouldReplenish, weeklyDue } = needsBuzzbankReplenish(bank, nz.todayIso);
+  const retiredStale = [];
+  if (weeklyDue) {
+    next.available = next.available.filter(item => {
+      const age = item.addedDate ? daysBetweenIso(item.addedDate, nz.todayIso) : 0;
+      if (age > next.maxUnusedDays) {
+        retiredStale.push(item.term);
+        const low = String(item.term || '').toLowerCase();
+        if (!next.used.some(u => String(u.term || '').toLowerCase() === low)) {
+          next.used.unshift({
+            term: item.term,
+            usedDate: nz.todayIso,
+            edition: `Retired (unused >${next.maxUnusedDays}d)`
+          });
+        }
+        return false;
+      }
+      return true;
+    });
+  }
+
+  // 3. Add newly proposed fresh buzzwords (deduped against available + used, safety-checked)
+  const addedTerms = [];
+  const seenLower = new Set([
+    ...next.available.map(x => String(x.term || '').toLowerCase()),
+    ...next.used.map(x => String(x.term || '').toLowerCase())
+  ]);
+  const incoming = Array.isArray(fresh?.newBuzzwords) ? fresh.newBuzzwords : [];
+  for (const raw of incoming) {
+    const term = cleanStr(raw?.term).replace(/^["'“”*]+|["'“”*]+$/g, '').trim();
+    const meaning = cleanStr(raw?.meaning).replace(/\.$/, '');
+    const useCase = cleanStr(raw?.useCase).replace(/\.$/, '');
+    if (!term || term.length < 2 || term.length > 32 || /[\r\n"*`]/.test(term)) continue;
+    if (!meaning || !useCase) continue;
+    const low = term.toLowerCase();
+    if (seenLower.has(low)) continue;
+    const combined = `${term} ${meaning} ${useCase}`;
+    if (BANNED_PATTERNS.some(re => re.test(combined))) continue;
+    seenLower.add(low);
+    next.available.push({ term, meaning, useCase, addedDate: nz.todayIso });
+    addedTerms.push(term);
+  }
+
+  if (addedTerms.length > 0 && shouldReplenish) {
+    next.lastReplenishedIso = nz.todayIso;
+  }
+
+  // Keep active list crisp (cap at targetSize + 2)
+  const maxActive = next.targetSize + 2;
+  if (next.available.length > maxActive) {
+    next.available = next.available.slice(-maxActive);
+  }
+
+  return { bank: next, removedTerms, retiredStale, addedTerms };
+}
+
+export function renderBuzzbankMarkdown(bank) {
+  const avail = bank.available || [];
+  const recentUsed = (bank.used || []).slice(0, 12);
+  const lines = [`### Available Now (${avail.length})`];
+  for (const item of avail) {
+    lines.push(`* **${item.term}** — ${item.meaning} *(${item.useCase})*.`);
+  }
+  lines.push('');
+  lines.push('### Recently Retired (Do Not Reuse)');
+  if (!recentUsed.length) {
+    lines.push('* *(None yet)*');
+  } else {
+    for (const u of recentUsed) {
+      lines.push(`* ~~${u.term}~~ *(used ${u.usedDate}${u.edition ? ` — ${u.edition}` : ''})*`);
+    }
+  }
+  return lines.join('\n');
+}
+
+export function writeBuzzbankAndSyncToneGuide(bank, bankPath = BUZZBANK_PATH, tonePath = TONE_GUIDE_PATH) {
+  fs.writeFileSync(bankPath, `${JSON.stringify(bank, null, 2)}\n`, 'utf8');
+  if (!fs.existsSync(tonePath)) return;
+  const md = fs.readFileSync(tonePath, 'utf8');
+  const startMarker = '<!-- BUZZBANK:START -->';
+  const endMarker = '<!-- BUZZBANK:END -->';
+  const startIdx = md.indexOf(startMarker);
+  const endIdx = md.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return;
+  const updated = `${md.slice(0, startIdx + startMarker.length)}\n${renderBuzzbankMarkdown(bank)}\n${md.slice(endIdx)}`;
+  if (updated !== md) {
+    fs.writeFileSync(tonePath, updated, 'utf8');
+  }
+}
+
+export function validatePayload(data, expectedStart, expectedHorizonEnd, requiredCatKeys, expectedHorizonDays = HORIZON_DAYS, buzzbank = null) {
   const errors = [];
   if (!data || typeof data !== 'object') throw new Error('Payload is not an object');
 
@@ -753,7 +948,7 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
     if (!Array.isArray(art.paragraphs) || art.paragraphs.length < 4) {
       errors.push('articles[0].paragraphs must have at least 4 paragraphs');
     }
-    errors.push(...validateRoundupAccuracy(data));
+    errors.push(...validateRoundupAccuracy(data, buzzbank));
   }
 
   const serialized = JSON.stringify(data);
@@ -1004,7 +1199,7 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
   return merged;
 }
 
-function buildPrompt(existing, playbook, toneGuide, nz, liveSnapshot) {
+function buildPrompt(existing, playbook, toneGuide, buzzbank, nz, liveSnapshot) {
   const keptEvents = (existing.events || []).filter(e => e.date >= nz.todayIso && e.date <= nz.horizonEndIso);
   const countsByDate = new Map();
   for (let i = 0; i < HORIZON_DAYS; i++) {
@@ -1032,13 +1227,17 @@ function buildPrompt(existing, playbook, toneGuide, nz, liveSnapshot) {
   }
   const week1TruthTable = week1Lines.join('\n');
 
+  const availBuzz = (buzzbank?.available || []).map(b => `- ${b.term}: ${b.meaning} (${b.useCase})`).join('\n');
+  const retiredBuzz = (buzzbank?.used || []).map(u => u.term).join(', ') || '(none yet)';
+  const { shouldReplenish, countNeeded } = needsBuzzbankReplenish(buzzbank || {}, nz.todayIso);
+
   const editionFocus = nz.weekday === 'Thursday'
     ? 'Thursday 7:30am NZT — Weekend Radar (confirm Fri–Sun gigs, markets, matchdays, pop-ups & walks, plus stage the trailing runway)'
     : 'Monday 4:00pm NZT — Midweek, Openings & Ticket Alerts (new midweek shows, galleries, Academy $5 Wed, upcoming weekend markets, early bookings & trailing runway)';
 
   return `You are the editor of aucklandia.com, an independent weekly guide to Tāmaki Makaurau (Auckland, New Zealand).
 We ALREADY preserve all valid upcoming events in EXISTING_PRESERVED_EVENTS (and auto-promote any CURRENT_BOOK_AHEAD items entering the 21-day horizon) automatically in code — DO NOT repeat or copy them!
-Return ONLY a compact JSON delta containing NEW verified events to add, updated bookAhead, and 1 fresh weekly roundup:
+Return ONLY a compact JSON delta containing NEW verified events to add, updated bookAhead, 1 fresh weekly roundup, and buzzword tracking:
 - Today (Pacific/Auckland): ${nz.weekday}, ${nz.updatedLong} (${nz.todayIso})
 - Visible 14-day calendar: ${formatIsoWithDow(nz.todayIso)} through ${formatIsoWithDow(nz.visibleEndIso)}
 - Hidden 7-day runway buffer: ${formatIsoWithDow(nz.runwayStartIso)} through ${formatIsoWithDow(nz.horizonEndIso)}
@@ -1051,9 +1250,14 @@ ${playbook}
 WEEKLY ROUNDUP / NEWSLETTER TONE OF VOICE GUIDE (applies ONLY to "articles[0]" — keep calendar "addEvents" and "bookAhead" strictly plain, factual GOV.UK details):
 ${toneGuide}
 
+LIVE BUZZWORD BANK (pick EXACTLY ONE unused term from AVAILABLE for this roundup; NEVER reuse any RETIRED term):
+AVAILABLE:
+${availBuzz || '(none — pick one fresh lighthearted term)'}
+RETIRED (DO NOT USE): ${retiredBuzz}
+
 ADDITIONAL HARD RULES:
 1. Output ONLY a single compact valid JSON object (no markdown fences, no prose) with keys:
-   "addEvents", "removeEventIds", "bookAhead", "articles"
+   "addEvents", "removeEventIds", "bookAhead", "articles", "usedBuzzword", "newBuzzwords"
 2. "addEvents": array of ONLY NEW verified events (typically 6–14 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
    - Keep copy crisp, direct, factual GOV.UK plain English (what, where, when, cost — do NOT apply the newsletter humour or buzzwords to calendar listings).
    - Add newly announced verified gigs/shows/exhibitions/matches found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below that are NOT already in EXISTING_PRESERVED_EVENTS.
@@ -1075,8 +1279,12 @@ ADDITIONAL HARD RULES:
        "**[Day Date] — [2–5 word vibe hook]:** [1–2 crisp sentences naming the event, venue, and suburb.]"
        (Example: "**Tue 15 Dec — Gallery hopping:** Ease into the week with ...")
      * 8th (final) string: "*Good things happen when you go outside.*"
-     * Apply the 60% NYT/New Yorker + 25% laid-back Auckland warmth + 15% light McSweeney's wit blend, the 70/30 rule, light natural te reo Māori, and drop **exactly one** deadpan unformatted buzzword from the approved bank across the entire issue (no quotes, no italics, no winking).
+     * Apply the 60% NYT/New Yorker + 25% laid-back Auckland warmth + 15% light McSweeney's wit blend, the 70/30 rule, light natural te reo Māori, and drop **exactly one** deadpan unformatted buzzword from AVAILABLE above across the entire issue (no quotes, no italics, no winking; NEVER reuse any RETIRED term).
      * NEVER use brochure transitions ("step up a gear", "midweek routines centre around", "as Thursday arrives", "weekend momentum builds", "brings bustling morning trade", "the week concludes", "vibrant tapestry", "unmissable"), NEVER be patronising or cocksure, NEVER use the word "friendly", NEVER mention demographics/ages/races, and NEVER mention "Sky Tower" or "hidden gem".
+6. "usedBuzzword": string matching the exact term from AVAILABLE above that you used in "articles[0]" (e.g. "side quest" or "-maxxing") so code auto-removes it from buzzbank.json.
+7. "newBuzzwords": ${shouldReplenish
+    ? `array of EXACTLY ${countNeeded} fresh, current, lighthearted youth/internet slang terms to replenish buzzbank.json so it never goes stale (each object MUST have {"term":"...","meaning":"short plain definition","useCase":"where it fits in an Auckland roundup"}). Must be charming, deadpan-ready, broadly understandable, NOT mean or corporate, and NOT already in AVAILABLE or RETIRED above.`
+    : 'empty array [] (buzzbank was already replenished within the last 7 days and still has plenty of active terms).'}
 
 WEEK_1_ROUNDUP_TRUTH_TABLE (authoritative NZ weekdays for the Weekly Roundup — DO NOT contradict these days):
 ${week1TruthTable}
@@ -1112,14 +1320,15 @@ async function main() {
   const existing = loadExistingContent();
   const requiredCats = Object.keys(existing.categories);
   const nz = getNzDateInfo();
+  const buzzbank = loadBuzzbank();
 
   if (VALIDATE_ONLY) {
     const start = existing.calendarStart;
     const horizonDays = existing.horizonDays || existing.calendarDays || VISIBLE_DAYS;
     const end = addDaysIso(start, horizonDays - 1);
-    validatePayload(existing, start, end, requiredCats, HORIZON_DAYS);
+    validatePayload(existing, start, end, requiredCats, HORIZON_DAYS, buzzbank);
     validateSeoArtifacts(ROOT, BANNED_PATTERNS);
-    console.log(`OK: content.js & SEO/AEO artifacts valid (${existing.events.length} events across ${horizonDays}-day horizon ${start}..${end}, ${existing.anytime.length} Always good cards, updated ${existing.updated})`);
+    console.log(`OK: content.js, buzzbank.json & SEO/AEO artifacts valid (${existing.events.length} events across ${horizonDays}-day horizon ${start}..${end}, ${existing.anytime.length} Always good cards, ${buzzbank.available.length} available buzzwords / ${buzzbank.used.length} retired, updated ${existing.updated})`);
     return;
   }
 
@@ -1127,18 +1336,18 @@ async function main() {
   const playbook = fs.readFileSync(PLAYBOOK_PATH, 'utf8');
   const toneGuide = fs.existsSync(TONE_GUIDE_PATH) ? fs.readFileSync(TONE_GUIDE_PATH, 'utf8') : '';
   const liveSnapshot = await fetchLiveAucklandSources();
-  const prompt = buildPrompt(existing, playbook, toneGuide, nz, liveSnapshot);
+  const prompt = buildPrompt(existing, playbook, toneGuide, buzzbank, nz, liveSnapshot);
 
   const pool = Array.isArray(existing.anytimePool) && existing.anytimePool.length >= 9
     ? existing.anytimePool
     : existing.anytime;
   const rotatedAnytime = selectFortnightlyAnytime(pool, nz.todayIso);
 
-  const merged = await callGeminiWithFallback(prompt, (fresh) => {
-    const allBookAhead = [...(existing.bookAhead || []), ...(fresh.bookAhead || [])];
-    const combinedEvents = mergeDeltaEvents(existing.events || [], fresh, nz.todayIso, HORIZON_DAYS, allBookAhead);
+  const { candidate: merged, fresh } = await callGeminiWithFallback(prompt, (freshDelta) => {
+    const allBookAhead = [...(existing.bookAhead || []), ...(freshDelta.bookAhead || [])];
+    const combinedEvents = mergeDeltaEvents(existing.events || [], freshDelta, nz.todayIso, HORIZON_DAYS, allBookAhead);
     const fullEvents = ensureFullHorizonCoverage(combinedEvents, nz.todayIso, HORIZON_DAYS, pool, 2);
-    const normalizedBookAhead = normalizeBookAhead(fresh.bookAhead || existing.bookAhead, nz.todayIso);
+    const normalizedBookAhead = normalizeBookAhead(freshDelta.bookAhead || existing.bookAhead, nz.todayIso);
 
     const candidate = {
       edition: nz.edition,
@@ -1151,18 +1360,20 @@ async function main() {
       bookAhead: normalizedBookAhead,
       anytimePool: pool,
       anytime: rotatedAnytime,
-      articles: fresh.articles || existing.articles
+      articles: freshDelta.articles || existing.articles
     };
 
-    validatePayload(candidate, nz.todayIso, nz.horizonEndIso, requiredCats, HORIZON_DAYS);
-    return candidate;
+    validatePayload(candidate, nz.todayIso, nz.horizonEndIso, requiredCats, HORIZON_DAYS, buzzbank);
+    return { candidate, fresh: freshDelta };
   });
 
   writeContentJs(merged, nz);
+  const buzzResult = updateBuzzbankAfterRun(buzzbank, fresh, merged.articles?.[0], nz);
+  writeBuzzbankAndSyncToneGuide(buzzResult.bank);
   buildSeoArtifacts(ROOT);
   validateSeoArtifacts(ROOT, BANNED_PATTERNS);
 
-  console.log(`Updated content.js and SEO/AEO artifacts cleanly: ${merged.events.length} events across ${HORIZON_DAYS}-day horizon (${nz.todayIso}..${nz.horizonEndIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards (fortnightly rotation), 1 weekly roundup.`);
+  console.log(`Updated content.js, buzzbank.json, TONE_OF_VOICE.md & SEO/AEO artifacts cleanly: ${merged.events.length} events across ${HORIZON_DAYS}-day horizon (${nz.todayIso}..${nz.horizonEndIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards, buzzbank removed=[${buzzResult.removedTerms.join(', ')}] added=[${buzzResult.addedTerms.join(', ')}] (${buzzResult.bank.available.length} available).`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
