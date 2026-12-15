@@ -740,6 +740,75 @@
   }
 
   /* =========================================================================
+     7b. HERO ILLUSTRATION ROTATION (RANDOM ON REFRESH + CLICK-TO-CYCLE)
+     ========================================================================= */
+  function initHeroMotifRotation() {
+    const heroSvg = $('#hero-motif-svg');
+    const cycleBtn = $('#hero-art-cycle');
+    if (!heroSvg || !cycleBtn) return;
+
+    const motifs = Array.from(document.querySelectorAll('.motifs-row .motif-item')).map(fig => {
+      const svg = fig.querySelector('svg');
+      const titleEl = svg?.querySelector('title');
+      const label = fig.querySelector('figcaption')?.textContent?.trim() || 'Auckland';
+      return svg ? {
+        label,
+        title: titleEl?.textContent?.trim() || label,
+        nodes: Array.from(svg.children).filter(n => n.tagName.toLowerCase() !== 'title')
+      } : null;
+    }).filter(Boolean);
+
+    if (motifs.length < 2) return;
+
+    const STORAGE_KEY = 'ak-hero-motif-idx';
+    let lastIdx = -1;
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved !== null) lastIdx = Number(saved);
+    } catch {}
+
+    const pickRandomOther = (exclude) => {
+      const pool = motifs.map((_, i) => i).filter(i => i !== exclude);
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+
+    let currentIdx = pickRandomOther(lastIdx);
+
+    const renderMotif = (idx, animate = false) => {
+      const motif = motifs[idx];
+      if (!motif) return;
+      const applySwap = () => {
+        heroSvg.innerHTML = '';
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+        t.id = 'hero-rangitoto-title';
+        t.textContent = motif.title;
+        heroSvg.appendChild(t);
+        motif.nodes.forEach(node => heroSvg.appendChild(node.cloneNode(true)));
+        cycleBtn.title = `${motif.label} · Click to see another Auckland drawing`;
+        cycleBtn.setAttribute('aria-label', `${motif.label} — click to show another Auckland illustration`);
+        try { sessionStorage.setItem(STORAGE_KEY, String(idx)); } catch {}
+      };
+
+      if (animate && !reduced.matches) {
+        heroSvg.classList.add('is-swapping');
+        window.setTimeout(() => {
+          applySwap();
+          heroSvg.classList.remove('is-swapping');
+        }, 160);
+      } else {
+        applySwap();
+      }
+    };
+
+    renderMotif(currentIdx, false);
+
+    cycleBtn.addEventListener('click', () => {
+      currentIdx = (currentIdx + 1) % motifs.length;
+      renderMotif(currentIdx, true);
+    });
+  }
+
+  /* =========================================================================
      8. CLOCK & INIT
      ========================================================================= */
   const localTimeEl = $('#local-time');
@@ -770,6 +839,7 @@
     initialTheme === 'daylight'
   );
 
+  initHeroMotifRotation();
   updateWeekButtonLabels();
   applyTheme(initialTheme, isSsrFresh);
   if (!$('#articles')?.children.length) renderArticles();
