@@ -22,6 +22,7 @@ An independent, twice-weekly cultural guide to what's on in Tāmaki Makaurau / A
 | `.github/workflows/curate-aucklandia.yml` | Twice-weekly GitHub Actions curation workflow (triggered reliably by `aucklandia-cron-trigger` via `workflow_dispatch`, with backup GitHub crons and manual `direct` / `pr` runs). |
 | `workers/cron-trigger/` | Free-tier Cloudflare Worker (`aucklandia-cron-trigger`) that triggers `curate-aucklandia.yml` via GitHub `workflow_dispatch` on Mon & Thu NZT (uses 2 of 5 Free Tier Cron Trigger slots with built-in +1h idempotent checks). |
 | `DESIGN_SYSTEM.md` | Locked brand, colour, typography, iconography, and tone spec (synced with Google Drive `/Style guides/aucklandia`). |
+| `TONE_OF_VOICE.md` | Editorial voice guide specifically for Weekly Roundup updates, `/roundup/`, and newsletters (60/25/15 NYT/Auckland/*McSweeney’s* blend, day-by-day format, 1 deadpan buzzword per issue — calendar listings stay plain factual details). |
 | `UPDATE_PLAYBOOK.md` | Editorial voice rules, locked-in Auckland sources across all 8 pillars, and update checklist. |
 | `CNAME` & `.nojekyll` | Custom domain (`aucklandia.com`) and static GitHub Pages configuration. |
 | `assets/` | Official **Azure Eclipse ("Red Eye")** trademark mark (`logo-red-eye.svg`, full-bleed `favicon.svg`, `logo-512.png`), `og-card.png` (`1200×630` social/schema card), Weekly Roundup `harbour.svg`, and the official 8-piece Auckland fine-line illustration suite (`assets/illustrations/`). |

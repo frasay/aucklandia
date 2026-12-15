@@ -24,6 +24,7 @@ import { buildSeoArtifacts, validateSeoArtifacts } from './build-seo.mjs';
 const ROOT = process.cwd();
 const CONTENT_PATH = path.join(ROOT, 'content.js');
 const PLAYBOOK_PATH = path.join(ROOT, 'UPDATE_PLAYBOOK.md');
+const TONE_GUIDE_PATH = path.join(ROOT, 'TONE_OF_VOICE.md');
 
 const VALIDATE_ONLY = process.argv.includes('--validate-only');
 const VISIBLE_DAYS = 14;
@@ -509,11 +510,27 @@ function extractEventAnchors(title) {
   return [...anchors];
 }
 
+const BANNED_BROCHURE_PHRASES = [
+  /\bstep(?:s|ping)?\s+up\s+a\s+gear\b/i,
+  /\bmidweek\s+routines?\s+cent(?:re|er)s?\s+around\b/i,
+  /\bas\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s+arrives\b/i,
+  /\bweekend\s+momentum\s+builds\b/i,
+  /\bbrings?\s+bustling\s+morning\s+trade\b/i,
+  /\bthe\s+week\s+concludes\b/i,
+  /\bvibrant\s+tapestry\b/i,
+  /\bunmissable\b/i
+];
+
+const SHORT_TO_LONG_DOW = {
+  sun: 'sunday', mon: 'monday', tue: 'tuesday', wed: 'wednesday',
+  thu: 'thursday', fri: 'friday', sat: 'saturday'
+};
+
 /**
  * Fact-checks the Weekly Roundup article against the actual calendar events:
- * 1. Verifies every weekday ("Monday".."Sunday") and explicit date ("12 December")
- *    paired with an event in the same clause matches the event's real NZ calendar date.
- * 2. Enforces New Zealand English spelling in roundup prose.
+ * 1. Enforces New Zealand English spelling and bans stiff brochure clichés in roundup prose.
+ * 2. Verifies every weekday ("Monday".."Sunday" and day-bullet headings like "**Tue 15 Dec — ...:**")
+ *    and explicit date ("12 December") paired with an event matches the event's real NZ calendar date.
  */
 export function validateRoundupAccuracy(data) {
   const errors = [];
@@ -528,6 +545,14 @@ export function validateRoundupAccuracy(data) {
     const m = fullProse.match(re);
     if (m) {
       errors.push(`Weekly roundup uses US spelling "${m[0]}" — use NZ English "${fix}"`);
+    }
+  }
+
+  // 1b. Check stiff brochure clichés banned by TONE_OF_VOICE.md
+  for (const re of BANNED_BROCHURE_PHRASES) {
+    const m = fullProse.match(re);
+    if (m) {
+      errors.push(`Weekly roundup uses banned brochure cliché "${m[0]}" — rewrite naturally per TONE_OF_VOICE.md`);
     }
   }
 
@@ -555,15 +580,62 @@ export function validateRoundupAccuracy(data) {
     }
   }
 
+  // Enrich anchors with any event whose full normalized title contains the anchor phrase
+  // (e.g. "Urbanaut Brewing Co." matches "Urbanaut Brewing Co. Taproom & Burgernaut").
+  for (const ev of (data.events || [])) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) continue;
+    const normTitle = normalizeMatchText(ev.title || '');
+    const dow = DOW_LONG[getDowIndex(ev.date)].toLowerCase();
+    const dayNum = Number(ev.date.slice(8, 10));
+    const monShort = MON_SHORT_LIST[Number(ev.date.slice(5, 7)) - 1].toLowerCase();
+    for (const [anchor, entry] of anchorMap.entries()) {
+      const escaped = anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`).test(normTitle)) {
+        entry.validDows.add(dow);
+        entry.validDates.add(ev.date);
+        entry.validDayMons.add(`${dayNum} ${monShort}`);
+      }
+    }
+  }
+
   const weekdayRe = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi;
   const dateNumRe = /\b(\d{1,2})\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/gi;
+  const dayBulletHeadRe = /^(?:[-*•]\s+)?\*{0,2}(mon|tue|wed|thu|fri|sat|sun)\s+(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/i;
 
   // Inspect paragraph & excerpt clauses
   const bodyBlocks = [art.excerpt || '', ...(art.paragraphs || [])];
   const reported = new Set();
 
   for (const block of bodyBlocks) {
-    const sentences = String(block).split(/(?<=[.!?])\s+/);
+    const trimmed = String(block).trim();
+
+    // 2a. Day-by-day bullet check: "**Tue 15 Dec — Gallery hopping:** ..."
+    const headMatch = trimmed.match(dayBulletHeadRe);
+    if (headMatch) {
+      const bulletDow = SHORT_TO_LONG_DOW[headMatch[1].toLowerCase()];
+      const bulletDayMon = `${Number(headMatch[2])} ${headMatch[3].toLowerCase()}`;
+      const normBlock = normalizeMatchText(trimmed);
+
+      for (const [anchor, info] of anchorMap.entries()) {
+        const escaped = anchor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const anchorRe = new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`);
+        if (!anchorRe.test(normBlock)) continue;
+
+        if (!info.validDows.has(bulletDow) || !info.validDayMons.has(bulletDayMon)) {
+          const key = `bullet|${info.sampleTitle}|${bulletDow}|${bulletDayMon}`;
+          if (!reported.has(key)) {
+            reported.add(key);
+            const expected = [...info.validDows].map(d => d[0].toUpperCase() + d.slice(1)).join('/');
+            const dates = [...info.validDates].join(', ');
+            errors.push(`Weekly roundup day-bullet mismatch: "${info.sampleTitle}" is on ${expected} (${dates}), but appears under "${headMatch[1]} ${headMatch[2]} ${headMatch[3]}"`);
+          }
+        }
+      }
+      continue;
+    }
+
+    // 2b. Prose sentence/clause check
+    const sentences = trimmed.split(/(?<=[.!?])\s+/);
     for (const sentence of sentences) {
       const clauses = sentence.split(/[,;—–]|\b(?:and|while|before|after|then)\b/i);
       for (const rawClause of clauses) {
@@ -824,7 +896,7 @@ async function callGeminiWithFallback(prompt, validateCandidate) {
 
           // If JSON parsed cleanly but tripped editorial/roundup fact-check validation, give the same model one targeted self-correction pass
           if (fixAttempt === 0 && msg.startsWith('Validation failed:')) {
-            currentPrompt = `${prompt}\n\nIMPORTANT — YOUR PREVIOUS DRAFT FAILED FACT-CHECK VALIDATION:\n${msg}\n\nFix every single error listed above using the exact weekdays from WEEK_1_ROUNDUP_TRUTH_TABLE and New Zealand English spelling, then output ONLY the corrected compact JSON object.`;
+            currentPrompt = `${prompt}\n\nIMPORTANT — YOUR PREVIOUS DRAFT FAILED FACT-CHECK VALIDATION:\n${msg}\n\nFix every single error listed above using the exact weekdays from WEEK_1_ROUNDUP_TRUTH_TABLE, New Zealand English spelling, and TONE_OF_VOICE.md (zero brochure clichés), then output ONLY the corrected compact JSON object.`;
             continue;
           }
           break;
@@ -932,7 +1004,7 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
   return merged;
 }
 
-function buildPrompt(existing, playbook, nz, liveSnapshot) {
+function buildPrompt(existing, playbook, toneGuide, nz, liveSnapshot) {
   const keptEvents = (existing.events || []).filter(e => e.date >= nz.todayIso && e.date <= nz.horizonEndIso);
   const countsByDate = new Map();
   for (let i = 0; i < HORIZON_DAYS; i++) {
@@ -976,25 +1048,35 @@ Return ONLY a compact JSON delta containing NEW verified events to add, updated 
 STRICT EDITORIAL & TECHNICAL CONTRACT (follow UPDATE_PLAYBOOK.md below):
 ${playbook}
 
+WEEKLY ROUNDUP / NEWSLETTER TONE OF VOICE GUIDE (applies ONLY to "articles[0]" — keep calendar "addEvents" and "bookAhead" strictly plain, factual GOV.UK details):
+${toneGuide}
+
 ADDITIONAL HARD RULES:
 1. Output ONLY a single compact valid JSON object (no markdown fences, no prose) with keys:
    "addEvents", "removeEventIds", "bookAhead", "articles"
 2. "addEvents": array of ONLY NEW verified events (typically 6–14 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
+   - Keep copy crisp, direct, factual GOV.UK plain English (what, where, when, cost — do NOT apply the newsletter humour or buzzwords to calendar listings).
    - Add newly announced verified gigs/shows/exhibitions/matches found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below that are NOT already in EXISTING_PRESERVED_EVENTS.
    - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings. Respect venue opening days (Objectspace is closed Mondays; Artspace Aotearoa is closed Sun–Mon; Gow Langsford is closed Sundays; on Christmas Day 25 Dec and New Year's Day 1 Jan use always-open maunga/coastal walks).
    - Every item in "addEvents" MUST include ALL fields in this exact shape (including non-empty "blurb", "verdict", and "tip"):
      {"id":"kebab-id","date":"YYYY-MM-DD","time":"7:30pm","category":"music","title":"Event Name","venue":"Venue, Street","suburb":"Suburb","price":"Free","blurb":"One short factual sentence.","verdict":"One short editorial sentence.","tip":"One practical tip.","stamps":["Tag 1","Tag 2","Tag 3"],"source":"Venue","url":"https://..."}
 3. "removeEventIds": array of IDs from EXISTING_PRESERVED_EVENTS to remove ONLY if confirmed cancelled or moved (normally []).
 4. "bookAhead": 5 curated upcoming highlights AFTER ${nz.visibleEndIso} (preserve valid future items from CURRENT_BOOK_AHEAD and add newly announced future shows from the live snapshots). Every item MUST include "isoDate": "YYYY-MM-DD" alongside "dateLabel".
-5. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}":
+5. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}", written strictly in the voice and format of TONE_OF_VOICE.md above:
    - slug: "this-week-in-tamaki-makaurau-${nz.todayIso}"
    - title: "This week in Tāmaki Makaurau: ${nz.week1Label}"
    - category: "Weekly roundup", minutes: 3, author: "aucklandia", date: "${nz.updatedLong}", label: "Weekly roundup"
    - image: "assets/harbour.svg"
    - imageAlt: "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau."
    - visual: "harbour"
-   - excerpt: 1–2 plain sentences ending with "Good things happen when you go outside."
-   - paragraphs: 5 concise GOV.UK-plain-English paragraphs in **New Zealand English** (centre, neighbourhood, programme, colour, harbour) highlighting this week's real calendar picks (${nz.week1Label}) strictly from WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess or calculate weekdays mentally — copy the exact weekday shown for each event), with light natural te reo Māori, NEVER using the word "friendly", NEVER mentioning demographics/ages/races, NEVER mentioning "Sky Tower" or "hidden gem", and starting the final paragraph with "Good things happen when you go outside."
+   - excerpt: 1–2 crisp, warm standfirst sentences capturing the week's mood and variety, ending with "Good things happen when you go outside."
+   - paragraphs: Array of 8 strings in **New Zealand English** (centre, neighbourhood, programme, colour, harbour) following TONE_OF_VOICE.md:
+     * First 7 strings: one day-by-day bullet per day of "${nz.week1Label}" strictly matching WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess weekdays mentally — copy the exact weekday and date for every event), formatted as:
+       "**[Day Date] — [2–5 word vibe hook]:** [1–2 crisp sentences naming the event, venue, and suburb.]"
+       (Example: "**Tue 15 Dec — Gallery hopping:** Ease into the week with ...")
+     * 8th (final) string: "*Good things happen when you go outside.*"
+     * Apply the 60% NYT/New Yorker + 25% laid-back Auckland warmth + 15% light McSweeney's wit blend, the 70/30 rule, light natural te reo Māori, and drop **exactly one** deadpan unformatted buzzword from the approved bank across the entire issue (no quotes, no italics, no winking).
+     * NEVER use brochure transitions ("step up a gear", "midweek routines centre around", "as Thursday arrives", "weekend momentum builds", "brings bustling morning trade", "the week concludes", "vibrant tapestry", "unmissable"), NEVER be patronising or cocksure, NEVER use the word "friendly", NEVER mention demographics/ages/races, and NEVER mention "Sky Tower" or "hidden gem".
 
 WEEK_1_ROUNDUP_TRUTH_TABLE (authoritative NZ weekdays for the Weekly Roundup — DO NOT contradict these days):
 ${week1TruthTable}
@@ -1017,9 +1099,9 @@ function writeContentJs(data, nz) {
   const header = `/* AUCKLANDIA CONTENT DESK — ${nz.edition.toUpperCase()}
    Updated Mondays 4:00pm NZT and Thursdays 7:30am NZT.
    Visible rolling calendar: 14 days; curated runway horizon: 21 days (revealed daily at NZ midnight).
-   Tone: Plain, direct English (GOV.UK style) with natural te reo Māori.
+   Tone: Calendar listings = plain GOV.UK facts; Weekly Roundup = TONE_OF_VOICE.md + natural te reo Māori.
    Rule: No demographic, age, or race labels anywhere on site.
-   See UPDATE_PLAYBOOK.md for locked-in venues and fortnightly Always Good rotation.
+   See UPDATE_PLAYBOOK.md & TONE_OF_VOICE.md for locked-in venues, voice rules, and fortnightly Always Good rotation.
 */
 window.AUCKLANDIA = `;
   const out = `${header}${JSON.stringify(data, null, 2)};\n`;
@@ -1043,8 +1125,9 @@ async function main() {
 
   console.log(`Running Aucklandia curation for ${nz.weekday} ${nz.updatedLong} (visible ${nz.todayIso}..${nz.visibleEndIso}, full ${HORIZON_DAYS}-day horizon through ${nz.horizonEndIso})...`);
   const playbook = fs.readFileSync(PLAYBOOK_PATH, 'utf8');
+  const toneGuide = fs.existsSync(TONE_GUIDE_PATH) ? fs.readFileSync(TONE_GUIDE_PATH, 'utf8') : '';
   const liveSnapshot = await fetchLiveAucklandSources();
-  const prompt = buildPrompt(existing, playbook, nz, liveSnapshot);
+  const prompt = buildPrompt(existing, playbook, toneGuide, nz, liveSnapshot);
 
   const pool = Array.isArray(existing.anytimePool) && existing.anytimePool.length >= 9
     ? existing.anytimePool

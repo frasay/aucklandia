@@ -2,11 +2,12 @@
 
 ## Editorial Voice & Audience Rules
 
-1. **GOV.UK Content Team clarity:** Write in plain, direct English. Lead with the useful facts (what, where, when, cost). Use active voice and short sentences. Cut hype, exclamation marks, and marketing clichés.
-2. **Light, natural te reo Māori:** Include te reo words where the English meaning is obvious in context (for example, *Tāmaki Makaurau*, *maunga*, *moana*, *kai*, *kōrero*, *ngā toi*, *pōhutukawa*).
-3. **Never mention target demographics, ages, or races:** Do not reference age brackets, generations, or race/ethnicity demographics anywhere on the site. Keep the calendar welcoming to everyone.
-4. **Never use italics in headings:** All `h1`, `h2`, `h3`, `h4` headings must be bold or regular weight only — never italic.
-5. **Zero tourist clichés:** No Sky Tower filler or generic "hidden gem" phrasing.
+1. **Calendar listings, Book Ahead & Always Good (GOV.UK Content Team clarity):** Write in plain, direct English. Lead with the useful facts (what, where, when, cost). Use active voice and short sentences. Cut hype, exclamation marks, and marketing clichés.
+2. **Weekly Roundup section, `/roundup/` page & newsletters (`TONE_OF_VOICE.md`):** Follow **[`TONE_OF_VOICE.md`](TONE_OF_VOICE.md)** — the 60% NYT/New Yorker brisk curation + 25% laid-back Auckland warmth + 15% light *McSweeney’s* wit recipe, 70/30 humour rule, day-by-day bullet format (`**[Day Date] — [vibe hook]:** ...`), zero brochure transitions, and **exactly one** deadpan unformatted buzzword per issue.
+3. **Light, natural te reo Māori & New Zealand English:** Use NZ spelling (*harbour, neighbourhood, programme, theatre, centre*) and natural te reo where the English meaning is obvious in context (for example, *Tāmaki Makaurau*, *maunga*, *moana*, *kai*, *kōrero*, *ngā toi*, *pōhutukawa*).
+4. **Never mention target demographics, ages, or races:** Do not reference age brackets, generations, or race/ethnicity demographics anywhere on the site. Keep the calendar welcoming to everyone.
+5. **Never use italics in headings:** All `h1`, `h2`, `h3`, `h4` headings must be bold or regular weight only — never italic.
+6. **Zero tourist clichés & banned words:** No Sky Tower filler, no "hidden gem" phrasing, and never announce that the site or a venue is "friendly".
 
 ---
 
