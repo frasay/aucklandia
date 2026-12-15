@@ -93,14 +93,21 @@ Keep updates scannable and mobile-friendly:
 
 ---
 
-## 8. Starter Bank of Approved Deadpan Buzzwords
-Pick **one** per issue (rotate and refresh seasonally):
+## 8. Live Bank of Approved Deadpan Buzzwords
+Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs`:
+- Pick **exactly one** unused term per issue. Once used, it is **auto-removed** from the active bank and moved to `used` so it never repeats.
+- Every week (and whenever the bank dips below 7 terms), the curator adds fresh, current, lighthearted terms to keep ~8 options live — and retires any term left unused for more than 90 days so the bank never goes stale.
 
-* **aura farming** — looking effortlessly cool, dramatic, or cinematic in public *(scenic walks, solo gallery visits, moody bars)*.
+<!-- BUZZBANK:START -->
+### Available Now (7)
 * **side quest** — a spontaneous, slightly random detour from your usual routine *(pop-ups, suburban markets, quirky talks)*.
 * **elite ball knowledge** — knowing about a deep-cut classic or insider favourite *(Dominion Rd eats, $5 cinema nights, classic pubs)*.
-* **-maxxing** *(e.g. sunshine-maxxing, arvo-maxxing, cosy-maxxing)* — going all-in on one specific mood *(great for Auckland weather shifts)*.
+* **-maxxing** — going all-in on one specific mood (e.g. sunshine-maxxing, arvo-maxxing, cosy-maxxing) *(great for Auckland weather shifts)*.
 * **canon event** — an essential local rite of passage *(a major gig, first Waiheke ferry, braving summer rain at an outdoor show)*.
 * **cooked** — completely tired or fried *(great for late-week wind-down picks)*.
 * **locked in** — fully committed to a great plan *(early-morning market runs, stacked weekends)*.
 * **having motion** — having good energy and strong plans lined up *(great for opening lines on busy weeks)*.
+
+### Recently Retired (Do Not Reuse)
+* ~~aura farming~~ *(used 2026-12-15 — 15–21 December)*
+<!-- BUZZBANK:END -->

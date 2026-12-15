@@ -1,0 +1,56 @@
+{
+  "lastReplenishedIso": "2026-12-15",
+  "targetSize": 8,
+  "maxUnusedDays": 90,
+  "available": [
+    {
+      "term": "side quest",
+      "meaning": "a spontaneous, slightly random detour from your usual routine",
+      "useCase": "pop-ups, suburban markets, quirky talks",
+      "addedDate": "2026-12-15"
+    },
+    {
+      "term": "elite ball knowledge",
+      "meaning": "knowing about a deep-cut classic or insider favourite",
+      "useCase": "Dominion Rd eats, $5 cinema nights, classic pubs",
+      "addedDate": "2026-12-15"
+    },
+    {
+      "term": "-maxxing",
+      "meaning": "going all-in on one specific mood (e.g. sunshine-maxxing, arvo-maxxing, cosy-maxxing)",
+      "useCase": "great for Auckland weather shifts",
+      "addedDate": "2026-12-15"
+    },
+    {
+      "term": "canon event",
+      "meaning": "an essential local rite of passage",
+      "useCase": "a major gig, first Waiheke ferry, braving summer rain at an outdoor show",
+      "addedDate": "2026-12-15"
+    },
+    {
+      "term": "cooked",
+      "meaning": "completely tired or fried",
+      "useCase": "great for late-week wind-down picks",
+      "addedDate": "2026-12-15"
+    },
+    {
+      "term": "locked in",
+      "meaning": "fully committed to a great plan",
+      "useCase": "early-morning market runs, stacked weekends",
+      "addedDate": "2026-12-15"
+    },
+    {
+      "term": "having motion",
+      "meaning": "having good energy and strong plans lined up",
+      "useCase": "great for opening lines on busy weeks",
+      "addedDate": "2026-12-15"
+    }
+  ],
+  "used": [
+    {
+      "term": "aura farming",
+      "usedDate": "2026-12-15",
+      "edition": "15–21 December"
+    }
+  ]
+}
