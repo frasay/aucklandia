@@ -520,13 +520,45 @@
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', 'https://aucklandia.com/roundup/');
 
+    const escapeStoryHtml = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+    const formatInline = (s) => escapeStoryHtml(s)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    const isDayLine = (s) => /^(?:[-*•]\s+)?\*{0,2}(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i.test(String(s || '').trim());
+    const renderBody = (paragraphs) => {
+      const blocks = [];
+      let items = [];
+      const flush = () => {
+        if (!items.length) return;
+        blocks.push(`<ul class="story-days">${items.join('')}</ul>`);
+        items = [];
+      };
+      for (const raw of (paragraphs || [])) {
+        const t = String(raw || '').trim();
+        if (!t) continue;
+        if (isDayLine(t)) {
+          items.push(`<li>${formatInline(t.replace(/^[-*•]\s+/, ''))}</li>`);
+        } else {
+          flush();
+          const isSignoff = /^Good things happen when you go outside\.?$/i.test(t.replace(/\*/g, '').trim());
+          blocks.push(isSignoff ? `<p class="story-signoff">${formatInline(t)}</p>` : `<p>${formatInline(t)}</p>`);
+        }
+      }
+      flush();
+      return blocks.join('');
+    };
+
     view.innerHTML = `
       <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly roundup</a>
       <div class="story-meta">${article.date || 'This week'} · ${article.minutes} min read</div>
-      <h1>${article.title}</h1>
-      <p class="story-lede">${article.excerpt}</p>
-      <img class="story-image" src="${article.image}" alt="${article.imageAlt || ''}" width="1600" height="850" fetchpriority="high" decoding="async" />
-      <div class="story-body">${article.paragraphs.map(p => `<p>${p}</p>`).join('')}</div>
+      <h1>${escapeStoryHtml(article.title)}</h1>
+      <p class="story-lede">${escapeStoryHtml(article.excerpt)}</p>
+      <img class="story-image" src="${escapeStoryHtml(article.image)}" alt="${escapeStoryHtml(article.imageAlt || '')}" width="1600" height="850" fetchpriority="high" decoding="async" />
+      <div class="story-body">${renderBody(article.paragraphs)}</div>
       <div class="story-actions">
         <button type="button" id="share-story-btn" class="btn btn-primary btn-sm">Share this post</button>
         <a href="./#calendar" class="btn btn-outline btn-sm">Open weekly calendar</a>

@@ -334,10 +334,52 @@ function buildAlwaysGoodSchema(item) {
   return node;
 }
 
+function formatRoundupInline(text) {
+  return escapeHtml(String(text || ''))
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
+function isRoundupDayBullet(line) {
+  const s = String(line || '').trim();
+  return /^(?:[-*•]\s+)?\*{0,2}(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i.test(s);
+}
+
+function renderRoundupBodyHtml(paragraphs) {
+  const blocks = [];
+  let listItems = [];
+  const flushList = () => {
+    if (!listItems.length) return;
+    blocks.push(`<ul class="story-days">\n          ${listItems.join('\n          ')}\n        </ul>`);
+    listItems = [];
+  };
+
+  for (const raw of (paragraphs || [])) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) continue;
+    if (isRoundupDayBullet(trimmed)) {
+      const cleaned = trimmed.replace(/^[-*•]\s+/, '');
+      listItems.push(`<li>${formatRoundupInline(cleaned)}</li>`);
+    } else {
+      flushList();
+      const plain = trimmed.replace(/\*/g, '').trim();
+      const isSignoff = /^Good things happen when you go outside\.?$/i.test(plain);
+      blocks.push(
+        isSignoff
+          ? `<p class="story-signoff">${formatRoundupInline(trimmed)}</p>`
+          : `<p>${formatRoundupInline(trimmed)}</p>`
+      );
+    }
+  }
+  flushList();
+  return blocks.join('\n        ');
+}
+
 function buildArticleSchema(article, data) {
   const offset = getNzOffsetForDate(data.calendarStart);
   const wordCount = (article.paragraphs || [])
     .join(' ')
+    .replace(/\*/g, '')
     .trim()
     .split(/\s+/)
     .filter(Boolean).length;
@@ -819,7 +861,7 @@ function buildRoundupHtml(data, days) {
   <link rel="apple-touch-icon" href="../assets/logo-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="../tokens.css" />
   <link rel="stylesheet" href="../styles.css" />
@@ -873,7 +915,7 @@ ${safeJsonLd(roundupGraph)}
       <p class="story-lede">${escapeHtml(article.excerpt)}</p>
       <img class="story-image" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.imageAlt || '')}" width="1600" height="850" fetchpriority="high" decoding="async" />
       <div class="story-body">
-        ${(article.paragraphs || []).map(p => `<p>${escapeHtml(p)}</p>`).join('\n        ')}
+        ${renderRoundupBodyHtml(article.paragraphs)}
       </div>
 
       <section class="noscript-schedule" aria-labelledby="roundup-listings-heading">
@@ -1150,9 +1192,17 @@ function buildLlmsFullTxt(data, visibleDays, horizonDays) {
     lines.push(article.excerpt);
     lines.push('');
     for (const p of (article.paragraphs || [])) {
-      lines.push(p);
-      lines.push('');
+      const t = String(p || '').trim();
+      if (!t) continue;
+      if (isRoundupDayBullet(t)) {
+        lines.push(`- ${t.replace(/^[-*•]\s+/, '')}`);
+      } else {
+        if (lines.length && lines[lines.length - 1].startsWith('- ')) lines.push('');
+        lines.push(t);
+        lines.push('');
+      }
     }
+    if (lines.length && lines[lines.length - 1] !== '') lines.push('');
   }
 
   lines.push('## Common Questions');

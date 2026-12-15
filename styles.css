@@ -716,6 +716,45 @@ img { max-width: 100%; height: auto; display: block; }
 .story-lede { font-size: 19px; color: var(--ak-ink-secondary); line-height: 1.55; margin-bottom: 24px; }
 .story-image { width: 100%; max-height: 300px; object-fit: cover; border-radius: var(--ak-radius-card); border: 1px solid var(--ak-border-hairline); margin-bottom: 26px; }
 .story-body p { font-family: var(--ak-font-serif); font-size: var(--ak-text-essay); line-height: 1.78; margin-bottom: 20px; color: var(--ak-ink-primary); }
+.story-days {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  border-top: 1px solid var(--ak-border-hairline);
+}
+.story-days li {
+  position: relative;
+  padding: 15px 0 15px 22px;
+  border-bottom: 1px solid var(--ak-border-hairline);
+  font-family: var(--ak-font-serif);
+  font-size: var(--ak-text-essay);
+  line-height: 1.72;
+  color: var(--ak-ink-primary);
+}
+.story-days li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 26px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ak-accent-pop);
+}
+.story-days li strong {
+  font-family: var(--ak-font-display);
+  font-weight: 700;
+  font-size: 0.94em;
+  letter-spacing: -0.01em;
+  color: var(--ak-ink-primary);
+}
+.story-days li em { font-style: italic; }
+.story-body .story-signoff {
+  font-family: var(--ak-font-serif);
+  font-style: italic;
+  color: var(--ak-ink-secondary);
+  margin-top: 8px;
+}
 .story-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--ak-border-hairline); }
 
 /* ==========================================================================
