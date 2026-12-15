@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="aucklandia — Azure Eclipse (Red Eye) logo">
+  <title>aucklandia. — Azure Eclipse (Red Eye)</title>
+  <desc>Good things happen when you go outside. Hauraki blue circle where the radiant Pōhutukawa Rust dot glides away from its Waitematā navy indoor shadow.</desc>
+  <defs>
+    <clipPath id="ak-redeye-day"><circle cx="80" cy="80" r="66"/></clipPath>
+  </defs>
+  <g clip-path="url(#ak-redeye-day)">
+    <circle cx="80" cy="80" r="66" fill="#08709E"/>
+    <circle cx="112" cy="48" r="56" fill="#3EA9CC"/>
+    <circle cx="56" cy="100" r="24" fill="#0F2236"/>
+    <path d="M 56 100 Q 68 68 98 58" fill="none" stroke="#EFE7D3" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="102" cy="56" r="26" fill="#D94726"/>
+    <circle cx="109" cy="49" r="8" fill="#F4B62A"/>
+  </g>
+</svg>

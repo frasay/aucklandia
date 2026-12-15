@@ -24,7 +24,7 @@ An independent, twice-weekly cultural guide to what's on in Tāmaki Makaurau / A
 | `DESIGN_SYSTEM.md` | Locked brand, colour, typography, iconography, and tone spec (synced with Google Drive `/Style guides/aucklandia`). |
 | `UPDATE_PLAYBOOK.md` | Editorial voice rules, locked-in Auckland sources across all 8 pillars, and update checklist. |
 | `CNAME` & `.nojekyll` | Custom domain (`aucklandia.com`) and static GitHub Pages configuration. |
-| `assets/` | Tab-only `favicon.svg` (`a.` + rust dot), `og-card.png` (`1200×630` social/schema card), `logo-512.png`, Weekly Roundup `harbour.svg`, and the official 8-piece Auckland fine-line illustration suite (`assets/illustrations/`). |
+| `assets/` | Official **Azure Eclipse ("Red Eye")** trademark mark (`logo-red-eye.svg`, full-bleed `favicon.svg`, `logo-512.png`), `og-card.png` (`1200×630` social/schema card), Weekly Roundup `harbour.svg`, and the official 8-piece Auckland fine-line illustration suite (`assets/illustrations/`). |
 
 ---
 

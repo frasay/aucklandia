@@ -35,6 +35,14 @@
   --ak-focus-ring: #FFBF47;               /* Unmistakable keyboard focus ring */
   --ak-focus-outline: #141614;
 
+  /* --- Azure Eclipse ("Red Eye") Brand Mark Tokens --- */
+  --ak-logo-blue: #08709E;                /* Hauraki Cerulean disc */
+  --ak-logo-azure: #3EA9CC;               /* Sunlit Gulf Azure wash */
+  --ak-logo-navy: #0F2236;                /* Waitematā Navy indoor shadow */
+  --ak-logo-cream: #EFE7D3;               /* Cream kinetic arc */
+  --ak-logo-rust: #D94726;                /* Pōhutukawa Rust outdoor dot */
+  --ak-logo-gold: #F4B62A;                /* Kōwhai Gold sun glint */
+
   /* --- Typography Stacks (Never italic in headings) --- */
   --ak-font-display: 'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
   --ak-font-serif: 'Newsreader', Georgia, serif;
@@ -95,6 +103,14 @@
   --ak-accent-cerulean: #8BB4FF;
   --ak-focus-ring: #F5B44B;
   --ak-focus-outline: #0D1B2E;
+
+  /* --- Azure Eclipse ("Red Eye") After-Hours Brand Mark Tokens --- */
+  --ak-logo-blue: #1285B8;
+  --ak-logo-azure: #52C2E3;
+  --ak-logo-navy: #0D1B2E;
+  --ak-logo-cream: #EFE7D3;
+  --ak-logo-rust: #FF6B4A;
+  --ak-logo-gold: #F5B841;
 
   --ak-shadow-soft: 0 2px 12px rgba(4, 10, 20, 0.34);
   --ak-shadow-float: 0 14px 34px rgba(4, 10, 20, 0.50);
