@@ -220,13 +220,31 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-right-mark { align-self: center; }
 }
 
+.hero-art-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.hero-art-btn:hover .hero-rangitoto {
+  opacity: 0.94;
+}
 .hero-rangitoto {
   color: var(--ak-ink-primary);
   opacity: 0.72;
   width: 148px;
   height: auto;
-  will-change: transform;
+  will-change: transform, opacity;
   display: block;
+  transition: opacity 0.2s var(--ak-ease-editorial);
+}
+.hero-rangitoto.is-swapping {
+  opacity: 0;
 }
 @media (min-width: 780px) {
   .hero-rangitoto { width: 196px; }
