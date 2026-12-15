@@ -1,14 +1,8 @@
 {
-  "lastReplenishedIso": "2026-12-15",
+  "lastReplenishedIso": "2026-12-16",
   "targetSize": 8,
   "maxUnusedDays": 90,
   "available": [
-    {
-      "term": "side quest",
-      "meaning": "a spontaneous, slightly random detour from your usual routine",
-      "useCase": "pop-ups, suburban markets, quirky talks",
-      "addedDate": "2026-12-15"
-    },
     {
       "term": "elite ball knowledge",
       "meaning": "knowing about a deep-cut classic or insider favourite",
@@ -44,9 +38,26 @@
       "meaning": "having good energy and strong plans lined up",
       "useCase": "great for opening lines on busy weeks",
       "addedDate": "2026-12-15"
+    },
+    {
+      "term": "main character energy",
+      "meaning": "radiating high confidence and enjoying your surroundings to the absolute fullest",
+      "useCase": "great for sunny weekend walks, ferry trips, and standout gigs",
+      "addedDate": "2026-12-16"
+    },
+    {
+      "term": "soft launching",
+      "meaning": "introducing something new or casual without making a massive deal of it",
+      "useCase": "ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus",
+      "addedDate": "2026-12-16"
     }
   ],
   "used": [
+    {
+      "term": "side quest",
+      "usedDate": "2026-12-16",
+      "edition": "16–22 December"
+    },
     {
       "term": "aura farming",
       "usedDate": "2026-12-15",

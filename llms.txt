@@ -2,18 +2,16 @@
 
 > Independent twice-weekly cultural guide to what’s on in Auckland (Tāmaki Makaurau), New Zealand. Covers verified live music and gigs, art galleries and exhibitions, talks and comedy, independent film, sport, pubs, breweries, rooftop bars, weekend markets, pop-ups, and coastal or maunga walks. Updated Mondays at 4:00pm NZT and Thursdays at 7:30am NZT.
 
-Current edition: December 2026 (Updated 15 Dec 2026; 14-day schedule 15–28 Dec).
+Current edition: December 2026 (Updated 16 Dec 2026; 14-day schedule 16–29 Dec).
 
 ## Key Pages
 
 - [Auckland 14-Day Events Calendar & Always Good Guide](https://aucklandia.com/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 9 fortnightly rotated Auckland staples.
-- [Weekly Roundup: This week in Tāmaki Makaurau: 15–21 December](https://aucklandia.com/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.
+- [Weekly Roundup: This week in Tāmaki Makaurau: 16–22 December](https://aucklandia.com/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.
 - [Full Structured Listings for AI & Answer Engines](https://aucklandia.com/llms-full.txt): Complete curated calendar horizon, Book Ahead events, all 14 Always Good Auckland venues/markets/galleries/walks, and full weekly roundup text.
 
-## This Week’s Auckland Highlights (15–21 Dec)
+## This Week’s Auckland Highlights (16–22 Dec)
 
-- **2026-12-15** (10:00am) — [et al. | the fundamental practice](https://www.aucklandartgallery.com/) at Auckland Art Gallery Toi o Tāmaki, Wellesley St East, City Centre (Free): Major retrospective survey examining decades of influential conceptual art practice.
-- **2026-12-15** (12:00pm–5:00pm) — [Artspace Aotearoa Summer Programme](https://artspace-aotearoa.nz/) at Artspace Aotearoa, 292 Karangahape Rd, K’ Rd (Free): Contemporary installation and moving-image works on Karangahape Rd.
 - **2026-12-16** (All sessions) — [Academy Cinemas $5 Wednesdays](https://www.academycinemas.co.nz/) at Academy Cinemas, 44 Lorne St, City Centre ($5): Midweek independent and classic cinema sessions for $5.
 - **2026-12-16** (From 4:00pm) — [Galbraith’s Alehouse: Cask Ales & Beer Garden](https://alehouse.co.nz/) at Galbraith’s Alehouse, 2 Mt Eden Rd, Grafton (Walk-in): Hand-pulled real ales brewed on site and a sunlit basalt-stone garden terrace.
 - **2026-12-17** (5:00pm–9:00pm) — [Catalina Bay Christmas Night Market Pop-Up](https://www.aucklandnz.com/events/all-events/christmas-night-market-at-catalina-bay) at Catalina Bay, Hobsonville Point (Free entry): Waterfront pop-up night market with food trucks, local makers, and harbour views.
@@ -29,6 +27,8 @@ Current edition: December 2026 (Updated 15 Dec 2026; 14-day schedule 15–28 Dec
 - **2026-12-20** (6:35pm) — [Queens of the Stone Age](https://www.ticketmaster.co.nz/discover/auckland) at Spark Arena, 42 Mahuhu Cres, City Centre (Ticketed): Josh Homme and co. bring their heavy desert-rock catalogue back to Auckland’s arena stage.
 - **2026-12-21** (8:00pm–11:00pm) — [MOTAT Christmas Lights (Final Night)](https://www.motat.nz/events/christmas-lights-2026/) at MOTAT, 805 Great North Rd, Western Springs (From $5): Last night of MOTAT’s evening lights programme with lit heritage buildings, night tram rides, and food stalls.
 - **2026-12-21** (From 4:00pm) — [Urbanaut Brewing Co. Taproom & Burgernaut](https://www.urbanautbeer.com/) at 597 New North Rd, Kingsland (Walk-in): Fresh craft pours straight from the Kingsland brewhouse alongside Burgernaut smashburgers.
+- **2026-12-22** (10:00am–5:00pm) — [Always Song in the Water](https://gowlangsfordgallery.co.nz/exhibitions/539-always-song-in-the-water/) at Gow Langsford Gallery, 4 Princes St, Onehunga (Free): Large group exhibition exploring Aotearoa and Moana Oceania, presented with the New Zealand Maritime Museum.
+- **2026-12-22** (From 4:00pm) — [Queens Rooftop & Wineshop](https://www.queensrooftop.co.nz/) at Level 21, 1 Queen St (Commercial Bay), City Centre (Walk-in / Book): Harbour views over the Waitematā, focused wine list, and raw seafood plates 21 floors above Queen St.
 
 ## Always Good Auckland Places (Active Rotation)
 
@@ -46,5 +46,5 @@ Current edition: December 2026 (Updated 15 Dec 2026; 14-day schedule 15–28 Dec
 
 - **Fri 1 Jan** — [Auckland FC vs Adelaide United](https://aucklandfc.co.nz/) at Go Media Stadium, Penrose (From $25)
 - **Thu 28 Jan** — [An Evening with David Sedaris](https://www.aucklandlive.co.nz/) at Auckland Town Hall (Ticketed)
-- **Fri 9 Apr** — [The Blindboy Podcast Live](https://www.aucklandlive.co.nz/) at Auckland Town Hall (Ticketed)
-- **Sat 25 Apr** — [One NZ Warriors vs Sharks (ANZAC Day)](https://www.warriors.kiwi/) at Eden Park, Kingsland (On sale soon)
+- **Tue 9 Mar** — [Nate Smith Live in Auckland](https://www.powerstation.net.nz/) at The Powerstation, Mt Eden Rd (Ticketed)
+- **Thu 1 Apr** — [Caamp Debut New Zealand Tour](https://www.powerstation.net.nz/) at The Powerstation, Mt Eden Rd (Ticketed)

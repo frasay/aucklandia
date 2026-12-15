@@ -1,14 +1,14 @@
 /* AUCKLANDIA CONTENT DESK — DECEMBER 2026
    Updated Mondays 4:00pm NZT and Thursdays 7:30am NZT.
    Visible rolling calendar: 14 days; curated runway horizon: 21 days (revealed daily at NZ midnight).
-   Tone: Plain, direct English (GOV.UK style) with natural te reo Māori.
+   Tone: Calendar listings = plain GOV.UK facts; Weekly Roundup = TONE_OF_VOICE.md + natural te reo Māori.
    Rule: No demographic, age, or race labels anywhere on site.
-   See UPDATE_PLAYBOOK.md for locked-in venues and fortnightly Always Good rotation.
+   See UPDATE_PLAYBOOK.md & TONE_OF_VOICE.md for locked-in venues, voice rules, and fortnightly Always Good rotation.
 */
 window.AUCKLANDIA = {
   "edition": "December 2026",
-  "updated": "15 Dec 2026",
-  "calendarStart": "2026-12-15",
+  "updated": "16 Dec 2026",
+  "calendarStart": "2026-12-16",
   "calendarDays": 14,
   "horizonDays": 21,
   "categories": {
@@ -62,46 +62,6 @@ window.AUCKLANDIA = {
     }
   },
   "events": [
-    {
-      "id": "aag-et-al-dec15",
-      "date": "2026-12-15",
-      "time": "10:00am",
-      "category": "art",
-      "title": "et al. | the fundamental practice",
-      "venue": "Auckland Art Gallery Toi o Tāmaki, Wellesley St East",
-      "suburb": "City Centre",
-      "price": "Free",
-      "blurb": "Major retrospective survey examining decades of influential conceptual art practice.",
-      "verdict": "An immersive and challenging installation spanning multiple gallery rooms.",
-      "tip": "Allow an hour to properly experience the audio and sculptural elements.",
-      "stamps": [
-        "Free",
-        "Toi o Tāmaki",
-        "Exhibition"
-      ],
-      "source": "Auckland Art Gallery",
-      "url": "https://www.aucklandartgallery.com/"
-    },
-    {
-      "id": "artspace-summer",
-      "date": "2026-12-15",
-      "time": "12:00pm–5:00pm",
-      "category": "art",
-      "title": "Artspace Aotearoa Summer Programme",
-      "venue": "Artspace Aotearoa, 292 Karangahape Rd",
-      "suburb": "K’ Rd",
-      "price": "Free",
-      "blurb": "Contemporary installation and moving-image works on Karangahape Rd.",
-      "verdict": "Independent, free, and consistently thought-provoking. Easy 30-minute visit on a Tuesday afternoon.",
-      "tip": "Open Tuesday to Saturday. Combine with lunch on K’ Rd.",
-      "stamps": [
-        "Free gallery",
-        "K’ Rd",
-        "Contemporary art"
-      ],
-      "source": "Artspace Aotearoa",
-      "url": "https://artspace-aotearoa.nz/"
-    },
     {
       "id": "academy-wed-16",
       "date": "2026-12-16",
@@ -961,6 +921,46 @@ window.AUCKLANDIA = {
       ],
       "source": "Sunset Bar",
       "url": "https://sunsetbar.co.nz/"
+    },
+    {
+      "id": "maungawhau-stroll-jan5",
+      "date": "2027-01-05",
+      "time": "5:30pm",
+      "category": "walks",
+      "title": "Maungawhau / Mt Eden Summer Evening Stroll",
+      "venue": "Maungawhau Summit",
+      "suburb": "Mt Eden",
+      "price": "Free",
+      "blurb": "A relaxed evening walk to the summit of Maungawhau with panoramic views across Tāmaki Makaurau.",
+      "verdict": "An easy-going way to catch the late afternoon sun over the harbour and maunga.",
+      "tip": "Start from the bottom of Hillview Road and wear comfortable shoes for the gravel paths.",
+      "stamps": [
+        "Free",
+        "Maunga",
+        "Evening walk"
+      ],
+      "source": "Auckland Council",
+      "url": "https://www.aucklandcouncil.govt.nz/"
+    },
+    {
+      "id": "urbanaut-tuesday-jan5",
+      "date": "2027-01-05",
+      "time": "From 4:00pm",
+      "category": "food",
+      "title": "Urbanaut Brewing Co. Taproom & Burgernaut",
+      "venue": "597 New North Rd",
+      "suburb": "Kingsland",
+      "price": "Free entry",
+      "blurb": "Fresh local craft beers and smash burgers in the heart of Kingsland.",
+      "verdict": "A reliable spot for a relaxed weekday pint and casual dinner.",
+      "tip": "Grab a table in the courtyard if the evening weather plays ball.",
+      "stamps": [
+        "Craft beer",
+        "Kingsland",
+        "Local brewery"
+      ],
+      "source": "Urbanaut Brewing Co.",
+      "url": "https://www.urbanautbeer.com/"
     }
   ],
   "bookAhead": [
@@ -1022,42 +1022,42 @@ window.AUCKLANDIA = {
       "url": "https://www.aucklandlive.co.nz/"
     },
     {
-      "id": "blindboy-podcast-live",
-      "isoDate": "2027-04-09",
-      "dateLabel": "Fri 9 Apr",
-      "category": "talks",
-      "title": "The Blindboy Podcast Live",
-      "venue": "Auckland Town Hall",
-      "suburb": "City Centre",
+      "id": "nate-smith-powerstation",
+      "isoDate": "2027-03-09",
+      "dateLabel": "Tue 9 Mar",
+      "category": "music",
+      "title": "Nate Smith Live in Auckland",
+      "venue": "The Powerstation, Mt Eden Rd",
+      "suburb": "Mt Eden",
       "price": "Ticketed",
-      "verdict": "Irish podcaster and writer brings live interviews, folklore, and surreal humour to Auckland.",
-      "tip": "Book stalls or front dress circle early via Auckland Live.",
+      "verdict": "Multi-platinum country star Nate Smith brings his high-energy tour and chart-topping hits to the Powerstation.",
+      "tip": "Secure tickets early via the Powerstation venue site.",
       "stamps": [
-        "Visiting podcaster",
-        "Auckland Live",
-        "Town Hall"
+        "The Powerstation",
+        "Live Music",
+        "Country"
       ],
-      "source": "Auckland Live",
-      "url": "https://www.aucklandlive.co.nz/"
+      "source": "The Powerstation",
+      "url": "https://www.powerstation.net.nz/"
     },
     {
-      "id": "warriors-anzac-eden-park",
-      "isoDate": "2027-04-25",
-      "dateLabel": "Sat 25 Apr",
-      "category": "sport",
-      "title": "One NZ Warriors vs Sharks (ANZAC Day)",
-      "venue": "Eden Park, Kingsland",
-      "suburb": "Kingsland",
-      "price": "On sale soon",
-      "verdict": "Annual ANZAC Day NRL clash at Eden Park — consistently one of the biggest crowds of the year.",
-      "tip": "Join the Warriors or Ticketmaster alert list so you do not miss the initial release.",
+      "id": "caamp-powerstation",
+      "isoDate": "2027-04-01",
+      "dateLabel": "Thu 1 Apr",
+      "category": "music",
+      "title": "Caamp Debut New Zealand Tour",
+      "venue": "The Powerstation, Mt Eden Rd",
+      "suburb": "Mt Eden",
+      "price": "Ticketed",
+      "verdict": "American indie folk favourites Caamp perform their first ever headline show in Auckland.",
+      "tip": "Book ahead to catch their debut New Zealand performance.",
       "stamps": [
-        "Warriors",
-        "Eden Park",
-        "Ticket alert"
+        "The Powerstation",
+        "Indie Folk",
+        "Debut Tour"
       ],
-      "source": "One NZ Warriors",
-      "url": "https://www.warriors.kiwi/"
+      "source": "The Powerstation",
+      "url": "https://www.powerstation.net.nz/"
     }
   ],
   "anytimePool": [
@@ -1526,25 +1526,25 @@ window.AUCKLANDIA = {
   ],
   "articles": [
     {
-      "slug": "this-week-in-tamaki-makaurau-2026-12-15",
-      "title": "This week in Tāmaki Makaurau: 15–21 December",
+      "slug": "this-week-in-tamaki-makaurau-2026-12-16",
+      "title": "This week in Tāmaki Makaurau: 16–22 December",
       "category": "Weekly roundup",
       "minutes": 3,
       "author": "aucklandia",
-      "date": "15 December 2026",
+      "date": "16 December 2026",
       "label": "Weekly roundup",
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "A pre-Christmas mix of gallery shows, $5 cinema, harbourside pints, and one very loud Sunday night. Good things happen when you go outside.",
+      "excerpt": "A pre-Christmas mix of $5 cinema, harbourside pints, gallery walks, and rock shows across the neighbourhood. Good things happen when you go outside.",
       "paragraphs": [
-        "**Tue 15 Dec — Gallery hopping:** Ease into the week with *et al. | the fundamental practice* at Auckland Art Gallery Toi o Tāmaki—a rare chance to see the enigmatic New Zealand art collective in full force—then wander up to K’ Road for the summer installations at Artspace Aotearoa.",
         "**Wed 16 Dec — Midweek classics:** Catch a $5 screening at Lorne Street’s beloved underground cinema, Academy Cinemas (quite possibly the best bargain left in Auckland), or head up to Galbraith’s Alehouse in Grafton for hand-pulled cask ales in the beer garden from late afternoon.",
-        "**Thu 17 Dec — Markets or late nights:** Pick up something local by the water at Hobsonville Point’s Catalina Bay Christmas Night Market Pop-Up—or stay up past your bedtime for Goblin Girls at Goblin in Ponsonby (points for the name match) or UK bass producer Silkie at Double Whammy in St Kevin’s Arcade.",
-        "**Fri 18 Dec — Design inspiration:** Drop into Objectspace on Rose Road for their architectural exhibitions—quiet, thoughtful, and a very nice way to wind down a busy week.",
-        "**Sat 19 Dec — Fresh air, or straight to the pub:** Do a bit of clifftop aura farming along the Te Henga Walkway, or head straight for a lazy harbourside arvo at the historic Northcote Tavern.",
+        "**Thu 17 Dec — Markets or late nights:** Pick up something local by the water at Hobsonville Point’s Catalina Bay Christmas Night Market Pop-Up—or stay up past your bedtime for Goblin Girls at Goblin in Ponsonby or UK bass producer Silkie at Double Whammy in St Kevin’s Arcade.",
+        "**Fri 18 Dec — Design inspiration:** Drop into Objectspace on Rose Road for their architectural exhibitions, then head over to Sunset Bar on Nelson Street for drinks with a view across the western harbour.",
+        "**Sat 19 Dec — Fresh air, or straight to the pub:** Do a bit of side quest wandering along the Te Henga Walkway out at Bethells Beach, or head straight for a lazy harbourside arvo at the historic Northcote Tavern.",
         "**Sun 20 Dec — Markets by morning, rock by night:** Start slow at Balmoral’s Central Flea Market or the Clevedon Village Farmers Market, then switch gears completely for Queens of the Stone Age live at Spark Arena.",
-        "**Mon 21 Dec — One last festive outing:** Catch the final night of the MOTAT Christmas Lights, then wrap up the week with a cold craft beer at Urbanaut Brewing Co. in Kingsland.",
+        "**Mon 21 Dec — One last festive outing:** Catch the final night of the MOTAT Christmas Lights in Western Springs, then wrap up the evening with a cold craft beer at Urbanaut Brewing Co. in Kingsland.",
+        "**Tue 22 Dec — Gallery hopping:** Take a quiet wander through the contemporary spaces at Gow Langsford Gallery on Princes Street, then grab a glass of wine at Queens Rooftop in Commercial Bay.",
         "*Good things happen when you go outside.*"
       ]
     }
