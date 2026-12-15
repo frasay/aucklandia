@@ -35,13 +35,13 @@
   --ak-focus-ring: #FFBF47;               /* Unmistakable keyboard focus ring */
   --ak-focus-outline: #141614;
 
-  /* --- Azure Eclipse ("Red Eye") Brand Mark Tokens --- */
-  --ak-logo-blue: #08709E;                /* Hauraki Cerulean disc */
-  --ak-logo-azure: #3EA9CC;               /* Sunlit Gulf Azure wash */
-  --ak-logo-navy: #0F2236;                /* Waitematā Navy indoor shadow */
-  --ak-logo-cream: #EFE7D3;               /* Cream kinetic arc */
-  --ak-logo-rust: #D94726;                /* Pōhutukawa Rust outdoor dot */
-  --ak-logo-gold: #F4B62A;                /* Kōwhai Gold sun glint */
+  /* --- Curtain Slide Disc Brand Mark Tokens (Exact Fullstop Rust) --- */
+  --ak-logo-sky: #3EA9CC;                 /* Gulf Azure sky */
+  --ak-logo-sun: var(--ak-accent-pop);    /* Exact Pōhutukawa Rust fullstop (#C8461B) */
+  --ak-logo-kauri: #154A34;               /* Kauri Green headland */
+  --ak-logo-water: #08709E;               /* Hauraki Cerulean harbour */
+  --ak-logo-navy: #0F2236;                /* Deep Waitematā Navy curtain */
+  --ak-logo-cream: #EFE7D3;               /* Warm cream curtain edge */
 
   /* --- Typography Stacks (Never italic in headings) --- */
   --ak-font-display: 'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -104,13 +104,13 @@
   --ak-focus-ring: #F5B44B;
   --ak-focus-outline: #0D1B2E;
 
-  /* --- Azure Eclipse ("Red Eye") After-Hours Brand Mark Tokens --- */
-  --ak-logo-blue: #1285B8;
-  --ak-logo-azure: #52C2E3;
+  /* --- Curtain Slide Disc After-Hours Brand Mark Tokens --- */
+  --ak-logo-sky: #4ABBE0;
+  --ak-logo-sun: var(--ak-accent-pop);    /* Exact After-Hours fullstop (#FF7857) */
+  --ak-logo-kauri: #154A34;
+  --ak-logo-water: #1285B8;
   --ak-logo-navy: #0D1B2E;
   --ak-logo-cream: #EFE7D3;
-  --ak-logo-rust: #FF6B4A;
-  --ak-logo-gold: #F5B841;
 
   --ak-shadow-soft: 0 2px 12px rgba(4, 10, 20, 0.34);
   --ak-shadow-float: 0 14px 34px rgba(4, 10, 20, 0.50);

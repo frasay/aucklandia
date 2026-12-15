@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="aucklandia — Curtain Slide Disc logo">
+  <title>aucklandia. — Curtain Slide Disc</title>
+  <desc>Good things happen when you go outside. Deep Waitematā Navy indoor curtain sliding open to reveal Gulf Azure sky, exact Pōhutukawa Rust fullstop sun (#C8461B), Kauri green headland, and Hauraki blue harbour.</desc>
+  <defs>
+    <clipPath id="ak-curtain-day"><circle cx="80" cy="80" r="66"/></clipPath>
+  </defs>
+  <g clip-path="url(#ak-curtain-day)">
+    <circle cx="80" cy="80" r="66" fill="#3EA9CC"/>
+    <circle cx="106" cy="58" r="20" fill="#C8461B"/>
+    <rect x="14" y="92" width="132" height="22" fill="#154A34"/>
+    <rect x="14" y="112" width="132" height="38" fill="#08709E"/>
+    <rect x="8" y="10" width="66" height="140" fill="#0F2236"/>
+    <rect x="66" y="10" width="10" height="140" fill="#EFE7D3"/>
+  </g>
+</svg>
