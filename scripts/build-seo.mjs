@@ -877,15 +877,15 @@ ${safeJsonLd(roundupGraph)}
     <div class="container header-inner">
       <a class="wordmark" href="../" aria-label="aucklandia home">
         <svg class="brand-mark" viewBox="0 0 160 160" width="30" height="30" aria-hidden="true">
-          <defs><clipPath id="ak-redeye-roundup-header"><circle cx="80" cy="80" r="66"/></clipPath></defs>
-          <g clip-path="url(#ak-redeye-roundup-header)">
-            <circle cx="80" cy="80" r="66" fill="var(--ak-logo-blue)"/>
-            <circle cx="112" cy="48" r="56" fill="var(--ak-logo-azure)"/>
-            <circle cx="56" cy="100" r="24" fill="var(--ak-logo-navy)"/>
-            <path class="redeye-arc" d="M 56 100 Q 68 68 98 58" fill="none" stroke="var(--ak-logo-cream)" stroke-width="5.5" stroke-linecap="round"/>
-            <g class="redeye-dot">
-              <circle cx="102" cy="56" r="26" fill="var(--ak-logo-rust)"/>
-              <circle cx="109" cy="49" r="8" fill="var(--ak-logo-gold)"/>
+          <defs><clipPath id="ak-curtain-roundup-header"><circle cx="80" cy="80" r="66"/></clipPath></defs>
+          <g clip-path="url(#ak-curtain-roundup-header)">
+            <circle cx="80" cy="80" r="66" fill="var(--ak-logo-sky)"/>
+            <circle class="curtain-sun" cx="106" cy="58" r="20" fill="var(--ak-logo-sun)"/>
+            <rect x="14" y="92" width="132" height="22" fill="var(--ak-logo-kauri)"/>
+            <rect x="14" y="112" width="132" height="38" fill="var(--ak-logo-water)"/>
+            <g class="curtain-panel">
+              <rect x="8" y="10" width="66" height="140" fill="var(--ak-logo-navy)"/>
+              <rect x="66" y="10" width="10" height="140" fill="var(--ak-logo-cream)"/>
             </g>
           </g>
         </svg>
@@ -938,15 +938,15 @@ ${safeJsonLd(roundupGraph)}
       <div>
         <a href="../" class="footer-brand">
           <svg class="brand-mark" viewBox="0 0 160 160" width="24" height="24" aria-hidden="true">
-            <defs><clipPath id="ak-redeye-roundup-footer"><circle cx="80" cy="80" r="66"/></clipPath></defs>
-            <g clip-path="url(#ak-redeye-roundup-footer)">
-              <circle cx="80" cy="80" r="66" fill="var(--ak-logo-blue)"/>
-              <circle cx="112" cy="48" r="56" fill="var(--ak-logo-azure)"/>
-              <circle cx="56" cy="100" r="24" fill="var(--ak-logo-navy)"/>
-              <path class="redeye-arc" d="M 56 100 Q 68 68 98 58" fill="none" stroke="var(--ak-logo-cream)" stroke-width="5.5" stroke-linecap="round"/>
-              <g class="redeye-dot">
-                <circle cx="102" cy="56" r="26" fill="var(--ak-logo-rust)"/>
-                <circle cx="109" cy="49" r="8" fill="var(--ak-logo-gold)"/>
+            <defs><clipPath id="ak-curtain-roundup-footer"><circle cx="80" cy="80" r="66"/></clipPath></defs>
+            <g clip-path="url(#ak-curtain-roundup-footer)">
+              <circle cx="80" cy="80" r="66" fill="var(--ak-logo-sky)"/>
+              <circle class="curtain-sun" cx="106" cy="58" r="20" fill="var(--ak-logo-sun)"/>
+              <rect x="14" y="92" width="132" height="22" fill="var(--ak-logo-kauri)"/>
+              <rect x="14" y="112" width="132" height="38" fill="var(--ak-logo-water)"/>
+              <g class="curtain-panel">
+                <rect x="8" y="10" width="66" height="140" fill="var(--ak-logo-navy)"/>
+                <rect x="66" y="10" width="10" height="140" fill="var(--ak-logo-cream)"/>
               </g>
             </g>
           </svg>

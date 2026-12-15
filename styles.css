@@ -108,20 +108,20 @@ img { max-width: 100%; height: auto; display: block; }
 .site-header.is-scrolled .brand-mark {
   width: 26px; height: 26px;
 }
-.brand-mark .redeye-dot,
-.brand-mark .redeye-arc {
+.brand-mark .curtain-panel,
+.brand-mark .curtain-sun {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 0.36s var(--ak-ease-editorial);
+  transition: transform 0.38s var(--ak-ease-editorial);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .wordmark:hover .brand-mark .redeye-dot,
-  .footer-brand:hover .brand-mark .redeye-dot {
-    transform: translate(4px, -4px) scale(1.06);
+  .wordmark:hover .brand-mark .curtain-panel,
+  .footer-brand:hover .brand-mark .curtain-panel {
+    transform: translateX(-10px);
   }
-  .wordmark:hover .brand-mark .redeye-arc,
-  .footer-brand:hover .brand-mark .redeye-arc {
-    transform: scale(1.04);
+  .wordmark:hover .brand-mark .curtain-sun,
+  .footer-brand:hover .brand-mark .curtain-sun {
+    transform: translateY(-4px) scale(1.06);
   }
 }
 

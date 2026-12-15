@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="aucklandia — Azure Eclipse (Red Eye) logo">
-  <title>aucklandia. — Azure Eclipse (Red Eye)</title>
-  <desc>Good things happen when you go outside. Hauraki blue circle with Waitematā navy indoor shadow launching into a radiant Pōhutukawa Rust outdoor dot.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="aucklandia — Curtain Slide Disc logo">
+  <title>aucklandia. — Curtain Slide Disc</title>
+  <desc>Good things happen when you go outside. Deep Waitematā Navy indoor curtain sliding open to reveal Gulf Azure sky, Pōhutukawa Rust sun (#C8461B), Kauri green headland, and Hauraki blue harbour.</desc>
   <defs>
-    <clipPath id="ak-fav-clip"><circle cx="80" cy="80" r="76"/></clipPath>
+    <clipPath id="ak-fav-clip"><circle cx="80" cy="80" r="74"/></clipPath>
   </defs>
   <g clip-path="url(#ak-fav-clip)">
-    <circle cx="80" cy="80" r="76" fill="#08709E"/>
-    <circle cx="117" cy="43" r="64" fill="#3EA9CC"/>
-    <circle cx="52" cy="103" r="28" fill="#0F2236"/>
-    <path d="M 52 103 Q 66 66 101 55" fill="none" stroke="#EFE7D3" stroke-width="6.5" stroke-linecap="round"/>
-    <circle cx="105" cy="52" r="30" fill="#D94726"/>
-    <circle cx="113" cy="44" r="9.5" fill="#F4B62A"/>
+    <circle cx="80" cy="80" r="74" fill="#3EA9CC"/>
+    <circle cx="106" cy="58" r="21" fill="#C8461B"/>
+    <rect x="6" y="92" width="148" height="22" fill="#154A34"/>
+    <rect x="6" y="112" width="148" height="44" fill="#08709E"/>
+    <rect x="6" y="6" width="68" height="148" fill="#0F2236"/>
+    <rect x="66" y="6" width="10" height="148" fill="#EFE7D3"/>
   </g>
 </svg>

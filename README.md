@@ -26,7 +26,7 @@ An independent, twice-weekly cultural guide to what's on in Tāmaki Makaurau / A
 | `buzzbank.json` | Live state for the Weekly Roundup deadpan buzzword bank — auto-removes every buzzword once used, replenishes fresh terms weekly (keeping ~8 active), retires terms unused > 90 days, and syncs Section 8 of `TONE_OF_VOICE.md`. |
 | `UPDATE_PLAYBOOK.md` | Editorial voice rules, locked-in Auckland sources across all 8 pillars, and update checklist. |
 | `CNAME` & `.nojekyll` | Custom domain (`aucklandia.com`) and static GitHub Pages configuration. |
-| `assets/` | Official **Azure Eclipse ("Red Eye")** trademark mark (`logo-red-eye.svg`, full-bleed `favicon.svg`, `logo-512.png`), `og-card.png` (`1200×630` social/schema card), Weekly Roundup `harbour.svg`, and the official 8-piece Auckland fine-line illustration suite (`assets/illustrations/`). |
+| `assets/` | Official **Curtain Slide Disc** trademark mark (`logo-curtain-slide.svg`, full-bleed `favicon.svg`, `logo-512.png`), `og-card.png` (`1200×630` social/schema card), Weekly Roundup `harbour.svg`, and the official 8-piece Auckland fine-line illustration suite (`assets/illustrations/`). |
 
 ---
 
