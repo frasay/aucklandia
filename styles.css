@@ -89,14 +89,40 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .wordmark {
-  display: inline-flex; align-items: baseline; gap: 3px;
+  display: inline-flex; align-items: center; gap: 9px;
   font-family: var(--ak-font-display); font-size: 25px; font-weight: 800; font-style: normal;
   letter-spacing: -0.035em; text-transform: lowercase; line-height: 1;
   color: var(--ak-ink-primary);
 }
+.wordmark-text {
+  display: inline-flex; align-items: baseline; gap: 3px;
+}
 .wordmark-dot {
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--ak-accent-pop); transform: translateY(-1px);
+}
+.brand-mark {
+  width: 30px; height: 30px; flex-shrink: 0; display: block;
+  transition: width 0.25s var(--ak-ease-editorial), height 0.25s var(--ak-ease-editorial);
+}
+.site-header.is-scrolled .brand-mark {
+  width: 26px; height: 26px;
+}
+.brand-mark .redeye-dot,
+.brand-mark .redeye-arc {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.36s var(--ak-ease-editorial);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark:hover .brand-mark .redeye-dot,
+  .footer-brand:hover .brand-mark .redeye-dot {
+    transform: translate(4px, -4px) scale(1.06);
+  }
+  .wordmark:hover .brand-mark .redeye-arc,
+  .footer-brand:hover .brand-mark .redeye-arc {
+    transform: scale(1.04);
+  }
 }
 
 .site-nav {
@@ -895,11 +921,15 @@ img { max-width: 100%; height: auto; display: block; }
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
 }
 .footer-brand {
+  display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--ak-font-display); font-size: 21px; font-weight: 800; font-style: normal;
-  letter-spacing: -0.035em; text-transform: lowercase; color: var(--ak-ink-primary);
+  letter-spacing: -0.035em; text-transform: lowercase; line-height: 1; color: var(--ak-ink-primary);
+}
+.footer-brand .brand-mark {
+  width: 24px; height: 24px;
 }
 .footer-dot { color: var(--ak-accent-pop); }
-.footer-tagline { font-size: 14px; color: var(--ak-ink-muted); margin-top: 4px; }
+.footer-tagline { font-size: 14px; color: var(--ak-ink-muted); margin-top: 6px; }
 .footer-meta {
   display: flex; flex-wrap: wrap; gap: 16px;
   font-size: 13.5px; color: var(--ak-ink-muted);

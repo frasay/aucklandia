@@ -834,7 +834,20 @@ ${safeJsonLd(roundupGraph)}
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="wordmark" href="../" aria-label="aucklandia home">
-        <span>aucklandia</span><span class="wordmark-dot" aria-hidden="true"></span>
+        <svg class="brand-mark" viewBox="0 0 160 160" width="30" height="30" aria-hidden="true">
+          <defs><clipPath id="ak-redeye-roundup-header"><circle cx="80" cy="80" r="66"/></clipPath></defs>
+          <g clip-path="url(#ak-redeye-roundup-header)">
+            <circle cx="80" cy="80" r="66" fill="var(--ak-logo-blue)"/>
+            <circle cx="112" cy="48" r="56" fill="var(--ak-logo-azure)"/>
+            <circle cx="56" cy="100" r="24" fill="var(--ak-logo-navy)"/>
+            <path class="redeye-arc" d="M 56 100 Q 68 68 98 58" fill="none" stroke="var(--ak-logo-cream)" stroke-width="5.5" stroke-linecap="round"/>
+            <g class="redeye-dot">
+              <circle cx="102" cy="56" r="26" fill="var(--ak-logo-rust)"/>
+              <circle cx="109" cy="49" r="8" fill="var(--ak-logo-gold)"/>
+            </g>
+          </g>
+        </svg>
+        <span class="wordmark-text"><span>aucklandia</span><span class="wordmark-dot" aria-hidden="true"></span></span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -881,7 +894,22 @@ ${safeJsonLd(roundupGraph)}
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <a href="../" class="footer-brand">aucklandia<span class="footer-dot" aria-hidden="true">.</span></a>
+        <a href="../" class="footer-brand">
+          <svg class="brand-mark" viewBox="0 0 160 160" width="24" height="24" aria-hidden="true">
+            <defs><clipPath id="ak-redeye-roundup-footer"><circle cx="80" cy="80" r="66"/></clipPath></defs>
+            <g clip-path="url(#ak-redeye-roundup-footer)">
+              <circle cx="80" cy="80" r="66" fill="var(--ak-logo-blue)"/>
+              <circle cx="112" cy="48" r="56" fill="var(--ak-logo-azure)"/>
+              <circle cx="56" cy="100" r="24" fill="var(--ak-logo-navy)"/>
+              <path class="redeye-arc" d="M 56 100 Q 68 68 98 58" fill="none" stroke="var(--ak-logo-cream)" stroke-width="5.5" stroke-linecap="round"/>
+              <g class="redeye-dot">
+                <circle cx="102" cy="56" r="26" fill="var(--ak-logo-rust)"/>
+                <circle cx="109" cy="49" r="8" fill="var(--ak-logo-gold)"/>
+              </g>
+            </g>
+          </svg>
+          <span>aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
+        </a>
         <p class="footer-tagline">Good things happen when you go outside.</p>
       </div>
       <div class="footer-meta">
