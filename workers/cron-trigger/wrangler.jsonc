@@ -17,10 +17,10 @@
   },
   "triggers": {
     "crons": [
-      // Mondays ~4:17pm NZDT (03:17 UTC) + 1h idempotent backup ~5:17pm NZDT (04:17 UTC)
-      "17 3,4 * * 1",
+      // Mondays ~4:17pm NZDT (Mon 03:17 UTC) + 1h idempotent backup ~5:17pm NZDT (Mon 04:17 UTC)
+      "17 3,4 * * MON",
       // Thursdays ~7:23am NZDT (Wed 18:23 UTC) + 1h idempotent backup ~8:23am NZDT (Wed 19:23 UTC)
-      "23 18,19 * * 3"
+      "23 18,19 * * WED"
     ]
   },
   "vars": {
