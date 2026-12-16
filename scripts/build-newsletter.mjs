@@ -114,7 +114,7 @@ function formatInlineEmail(str) {
 function parseRoundupDayBullet(line) {
   const s = String(line || '').trim().replace(/^[-*•]\s+/, '');
   // Matches: **Tue 15 Dec — Gallery hopping:** Rest of sentence...
-  const m = s.match(/^\*{0,2}((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2})\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s*[—–-]\s*([^:*]+?):?\*{0,2}\s*:?\s*(.*)$/i);
+  const m = s.match(/^\*{0,2}((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2})\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s*[—–-]\s*([^:*]+?)\s*(?::\*{0,2}|\*{2}:?)\s+(.*)$/i);
   if (m) {
     return {
       chip: m[1].toUpperCase(),
