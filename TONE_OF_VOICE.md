@@ -99,8 +99,7 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 - Every week (and whenever the bank dips below 7 terms), the curator adds fresh, current, lighthearted terms to keep ~8 options live — and retires any term left unused for more than 90 days so the bank never goes stale.
 
 <!-- BUZZBANK:START -->
-### Available Now (8)
-* **elite ball knowledge** — knowing about a deep-cut classic or insider favourite *(Dominion Rd eats, $5 cinema nights, classic pubs)*.
+### Available Now (7)
 * **-maxxing** — going all-in on one specific mood (e.g. sunshine-maxxing, arvo-maxxing, cosy-maxxing) *(great for Auckland weather shifts)*.
 * **canon event** — an essential local rite of passage *(a major gig, first Waiheke ferry, braving summer rain at an outdoor show)*.
 * **cooked** — completely tired or fried *(great for late-week wind-down picks)*.
@@ -110,6 +109,7 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 * **soft launching** — introducing something new or casual without making a massive deal of it *(ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus)*.
 
 ### Recently Retired (Do Not Reuse)
+* ~~elite ball knowledge~~ *(used 2026-12-17 — 17–23 December)*
 * ~~side quest~~ *(used 2026-12-16 — 16–22 December)*
 * ~~aura farming~~ *(used 2026-12-15 — 15–21 December)*
 <!-- BUZZBANK:END -->

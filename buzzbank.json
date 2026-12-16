@@ -4,12 +4,6 @@
   "maxUnusedDays": 90,
   "available": [
     {
-      "term": "elite ball knowledge",
-      "meaning": "knowing about a deep-cut classic or insider favourite",
-      "useCase": "Dominion Rd eats, $5 cinema nights, classic pubs",
-      "addedDate": "2026-12-15"
-    },
-    {
       "term": "-maxxing",
       "meaning": "going all-in on one specific mood (e.g. sunshine-maxxing, arvo-maxxing, cosy-maxxing)",
       "useCase": "great for Auckland weather shifts",
@@ -53,6 +47,11 @@
     }
   ],
   "used": [
+    {
+      "term": "elite ball knowledge",
+      "usedDate": "2026-12-17",
+      "edition": "17–23 December"
+    },
     {
       "term": "side quest",
       "usedDate": "2026-12-16",

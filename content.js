@@ -3,12 +3,12 @@
    Visible rolling calendar: 14 days; curated runway horizon: 21 days (revealed daily at NZ midnight).
    Tone: Calendar listings = plain GOV.UK facts; Weekly Roundup = TONE_OF_VOICE.md + natural te reo Māori.
    Rule: No demographic, age, or race labels anywhere on site.
-   See UPDATE_PLAYBOOK.md & TONE_OF_VOICE.md for locked-in venues, voice rules, and fortnightly Always Good rotation.
+   See CURATION_SPEC.md, UPDATE_PLAYBOOK.md & TONE_OF_VOICE.md for 31 sources, blocklist, rubric, boosts, mix rules & voice guide.
 */
 window.AUCKLANDIA = {
   "edition": "December 2026",
-  "updated": "16 Dec 2026",
-  "calendarStart": "2026-12-16",
+  "updated": "17 Dec 2026",
+  "calendarStart": "2026-12-17",
   "calendarDays": 14,
   "horizonDays": 21,
   "categories": {
@@ -63,46 +63,6 @@ window.AUCKLANDIA = {
   },
   "events": [
     {
-      "id": "academy-wed-16",
-      "date": "2026-12-16",
-      "time": "All sessions",
-      "category": "film",
-      "title": "Academy Cinemas $5 Wednesdays",
-      "venue": "Academy Cinemas, 44 Lorne St",
-      "suburb": "City Centre",
-      "price": "$5",
-      "blurb": "Midweek independent and classic cinema sessions for $5.",
-      "verdict": "Consistent programme, comfortable seating, and a straightforward Wednesday evening plan.",
-      "tip": "Check the evening 35mm or restoration slots early in the week.",
-      "stamps": [
-        "$5 tickets",
-        "Lorne St",
-        "Film"
-      ],
-      "source": "Academy Cinemas",
-      "url": "https://www.academycinemas.co.nz/"
-    },
-    {
-      "id": "galbraiths-midweek",
-      "date": "2026-12-16",
-      "time": "From 4:00pm",
-      "category": "food",
-      "title": "Galbraith’s Alehouse: Cask Ales & Beer Garden",
-      "venue": "Galbraith’s Alehouse, 2 Mt Eden Rd",
-      "suburb": "Grafton",
-      "price": "Walk-in",
-      "blurb": "Hand-pulled real ales brewed on site and a sunlit basalt-stone garden terrace.",
-      "verdict": "One of Auckland’s most dependable pubs. Good beer, generous food, and zero pretension.",
-      "tip": "Ask what is fresh on the hand-pull pumps and grab a table in the terraced garden.",
-      "stamps": [
-        "Always good pub",
-        "Real ale",
-        "Beer garden"
-      ],
-      "source": "Galbraith’s Alehouse",
-      "url": "https://alehouse.co.nz/"
-    },
-    {
       "id": "catalina-bay-popup",
       "date": "2026-12-17",
       "time": "5:00pm–9:00pm",
@@ -141,6 +101,26 @@ window.AUCKLANDIA = {
       ],
       "source": "Goblin / Humanitix",
       "url": "https://events.humanitix.com/last-ever-goblin-girls"
+    },
+    {
+      "id": "gridakl-migrants-in-tech-dec17",
+      "date": "2026-12-17",
+      "time": "6:00pm–8:30pm",
+      "category": "talks",
+      "title": "Migrants in Tech Auckland Meet-Up #24",
+      "venue": "GridAKL, 101 Pakenham Street West",
+      "suburb": "City Centre",
+      "price": "Free",
+      "blurb": "A casual networking evening celebrating four years of the Auckland tech community.",
+      "verdict": "A welcoming space to connect with local software builders and founders.",
+      "tip": "RSVP via NZ Tech Events to secure entry.",
+      "stamps": [
+        "Free",
+        "Tech",
+        "Networking"
+      ],
+      "source": "NZ Tech Events",
+      "url": "https://techevents.co.nz/"
     },
     {
       "id": "silkie-double-whammy",
@@ -961,6 +941,46 @@ window.AUCKLANDIA = {
       ],
       "source": "Urbanaut Brewing Co.",
       "url": "https://www.urbanautbeer.com/"
+    },
+    {
+      "id": "jan6-stardome-evening-show",
+      "date": "2027-01-06",
+      "time": "7:00pm",
+      "category": "film",
+      "title": "Stardome 360° Full-Dome Planetarium Experience",
+      "venue": "Te Whatu Stardome, 670 Manukau Rd",
+      "suburb": "Epsom",
+      "price": "From $18",
+      "blurb": "Immersive astronomy visuals and live-narrated night sky tours under the dome.",
+      "verdict": "An effortless mid-summer evening escape into outer space.",
+      "tip": "Book ahead online as evening dome shows regularly fill up.",
+      "stamps": [
+        "Full-Dome",
+        "Astronomy",
+        "Epsom"
+      ],
+      "source": "Te Whatu Stardome",
+      "url": "https://www.stardome.org.nz/"
+    },
+    {
+      "id": "jan6-studio-one-creative-drop-in",
+      "date": "2027-01-06",
+      "time": "10:00am–4:00pm",
+      "category": "art",
+      "title": "Studio One Toi Tū Summer Exhibition Drop-In",
+      "venue": "Studio One Toi Tū, 1 Ponsonby Rd",
+      "suburb": "Ponsonby",
+      "price": "Free",
+      "blurb": "Explore rotating contemporary exhibitions showcasing emerging Auckland makers.",
+      "verdict": "Quiet, inspiring, and completely free in the heart of Ponsonby.",
+      "tip": "Drop by anytime during gallery hours; no booking needed.",
+      "stamps": [
+        "Free",
+        "Gallery",
+        "Ponsonby"
+      ],
+      "source": "Studio One Toi Tū",
+      "url": "https://www.studioone.org.nz/"
     }
   ],
   "bookAhead": [
@@ -1526,25 +1546,26 @@ window.AUCKLANDIA = {
   ],
   "articles": [
     {
-      "slug": "this-week-in-tamaki-makaurau-2026-12-16",
-      "title": "This week in Tāmaki Makaurau: 16–22 December",
+      "slug": "this-week-in-tamaki-makaurau-2026-12-17",
+      "title": "This week in Tāmaki Makaurau: 17–23 December",
       "category": "Weekly roundup",
       "minutes": 3,
       "author": "aucklandia",
-      "date": "16 December 2026",
+      "date": "17 December 2026",
       "label": "Weekly roundup",
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "A pre-Christmas mix of $5 cinema, harbourside pints, gallery walks, and rock shows across the neighbourhood. Good things happen when you go outside.",
+      "excerpt": "A pre-Christmas mix of night markets, harbourside pints, gallery exhibitions, and summer walks across the maunga. Good things happen when you go outside.",
       "paragraphs": [
-        "**Wed 16 Dec — Midweek classics:** Catch a $5 screening at Lorne Street’s beloved underground cinema, Academy Cinemas (quite possibly the best bargain left in Auckland), or head up to Galbraith’s Alehouse in Grafton for hand-pulled cask ales in the beer garden from late afternoon.",
-        "**Thu 17 Dec — Markets or late nights:** Pick up something local by the water at Hobsonville Point’s Catalina Bay Christmas Night Market Pop-Up—or stay up past your bedtime for Goblin Girls at Goblin in Ponsonby or UK bass producer Silkie at Double Whammy in St Kevin’s Arcade.",
-        "**Fri 18 Dec — Design inspiration:** Drop into Objectspace on Rose Road for their architectural exhibitions, then head over to Sunset Bar on Nelson Street for drinks with a view across the western harbour.",
-        "**Sat 19 Dec — Fresh air, or straight to the pub:** Do a bit of side quest wandering along the Te Henga Walkway out at Bethells Beach, or head straight for a lazy harbourside arvo at the historic Northcote Tavern.",
-        "**Sun 20 Dec — Markets by morning, rock by night:** Start slow at Balmoral’s Central Flea Market or the Clevedon Village Farmers Market, then switch gears completely for Queens of the Stone Age live at Spark Arena.",
-        "**Mon 21 Dec — One last festive outing:** Catch the final night of the MOTAT Christmas Lights in Western Springs, then wrap up the evening with a cold craft beer at Urbanaut Brewing Co. in Kingsland.",
-        "**Tue 22 Dec — Gallery hopping:** Take a quiet wander through the contemporary spaces at Gow Langsford Gallery on Princes Street, then grab a glass of wine at Queens Rooftop in Commercial Bay.",
+        "**Thu 17 Dec — Markets and basement beats:** Pick up local treats at the Catalina Bay Christmas Night Market Pop-up in Hobsonville Point, or catch underground indie tunes at Goblin in Ponsonby and Double Whammy in St Kevin's Arcade.",
+        "**Fri 18 Dec — Thoughtful gallery exhibitions:** Explore the contemporary craft displays at Objectspace on Rose Road, then unwind with sunset drinks at Sunset Bar on Nelson Street or La Buvette in Grey Lynn.",
+        "**Sat 19 Dec — Coastal walks and harbourside pints:** Do a bit of clifftop walking along the Te Henga Walkway at Bethells Beach, browse the Waiheke Ostend Saturday Market, or settle in for an easy arvo at the historic Northcote Tavern.",
+        "**Sun 20 Dec — Morning markets and stadium rock:** Start your morning slow at the Central Flea Market in Balmoral or the Clevedon Village Farmers Market, then switch gears completely for Queens of the Stone Age live at Spark Arena.",
+        "**Mon 21 Dec — Christmas lights and craft beer:** Catch the final night of the MOTAT Christmas Lights in Western Springs, then wrap up the evening with a cold craft pint at Urbanaut Brewing Co. in Kingsland.",
+        "**Tue 22 Dec — Contemporary art and rooftop wine:** Take in the latest contemporary works at Gow Langsford Gallery on Princes Street, then head up to Queens Rooftop and Wineshop in Commercial Bay for sweeping views of the Waitematā.",
+        "**Wed 23 Dec — Classic cinema and moonrise:** Catch a $5 screening at Academy Cinemas on Lorne Street, then walk up Maungawhau / Mt Eden to watch the cold supermoon rise over the harbour. You'll need elite ball knowledge to pick the best vantage point on the summit ridge.",
+        "**Book ahead:** Secure your tickets early for Auckland FC vs Adelaide United at Go Media Stadium on New Year's Day.",
         "*Good things happen when you go outside.*"
       ]
     }
