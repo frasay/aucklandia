@@ -143,6 +143,46 @@ window.AUCKLANDIA = {
       "url": "https://www.undertheradar.co.nz/utr/gigRegion/Auckland"
     },
     {
+      "id": "audio-foundation-plasmaphonic-dec18",
+      "date": "2026-12-18",
+      "time": "8:00pm–11:00pm",
+      "category": "music",
+      "title": "Plasmaphonic Future Orchestra",
+      "venue": "The Audio Foundation, 4 Poynton Terrace",
+      "suburb": "City Centre",
+      "price": "$20 (members free)",
+      "blurb": "Audio Foundation’s final gig of 2026 featuring new experimental music by Rosie Langabeer and a multi-piece ensemble on vocals, drums, saxophones, flute, and contrabass clarinet.",
+      "verdict": "One-off end-of-year experimental big-band blowout in Auckland’s subterranean sound-art basement.",
+      "tip": "General $20 tickets are available online — doors open at 8pm just off Karangahape Road.",
+      "stamps": [
+        "Experimental",
+        "Poynton Terrace",
+        "$20"
+      ],
+      "source": "Audio Foundation",
+      "url": "https://audiofoundation.org.nz/event/plasmaphonic-future-orchestra/"
+    },
+    {
+      "id": "button-factory-deep-fried-dub-dec18",
+      "date": "2026-12-18",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Deep Fried Dub & Burning Soundz",
+      "venue": "The Button Factory, 2 Abbey St",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "blurb": "Heavy dub and sound-system night at The Button Factory off Karangahape Road.",
+      "verdict": "Low-end grassroots dub session in one of central Auckland’s best independent warehouse spaces.",
+      "tip": "Check UnderTheRadar for set times and door tickets.",
+      "stamps": [
+        "Dub",
+        "Button Factory",
+        "Live gig"
+      ],
+      "source": "UnderTheRadar",
+      "url": "https://www.undertheradar.co.nz/utr/show/SID/105989/N/Deep-Fried-Dub-And-Burning-Soundz.utr"
+    },
+    {
       "id": "crying-ivy-big-fan",
       "date": "2026-12-18",
       "time": "8:00pm",
@@ -183,24 +223,24 @@ window.AUCKLANDIA = {
       "url": "https://www.objectspace.org.nz/"
     },
     {
-      "id": "sunset-bar-friday",
+      "id": "tuning-fork-head-lock-grave-dec18",
       "date": "2026-12-18",
-      "time": "5:00pm–late",
-      "category": "food",
-      "title": "Sunset Bar Rooftop & La Buvette",
-      "venue": "Sunset Bar (Sudima, 63 Nelson St) or La Buvette (Grey Lynn)",
-      "suburb": "City Centre / Grey Lynn",
-      "price": "Walk-in / Book",
-      "blurb": "Open-air rooftop terrace facing the Waitākere Ranges, or natural wine and French plates in Grey Lynn.",
-      "verdict": "Two strong Friday evening options: Sunset Bar catches the late western light cleanly, while La Buvette is ideal for a slower dinner.",
-      "tip": "Arrive at Sunset Bar by 6pm for outdoor seats before sunset; book ahead for La Buvette.",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Head Lock Grave: Rewake In The Mold Of Travail Tour",
+      "venue": "The Tuning Fork, 42 Mahuhu Cres",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "blurb": "Auckland album tour stop at The Tuning Fork.",
+      "verdict": "Intimate room with crisp sound right beside Spark Arena.",
+      "tip": "Doors open early for food and drinks in the Tuning Fork bar before the support acts.",
       "stamps": [
-        "Rooftop bar",
-        "Wine bar",
-        "Friday pick"
+        "Album tour",
+        "Tuning Fork",
+        "Live gig"
       ],
-      "source": "Sunset Bar / The Denizen",
-      "url": "https://sunsetbar.co.nz/"
+      "source": "The Tuning Fork",
+      "url": "https://www.undertheradar.co.nz/utr/show/SID/105926/N/Head-Lock-Grave-Rewake-In-The-Mold-Of-Travail-Album-Tour.utr"
     },
     {
       "id": "battle-chorus-xmas-aotea",
@@ -381,6 +421,26 @@ window.AUCKLANDIA = {
       ],
       "source": "Ticketmaster NZ / Spark Arena",
       "url": "https://www.ticketmaster.co.nz/discover/auckland"
+    },
+    {
+      "id": "tuning-fork-thabani-gapara-dec20",
+      "date": "2026-12-20",
+      "time": "7:30pm",
+      "category": "music",
+      "title": "Thabani Gapara Presents: My African Christmas",
+      "venue": "The Tuning Fork, 42 Mahuhu Cres",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "blurb": "Saxophonist Thabani Gapara leads a live Afro-jazz Christmas evening at The Tuning Fork.",
+      "verdict": "Warm, high-craft Sunday night live jazz and Afrobeat to balance out the stadium rock down the hall.",
+      "tip": "Book seats or standing spots via The Tuning Fork ahead of Sunday evening.",
+      "stamps": [
+        "Afro-jazz",
+        "Tuning Fork",
+        "Live music"
+      ],
+      "source": "The Tuning Fork",
+      "url": "https://www.tuningfork.co.nz/"
     },
     {
       "id": "motat-christmas-lights-final",
@@ -1639,9 +1699,9 @@ window.AUCKLANDIA = {
       "excerpt": "A festive mix of harbourside markets, gallery pop-ups, basement gigs, and late-night synth sounds as the city winds down for summer. Good things happen when you go outside.",
       "paragraphs": [
         "**Thu 17 Dec — Markets, tech, and basement bass:** Browse the Catalina Bay Christmas Night Market in Hobsonville Point, check out the Migrants in Tech meetup at GridAKL, or catch UK producer Silkie playing deep low-end sets at Double Whammy in St Kevin's Arcade.",
-        "**Fri 18 Dec — Indie rock and textile design:** Drop into Objectspace on Rose Road to see their thoughtful translation exhibitions, then head over to BIG FAN in Morningside for an energetic live set from Crying Ivy.",
+        "**Fri 18 Dec — Subterranean orchestra or Morningside indie:** Audio Foundation closes out its 2026 calendar on Poynton Terrace with Rosie Langabeer’s *Plasmaphonic Future Orchestra*—new experimental ensemble music for $20—or head west to BIG FAN in Morningside for Crying Ivy live.",
         "**Sat 19 Dec — Community choirs and garage punk:** Take part in the cheerful open-air Battle Chorus singing event in Aotea Square, explore the Waiheke Ostend Saturday Market, or stay up late for the Crowdkill Christmas punk showcase at BIG FAN.",
-        "**Sun 20 Dec — Fleas, farmers, and crochet:** Start your morning slow with vintage finds at the Central Flea Market in Balmoral or fresh produce at the Clevedon Village Farmers Market, then join Lissy and Rudi's colourful crochet workshop in Aotea Square.",
+        "**Sun 20 Dec — Fleas, farmers, and Afro-jazz:** Start slow with vintage browsing at Balmoral’s Central Flea Market or fresh produce at the Clevedon Village Farmers Market, catch Lissy and Rudi’s crochet workshop in Aotea Square, then wind down with saxophonist Thabani Gapara’s *My African Christmas* at The Tuning Fork.",
         "**Mon 21 Dec — Festive lights and craft beer:** Experience the final magical evening of the Christmas Lights display at MOTAT in Western Springs, then wrap up your evening with a cold craft pint at Urbanaut Brewing Co. in Kingsland.",
         "**Tue 22 Dec — Contemporary art and rooftop wine:** Wander through the spacious Gow Langsford Gallery rooms in central Auckland to view their current summer painting programme, then finish with a quiet glass of wine at Queens Rooftop overlooking Commercial Bay.",
         "**Wed 23 Dec — Cinema bargains and lunar views:** Catch an affordable afternoon screening at Lorne Street's beloved underground cinema, Academy Cinemas, before heading up to Maungawhau at dusk to watch the cold supermoon rise over the Waitematā Harbour.",

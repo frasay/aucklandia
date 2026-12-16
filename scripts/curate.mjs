@@ -235,8 +235,29 @@ async function fetchLiveAucklandSources(nzMonth = Number(getNzDateInfo().todayIs
         return null;
       }
       const html = await res.text();
-      const text = stripHtmlToText(html, src.limit);
+      let text = stripHtmlToText(html, src.limit);
       if (text.length < 100) return null;
+
+      // Priority 1 Audio Foundation enrichment: homepage only lists bare titles, so follow up to 2 /event/ pages for exact time, price & lineup
+      if (/audiofoundation\.org\.nz/i.test(src.url)) {
+        const evLinks = [...new Set([...html.matchAll(/href="(https?:\/\/(?:www\.)?audiofoundation\.org\.nz\/event\/[^"#?]+\/?)"/gi)].map(m => m[1]))].slice(0, 2);
+        const subBlocks = await Promise.all(evLinks.map(async (evUrl) => {
+          try {
+            const subRes = await fetch(evUrl, {
+              signal: AbortSignal.timeout(7000),
+              headers: { 'User-Agent': 'Mozilla/5.0 (compatible; aucklandia-curator/1.0; +https://aucklandia.com)' }
+            });
+            if (!subRes.ok) return null;
+            const subText = stripHtmlToText(await subRes.text(), 1100);
+            return subText ? `  - Event detail (${evUrl}): ${subText}` : null;
+          } catch {
+            return null;
+          }
+        }));
+        const extra = subBlocks.filter(Boolean).join('\n');
+        if (extra) text = `${text}\n${extra}`;
+      }
+
       console.log(`Source fetched (${text.length} chars): [${src.category}] ${src.name}`);
       return `### [${src.category}] ${src.name} (${src.url})\n${text}`;
     } catch (err) {
