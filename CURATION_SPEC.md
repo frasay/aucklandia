@@ -24,10 +24,10 @@ Run this five-step workflow every week via `scripts/curate.mjs`:
 ### Category A: Underground, Indie, Synth & Experimental Music (Year-Round)
 | # | Source | URL | Best For | Crawl Method |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **UnderTheRadar (Auckland)** | `https://www.undertheradar.co.nz/utr/gigRegion/Auckland` | Indie, punk, synth, DIY, grassroots NZ gigs | **HTML / RSS / iCal feed** (native Auckland region guide) |
+| 1 | **UnderTheRadar (Auckland)** | `https://feeds.feedburner.com/UndertheradarconzShows` | Indie, punk, synth, DIY, grassroots NZ gigs | **RSS XML feed** (native shows feed, filtered for Auckland) |
 | 2 | **Resident Advisor (Auckland)** | `https://ra.co/events/nz/auckland` | Club nights, techno, dubstep, vinyl, hi-fi listening bars | Headless / Playwright (skipped gracefully on plain HTTP 403) |
 | 3 | **Audio Foundation** *(Priority 1 for ModFest & MEL)* | `https://www.audiofoundation.org.nz/` | Experimental, noise, sound art, **ModFest** (May modular synth + VJing fest), **MEL** DIY synth workshops | HTML / WordPress feed |
-| 4 | **BIG FAN** | `https://www.bigfan.co.nz/` | Morningside indie gigs, record fairs, producer labs | HTML / JS scrape (also on UTR) |
+| 4 | **BIG FAN** | `https://www.bigfan.co.nz/events` | Morningside indie gigs, record fairs, producer labs | HTML scrape (`/events` page) |
 | 5 | **CJC Creative Jazz Club** | `https://www.creativejazzclub.co.nz/` | Original live jazz + wider Auckland jazz gig guide | HTML / Squarespace (`.ics` available) |
 
 ### Category B: Talks, Tech, Makers & Community Meetups (Year-Round)

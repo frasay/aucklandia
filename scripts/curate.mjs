@@ -40,10 +40,10 @@ const MODEL_CANDIDATES = [
 
 export const LIVE_SOURCES = [
   // Category A: Underground, Indie, Synth & Experimental Music (Year-Round)
-  { name: 'UnderTheRadar Auckland Gigs', category: 'A: Music', url: 'https://www.undertheradar.co.nz/utr/gigRegion/Auckland', limit: 4000 },
+  { name: 'UnderTheRadar NZ Shows RSS (filter: Auckland)', category: 'A: Music', url: 'https://feeds.feedburner.com/UndertheradarconzShows', limit: 4500 },
   { name: 'Resident Advisor Auckland', category: 'A: Music', url: 'https://ra.co/events/nz/auckland', limit: 2200 },
-  { name: 'Audio Foundation', category: 'A: Music (Priority 1: Synth/ModFest/MEL)', url: 'https://www.audiofoundation.org.nz/', limit: 2200 },
-  { name: 'BIG FAN', category: 'A: Music', url: 'https://www.bigfan.co.nz/', limit: 2000 },
+  { name: 'Audio Foundation', category: 'A: Music (Priority 1: Synth/ModFest/MEL)', url: 'https://www.audiofoundation.org.nz/', limit: 2400 },
+  { name: 'BIG FAN Events', category: 'A: Music', url: 'https://www.bigfan.co.nz/events', limit: 2400 },
   { name: 'CJC Creative Jazz Club', category: 'A: Music', url: 'https://www.creativejazzclub.co.nz/', limit: 2200 },
 
   // Category B: Talks, Tech, Makers & Community Meetups (Year-Round)
@@ -165,20 +165,55 @@ function loadExistingContent() {
   return sandbox.window.AUCKLANDIA;
 }
 
+function decodeEntities(str) {
+  return String(str || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;|&#0?38;/gi, '&')
+    .replace(/&#39;|&apos;|&#x27;|&#8217;|&#8216;/gi, "'")
+    .replace(/&quot;|&#8220;|&#8221;/gi, '"')
+    .replace(/&#8211;|&ndash;/gi, '–')
+    .replace(/&#8212;|&mdash;/gi, '—')
+    .replace(/&middot;|&bull;/gi, '·')
+    .replace(/&#x24;/gi, '$');
+}
+
 function stripHtmlToText(html, maxLen) {
-  return html
+  // Format RSS/Atom feeds cleanly so each gig/event retains its title, link, and venue/date details
+  if (/<(?:rss|feed)\b/i.test(html.slice(0, 600)) && /<item\b/i.test(html)) {
+    const items = [];
+    for (const m of html.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
+      const block = m[1];
+      const pick = (tag) => {
+        const tm = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'));
+        return tm ? decodeEntities(tm[1]).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+      };
+      const title = pick('title');
+      const link = pick('link');
+      const desc = pick('description').slice(0, 220);
+      if (title) items.push(`- ${title}${desc ? ` | ${desc}` : ''}${link ? ` (${link})` : ''}`);
+    }
+    if (items.length) return items.join('\n').slice(0, maxLen);
+  }
+
+  const body = html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
-    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ');
+
+  const stripped = body
+    .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
+    .replace(/<header[\s\S]*?<\/header>/gi, ' ')
+    .replace(/<footer[\s\S]*?<\/footer>/gi, ' ');
+
+  const toText = (s) => decodeEntities(s)
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&quot;/gi, '"')
     .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
+    .trim();
+
+  const mainText = toText(stripped);
+  return (mainText.length >= 250 ? mainText : toText(body)).slice(0, maxLen);
 }
 
 export function getActiveSourcesForMonth(month) {
@@ -1287,7 +1322,7 @@ async function requestGemini({ model, prompt, useSearch }) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(55000)
+      signal: AbortSignal.timeout(110000)
     });
 
     if (!res.ok) {
@@ -1541,7 +1576,8 @@ RETIRED (DO NOT USE): ${retiredBuzz}
 ADDITIONAL HARD RULES:
 1. Output ONLY a single compact valid JSON object (no markdown fences, no prose) with keys:
    "addEvents", "removeEventIds", "bookAhead", "articles", "usedBuzzword", "newBuzzwords"
-2. "addEvents": array of ONLY NEW verified events (typically 6–14 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
+2. "addEvents": array of ALL standout NEW verified dated events (typically 8–16 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
+   - IMPORTANT: Do NOT stop adding events just because a date already has 2 existing listings! Many preserved slots are ongoing galleries or routine Always Good pubs/walks. Actively harvest EVERY standout dated gig, experimental/synth/jazz show (especially from Audio Foundation, UnderTheRadar RSS, BIG FAN, The Tuning Fork, CJC), exhibition opening, hands-on workshop, talk/maker night, and full-dome/light/film event visible in LIVE_AUCKLAND_SOURCE_SNAPSHOTS that is NOT already in EXISTING_PRESERVED_EVENTS!
    - Apply CURATION_SPEC.md Parts 3–5 strictly before adding any candidate:
      * Auto-discard online-only webinars (unless tied to an in-person Auckland watch party), corporate sales/property/crypto/MLM/B2B pitches, generic weekly pub quizzes / routine karaoke / kids school holiday camps / generic club theme nights, tribute bands / jukebox musicals, sold-out events, and ALL blocklisted genres/content (dance/ballet/choreography/aerial/circus/physical theatre, cabaret/burlesque/vaudeville/spiegeltent, risqué/nudity/erotic/kink/fetish/strip).
      * CRITICAL R18 RULE: Do NOT reject gigs solely for an R18 liquor-license tag (Powerstation, Tuning Fork, Double Whammy, Neck of the Woods) — only reject if the description triggers the blocklist above.
@@ -1549,11 +1585,10 @@ ADDITIONAL HARD RULES:
      * Actively close every gap listed in WEEK_1_MIX_AUDIT below (underground/synth/indie music, artist-run spaces, talks/tech/makers, hands-on craft/workshops/markets, indie film/full-dome/wildcards, <=50% central, >=3 outer-suburb picks, and Festival Cap <=3 per single festival).
      * Deduplicate events appearing on multiple platforms (e.g. BIG FAN shows listed on both UTR and RA).
    - Keep copy crisp, direct, factual GOV.UK plain English (what, where, when, cost — do NOT apply the newsletter humour or buzzwords to calendar listings).
-   - Add newly announced verified gigs/shows/exhibitions/workshops/talks/full-dome/matches found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below that are NOT already in EXISTING_PRESERVED_EVENTS.
    - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings. Respect venue opening days (Objectspace is closed Mondays; Artspace Aotearoa is closed Sun–Mon; Gow Langsford is closed Sundays; on Christmas Day 25 Dec and New Year's Day 1 Jan use always-open maunga/coastal walks).
    - Every item in "addEvents" MUST include ALL fields in this exact shape (including non-empty "blurb", "verdict", and "tip"):
      {"id":"kebab-id","date":"YYYY-MM-DD","time":"7:30pm","category":"music","title":"Event Name","venue":"Venue, Street","suburb":"Suburb","price":"Free","blurb":"One short factual sentence.","verdict":"One short editorial sentence.","tip":"One practical tip.","stamps":["Tag 1","Tag 2","Tag 3"],"source":"Venue","url":"https://..."}
-3. "removeEventIds": array of IDs from EXISTING_PRESERVED_EVENTS to remove ONLY if confirmed cancelled, sold out, blocklisted, or moved (normally []).
+3. "removeEventIds": array of IDs from EXISTING_PRESERVED_EVENTS to remove if confirmed cancelled, sold out, blocklisted, moved, OR if a routine Always Good filler (like a generic pub/walk card) can be replaced on a busy day that now has 2+ real dated gigs/events (otherwise []).
 4. "bookAhead": 5 curated upcoming highlights AFTER ${nz.visibleEndIso} (2–4+ weeks out; preserve valid future items from CURRENT_BOOK_AHEAD and add newly announced international indie/synth tours, NZIFF Presents screenings, or cult events likely to sell out). Every item MUST include "isoDate": "YYYY-MM-DD" alongside "dateLabel".
 5. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}", written strictly in the voice and format of TONE_OF_VOICE.md & CURATION_SPEC.md Parts 6–7:
    - slug: "this-week-in-tamaki-makaurau-${nz.todayIso}"
