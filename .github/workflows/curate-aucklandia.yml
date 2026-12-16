@@ -19,6 +19,10 @@ on:
         options:
           - direct
           - pr
+      skip_newsletter:
+        description: 'Skip sending the Resend newsletter broadcast on this run'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -104,6 +108,20 @@ jobs:
           git commit -m "Scheduled curation update (${{ steps.diff.outputs.nz_date }} NZT)"
           git push origin HEAD:main
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Send Monday/Thursday newsletter (Resend)
+        if: steps.guard.outputs.skip != 'true' && steps.diff.outputs.changed == 'true' && (github.event_name == 'schedule' || (inputs.publish_mode != 'pr' && inputs.skip_newsletter != true))
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
+          RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
+          RESEND_FROM: ${{ vars.RESEND_FROM || 'aucklandia. <hello@mail.aucklandia.com>' }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ] || { [ -z "$RESEND_SEGMENT_ID" ] && [ -z "$RESEND_AUDIENCE_ID" ]; }; then
+            echo "RESEND_API_KEY or RESEND_SEGMENT_ID not configured — skipping newsletter broadcast."
+            exit 0
+          fi
+          node scripts/send-newsletter.mjs --broadcast
 
       - name: Open Pull Request (when manual publish_mode == pr)
         if: steps.guard.outputs.skip != 'true' && steps.diff.outputs.changed == 'true' && github.event_name == 'workflow_dispatch' && inputs.publish_mode == 'pr'

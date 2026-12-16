@@ -591,19 +591,23 @@
     siteKey: 'fg_aucklandia_com_934b101d'
   };
 
+  const NEWSLETTER_CONFIG = {
+    endpoint: 'https://aucklandia-newsletter.formgate-worker.workers.dev/subscribe'
+  };
+
+  let turnstileLoaded = false;
+  const loadTurnstile = () => {
+    if (turnstileLoaded || window.turnstile) return;
+    turnstileLoaded = true;
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  };
+
   const contactForm = $('#ak-contact-form');
   if (contactForm) {
-    let turnstileLoaded = false;
-    const loadTurnstile = () => {
-      if (turnstileLoaded || window.turnstile) return;
-      turnstileLoaded = true;
-      const s = document.createElement('script');
-      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-      s.async = true;
-      s.defer = true;
-      document.head.appendChild(s);
-    };
-
     const contactSection = $('#contact');
     if (window.location.hash === '#contact') {
       loadTurnstile();
@@ -705,6 +709,86 @@
       }
     });
   }
+
+  document.querySelectorAll('.ak-newsletter-form').forEach(form => {
+    const turnstileWrap = form.querySelector('.newsletter-turnstile');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const statusBox = form.querySelector('.form-status');
+    const clearErrors = () => {
+      form.querySelectorAll('.field-error').forEach(el => { el.textContent = ''; });
+      if (statusBox) { statusBox.hidden = true; statusBox.className = 'form-status'; }
+    };
+    const setErr = (f, m) => {
+      const el = form.querySelector(`[data-error-for="${f}"]`);
+      if (el) el.textContent = m;
+    };
+    const showStatus = (type, msg) => {
+      if (!statusBox) return;
+      statusBox.textContent = msg;
+      statusBox.className = `form-status ${type}`;
+      statusBox.hidden = false;
+    };
+
+    form.addEventListener('focusin', () => {
+      if (turnstileWrap) turnstileWrap.hidden = false;
+      loadTurnstile();
+    }, { once: true });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      clearErrors();
+      if (turnstileWrap) turnstileWrap.hidden = false;
+      loadTurnstile();
+
+      const fd = new FormData(form);
+      const email = String(fd.get('email') || '').trim();
+      const website = String(fd.get('website') || '');
+      const turnstileToken = String(fd.get('cf-turnstile-response') || '').trim();
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setErr('email', 'Enter a valid email address.');
+        return;
+      }
+      if (!turnstileToken) {
+        setErr('turnstile', 'Complete the verification check to subscribe.');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Subscribing...';
+      }
+      try {
+        const res = await fetch(NEWSLETTER_CONFIG.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            website,
+            turnstile_token: turnstileToken,
+            source: form.id || 'newsletter'
+          })
+        });
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.ok) {
+          trackEvent('newsletter_signup', { location: form.id || 'newsletter' });
+          showStatus('success', result.message || 'Subscribed. Look out for Monday & Thursday editions.');
+          form.reset();
+          if (window.turnstile) window.turnstile.reset();
+        } else {
+          showStatus('error', result.error || 'Could not subscribe right now. Please try again.');
+          if (window.turnstile) window.turnstile.reset();
+        }
+      } catch {
+        showStatus('error', 'Network error while subscribing. Please try again.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Subscribe';
+        }
+      }
+    });
+  });
 
   /* =========================================================================
      7. CHILLED SCROLL CHOREOGRAPHY (MASTHEAD, FROSTED DOCK, REVEALS, PARALLAX)

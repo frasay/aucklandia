@@ -615,6 +615,30 @@
             </div>
           </div>
 
+          <div id="newsletter" class="newsletter-bar">
+            <div class="newsletter-bar-copy">
+              <span class="newsletter-kicker">Mon &amp; Thu email</span>
+              <p class="newsletter-lead">Get the Weekly Roundup, next 4 days on the calendar, and Book Ahead ticket alerts in your inbox.</p>
+            </div>
+            <form id="ak-newsletter-form" class="ak-newsletter-form" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="ak-nl-website">Website</label>
+                <input type="text" id="ak-nl-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="newsletter-input-row">
+                <label class="sr-only" for="ak-nl-email">Email address</label>
+                <input type="email" id="ak-nl-email" name="email" placeholder="you@example.com" required maxlength="254" autocomplete="email" />
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+              </div>
+              <div class="newsletter-turnstile" hidden>
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXxYi45DsrmvA7Y" data-theme="auto" data-size="compact"></div>
+              </div>
+              <span class="field-error" data-error-for="email"></span>
+              <span class="field-error" data-error-for="turnstile"></span>
+              <div class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+
           <div id="articles" class="article-grid"><!-- AUCKLANDIA:ARTICLES:START --><a class="article-card" href="roundup/">
               <div class="card-image">
                 <img src="assets/harbour.svg" alt="Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau." width="1600" height="850" loading="lazy" decoding="async" />
@@ -799,6 +823,26 @@
           <span>aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
         </a>
         <p class="footer-tagline">Good things happen when you go outside.</p>
+      </div>
+      <div class="footer-newsletter">
+        <p class="footer-newsletter-title">Monday &amp; Thursday newsletter</p>
+        <form id="ak-footer-newsletter-form" class="ak-newsletter-form" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="ak-fnl-website">Website</label>
+            <input type="text" id="ak-fnl-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="newsletter-input-row">
+            <label class="sr-only" for="ak-fnl-email">Email address</label>
+            <input type="email" id="ak-fnl-email" name="email" placeholder="you@example.com" required maxlength="254" autocomplete="email" />
+            <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+          </div>
+          <div class="newsletter-turnstile" hidden>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXxYi45DsrmvA7Y" data-theme="auto" data-size="compact"></div>
+          </div>
+          <span class="field-error" data-error-for="email"></span>
+          <span class="field-error" data-error-for="turnstile"></span>
+          <div class="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
       </div>
       <div class="footer-meta">
         <span>© <span id="year">2026</span> aucklandia.com</span>

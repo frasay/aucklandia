@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aucklandia-newsletter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-14",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://aucklandia.com"
+  }
+  // Required secrets (set via Cloudflare Dashboard or `wrangler secret put`):
+  //   RESEND_API_KEY       — Resend API key
+  //   RESEND_AUDIENCE_ID   — Resend Audience ID for Aucklandia newsletter
+  //   TURNSTILE_SECRET_KEY — Cloudflare Turnstile secret key
+}

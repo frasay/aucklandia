@@ -968,6 +968,75 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* ==========================================================================
+   NEWSLETTER SIGNUP BAR & FOOTER FORM
+   ========================================================================== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.newsletter-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px 24px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  background: var(--ak-bg-surface);
+  border: 1px solid var(--ak-border-hairline);
+  border-radius: 12px;
+}
+.newsletter-bar-copy { flex: 1 1 280px; }
+.newsletter-kicker {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--ak-radius-pill);
+  background: var(--ak-accent-pop);
+  color: #FDFCF6;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.newsletter-lead {
+  font-size: 14.5px; line-height: 1.45; color: var(--ak-ink-secondary);
+  margin: 0;
+}
+
+.ak-newsletter-form {
+  flex: 1 1 320px;
+  max-width: 440px;
+}
+.newsletter-input-row {
+  display: flex; align-items: stretch; gap: 8px;
+}
+.newsletter-input-row input[type="email"] {
+  flex: 1 1 auto; min-width: 0;
+  min-height: 44px; padding: 10px 14px;
+  border: 1.5px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-sharp);
+  background: var(--ak-bg-canvas);
+  color: var(--ak-ink-primary);
+  font-size: 14.5px;
+}
+.newsletter-input-row input[type="email"]:focus {
+  outline: none;
+  border-color: var(--ak-accent-primary);
+}
+.newsletter-turnstile { margin-top: 10px; }
+.ak-newsletter-form .field-error:empty { display: none; }
+.ak-newsletter-form .field-error { display: block; margin-top: 6px; font-size: 12.5px; }
+.ak-newsletter-form .form-status { margin-top: 10px; }
+
+.footer-newsletter {
+  flex: 1 1 280px;
+  max-width: 380px;
+}
+.footer-newsletter-title {
+  font-size: 13px; font-weight: 700; color: var(--ak-ink-primary);
+  margin: 0 0 8px;
+}
+.footer-newsletter .newsletter-input-row input[type="email"] {
+  min-height: 38px; padding: 7px 12px; font-size: 13.5px;
+}
+
+/* ==========================================================================
    FOOTER & ACCESSIBLE DIALOG
    ========================================================================== */
 .site-footer {
