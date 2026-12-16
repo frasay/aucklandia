@@ -28,12 +28,6 @@
       "addedDate": "2026-12-15"
     },
     {
-      "term": "having motion",
-      "meaning": "having good energy and strong plans lined up",
-      "useCase": "great for opening lines on busy weeks",
-      "addedDate": "2026-12-15"
-    },
-    {
       "term": "main character energy",
       "meaning": "radiating high confidence and enjoying your surroundings to the absolute fullest",
       "useCase": "great for sunny weekend walks, ferry trips, and standout gigs",
@@ -47,6 +41,11 @@
     }
   ],
   "used": [
+    {
+      "term": "having motion",
+      "usedDate": "2026-12-17",
+      "edition": "17–23 December"
+    },
     {
       "term": "elite ball knowledge",
       "usedDate": "2026-12-17",

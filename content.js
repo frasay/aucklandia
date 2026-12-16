@@ -143,6 +143,26 @@ window.AUCKLANDIA = {
       "url": "https://www.undertheradar.co.nz/utr/gigRegion/Auckland"
     },
     {
+      "id": "crying-ivy-big-fan",
+      "date": "2026-12-18",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Crying Ivy Live",
+      "venue": "BIG FAN, 25 McDonald St",
+      "suburb": "Morningside",
+      "price": "$20",
+      "blurb": "Gritty indie rock and sharp garage hooks live at Morningside's dedicated creative music hub.",
+      "verdict": "An energetic Friday night showcase from one of Auckland's rising independent bands.",
+      "tip": "Grab a craft beer from the bar before the first set starts.",
+      "stamps": [
+        "BIG FAN",
+        "Indie Rock",
+        "Live Music"
+      ],
+      "source": "BIG FAN",
+      "url": "https://www.bigfan.co.nz/events"
+    },
+    {
       "id": "objectspace-lost-found-dec18",
       "date": "2026-12-18",
       "time": "10:00am",
@@ -181,6 +201,46 @@ window.AUCKLANDIA = {
       ],
       "source": "Sunset Bar / The Denizen",
       "url": "https://sunsetbar.co.nz/"
+    },
+    {
+      "id": "battle-chorus-xmas-aotea",
+      "date": "2026-12-19",
+      "time": "2:00pm",
+      "category": "talks",
+      "title": "Battle Chorus Xmas",
+      "venue": "Aotea Square, Queen St",
+      "suburb": "City Centre",
+      "price": "Free",
+      "blurb": "An interactive public singing celebration where the audience becomes part of the choir.",
+      "verdict": "A wholesome, joyful community singalong right in the heart of town.",
+      "tip": "Gather near the central steps for the best acoustic spread.",
+      "stamps": [
+        "Auckland Live",
+        "Free",
+        "Community"
+      ],
+      "source": "Auckland Live",
+      "url": "https://www.aucklandlive.co.nz/"
+    },
+    {
+      "id": "crowdkill-christmas-big-fan",
+      "date": "2026-12-19",
+      "time": "7:30pm",
+      "category": "music",
+      "title": "Crowdkill Christmas w/ Late To Chelsea & Friends",
+      "venue": "BIG FAN, 25 McDonald St",
+      "suburb": "Morningside",
+      "price": "$25",
+      "blurb": "A heavy end-of-year lineup featuring Late To Chelsea, Slow Rage, Starlet90, and Scrum Reset.",
+      "verdict": "Loud, fast, and fiercely local garage punk to kick off the weekend properly.",
+      "tip": "Earplugs recommended as things get rowdy near the front.",
+      "stamps": [
+        "BIG FAN",
+        "Punk",
+        "Live Music"
+      ],
+      "source": "BIG FAN",
+      "url": "https://www.bigfan.co.nz/events"
     },
     {
       "id": "northcote-tavern-sat",
@@ -261,6 +321,26 @@ window.AUCKLANDIA = {
       ],
       "source": "Central Flea Market",
       "url": "https://www.centralflea.com/"
+    },
+    {
+      "id": "christmas-crafts-lissy-rudi",
+      "date": "2026-12-20",
+      "time": "11:00am",
+      "category": "markets",
+      "title": "Christmas Crafts with Lissy & Rudi",
+      "venue": "Aotea Square, Queen St",
+      "suburb": "City Centre",
+      "price": "Free",
+      "blurb": "Drop-in festive crochet workshop celebrating vibrant textile art and handmade ornaments.",
+      "verdict": "Drop-in festive crochet workshop celebrating vibrant textile art and handmade ornaments.",
+      "tip": "All materials provided, suitable for makers of all skill levels.",
+      "stamps": [
+        "Workshop",
+        "Free",
+        "Craft"
+      ],
+      "source": "Auckland Live",
+      "url": "https://www.aucklandlive.co.nz/"
     },
     {
       "id": "clevedon-farmers-market-dec20",
@@ -1556,16 +1636,16 @@ window.AUCKLANDIA = {
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "A pre-Christmas mix of night markets, harbourside pints, gallery exhibitions, and summer walks across the maunga. Good things happen when you go outside.",
+      "excerpt": "A festive mix of harbourside markets, gallery pop-ups, basement gigs, and late-night synth sounds as the city winds down for summer. Good things happen when you go outside.",
       "paragraphs": [
-        "**Thu 17 Dec — Markets and basement beats:** Pick up local treats at the Catalina Bay Christmas Night Market Pop-up in Hobsonville Point, or catch underground indie tunes at Goblin in Ponsonby and Double Whammy in St Kevin's Arcade.",
-        "**Fri 18 Dec — Thoughtful gallery exhibitions:** Explore the contemporary craft displays at Objectspace on Rose Road, then unwind with sunset drinks at Sunset Bar on Nelson Street or La Buvette in Grey Lynn.",
-        "**Sat 19 Dec — Coastal walks and harbourside pints:** Do a bit of clifftop walking along the Te Henga Walkway at Bethells Beach, browse the Waiheke Ostend Saturday Market, or settle in for an easy arvo at the historic Northcote Tavern.",
-        "**Sun 20 Dec — Morning markets and stadium rock:** Start your morning slow at the Central Flea Market in Balmoral or the Clevedon Village Farmers Market, then switch gears completely for Queens of the Stone Age live at Spark Arena.",
-        "**Mon 21 Dec — Christmas lights and craft beer:** Catch the final night of the MOTAT Christmas Lights in Western Springs, then wrap up the evening with a cold craft pint at Urbanaut Brewing Co. in Kingsland.",
-        "**Tue 22 Dec — Contemporary art and rooftop wine:** Take in the latest contemporary works at Gow Langsford Gallery on Princes Street, then head up to Queens Rooftop and Wineshop in Commercial Bay for sweeping views of the Waitematā.",
-        "**Wed 23 Dec — Classic cinema and moonrise:** Catch a $5 screening at Academy Cinemas on Lorne Street, then walk up Maungawhau / Mt Eden to watch the cold supermoon rise over the harbour. You'll need elite ball knowledge to pick the best vantage point on the summit ridge.",
-        "**Book ahead:** Secure your tickets early for Auckland FC vs Adelaide United at Go Media Stadium on New Year's Day.",
+        "**Thu 17 Dec — Markets, tech, and basement bass:** Browse the Catalina Bay Christmas Night Market in Hobsonville Point, check out the Migrants in Tech meetup at GridAKL, or catch UK producer Silkie playing deep low-end sets at Double Whammy in St Kevin's Arcade.",
+        "**Fri 18 Dec — Indie rock and textile design:** Drop into Objectspace on Rose Road to see their thoughtful translation exhibitions, then head over to BIG FAN in Morningside for an energetic live set from Crying Ivy.",
+        "**Sat 19 Dec — Community choirs and garage punk:** Take part in the cheerful open-air Battle Chorus singing event in Aotea Square, explore the Waiheke Ostend Saturday Market, or stay up late for the Crowdkill Christmas punk showcase at BIG FAN.",
+        "**Sun 20 Dec — Fleas, farmers, and crochet:** Start your morning slow with vintage finds at the Central Flea Market in Balmoral or fresh produce at the Clevedon Village Farmers Market, then join Lissy and Rudi's colourful crochet workshop in Aotea Square.",
+        "**Mon 21 Dec — Festive lights and craft beer:** Experience the final magical evening of the Christmas Lights display at MOTAT in Western Springs, then wrap up your evening with a cold craft pint at Urbanaut Brewing Co. in Kingsland.",
+        "**Tue 22 Dec — Contemporary art and rooftop wine:** Wander through the spacious Gow Langsford Gallery rooms in central Auckland to view their current summer painting programme, then finish with a quiet glass of wine at Queens Rooftop overlooking Commercial Bay.",
+        "**Wed 23 Dec — Cinema bargains and lunar views:** Catch an affordable afternoon screening at Lorne Street's beloved underground cinema, Academy Cinemas, before heading up to Maungawhau at dusk to watch the cold supermoon rise over the Waitematā Harbour.",
+        "**Book ahead:** Secure tickets early for David Sedaris at the Auckland Town Hall in late January or Nate Smith at the Powerstation in March.",
         "*Good things happen when you go outside.*"
       ]
     }
