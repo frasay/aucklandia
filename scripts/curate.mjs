@@ -24,6 +24,7 @@ import { buildSeoArtifacts, validateSeoArtifacts } from './build-seo.mjs';
 const ROOT = process.cwd();
 const CONTENT_PATH = path.join(ROOT, 'content.js');
 const PLAYBOOK_PATH = path.join(ROOT, 'UPDATE_PLAYBOOK.md');
+const CURATION_SPEC_PATH = path.join(ROOT, 'CURATION_SPEC.md');
 const TONE_GUIDE_PATH = path.join(ROOT, 'TONE_OF_VOICE.md');
 const BUZZBANK_PATH = path.join(ROOT, 'buzzbank.json');
 
@@ -37,16 +38,54 @@ const MODEL_CANDIDATES = [
   'gemini-2.5-flash'
 ].filter((v, i, a) => v && a.indexOf(v) === i);
 
-const LIVE_SOURCES = [
-  { name: 'The Powerstation', url: 'https://www.powerstation.net.nz/', limit: 4500 },
-  { name: 'The Hollywood Avondale', url: 'https://www.hollywoodavondale.nz/', limit: 4000 },
-  { name: 'UnderTheRadar Auckland Gigs', url: 'https://www.undertheradar.co.nz/utr/gigRegion/Auckland', limit: 6000 },
-  { name: 'Objectspace Exhibitions', url: 'https://www.objectspace.org.nz/exhibitions/', limit: 3500 },
-  { name: 'Gow Langsford Gallery', url: 'https://gowlangsfordgallery.co.nz/', limit: 3000 },
-  { name: 'Central Flea Market', url: 'https://www.centralflea.com/', limit: 3000 },
-  { name: 'Academy Cinemas', url: 'https://www.academycinemas.co.nz/', limit: 3000 },
-  { name: 'Auckland FC Home Season', url: 'https://www.aucklandstadiums.co.nz/event/auckland-fc-20262027-home-a-league-season', limit: 3000 },
-  { name: 'Auckland Art Gallery Exhibitions', url: 'https://www.aucklandartgallery.com/visit/exhibitions', limit: 3500 }
+export const LIVE_SOURCES = [
+  // Category A: Underground, Indie, Synth & Experimental Music (Year-Round)
+  { name: 'UnderTheRadar Auckland Gigs', category: 'A: Music', url: 'https://www.undertheradar.co.nz/utr/gigRegion/Auckland', limit: 4000 },
+  { name: 'Resident Advisor Auckland', category: 'A: Music', url: 'https://ra.co/events/nz/auckland', limit: 2200 },
+  { name: 'Audio Foundation', category: 'A: Music (Priority 1: Synth/ModFest/MEL)', url: 'https://www.audiofoundation.org.nz/', limit: 2200 },
+  { name: 'BIG FAN', category: 'A: Music', url: 'https://www.bigfan.co.nz/', limit: 2000 },
+  { name: 'CJC Creative Jazz Club', category: 'A: Music', url: 'https://www.creativejazzclub.co.nz/', limit: 2200 },
+
+  // Category B: Talks, Tech, Makers & Community Meetups (Year-Round)
+  { name: 'Luma Auckland Discovery', category: 'B: Talks/Tech/Makers', url: 'https://lu.ma/auckland', limit: 2200 },
+  { name: 'NZ Tech Events', category: 'B: Talks/Tech/Makers', url: 'https://techevents.co.nz/', limit: 2400 },
+  { name: 'Humanitix NZ', category: 'B: Talks/Tech/Makers', url: 'https://humanitix.com/nz', limit: 2000 },
+  { name: 'Hackland Makerspace', category: 'B: Talks/Tech/Makers', url: 'https://www.hackland.nz/', limit: 1800 },
+  { name: 'The Button Factory', category: 'B: Talks/Tech/Makers', url: 'https://thebuttonfactory.co.nz/', limit: 2000 },
+
+  // Category C: Indie Art, Craft Workshops & Artist-Run Spaces (Year-Round)
+  { name: 'RM Gallery & Project Space', category: 'C: Art/Craft', url: 'https://rm.org.nz/', limit: 1600 },
+  { name: 'Gus Fisher Gallery', category: 'C: Art/Craft', url: 'https://gusfishergallery.auckland.ac.nz/', limit: 1800 },
+  { name: 'Studio One Toi Tū', category: 'C: Art/Craft', url: 'https://www.studioone.org.nz/', limit: 2000 },
+  { name: 'Te Tuhi', category: 'C: Art/Craft', url: 'https://tetuhi.art/', limit: 1800 },
+  { name: 'DEPOT Artspace', category: 'C: Art/Craft', url: 'https://depot.org.nz/depot-whats-on/', limit: 2000 },
+  { name: 'Te Uru', category: 'C: Art/Craft', url: 'https://teuru.org.nz/pages/exhibitions-events', limit: 2000 },
+  { name: 'Corban Estate Arts Centre', category: 'C: Art/Craft', url: 'https://ceac.org.nz/', limit: 2000 },
+
+  // Category D: Indie Film, Full-Dome Projection & Light Art (Year-Round)
+  { name: 'The Hollywood Avondale', category: 'D: Film/Projection/Light', url: 'https://www.hollywoodavondale.nz/', limit: 2600 },
+  { name: 'Academy Cinemas', category: 'D: Film/Projection/Light', url: 'https://www.academycinemas.co.nz/', limit: 2200 },
+  { name: 'Auckland Film Society', category: 'D: Film/Projection/Light', url: 'https://www.nzfilmsociety.org.nz/', limit: 2000 },
+  { name: 'Te Whatu Stardome', category: 'D: Film/Projection/Light', url: 'https://www.stardome.org.nz/', limit: 2200 },
+  { name: 'MOTAT', category: 'D: Film/Projection/Light', url: 'https://www.motat.nz/', limit: 2200 },
+
+  // Category E: Major Venues, International Indie & Seasonal Festivals
+  { name: 'Auckland Live', category: 'E: Major/Indie/Festivals', url: 'https://www.aucklandlive.co.nz/', limit: 2400 },
+  { name: 'The Powerstation', category: 'E: Major/Indie/Festivals', url: 'https://www.powerstation.net.nz/', limit: 2600 },
+  { name: 'The Tuning Fork', category: 'E: Major/Indie/Festivals', url: 'https://www.tuningfork.co.nz/', limit: 2400 },
+  { name: 'Q Theatre', category: 'E: Major/Indie/Festivals', url: 'https://www.qtheatre.co.nz/', limit: 2200 },
+  { name: 'Basement Theatre', category: 'E: Major/Indie/Festivals', url: 'https://basementtheatre.co.nz/', limit: 2200 },
+  { name: 'NZIFF', category: 'E: Major/Indie/Festivals', url: 'https://www.nziff.co.nz/', limit: 2200 },
+  { name: 'Auckland Arts Festival', category: 'E: Seasonal Festival (Feb–Mar)', url: 'https://www.aaf.co.nz/', limit: 2400, activeMonths: [2, 3] },
+  { name: 'Auckland Writers Festival', category: 'E: Seasonal Festival (Apr–May)', url: 'https://www.writersfestival.co.nz/', limit: 2400, activeMonths: [4, 5] },
+  { name: 'Auckland Fringe Festival', category: 'E: Seasonal Festival (Aug–Sep)', url: 'https://aucklandfringe.co.nz/', limit: 2400, activeMonths: [8, 9] },
+
+  // Core Aucklandia Pillars (preserved alongside the 31 verified sources)
+  { name: 'Objectspace Exhibitions', category: 'Core Pillar', url: 'https://www.objectspace.org.nz/exhibitions/', limit: 2000 },
+  { name: 'Gow Langsford Gallery', category: 'Core Pillar', url: 'https://gowlangsfordgallery.co.nz/', limit: 1800 },
+  { name: 'Central Flea Market', category: 'Core Pillar', url: 'https://www.centralflea.com/', limit: 1800 },
+  { name: 'Auckland FC Home Season', category: 'Core Pillar', url: 'https://www.aucklandstadiums.co.nz/event/auckland-fc-20262027-home-a-league-season', limit: 1800 },
+  { name: 'Auckland Art Gallery Exhibitions', category: 'Core Pillar', url: 'https://www.aucklandartgallery.com/visit/exhibitions', limit: 2000 }
 ];
 
 const DOW_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -142,8 +181,13 @@ function stripHtmlToText(html, maxLen) {
     .slice(0, maxLen);
 }
 
-async function fetchLiveAucklandSources() {
-  const results = await Promise.all(LIVE_SOURCES.map(async (src) => {
+export function getActiveSourcesForMonth(month) {
+  return LIVE_SOURCES.filter(src => !Array.isArray(src.activeMonths) || src.activeMonths.includes(month));
+}
+
+async function fetchLiveAucklandSources(nzMonth = Number(getNzDateInfo().todayIso.slice(5, 7))) {
+  const activeSources = getActiveSourcesForMonth(nzMonth);
+  const results = await Promise.all(activeSources.map(async (src) => {
     try {
       const res = await fetch(src.url, {
         signal: AbortSignal.timeout(9000),
@@ -158,8 +202,8 @@ async function fetchLiveAucklandSources() {
       const html = await res.text();
       const text = stripHtmlToText(html, src.limit);
       if (text.length < 100) return null;
-      console.log(`Source fetched (${text.length} chars): ${src.name}`);
-      return `### ${src.name} (${src.url})\n${text}`;
+      console.log(`Source fetched (${text.length} chars): [${src.category}] ${src.name}`);
+      return `### [${src.category}] ${src.name} (${src.url})\n${text}`;
     } catch (err) {
       console.log(`Source unreachable (${err.name || 'err'}): ${src.name}`);
       return null;
@@ -483,6 +527,213 @@ export function checkVenueScheduleRules(ev) {
   return null;
 }
 
+/* ============================================================================
+   CURATION ENGINE: HARD EXCLUSIONS, CONTENT BLOCKLIST, SIGNATURE BOOSTS,
+   DEDUPLICATION & WEEKLY MIX AUDIT (CURATION_SPEC.md Parts 3, 4 & 5)
+   ============================================================================ */
+
+const HARD_EXCLUSION_RULES = [
+  {
+    name: 'online-only webinar',
+    test(ev) {
+      const venueSuburb = `${ev.venue || ''} ${ev.suburb || ''}`;
+      const text = `${ev.title || ''} ${ev.blurb || ''} ${venueSuburb}`;
+      if (/\bwatch\s+party\b/i.test(text)) return false;
+      if (/^\s*(?:online|virtual|zoom|webinar|livestream)\s*$/i.test(ev.venue || '')) return true;
+      if (/^\s*(?:online|virtual|remote)\s*$/i.test(ev.suburb || '')) return true;
+      return /\b(?:online[- ]only|virtual\s+webinar|zoom\s+webinar|live\s+webinar)\b/i.test(text);
+    }
+  },
+  {
+    name: 'corporate sales pitch or seminar',
+    test(ev) {
+      const text = `${ev.title || ''} ${ev.blurb || ''} ${ev.verdict || ''}`;
+      return /\b(?:property\s+investment\s+(?:roadshow|seminar|workshop)|crypto\s+(?:shill|trading\s+seminar)|multi[- ]level\s+marketing|\bmlm\b|b2b\s+lead[- ]?gen|networking\s+breakfast|sales\s+pitch\s+seminar|corporate\s+conference)\b/i.test(text);
+    }
+  },
+  {
+    name: 'generic recurring filler or theme party',
+    test(ev) {
+      const text = `${ev.title || ''} ${ev.blurb || ''}`;
+      return /\b(?:weekly|standard|regular|tuesday|wednesday|thursday)\s+pub\s+quiz\b/i.test(text)
+        || /\b(?:routine|weekly|regular|open)\s+karaoke\b/i.test(text)
+        || /\bschool\s+holiday\s+(?:camp|programme|program)\b/i.test(text)
+        || /\b(?:2000s|90s|80s|taylor\s+swift|pop)\s+(?:appreciation|throwback)\s+(?:party|night)\b/i.test(text);
+    }
+  },
+  {
+    name: 'generic mainstream touring (tribute/jukebox)',
+    test(ev) {
+      const text = `${ev.title || ''} ${ev.blurb || ''}`;
+      return /\b(?:tribute\s+(?:band|show|act|night)|jukebox\s+musical|symphony\s+pop\s+crossover)\b/i.test(text);
+    }
+  },
+  {
+    name: 'sold-out event',
+    test(ev) {
+      const statusText = `${ev.title || ''} ${ev.price || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`;
+      return /\bsold[\s-]+out\b/i.test(statusText);
+    }
+  },
+  {
+    name: 'blocked genre: dance / movement / circus',
+    test(ev) {
+      // Note: deliberately avoids false positives on electronic/indie "dance-punk" or "dance floor"
+      const text = normalizeMatchText(`${ev.title || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`);
+      return /\b(?:contemporary\s+dance|ballet|choreograph(?:y|er|ed)|dance[- ]theatre|dance[- ]led|aerial(?:ist|s)?|acrobat(?:ics|s)?|circus|physical\s+theatre|dance\s+(?:show|performance|company|piece|work|production|recital|festival|collective|solo))\b/i.test(text);
+    }
+  },
+  {
+    name: 'blocked genre: cabaret / burlesque / variety',
+    test(ev) {
+      const text = normalizeMatchText(`${ev.title || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`);
+      return /\b(?:cabaret|burlesque|boylesque|vaudeville|spiegeltent)\b/i.test(text);
+    }
+  },
+  {
+    name: 'blocked content: risqué / nudity / shock-value',
+    test(ev) {
+      // CRITICAL: Never rejects events solely for an R18 liquor-license tag
+      const text = normalizeMatchText(`${ev.title || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`);
+      return /\b(?:nudity|full\s+frontal|partial\s+nudity|\bnude\b|risque|raunchy|erotic|sexual\s+content|\bkink\b|fetish|striptease|strip\s+show|explicit\s+adult)\b/i.test(text);
+    }
+  }
+];
+
+export function checkHardExclusions(ev) {
+  if (!ev || typeof ev !== 'object') return null;
+  for (const rule of HARD_EXCLUSION_RULES) {
+    if (rule.test(ev)) {
+      return `Event ${ev.id || ev.title} rejected by hard exclusion filter (${rule.name}) — see CURATION_SPEC.md Part 3`;
+    }
+  }
+  return null;
+}
+
+const SYNTH_BOOST_RE = /\b(?:synth|synthesizer|synth[- ]?pop|modular|eurorack|darkwave|coldwave|minimal\s+synth|electro|analogu?e\s+synth|moog|drum\s+machine|korg|modfest|hardware\s+live\s+set)\b/i;
+const PROJECTION_AV_BOOST_RE = /\b(?:projection\s+mapping|mapped\s+visuals|360(?:-?degree)?\s+dome|full[- ]?dome|planetarium|stardome|\bvj\b|video\s+feedback|live\s+visuals|audiovisual|\bav\s+set\b|light\s+installation|interactive\s+light|generative\s+visuals|laser\s+installation|la\s+lumiere)\b/i;
+
+export function detectSignatureBoosts(ev) {
+  if (!ev || typeof ev !== 'object') return { synth: false, projectionAv: false, boost: 0 };
+  const text = normalizeMatchText(`${ev.title || ''} ${ev.venue || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(ev.stamps || []).join(' ')}`);
+  const synth = SYNTH_BOOST_RE.test(text);
+  const projectionAv = PROJECTION_AV_BOOST_RE.test(text);
+  return { synth, projectionAv, boost: (synth || projectionAv) ? 2 : 0 };
+}
+
+/**
+ * Normalizes date + title so cross-platform duplicates (e.g. a BIG FAN gig listed on
+ * both UnderTheRadar and Resident Advisor as "Artist @ BIG FAN" vs "Artist") collapse cleanly.
+ */
+export function normalizeEventDedupeKey(date, title, venue = '') {
+  const normTitle = normalizeMatchText(title || '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\s+(?:@|at)\s+[a-z0-9'&\s-]+$/i, '')
+    .replace(/\blive\b$/i, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const normVenueLead = normalizeMatchText(venue || '')
+    .split(',')[0]
+    .replace(/^the\s+/, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return {
+    titleKey: `${date}|${normTitle}`,
+    venueTitleKey: normVenueLead ? `${date}|${normTitle}|${normVenueLead}` : `${date}|${normTitle}`
+  };
+}
+
+const CENTRAL_SUBURB_RE = /\b(?:cbd|city\s+centre|city\s+center|auckland\s+central|central\s+auckland|britomart|viaduct|wynyard|commercial\s+bay|k['’]?\s*road|karangahape|ponsonby|lorne\s+st|aotea|st\s+kevin['’]?s|samoa\s+house|poynton\s+terrace)\b/i;
+const UNDERGROUND_MUSIC_RE = /\b(?:audio\s+foundation|big\s+fan|creative\s+jazz|cjc|whammy|double\s+whammy|goblin|button\s+factory|hollywood\s+avondale|tuning\s+fork|undertheradar|resident\s+advisor|jazz|experimental|noise|improvised|punk|indie|diy|vinyl|hi-fi|dubstep|techno|bass|synth|modular|darkwave|underground|alleyway)\b/i;
+const TALKS_TECH_MAKER_RE = /\b(?:luma|nz\s+tech|techevents|hackland|button\s+factory|creativemornings|k[oō]rero|artist\s+talk|talk|lecture|salon|ai\b|tech|maker|makerspace|electronics|3d\s+printing|founder|builder|co-working|writers\s+festival|gridakl)\b/i;
+const CRAFT_WORKSHOP_MARKET_RE = /\b(?:workshop|ceramics|pottery|printmaking|zine|sewing|carving|w[aā]nanga|craft|open\s+studio|market|flea|car\s+boot|farmers|pop-up|studio\s+one|depot\s+artspace|corban\s+estate|te\s+tuhi|te\s+uru)\b/i;
+const FILM_WILDCARD_RE = /\b(?:cinema|film|35mm|screening|retrospective|marathon|theatre|theater|comedy|spoken\s+word|poetry|improv|academy\s+cinemas|hollywood\s+avondale|film\s+society|nziff|stardome|full[- ]?dome|planetarium|projection|light\s+installation|la\s+lumiere|q\s+theatre|basement\s+theatre|fringe)\b/i;
+
+const FESTIVAL_MATCHERS = [
+  { key: 'Auckland Arts Festival', re: /\b(?:auckland\s+arts\s+festival|te\s+ahurei\s+toi|aaf\.co\.nz)\b/i },
+  { key: 'Auckland Writers Festival', re: /\b(?:auckland\s+writers\s+festival|waituhi\s+o\s+tamaki|writersfestival\.co\.nz)\b/i },
+  { key: 'NZIFF', re: /\b(?:nziff|new\s+zealand\s+international\s+film\s+festival)\b/i },
+  { key: 'Auckland Fringe', re: /\b(?:auckland\s+fringe|aucklandfringe\.co\.nz)\b/i }
+];
+
+/**
+ * Audits the upcoming 7-day window (Week 1) against CURATION_SPEC.md Parts 4 & 5
+ * ("The Mix Rules", Signature Boosts, Festival Cap Rule & Geographic Spread Rule).
+ */
+export function auditWeeklyMix(events, startIso) {
+  const week1End = addDaysIso(startIso, 6);
+  const week1 = (events || []).filter(ev => ev && ev.date >= startIso && ev.date <= week1End);
+
+  let music = 0;
+  let undergroundMusic = 0;
+  let art = 0;
+  let talksTechMaker = 0;
+  let craftWorkshopMarket = 0;
+  let filmWildcard = 0;
+  let synthAv = 0;
+  let centralCount = 0;
+  let outerCount = 0;
+  const festivalCounts = {};
+
+  for (const ev of week1) {
+    const text = normalizeMatchText(`${ev.title || ''} ${ev.venue || ''} ${ev.blurb || ''} ${ev.source || ''} ${ev.url || ''} ${(ev.stamps || []).join(' ')}`);
+    const loc = `${ev.suburb || ''} ${ev.venue || ''}`;
+
+    if (ev.category === 'music') {
+      music++;
+      if (UNDERGROUND_MUSIC_RE.test(text)) undergroundMusic++;
+    }
+    if (ev.category === 'art') art++;
+    if (ev.category === 'talks' || TALKS_TECH_MAKER_RE.test(text)) talksTechMaker++;
+    if (ev.category === 'markets' || CRAFT_WORKSHOP_MARKET_RE.test(text)) craftWorkshopMarket++;
+    if (ev.category === 'film' || FILM_WILDCARD_RE.test(text)) filmWildcard++;
+    if (detectSignatureBoosts(ev).boost > 0) synthAv++;
+
+    for (const fest of FESTIVAL_MATCHERS) {
+      if (fest.re.test(text)) {
+        festivalCounts[fest.key] = (festivalCounts[fest.key] || 0) + 1;
+      }
+    }
+
+    if (CENTRAL_SUBURB_RE.test(loc)) {
+      centralCount++;
+    } else if (ev.suburb && !/^auckland$/i.test(ev.suburb.trim())) {
+      outerCount++;
+    }
+  }
+
+  const total = week1.length;
+  const centralSharePct = total ? Math.round((centralCount / total) * 100) : 0;
+  const gaps = [];
+
+  if (music < 2) gaps.push(`Needs ${2 - music} more Music/Nightlife event(s) in Week 1 (currently ${music}/2)`);
+  if (undergroundMusic < 1) gaps.push('Needs at least 1 underground/experimental/synth/jazz/DIY gig in Week 1 (e.g. UTR, Audio Foundation, BIG FAN, CJC, Whammy, Goblin, Tuning Fork)');
+  if (art < 1) gaps.push('Needs at least 1–2 Art/Design/Exhibition picks in Week 1 (prioritise openings, late nights, or artist-run spaces)');
+  if (talksTechMaker < 1) gaps.push('Needs at least 1 Talk/Tech/Maker/Ideas event in Week 1 (e.g. Luma, NZ Tech Events, Hackland, Button Factory, gallery kōrero, Writers Fest)');
+  if (craftWorkshopMarket < 1) gaps.push('Needs at least 1 Hands-On Craft/Workshop/Market event in Week 1 (e.g. ceramics, printmaking, zine-making, Studio One, DEPOT, Corban Estate, Central Flea, Grey Lynn Car Boot, Clevedon)');
+  if (filmWildcard < 1) gaps.push('Needs at least 1 Indie Film/Full-Dome/Wildcard event in Week 1 (e.g. Hollywood Avondale, Academy Cinemas, AFS, NZIFF, Stardome, MOTAT, Q/Basement Theatre)');
+  if (centralSharePct > 50) gaps.push(`Geographic spread too central (${centralSharePct}% CBD/K' Road/Ponsonby; target <= 50%) — add suburban/outer picks`);
+  if (outerCount < 3) gaps.push(`Needs ${3 - outerCount} more outer/suburban picks in Week 1 (currently ${outerCount}/3 — e.g. Epsom, Morningside, Avondale, Grey Lynn, Western Springs, Devonport, Pakuranga, Henderson, Titirangi, Hobsonville, Waiheke, Helensville)`);
+
+  for (const [festName, count] of Object.entries(festivalCounts)) {
+    if (count > 3) {
+      gaps.push(`Festival Cap exceeded: ${festName} has ${count} Week 1 picks (cap at 2–3 per issue so grassroots listings stay visible)`);
+    }
+  }
+
+  return {
+    total,
+    quotas: { music, undergroundMusic, art, talksTechMaker, craftWorkshopMarket, filmWildcard, synthAv },
+    festivalCounts,
+    centralCount,
+    outerCount,
+    centralSharePct,
+    gaps
+  };
+}
+
 function extractEventAnchors(title) {
   const cleaned = String(title || '')
     .replace(/\([^)]*\)/g, ' ')
@@ -609,6 +860,9 @@ export function validateRoundupAccuracy(data, buzzbank = null) {
 
   for (const block of bodyBlocks) {
     const trimmed = String(block).trim();
+
+    // Skip optional early-warning "Book ahead:" paragraph (references 2–4 weeks out, outside Week 1)
+    if (/^\*{0,2}book\s+ahead:/i.test(trimmed)) continue;
 
     // 2a. Day-by-day bullet check: "**Tue 15 Dec — Gallery hopping:** ..."
     const headMatch = trimmed.match(dayBulletHeadRe);
@@ -921,6 +1175,8 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
       }
       const venueErr = checkVenueScheduleRules(ev);
       if (venueErr) errors.push(venueErr);
+      const exclusionErr = checkHardExclusions(ev);
+      if (exclusionErr) errors.push(exclusionErr);
     }
 
     // Hard zero-quiet-day guardrail across every single day of the curated horizon
@@ -1121,7 +1377,12 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
     : (Array.isArray(fresh?.events) ? fresh.events : []);
 
   const merged = [...preserved];
-  const seenKeys = new Set(merged.map(ev => `${ev.date}|${cleanStr(ev.title).toLowerCase()}`));
+  const seenKeys = new Set();
+  for (const ev of merged) {
+    const { titleKey, venueTitleKey } = normalizeEventDedupeKey(ev.date, ev.title, ev.venue);
+    seenKeys.add(titleKey);
+    seenKeys.add(venueTitleKey);
+  }
   const seenIds = new Set(merged.map(ev => ev.id));
 
   const appendNormalized = (raw, fallbackIdPrefix = 'event') => {
@@ -1137,8 +1398,12 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
     // Skip any incoming addition that violates known fixed Auckland venue closed days
     if (checkVenueScheduleRules({ id: raw.id || title, date, title, venue })) return;
 
-    const titleKey = `${date}|${title.toLowerCase()}`;
-    if (seenKeys.has(titleKey)) return;
+    // Auto-discard any incoming addition matching CURATION_SPEC.md Section 2 Hard Exclusions
+    if (checkHardExclusions({ ...raw, date, title, venue, category, url })) return;
+
+    // Cross-platform deduplication (e.g. same gig listed on both UTR and RA)
+    const { titleKey, venueTitleKey } = normalizeEventDedupeKey(date, title, venue);
+    if (seenKeys.has(titleKey) || seenKeys.has(venueTitleKey)) return;
 
     const baseId = cleanStr(raw.id) || `${fallbackIdPrefix}-${date}-${merged.length + 1}`;
     let id = baseId;
@@ -1158,6 +1423,7 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
 
     seenIds.add(id);
     seenKeys.add(titleKey);
+    seenKeys.add(venueTitleKey);
     merged.push({
       id,
       date,
@@ -1199,7 +1465,13 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
   return merged;
 }
 
-function buildPrompt(existing, playbook, toneGuide, buzzbank, nz, liveSnapshot) {
+function formatMixAuditSummary(mix) {
+  const q = mix.quotas;
+  const fests = Object.entries(mix.festivalCounts || {}).map(([k, v]) => `${k}=${v}`).join(', ');
+  return `Week 1 mix (${mix.total} events): music=${q.music} (indie/underground=${q.undergroundMusic}), art=${q.art}, talks/tech/makers=${q.talksTechMaker}, craft/workshops/markets=${q.craftWorkshopMarket}, film/dome/wildcard=${q.filmWildcard}, synth/AV=${q.synthAv}, outer=${mix.outerCount}/${mix.total} (central=${mix.centralSharePct}%)${fests ? `, festivals=[${fests}]` : ''}`;
+}
+
+function buildPrompt(existing, playbook, curationSpec, toneGuide, buzzbank, nz, liveSnapshot) {
   const keptEvents = (existing.events || []).filter(e => e.date >= nz.todayIso && e.date <= nz.horizonEndIso);
   const countsByDate = new Map();
   for (let i = 0; i < HORIZON_DAYS; i++) {
@@ -1227,6 +1499,14 @@ function buildPrompt(existing, playbook, toneGuide, buzzbank, nz, liveSnapshot) 
   }
   const week1TruthTable = week1Lines.join('\n');
 
+  const mixAudit = auditWeeklyMix(keptEvents, nz.todayIso);
+  const mixAuditBlock = [
+    formatMixAuditSummary(mixAudit),
+    mixAudit.gaps.length
+      ? `PRIORITY GAPS TO FILL IN addEvents:\n${mixAudit.gaps.map(g => `- ${g}`).join('\n')}`
+      : '- All Week 1 category quotas, festival caps, and geographic spread rules are currently satisfied.'
+  ].join('\n');
+
   const availBuzz = (buzzbank?.available || []).map(b => `- ${b.term}: ${b.meaning} (${b.useCase})`).join('\n');
   const retiredBuzz = (buzzbank?.used || []).map(u => u.term).join(', ') || '(none yet)';
   const { shouldReplenish, countNeeded } = needsBuzzbankReplenish(buzzbank || {}, nz.todayIso);
@@ -1247,6 +1527,9 @@ Return ONLY a compact JSON delta containing NEW verified events to add, updated 
 STRICT EDITORIAL & TECHNICAL CONTRACT (follow UPDATE_PLAYBOOK.md below):
 ${playbook}
 
+MASTER CURATION ENGINE, 31 SOURCES, STRICT CONTENT BLOCKLIST, 10-POINT RUBRIC + SIGNATURE BOOSTS & WEEKLY BALANCE MANDATE (follow CURATION_SPEC.md below):
+${curationSpec}
+
 WEEKLY ROUNDUP / NEWSLETTER TONE OF VOICE GUIDE (applies ONLY to "articles[0]" — keep calendar "addEvents" and "bookAhead" strictly plain, factual GOV.UK details):
 ${toneGuide}
 
@@ -1259,14 +1542,20 @@ ADDITIONAL HARD RULES:
 1. Output ONLY a single compact valid JSON object (no markdown fences, no prose) with keys:
    "addEvents", "removeEventIds", "bookAhead", "articles", "usedBuzzword", "newBuzzwords"
 2. "addEvents": array of ONLY NEW verified events (typically 6–14 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
+   - Apply CURATION_SPEC.md Parts 3–5 strictly before adding any candidate:
+     * Auto-discard online-only webinars (unless tied to an in-person Auckland watch party), corporate sales/property/crypto/MLM/B2B pitches, generic weekly pub quizzes / routine karaoke / kids school holiday camps / generic club theme nights, tribute bands / jukebox musicals, sold-out events, and ALL blocklisted genres/content (dance/ballet/choreography/aerial/circus/physical theatre, cabaret/burlesque/vaudeville/spiegeltent, risqué/nudity/erotic/kink/fetish/strip).
+     * CRITICAL R18 RULE: Do NOT reject gigs solely for an R18 liquor-license tag (Powerstation, Tuning Fork, Double Whammy, Neck of the Woods) — only reject if the description triggers the blocklist above.
+     * Score candidates using the 10-Point "Aucklandia Score" Rubric (7+ strong, 5–6 quiet-day backups, <5 dropped) PLUS stackable **+2 Synth & Projection Mapping Auto-Boost** (synth/modular/darkwave/ModFest, projection mapping/360° full-dome/Stardome/VJ/light installations) and **+2 Weird & Smart Festival Gem Boost**.
+     * Actively close every gap listed in WEEK_1_MIX_AUDIT below (underground/synth/indie music, artist-run spaces, talks/tech/makers, hands-on craft/workshops/markets, indie film/full-dome/wildcards, <=50% central, >=3 outer-suburb picks, and Festival Cap <=3 per single festival).
+     * Deduplicate events appearing on multiple platforms (e.g. BIG FAN shows listed on both UTR and RA).
    - Keep copy crisp, direct, factual GOV.UK plain English (what, where, when, cost — do NOT apply the newsletter humour or buzzwords to calendar listings).
-   - Add newly announced verified gigs/shows/exhibitions/matches found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below that are NOT already in EXISTING_PRESERVED_EVENTS.
+   - Add newly announced verified gigs/shows/exhibitions/workshops/talks/full-dome/matches found in LIVE_AUCKLAND_SOURCE_SNAPSHOTS below that are NOT already in EXISTING_PRESERVED_EVENTS.
    - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings. Respect venue opening days (Objectspace is closed Mondays; Artspace Aotearoa is closed Sun–Mon; Gow Langsford is closed Sundays; on Christmas Day 25 Dec and New Year's Day 1 Jan use always-open maunga/coastal walks).
    - Every item in "addEvents" MUST include ALL fields in this exact shape (including non-empty "blurb", "verdict", and "tip"):
      {"id":"kebab-id","date":"YYYY-MM-DD","time":"7:30pm","category":"music","title":"Event Name","venue":"Venue, Street","suburb":"Suburb","price":"Free","blurb":"One short factual sentence.","verdict":"One short editorial sentence.","tip":"One practical tip.","stamps":["Tag 1","Tag 2","Tag 3"],"source":"Venue","url":"https://..."}
-3. "removeEventIds": array of IDs from EXISTING_PRESERVED_EVENTS to remove ONLY if confirmed cancelled or moved (normally []).
-4. "bookAhead": 5 curated upcoming highlights AFTER ${nz.visibleEndIso} (preserve valid future items from CURRENT_BOOK_AHEAD and add newly announced future shows from the live snapshots). Every item MUST include "isoDate": "YYYY-MM-DD" alongside "dateLabel".
-5. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}", written strictly in the voice and format of TONE_OF_VOICE.md above:
+3. "removeEventIds": array of IDs from EXISTING_PRESERVED_EVENTS to remove ONLY if confirmed cancelled, sold out, blocklisted, or moved (normally []).
+4. "bookAhead": 5 curated upcoming highlights AFTER ${nz.visibleEndIso} (2–4+ weeks out; preserve valid future items from CURRENT_BOOK_AHEAD and add newly announced international indie/synth tours, NZIFF Presents screenings, or cult events likely to sell out). Every item MUST include "isoDate": "YYYY-MM-DD" alongside "dateLabel".
+5. "articles": EXACTLY ONE weekly roundup object covering "${nz.week1Label}", written strictly in the voice and format of TONE_OF_VOICE.md & CURATION_SPEC.md Parts 6–7:
    - slug: "this-week-in-tamaki-makaurau-${nz.todayIso}"
    - title: "This week in Tāmaki Makaurau: ${nz.week1Label}"
    - category: "Weekly roundup", minutes: 3, author: "aucklandia", date: "${nz.updatedLong}", label: "Weekly roundup"
@@ -1274,23 +1563,27 @@ ADDITIONAL HARD RULES:
    - imageAlt: "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau."
    - visual: "harbour"
    - excerpt: 1–2 crisp, warm standfirst sentences capturing the week's mood and variety, ending with "Good things happen when you go outside."
-   - paragraphs: Array of 8 strings in **New Zealand English** (centre, neighbourhood, programme, colour, harbour) following TONE_OF_VOICE.md:
+   - paragraphs: Array of 8–9 strings in **New Zealand English** (centre, neighbourhood, programme, colour, harbour) following TONE_OF_VOICE.md:
      * First 7 strings: one day-by-day bullet per day of "${nz.week1Label}" strictly matching WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess weekdays mentally — copy the exact weekday and date for every event), formatted as:
        "**[Day Date] — [2–5 word vibe hook]:** [1–2 crisp sentences naming the event, venue, and suburb.]"
-       (Example: "**Tue 15 Dec — Gallery hopping:** Ease into the week with ...")
-     * 8th (final) string: "*Good things happen when you go outside.*"
+       (Example: "**Thu 17 Dec — Full-dome space, tech, and late-night art:** Settle beneath Te Whatu Stardome's 360-degree dome in Epsom ...")
+     * Optional 8th string (when strong 2–4 week out ticket alerts exist in bookAhead): "**Book ahead:** [1–2 high-demand upcoming picks from bookAhead with venue and date.]"
+     * Final string: "*Good things happen when you go outside.*"
      * Apply the 60% NYT/New Yorker + 25% laid-back Auckland warmth + 15% light McSweeney's wit blend, the 70/30 rule, light natural te reo Māori, and drop **exactly one** deadpan unformatted buzzword from AVAILABLE above across the entire issue (no quotes, no italics, no winking; NEVER reuse any RETIRED term).
-     * NEVER use brochure transitions ("step up a gear", "midweek routines centre around", "as Thursday arrives", "weekend momentum builds", "brings bustling morning trade", "the week concludes", "vibrant tapestry", "unmissable"), NEVER be patronising or cocksure, NEVER use the word "friendly", NEVER mention demographics/ages/races, and NEVER mention "Sky Tower" or "hidden gem".
+     * Self-verify against CURATION_SPEC.md Part 7 (Pre-Publish QA Checklist): zero brochure transitions, zero exclamation-mark spam, zero patronising/cocksure lines, zero "friendly" / demographics / "Sky Tower" / "hidden gem".
 6. "usedBuzzword": string matching the exact term from AVAILABLE above that you used in "articles[0]" (e.g. "side quest" or "-maxxing") so code auto-removes it from buzzbank.json.
 7. "newBuzzwords": ${shouldReplenish
     ? `array of EXACTLY ${countNeeded} fresh, current, lighthearted youth/internet slang terms to replenish buzzbank.json so it never goes stale (each object MUST have {"term":"...","meaning":"short plain definition","useCase":"where it fits in an Auckland roundup"}). Must be charming, deadpan-ready, broadly understandable, NOT mean or corporate, and NOT already in AVAILABLE or RETIRED above.`
     : 'empty array [] (buzzbank was already replenished within the last 7 days and still has plenty of active terms).'}
 
+WEEK_1_MIX_AUDIT (current 7-day balance against CURATION_SPEC.md Parts 4 & 5 — prioritise filling any gaps below):
+${mixAuditBlock}
+
 WEEK_1_ROUNDUP_TRUTH_TABLE (authoritative NZ weekdays for the Weekly Roundup — DO NOT contradict these days):
 ${week1TruthTable}
 
 DATES_NEEDING_EVENTS (< 2 listings currently):
-${datesNeedingEvents.length ? datesNeedingEvents.join(', ') : '(All 21 dates already have 2+ events — add only newly verified shows/openings.)'}
+${datesNeedingEvents.length ? datesNeedingEvents.join(', ') : '(All 21 dates already have 2+ events — add only newly verified shows/openings/workshops/synth/projection picks.)'}
 
 EXISTING_PRESERVED_EVENTS (${keptEvents.length} items already kept automatically — do NOT repeat in addEvents):
 ${existingSummary || '(None)'}
@@ -1298,7 +1591,7 @@ ${existingSummary || '(None)'}
 CURRENT_BOOK_AHEAD:
 ${JSON.stringify(existing.bookAhead || [], null, 2)}
 
-LIVE_AUCKLAND_SOURCE_SNAPSHOTS (fetched right now):
+LIVE_AUCKLAND_SOURCE_SNAPSHOTS (fetched right now across the 31 verified sources + core venues):
 ${liveSnapshot || '(No live snapshots returned — add verified recurring/runway listings for DATES_NEEDING_EVENTS only.)'}
 `;
 }
@@ -1309,7 +1602,7 @@ function writeContentJs(data, nz) {
    Visible rolling calendar: 14 days; curated runway horizon: 21 days (revealed daily at NZ midnight).
    Tone: Calendar listings = plain GOV.UK facts; Weekly Roundup = TONE_OF_VOICE.md + natural te reo Māori.
    Rule: No demographic, age, or race labels anywhere on site.
-   See UPDATE_PLAYBOOK.md & TONE_OF_VOICE.md for locked-in venues, voice rules, and fortnightly Always Good rotation.
+   See CURATION_SPEC.md, UPDATE_PLAYBOOK.md & TONE_OF_VOICE.md for 31 sources, blocklist, rubric, boosts, mix rules & voice guide.
 */
 window.AUCKLANDIA = `;
   const out = `${header}${JSON.stringify(data, null, 2)};\n`;
@@ -1328,15 +1621,19 @@ async function main() {
     const end = addDaysIso(start, horizonDays - 1);
     validatePayload(existing, start, end, requiredCats, HORIZON_DAYS, buzzbank);
     validateSeoArtifacts(ROOT, BANNED_PATTERNS);
+    const mix = auditWeeklyMix(existing.events, start);
     console.log(`OK: content.js, buzzbank.json & SEO/AEO artifacts valid (${existing.events.length} events across ${horizonDays}-day horizon ${start}..${end}, ${existing.anytime.length} Always good cards, ${buzzbank.available.length} available buzzwords / ${buzzbank.used.length} retired, updated ${existing.updated})`);
+    console.log(`Mix audit: ${formatMixAuditSummary(mix)}${mix.gaps.length ? ` | Gaps: ${mix.gaps.join('; ')}` : ' | All quotas met'}`);
     return;
   }
 
   console.log(`Running Aucklandia curation for ${nz.weekday} ${nz.updatedLong} (visible ${nz.todayIso}..${nz.visibleEndIso}, full ${HORIZON_DAYS}-day horizon through ${nz.horizonEndIso})...`);
   const playbook = fs.readFileSync(PLAYBOOK_PATH, 'utf8');
+  const curationSpec = fs.existsSync(CURATION_SPEC_PATH) ? fs.readFileSync(CURATION_SPEC_PATH, 'utf8') : '';
   const toneGuide = fs.existsSync(TONE_GUIDE_PATH) ? fs.readFileSync(TONE_GUIDE_PATH, 'utf8') : '';
-  const liveSnapshot = await fetchLiveAucklandSources();
-  const prompt = buildPrompt(existing, playbook, toneGuide, buzzbank, nz, liveSnapshot);
+  const nzMonth = Number(nz.todayIso.slice(5, 7));
+  const liveSnapshot = await fetchLiveAucklandSources(nzMonth);
+  const prompt = buildPrompt(existing, playbook, curationSpec, toneGuide, buzzbank, nz, liveSnapshot);
 
   const pool = Array.isArray(existing.anytimePool) && existing.anytimePool.length >= 9
     ? existing.anytimePool
@@ -1373,7 +1670,9 @@ async function main() {
   buildSeoArtifacts(ROOT);
   validateSeoArtifacts(ROOT, BANNED_PATTERNS);
 
+  const finalMix = auditWeeklyMix(merged.events, nz.todayIso);
   console.log(`Updated content.js, buzzbank.json, TONE_OF_VOICE.md & SEO/AEO artifacts cleanly: ${merged.events.length} events across ${HORIZON_DAYS}-day horizon (${nz.todayIso}..${nz.horizonEndIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards, buzzbank removed=[${buzzResult.removedTerms.join(', ')}] added=[${buzzResult.addedTerms.join(', ')}] (${buzzResult.bank.available.length} available).`);
+  console.log(`Mix audit: ${formatMixAuditSummary(finalMix)}${finalMix.gaps.length ? ` | Remaining gaps: ${finalMix.gaps.join('; ')}` : ' | All quotas met'}`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

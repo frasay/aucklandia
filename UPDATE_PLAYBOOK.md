@@ -22,31 +22,28 @@
 
 ---
 
-## Locked-In Curation Sources (8 Pillars)
+## Locked-In Curation Sources (8 Pillars + 31 Verified Sources)
+
+See **[`CURATION_SPEC.md`](CURATION_SPEC.md)** for the complete 31-source crawl list (28 year-round + 3 seasonal festival monitors), Hard Exclusions & Strict Genre/Content Blocklist (including the `R18` liquor-license rule), 10-Point "Aucklandia Score" Rubric + Signature Boosts (+2 Synth & Projection Mapping, +2 Weird & Smart Festival Gems), Weekly Issue Balance Mandate, and Pre-Publish QA Checklist.
 
 1. **Music & Gigs (`music`):**
-   - **The Hollywood Avondale** (`hollywoodavondale.nz`) — live concerts and special screenings
-   - **The Powerstation** (`powerstation.net.nz`) — Mt Eden Rd live shows
-   - **Goblin** (134 Ponsonby Rd — `undertheradar.co.nz/venue/6541/Goblin-Akl.utr`, Resident Advisor, Humanitix)
-   - UnderTheRadar Auckland (`undertheradar.co.nz/utr/gigRegion/Auckland`), 95bFM Gig Guide, Whammy / Double Whammy, BIG FAN, The Tuning Fork, Spark Arena.
+   - **Underground, Indie, Synth & Experimental (Category A):** UnderTheRadar Auckland (`undertheradar.co.nz/utr/gigRegion/Auckland`), Resident Advisor Auckland (`ra.co/events/nz/auckland`), Audio Foundation (`audiofoundation.org.nz` — Priority 1 for ModFest & MEL), BIG FAN (`bigfan.co.nz`), CJC Creative Jazz Club (`creativejazzclub.co.nz`).
+   - **Major Indie & Touring Venues (Category E):** **The Powerstation** (`powerstation.net.nz`), **The Tuning Fork** (`tuningfork.co.nz`), **Auckland Live** (`aucklandlive.co.nz`), **The Hollywood Avondale** (`hollywoodavondale.nz`), **Goblin** (134 Ponsonby Rd), Whammy / Double Whammy. *(Exclude tribute bands and generic club theme nights; do NOT reject `R18` liquor-license gigs.)*
 2. **Art & Galleries (`art`):**
-   - **Objectspace** (`objectspace.org.nz`) — 13 Rose Rd, Ponsonby (open Tue–Sun; closed Mondays)
-   - **Gow Langsford Gallery** (`gowlangsfordgallery.co.nz`) — Lorne St (CBD) & Onehunga (closed Sundays)
-   - Auckland Art Gallery Toi o Tāmaki (`aucklandartgallery.com`), Artspace Aotearoa (`artspace-aotearoa.nz`, open Tue–Sat), Te Uru, Gus Fisher Gallery.
-3. **Talks & Comedy (`talks`):**
-   - **Auckland Live** (`aucklandlive.co.nz`) — Auckland Town Hall, The Civic, Aotea Centre, Bruce Mason Centre (cultural talks, visiting podcasters, lectures, comedy)
-   - Auckland Art Gallery public lectures, Covert Theatre.
-4. **Film (`film`):**
-   - **The Hollywood Avondale** (`hollywoodavondale.nz`) — 35mm, repertory, and special film nights
-   - Academy Cinemas (`academycinemas.co.nz` — including \$5 Wednesdays), Eventfinda Film.
+   - **Artist-Run Spaces & Suburban Galleries (Category C):** RM Gallery & Project Space (`rm.org.nz`), Gus Fisher Gallery (`gusfishergallery.auckland.ac.nz`), Studio One Toi Tū (`studioone.org.nz`), Te Tuhi (`tetuhi.art`), DEPOT Artspace (`depot.org.nz/depot-whats-on/`), Te Uru (`teuru.org.nz/pages/exhibitions-events`), Corban Estate Arts Centre (`ceac.org.nz`).
+   - **Core Galleries:** **Objectspace** (`objectspace.org.nz`, 13 Rose Rd, Ponsonby — open Tue–Sun, closed Mondays), **Gow Langsford Gallery** (`gowlangsfordgallery.co.nz` — closed Sundays), Auckland Art Gallery Toi o Tāmaki (`aucklandartgallery.com`), Artspace Aotearoa (`artspace-aotearoa.nz`, open Tue–Sat).
+3. **Talks, Tech, Makers & Indie Theatre/Comedy (`talks`):**
+   - **Talks, Tech & Makers (Category B):** Luma Auckland (`lu.ma/auckland`), NZ Tech Events (`techevents.co.nz`), Humanitix NZ (`humanitix.com/nz`), Hackland Makerspace (`hackland.nz`), The Button Factory (`thebuttonfactory.co.nz`, incl. CreativeMornings Auckland).
+   - **Indie Theatre, Comedy & Festivals (Category E):** **Q Theatre** (`qtheatre.co.nz`), **Basement Theatre** (`basementtheatre.co.nz`), **Auckland Live** (`aucklandlive.co.nz`), plus seasonal monitors **Auckland Arts Festival** (`aaf.co.nz`, Feb–Mar), **Auckland Writers Festival** (`writersfestival.co.nz`, Apr–May), and **Auckland Fringe** (`aucklandfringe.co.nz`, Aug–Sep). *(Apply strict Part 3 blocklist: no dance/ballet/circus, no cabaret/burlesque, no risqué/nudity.)*
+4. **Film, Full-Dome Projection & Light Art (`film`):**
+   - **Category D + NZIFF:** **The Hollywood Avondale** (`hollywoodavondale.nz`), **Academy Cinemas** (`academycinemas.co.nz` — \$5 Wednesdays & retrospectives), **Auckland Film Society** (`nzfilmsociety.org.nz`), **Te Whatu Stardome** (`stardome.org.nz` — 360° full-dome projection & live AV), **MOTAT** (`motat.nz` — nocturnal light installations & late nights), **NZIFF** (`nziff.co.nz` — year-round NZIFF Presents + Jul–Aug festival).
 5. **Sport (`sport`):**
-   - **Auckland FC** (`aucklandfc.co.nz`), **One NZ Warriors** (`warriors.kiwi`)
-   - Go Media Stadium (`aucklandstadiums.co.nz`), Eden Park (`edenpark.co.nz`), Spark Arena / BNZ Breakers, major Auckland sporting fixtures.
+   - **Auckland FC** (`aucklandfc.co.nz`), **One NZ Warriors** (`warriors.kiwi`), Go Media Stadium (`aucklandstadiums.co.nz`), Eden Park (`edenpark.co.nz`), Spark Arena / BNZ Breakers.
 6. **Bars & Kai (`food`):**
    - **Fortnightly Rotating Always-Good Bars, Breweries & Rooftops:** **Urbanaut Brewing Co.** (`urbanautbeer.com`, 597 New North Rd, Kingsland + Burgernaut Fort St), **Galbraith's Alehouse** (`alehouse.co.nz`, Grafton), **Northcote Tavern** (`northcotetavern.co.nz`, Northcote Point), **Hallertau Brewery & Biergarten** (`hallertau.co.nz`, Riverhead & Clevedon), **Sunset Bar** (Sudima Rooftop), and **Queens Rooftop & Wineshop** (Commercial Bay).
-7. **Markets & Pop-Ups (`markets`):**
-   - **Regular Auckland Markets:** **Central Flea Market** (`centralflea.com`, 170 Balmoral Rd — fortnightly/summer Sundays + tour dates), **Clevedon Village Farmers Market** (`clevedonfarmersmarket.co.nz`, every Sunday 8am–1pm), **Waiheke Ostend Saturday Market** (`waihekeostendmarket.co.nz`, every Saturday 8am–1pm).
-   - **Pop-Ups & Night Markets:** Watch The Denizen (`thedenizen.co.nz`), Britomart, Humanitix, and Discover Auckland for one-off pop-up bars, night markets, and notable openings.
+7. **Markets, Craft Workshops & Pop-Ups (`markets`):**
+   - **Regular Auckland Markets:** **Central Flea Market** (`centralflea.com`, 170 Balmoral Rd), **Clevedon Village Farmers Market** (`clevedonfarmersmarket.co.nz`, every Sunday 8am–1pm), **Waiheke Ostend Saturday Market** (`waihekeostendmarket.co.nz`, every Saturday 8am–1pm).
+   - **Hands-On Craft & Pop-Ups:** Studio One Toi Tū, DEPOT Artspace, Corban Estate Arts Centre, Te Uru, The Button Factory, Humanitix, The Denizen, Britomart.
 8. **Walks & Maunga (`walks`):**
    - DOC Auckland tracks, Auckland Council regional parks, coastal & maunga walks (Waitākere / Mercer Bay Loop, Rangitoto, Te Henga, Maungawhau, North Head), plus `r/auckland` and reader tip-offs via FormGate (`fg_aucklandia_com_934b101d`).
 
@@ -55,10 +52,13 @@
 ## Twice-Weekly Update Workflow
 
 1. Pull latest `main` and compute today's NZ date (`TZ=Pacific/Auckland date +%Y-%m-%d`). On scheduled runs, skip immediately if `content.js` already has `calendarStart === today` (protects the +1h backup cron from duplicating work).
-2. Harvest verified upcoming events across all 8 pillars for a **21-day curated horizon** (`horizonDays: 21`):
+2. Harvest verified upcoming events across all 31 verified sources (28 year-round + active seasonal festival monitors) + core venues for a **21-day curated horizon** (`horizonDays: 21`), applying `CURATION_SPEC.md`:
+   - **Hard Exclusions & Strict Blocklist:** Auto-discard online-only webinars, corporate/property/crypto/MLM/B2B pitches, generic pub quizzes / karaoke / kids holiday camps / club theme nights, tribute bands / jukebox musicals, sold-out events, dance/ballet/circus, cabaret/burlesque/vaudeville, and risqué/nudity content. Never auto-reject gigs solely for an `R18` liquor-license tag.
+   - **10-Point Rubric + Signature Boosts:** Score candidates 0–10 (7+ strong, 5–6 backups, <5 dropped), plus **+2 Synth & Projection Mapping Auto-Boost** and **+2 Weird & Smart Festival Gem Boost**.
+   - **Weekly Balance Mandate & Festival Cap:** Every 7-day window targets 2+ Music (≥1 underground/synth/jazz/DIY), 1–2+ Art, 1+ Talk/Tech/Maker, 1+ Craft/Workshop/Market, 1+ Indie Film/Full-Dome/Wildcard, **max 50% CBD/K’ Road/Ponsonby**, **≥3 outer/suburban picks**, and **≤3 picks from any single festival**.
    - **Days 0–13 (`This week` + `Next week`):** Visible 14-day rolling calendar (`calendarDays: 14`) with rich daily coverage (2–4+ listings/day).
-   - **Days 14–20 (7-day hidden runway):** Pre-stage at least 2 verified listings per day (confirmed future shows, auto-promoted `bookAhead` items, weekly recurring staples, ongoing exhibitions, and day-safe pubs/walks). These stay hidden until NZ midnight rolls the 14-day window forward, eliminating `"Quiet day"` gaps between Monday and Thursday updates (plus a 3-day safety cushion).
+   - **Days 14–20 (7-day hidden runway):** Pre-stage at least 2 verified listings per day so NZ midnight rollovers never create `"Quiet day"` gaps.
    - **Public holidays:** On Christmas Day (25 Dec) and New Year's Day (1 Jan), schedule always-open outdoor maunga and coastal walks rather than indoor galleries or markets.
-3. Update `content.js`: set `calendarStart` and `updated` to today's NZ date, keep `calendarDays: 14` and `horizonDays: 21`, merge Gemini's compact delta (`addEvents` / `removeEventIds`) with preserved upcoming events, auto-promote any `bookAhead` items entering the 21-day horizon (`mergeDeltaEvents`), run the deterministic gap-filler (`ensureFullHorizonCoverage`) so every date has at least 2 listings, prune past `bookAhead` items (keeping `isoDate` for automatic calendar graduation), deterministically rotate `anytime` (Always good) fortnightly from `anytimePool` to **always exactly 9 cards** (3 bars/breweries/rooftops, 2 markets, 2 art galleries, 2 walks), and replace the single weekly roundup post in `articles` using `WEEK_1_ROUNDUP_TRUTH_TABLE` and New Zealand English (using `assets/harbour.svg`, closing with *Good things happen when you go outside.*).
-4. Run `node --check content.js && node --check app.js && node --check scripts/curate.mjs && node --check scripts/build-seo.mjs && node scripts/curate.mjs --validate-only` and verify zero past dates, zero empty days across all 21 days, valid categories, venue opening-day compliance (`checkVenueScheduleRules`), Weekly Roundup weekday/date/NZ-English accuracy (`validateRoundupAccuracy`), exactly 9 Always good cards, synced SEO/AEO artifacts, and zero demographic/age/race copy.
+3. Update `content.js`: set `calendarStart` and `updated` to today's NZ date, keep `calendarDays: 14` and `horizonDays: 21`, deduplicate and merge Gemini's compact delta (`addEvents` / `removeEventIds`) with preserved upcoming events, auto-promote any `bookAhead` items entering the 21-day horizon (`mergeDeltaEvents`), run the deterministic gap-filler (`ensureFullHorizonCoverage`) so every date has at least 2 listings, prune past `bookAhead` items (keeping `isoDate` for automatic calendar graduation), deterministically rotate `anytime` (Always good) fortnightly from `anytimePool` to **always exactly 9 cards** (3 bars/breweries/rooftops, 2 markets, 2 art galleries, 2 walks), and replace the single weekly roundup post in `articles` using `WEEK_1_ROUNDUP_TRUTH_TABLE` and New Zealand English (using `assets/harbour.svg`, optional `**Book ahead:**` line, closing with *Good things happen when you go outside.*).
+4. Run `node --check content.js && node --check app.js && node --check scripts/curate.mjs && node --check scripts/build-seo.mjs && node scripts/curate.mjs --validate-only` and verify zero past dates, zero empty days across all 21 days, zero hard-excluded/blocklisted events, valid categories, venue opening-day compliance (`checkVenueScheduleRules`), Week 1 mix, Synth/AV, festival cap & geographic balance audit (`auditWeeklyMix`), Weekly Roundup weekday/date/NZ-English accuracy (`validateRoundupAccuracy`), exactly 9 Always good cards, synced SEO/AEO artifacts, and zero demographic/age/race copy.
 5. Push directly to `main` on scheduled runs (or open a PR on manual `pr` test runs) and trigger GitHub Pages build.
