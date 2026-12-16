@@ -5,9 +5,11 @@
  * Reads `content.js` and builds a responsive, inline-CSS email matching
  * `DESIGN_SYSTEM.md` (Daylight Kōwhai Cream `#F8F4DF`, Kauri Green `#145239`,
  * Pōhutukawa Rust `#B53810`) containing:
- *   1. Weekly Roundup (`articles[0]`)
- *   2. Compact "Next 4 days" event list (`events` for today..today+3 NZT)
+ *   1. Weekly Roundup (`articles[0]`) with scannable Day Chips
+ *   2. Compact "Next 4 days" event list with Swiss oversized date numerals + weekend wash
  *   3. Book Ahead ticket alerts (`bookAhead` upcoming items)
+ *   4. Always Good — Pick of the Issue (rotating spotlight from `anytime`)
+ *   5. Community Tip-Off callout strip
  *
  * Usage:
  *   node scripts/build-newsletter.mjs --out /tmp/newsletter-preview.html
@@ -55,15 +57,18 @@ export function addDaysIso(isoDate, days) {
   return dt.toISOString().slice(0, 10);
 }
 
-export function formatShortNzDay(isoDate) {
+export function getSwissDayParts(isoDate) {
   const [y, m, d] = isoDate.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
-  return new Intl.DateTimeFormat('en-NZ', {
-    timeZone: 'UTC',
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short'
-  }).format(dt);
+  const dowIndex = dt.getUTCDay(); // 0 Sun, 6 Sat
+  const weekday = new Intl.DateTimeFormat('en-NZ', { timeZone: 'UTC', weekday: 'short' }).format(dt);
+  const month = new Intl.DateTimeFormat('en-NZ', { timeZone: 'UTC', month: 'short' }).format(dt);
+  return {
+    dayNum: String(d).padStart(2, '0'),
+    dowMonth: `${weekday} ${month}`.toUpperCase(),
+    shortLabel: `${weekday} ${d} ${month}`,
+    isWeekend: dowIndex === 0 || dowIndex === 6
+  };
 }
 
 export function getEditionInfo(isoDate, overrideEdition = '') {
@@ -106,9 +111,26 @@ function formatInlineEmail(str) {
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
-function isRoundupDayBullet(line) {
-  const s = String(line || '').trim();
-  return /^(?:[-*•]\s+)?\*{0,2}(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i.test(s);
+function parseRoundupDayBullet(line) {
+  const s = String(line || '').trim().replace(/^[-*•]\s+/, '');
+  // Matches: **Tue 15 Dec — Gallery hopping:** Rest of sentence...
+  const m = s.match(/^\*{0,2}((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2})\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s*[—–-]\s*([^:*]+?):?\*{0,2}\s*:?\s*(.*)$/i);
+  if (m) {
+    return {
+      chip: m[1].toUpperCase(),
+      hook: m[2].trim(),
+      rest: m[3].trim()
+    };
+  }
+  const fallback = s.match(/^\*{0,2}((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2})\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b(.*)$/i);
+  if (fallback) {
+    return {
+      chip: fallback[1].toUpperCase(),
+      hook: '',
+      rest: fallback[2].replace(/^\*{0,2}\s*[:—–-]?\s*/, '').trim()
+    };
+  }
+  return null;
 }
 
 function renderRoundupEmailHtml(paragraphs) {
@@ -118,7 +140,7 @@ function renderRoundupEmailHtml(paragraphs) {
   const flushList = () => {
     if (!listItems.length) return;
     blocks.push(
-      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 16px;">${listItems.join('')}</table>`
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 16px;">${listItems.join('')}</table>`
     );
     listItems = [];
   };
@@ -126,12 +148,17 @@ function renderRoundupEmailHtml(paragraphs) {
   for (const raw of (paragraphs || [])) {
     const trimmed = String(raw || '').trim();
     if (!trimmed) continue;
-    if (isRoundupDayBullet(trimmed)) {
-      const cleaned = trimmed.replace(/^[-*•]\s+/, '');
+    const bullet = parseRoundupDayBullet(trimmed);
+    if (bullet) {
+      const chipHtml = `<span style="display:inline-block;padding:2px 8px;border-radius:6px;background-color:#EFE9C8;color:#145239;font-size:11.5px;font-weight:800;letter-spacing:0.03em;margin-right:6px;vertical-align:1px;">${escapeHtml(bullet.chip)}</span>`;
+      const hookHtml = bullet.hook
+        ? `<strong style="color:#141614;font-weight:700;">${escapeHtml(bullet.hook)}:</strong> `
+        : '';
       listItems.push(
         `<tr>
-          <td valign="top" style="width:14px;padding:6px 8px 6px 0;color:#B53810;font-size:15px;line-height:1.55;">&#8226;</td>
-          <td valign="top" style="padding:6px 0;color:#2F342F;font-size:15px;line-height:1.6;border-bottom:1px solid #EFE9C8;">${formatInlineEmail(cleaned)}</td>
+          <td valign="top" style="padding:10px 0;color:#2F342F;font-size:15px;line-height:1.62;border-bottom:1px solid #EFE9C8;">
+            ${chipHtml}${hookHtml}${formatInlineEmail(bullet.rest)}
+          </td>
         </tr>`
       );
     } else {
@@ -158,7 +185,7 @@ function renderNext4DaysHtml(events, categories, startIso) {
   const grouped = days
     .map((iso) => ({
       iso,
-      label: formatShortNzDay(iso),
+      ...getSwissDayParts(iso),
       items: events.filter((ev) => ev.date === iso).slice(0, 4)
     }))
     .filter((g) => g.items.length > 0);
@@ -166,18 +193,24 @@ function renderNext4DaysHtml(events, categories, startIso) {
   if (!grouped.length) return '';
 
   const dayRows = grouped.map((group) => {
-    const itemRows = group.items.map((ev) => {
+    const rowBg = group.isWeekend ? '#EFE9C8' : '#FDFCF6';
+    const itemBorder = group.isWeekend ? '#DBD4B4' : '#EFE9C8';
+    const itemRows = group.items.map((ev, idx) => {
       const cat = categories?.[ev.category] || {};
       const catLabel = cat.short || ev.category || 'Event';
       const catColor = CATEGORY_COLORS[ev.category] || '#145239';
       const metaParts = [ev.time, ev.venue, ev.price].filter(Boolean).map(escapeHtml);
       const href = ev.url ? escapeHtml(ev.url) : SITE_URL;
+      const isLast = idx === group.items.length - 1;
+      const padBottom = isLast ? '0' : '10px';
+      const borderStyle = isLast ? 'none' : `1px solid ${itemBorder}`;
+      const padTop = idx === 0 ? '0' : '10px';
 
       return `
         <tr>
-          <td style="padding:10px 0;border-bottom:1px solid #EFE9C8;">
+          <td style="padding:${padTop} 0 ${padBottom};border-bottom:${borderStyle};">
             <div style="margin-bottom:4px;">
-              <span style="display:inline-block;padding:2px 8px;border-radius:999px;background-color:${catColor};color:#FDFCF6;font-size:11px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;">${escapeHtml(catLabel)}</span>
+              <span style="display:inline-block;padding:2px 8px;border-radius:999px;background-color:${catColor};color:#FDFCF6;font-size:10.5px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;">${escapeHtml(catLabel)}</span>
               ${ev.suburb ? `<span style="font-size:12px;color:#505650;margin-left:6px;">${escapeHtml(ev.suburb)}</span>` : ''}
             </div>
             <div style="font-size:15px;font-weight:700;line-height:1.35;margin-bottom:2px;">
@@ -190,30 +223,37 @@ function renderNext4DaysHtml(events, categories, startIso) {
 
     return `
       <tr>
-        <td style="padding:14px 0 4px;">
-          <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#145239;border-bottom:2px solid #DBD4B4;padding-bottom:6px;">
-            ${escapeHtml(group.label)}
-          </div>
+        <td style="background-color:${rowBg};border-top:1px solid #DBD4B4;padding:16px 24px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-            ${itemRows}
+            <tr>
+              <td valign="top" width="66" style="width:66px;padding-right:14px;">
+                <div style="font-size:32px;font-weight:800;line-height:0.95;letter-spacing:-0.04em;color:#145239;font-variant-numeric:tabular-nums;">${escapeHtml(group.dayNum)}</div>
+                <div style="font-size:10.5px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#505650;margin-top:5px;">${escapeHtml(group.dowMonth)}</div>
+              </td>
+              <td valign="top">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  ${itemRows}
+                </table>
+              </td>
+            </tr>
           </table>
         </td>
       </tr>`;
   }).join('');
 
   return `
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDFCF6;border:1px solid #DBD4B4;border-radius:12px;margin-bottom:20px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDFCF6;border:1px solid #DBD4B4;border-radius:12px;overflow:hidden;margin-bottom:20px;">
       <tr>
-        <td style="padding:24px 24px 20px;">
+        <td style="padding:24px 24px 14px;">
           <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#B53810;margin-bottom:4px;">Next 4 days</div>
           <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;line-height:1.25;color:#141614;">On the calendar</h2>
-          <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#505650;">Quick picks from the next four days across Tāmaki Makaurau.</p>
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-            ${dayRows}
-          </table>
-          <div style="margin-top:18px;">
-            <a href="${SITE_URL}/#calendar" style="display:inline-block;padding:10px 18px;background-color:#145239;color:#FDFCF6;font-size:13.5px;font-weight:700;text-decoration:none;border-radius:8px;">Open full 14-day calendar &rarr;</a>
-          </div>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:#505650;">Quick picks from the next four days across Tāmaki Makaurau.</p>
+        </td>
+      </tr>
+      ${dayRows}
+      <tr>
+        <td style="padding:18px 24px 22px;border-top:1px solid #DBD4B4;">
+          <a href="${SITE_URL}/#calendar" style="display:inline-block;padding:10px 18px;background-color:#145239;color:#FDFCF6;font-size:13.5px;font-weight:700;text-decoration:none;border-radius:8px;">Open full 14-day calendar &rarr;</a>
         </td>
       </tr>
     </table>`;
@@ -226,12 +266,13 @@ function renderBookAheadHtml(bookAhead, startIso) {
 
   if (!upcoming.length) return '';
 
-  const rows = upcoming.map((item) => {
+  const rows = upcoming.map((item, idx) => {
     const href = item.url ? escapeHtml(item.url) : `${SITE_URL}/#book-ahead`;
     const meta = [item.dateLabel, item.venue, item.price].filter(Boolean).map(escapeHtml).join(' &middot; ');
+    const border = idx === upcoming.length - 1 ? 'none' : '1px solid #EFE9C8';
     return `
       <tr>
-        <td style="padding:10px 0;border-bottom:1px solid #EFE9C8;">
+        <td style="padding:10px 0;border-bottom:${border};">
           <div style="font-size:15px;font-weight:700;line-height:1.35;margin-bottom:2px;">
             <a href="${href}" style="color:#141614;text-decoration:none;">${escapeHtml(item.title)}</a>
           </div>
@@ -256,6 +297,57 @@ function renderBookAheadHtml(bookAhead, startIso) {
     </table>`;
 }
 
+function pickAlwaysGoodSpotlight(anytime, nzDate) {
+  if (!Array.isArray(anytime) || !anytime.length) return null;
+  const [y, m, d] = nzDate.split('-').map(Number);
+  const dayNumber = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  // Step every 3 days so Monday & Thursday editions rotate cleanly through all 9 cards
+  const idx = Math.abs(Math.floor(dayNumber / 3)) % anytime.length;
+  return anytime[idx];
+}
+
+function renderAlwaysGoodSpotlightHtml(item) {
+  if (!item) return '';
+  const href = item.url ? escapeHtml(item.url) : `${SITE_URL}/#anytime`;
+  const meta = [item.venue, item.price].filter(Boolean).map(escapeHtml).join(' &middot; ');
+  const copy = item.verdict || item.blurb || '';
+
+  return `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EFE9C8;border:1px solid #DBD4B4;border-radius:12px;margin-bottom:20px;">
+      <tr>
+        <td style="padding:20px 24px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#B53810;margin-bottom:4px;">Always good &middot; Pick of the issue</div>
+          <div style="font-size:18px;font-weight:800;line-height:1.25;margin-bottom:6px;">
+            <a href="${href}" style="color:#141614;text-decoration:none;">${escapeHtml(item.title)}</a>
+          </div>
+          ${copy ? `<p style="margin:0 0 8px;font-size:14px;line-height:1.55;color:#2F342F;">${escapeHtml(copy)}</p>` : ''}
+          ${meta ? `<div style="font-size:12.5px;font-weight:600;line-height:1.45;color:#505650;">${meta}</div>` : ''}
+          ${item.tip ? `<div style="font-size:12.5px;line-height:1.45;color:#145239;margin-top:5px;">${escapeHtml(item.tip)}</div>` : ''}
+        </td>
+      </tr>
+    </table>`;
+}
+
+function renderTipOffStripHtml() {
+  return `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDFCF6;border:1px dashed #DBD4B4;border-radius:10px;margin-bottom:20px;">
+      <tr>
+        <td style="padding:14px 20px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td align="left" valign="middle" style="font-size:13.5px;line-height:1.45;color:#2F342F;">
+                Spotted a gig, exhibition, market, or pop-up we should list?
+              </td>
+              <td align="right" valign="middle" style="padding-left:12px;white-space:nowrap;">
+                <a href="${SITE_URL}/#contact" style="color:#145239;font-size:13.5px;font-weight:700;text-decoration:none;">Send a tip-off &rarr;</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>`;
+}
+
 export function buildNewsletterPayload({
   data = loadContentData(),
   dateIso = '',
@@ -270,6 +362,7 @@ export function buildNewsletterPayload({
     excerpt: 'Your twice-weekly guide to what is on across Auckland.',
     paragraphs: ['Good things happen when you go outside.']
   };
+  const spotlight = pickAlwaysGoodSpotlight(data.anytime, nzDate);
 
   const subject = `${editionInfo.pill}: ${article.title}`;
   const previewText = article.excerpt || `${editionInfo.label} — Aucklandia guide for Tāmaki Makaurau.`;
@@ -307,7 +400,7 @@ export function buildNewsletterPayload({
             </td>
           </tr>
 
-          <!-- 1. Weekly Roundup -->
+          <!-- 1. Weekly Roundup (with Scannable Day Chips) -->
           <tr>
             <td>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDFCF6;border:1px solid #DBD4B4;border-radius:12px;margin-bottom:20px;">
@@ -326,7 +419,7 @@ export function buildNewsletterPayload({
             </td>
           </tr>
 
-          <!-- 2. Next 4 Days -->
+          <!-- 2. Next 4 Days (Swiss Oversized Date Numerals) -->
           <tr>
             <td>
               ${renderNext4DaysHtml(data.events || [], data.categories || {}, nzDate)}
@@ -340,9 +433,23 @@ export function buildNewsletterPayload({
             </td>
           </tr>
 
+          <!-- 4. Always Good Pick of the Issue -->
+          <tr>
+            <td>
+              ${renderAlwaysGoodSpotlightHtml(spotlight)}
+            </td>
+          </tr>
+
+          <!-- 5. Community Tip-Off Strip -->
+          <tr>
+            <td>
+              ${renderTipOffStripHtml()}
+            </td>
+          </tr>
+
           <!-- Footer -->
           <tr>
-            <td style="padding:12px 6px 0;text-align:center;font-size:12.5px;line-height:1.6;color:#505650;">
+            <td style="padding:10px 6px 0;text-align:center;font-size:12.5px;line-height:1.6;color:#505650;">
               <p style="margin:0 0 6px;font-weight:700;color:#141614;">aucklandia.com &mdash; Good things happen when you go outside.</p>
               <p style="margin:0 0 6px;">Sent every Monday &amp; Thursday in line with updates to <a href="${SITE_URL}/" style="color:#145239;font-weight:600;">aucklandia.com</a>.</p>
               <p style="margin:0;">
@@ -365,7 +472,7 @@ export function buildNewsletterPayload({
       const items = (data.events || []).filter((e) => e.date === iso).slice(0, 4);
       if (!items.length) return '';
       const lines = items.map((e) => `  - ${e.title} (${[e.time, e.venue, e.price].filter(Boolean).join(' · ')}) ${e.url || SITE_URL}`);
-      return `${formatShortNzDay(iso)}\n${lines.join('\n')}`;
+      return `${getSwissDayParts(iso).shortLabel}\n${lines.join('\n')}`;
     })
     .filter(Boolean)
     .join('\n\n');
@@ -375,6 +482,10 @@ export function buildNewsletterPayload({
     .slice(0, 4)
     .map((b) => `  - ${b.title} (${[b.dateLabel, b.venue, b.price].filter(Boolean).join(' · ')}) ${b.url || SITE_URL}`)
     .join('\n');
+
+  const spotlightText = spotlight
+    ? `\n--- ALWAYS GOOD: PICK OF THE ISSUE ---\n${spotlight.title} (${[spotlight.venue, spotlight.price].filter(Boolean).join(' · ')})\n${spotlight.verdict || spotlight.blurb || ''}\n${spotlight.url || `${SITE_URL}/#anytime`}`
+    : '';
 
   const text = [
     `AUCKLANDIA — ${editionInfo.pill.toUpperCase()}`,
@@ -386,7 +497,9 @@ export function buildNewsletterPayload({
     '--- NEXT 4 DAYS ---',
     next4DaysText,
     bookAheadText ? `\n--- BOOK AHEAD ---\n${bookAheadText}` : '',
+    spotlightText,
     '',
+    `Spotted a gig, exhibition, market, or pop-up we should list? Send a tip-off: ${SITE_URL}/#contact`,
     `Full calendar: ${SITE_URL}/`,
     `Unsubscribe: ${unsubscribeUrl}`
   ].filter((line) => line !== undefined).join('\n');
