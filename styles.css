@@ -1008,16 +1008,18 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .newsletter-input-row input[type="email"] {
   flex: 1 1 auto; min-width: 0;
-  min-height: 44px; padding: 10px 14px;
-  border: 1.5px solid var(--ak-border-strong);
+  min-height: 44px; padding: 11px 12px;
+  border: 1px solid var(--ak-border-hairline);
   border-radius: var(--ak-radius-sharp);
   background: var(--ak-bg-canvas);
   color: var(--ak-ink-primary);
-  font-size: 14.5px;
+  font-family: var(--ak-font-sans);
+  font-size: 15px;
 }
 .newsletter-input-row input[type="email"]:focus {
   outline: none;
-  border-color: var(--ak-accent-primary);
+  border-color: var(--ak-ink-primary);
+  background: var(--ak-bg-surface);
 }
 .newsletter-turnstile { margin-top: 10px; }
 .ak-newsletter-form .field-error:empty { display: none; }
