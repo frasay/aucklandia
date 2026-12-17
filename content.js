@@ -1365,24 +1365,44 @@ window.AUCKLANDIA = {
       "url": "https://freidas.co.nz/"
     },
     {
-      "id": "drink-kemuri-hifi",
+      "id": "drink-achos",
       "group": "drinking",
       "category": "food",
-      "title": "Kemuri Hi-Fi",
-      "venue": "Basement, 1 Queen St, City Centre",
-      "suburb": "City Centre",
-      "when": "Tue–Sat from 5:00pm",
+      "title": "309 Acho’s",
+      "venue": "309 Karangahape Rd, City Centre",
+      "suburb": "K’ Road",
+      "when": "Mon 5:00pm–12:00am, Tue–Sat 5:00pm–2:00am",
       "price": "Walk-in",
-      "blurb": "Tokyo-inspired basement vinyl listening bar with a custom Tub’s Audio hi-fi sound system, Japanese whisky, and cocktails.",
-      "verdict": "Low-lit, acoustically treated refuge built for people who care about how records sound.",
-      "tip": "Check Resident Advisor or UnderTheRadar for late-night vinyl selector sessions.",
+      "blurb": "Late-night K’ Road Japanese izakaya and bar pouring Orion beer, whisky highballs, sake, and shochu alongside gyoza, buns, and DJs behind the bar.",
+      "verdict": "Unpretentious K’ Road nightlife institution — easy to drop in for a highball and stay past midnight.",
+      "tip": "Closed Sundays; they also run a sister lunch and late-night spot down the road at 146A K’ Road.",
       "stamps": [
-        "Listening bar",
-        "Vinyl hi-fi",
-        "Whisky"
+        "Japanese izakaya",
+        "K’ Road",
+        "Late-night"
       ],
-      "source": "Kemuri Hi-Fi",
-      "url": "https://ra.co/clubs/245920"
+      "source": "309 Acho’s",
+      "url": "https://www.aucklandnz.com/explore/achos"
+    },
+    {
+      "id": "drink-the-bramble",
+      "group": "drinking",
+      "category": "food",
+      "title": "The Bramble",
+      "venue": "284 Onehunga Mall, Onehunga",
+      "suburb": "Onehunga",
+      "when": "Mon–Tue 4:00pm–10:00pm, Wed–Thu to 12:00am, Fri–Sat to 2:00am",
+      "price": "Walk-in",
+      "blurb": "Intimate Onehunga neighbourhood wine, craft beer, and cocktail bar opening onto a leafy garden courtyard out the back.",
+      "verdict": "Low-lit suburban local pouring cocktails and good tunes in Onehunga since 2007.",
+      "tip": "Closed Sundays; grab a table in the back courtyard on warm evenings or stay late on weekends.",
+      "stamps": [
+        "Cocktail bar",
+        "Courtyard",
+        "Onehunga"
+      ],
+      "source": "The Bramble",
+      "url": "https://thebramble.co.nz/"
     },
     {
       "id": "drink-apero",
@@ -1787,24 +1807,24 @@ window.AUCKLANDIA = {
       "url": "https://freidas.co.nz/"
     },
     {
-      "id": "drink-kemuri-hifi",
+      "id": "drink-achos",
       "group": "drinking",
       "category": "food",
-      "title": "Kemuri Hi-Fi",
-      "venue": "Basement, 1 Queen St, City Centre",
-      "suburb": "City Centre",
-      "when": "Tue–Sat from 5:00pm",
+      "title": "309 Acho’s",
+      "venue": "309 Karangahape Rd, City Centre",
+      "suburb": "K’ Road",
+      "when": "Mon 5:00pm–12:00am, Tue–Sat 5:00pm–2:00am",
       "price": "Walk-in",
-      "blurb": "Tokyo-inspired basement vinyl listening bar with a custom Tub’s Audio hi-fi sound system, Japanese whisky, and cocktails.",
-      "verdict": "Low-lit, acoustically treated refuge built for people who care about how records sound.",
-      "tip": "Check Resident Advisor or UnderTheRadar for late-night vinyl selector sessions.",
+      "blurb": "Late-night K’ Road Japanese izakaya and bar pouring Orion beer, whisky highballs, sake, and shochu alongside gyoza, buns, and DJs behind the bar.",
+      "verdict": "Unpretentious K’ Road nightlife institution — easy to drop in for a highball and stay past midnight.",
+      "tip": "Closed Sundays; they also run a sister lunch and late-night spot down the road at 146A K’ Road.",
       "stamps": [
-        "Listening bar",
-        "Vinyl hi-fi",
-        "Whisky"
+        "Japanese izakaya",
+        "K’ Road",
+        "Late-night"
       ],
-      "source": "Kemuri Hi-Fi",
-      "url": "https://ra.co/clubs/245920"
+      "source": "309 Acho’s",
+      "url": "https://www.aucklandnz.com/explore/achos"
     },
     {
       "id": "eats-pici",

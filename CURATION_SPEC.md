@@ -68,7 +68,7 @@ Run this five-step workflow every week via `scripts/curate.mjs`:
 | 24 | **The Powerstation** | `https://www.powerstation.net.nz/` | Mid-sized international indie, post-punk, synth, electronic & cult rock tours | Clean HTML scrape (exclude tribute bands) |
 | 25 | **The Tuning Fork** | `https://www.tuningfork.co.nz/` | Intimate international indie, alt-folk, shoegaze, touring cult comedy | HTML/JS scrape (exclude generic theme parties) |
 | 26 | **Q Theatre** | `https://www.qtheatre.co.nz/` | High-concept indie theatre, alt-comedy, AAF & May Comedy Fest hub | Apply strict Part 3 content blocklist |
-| 27 | **Basement Theatre** | `https://basementtheatre.co.nz/` | Offbeat emerging indie theatre, weird concept comedy, Fringe hub | Shopify HTML; apply strict Part 3 blocklist |
+| 27 | **The Basement (Basement Theatre)** | `https://basementtheatre.co.nz/` | Underground comedy, live music, offbeat emerging indie theatre, Fringe hub | Shopify HTML; apply strict Part 3 blocklist |
 | 28 | **NZIFF (Year-Round + Festival)** | `https://www.nziff.co.nz/` | Main festival (**Jul–Aug**) + year-round **NZIFF Presents** cult restorations & indie docs | Crawl weekly year-round; ramp up Jun–Aug |
 
 **Seasonal Festival Monitors (Auto-Activated During Active Months):**

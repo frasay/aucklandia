@@ -192,8 +192,14 @@
     $('#venue-source').textContent = `Source: ${item.source}`;
 
     const link = $('#venue-link');
-    if (item.url) { link.href = item.url; link.hidden = false; }
-    else { link.hidden = true; }
+    if (item.url) {
+      const isFreeOrWalkIn = /\b(?:free|koha|walk[- ]?in)\b/i.test(item.price || '');
+      link.textContent = isFreeOrWalkIn ? 'More info' : 'Tickets & info';
+      link.href = item.url;
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+    }
 
     $('#venue-stamps').innerHTML = (item.stamps || [])
       .map(s => `<span class="venue-tag">${s}</span>`)

@@ -74,7 +74,7 @@ export const LIVE_SOURCES = [
   { name: 'The Powerstation', category: 'E: Major/Indie/Festivals', url: 'https://www.powerstation.net.nz/', limit: 2600 },
   { name: 'The Tuning Fork', category: 'E: Major/Indie/Festivals', url: 'https://www.tuningfork.co.nz/', limit: 2400 },
   { name: 'Q Theatre', category: 'E: Major/Indie/Festivals', url: 'https://www.qtheatre.co.nz/', limit: 2200 },
-  { name: 'Basement Theatre', category: 'E: Major/Indie/Festivals', url: 'https://basementtheatre.co.nz/', limit: 2200 },
+  { name: 'The Basement (Basement Theatre)', category: 'E: Major/Indie/Festivals (Underground Comedy/Music/Theatre)', url: 'https://basementtheatre.co.nz/', limit: 2400 },
   { name: 'NZIFF', category: 'E: Major/Indie/Festivals', url: 'https://www.nziff.co.nz/', limit: 2200 },
   { name: 'Auckland Arts Festival', category: 'E: Seasonal Festival (Feb–Mar)', url: 'https://www.aaf.co.nz/', limit: 2400, activeMonths: [2, 3] },
   { name: 'Auckland Writers Festival', category: 'E: Seasonal Festival (Apr–May)', url: 'https://www.writersfestival.co.nz/', limit: 2400, activeMonths: [4, 5] },
@@ -401,7 +401,7 @@ function isPoolItemOpenOnDate(item, isoDate, dow) {
   }
   if (item.id === 'out-artspace' && (dow === 0 || dow === 1)) return false;
   if (item.id === 'drink-bar-martin' && dow === 1) return false;
-  if (item.id === 'drink-kemuri-hifi' && (dow === 0 || dow === 1)) return false;
+  if ((item.id === 'drink-achos' || item.id === 'drink-the-bramble') && dow === 0) return false;
   if (item.id === 'drink-apero' && (dow === 0 || dow === 6)) return false;
   const untilIso = parseUntilDateIso(item.when);
   if (untilIso && isoDate > untilIso) return false;
