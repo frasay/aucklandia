@@ -625,12 +625,14 @@ function renderBookAheadHtml(data, visibleDays) {
 
 function renderAnytimeHtml(data) {
   const cats = data.categories || {};
+  const groupLabels = { coffee: 'Coffee', drinking: 'Drinking', eats: 'Eats' };
   return (data.anytime || []).map(item => {
     const c = cats[item.category] || { light: '#145239', label: item.category };
+    const badge = groupLabels[item.group] || c.label;
     return `<article class="guide-card" role="button" tabindex="0" data-open-id="${escapeHtml(item.id)}" aria-haspopup="dialog" style="--chip-color:${escapeHtml(c.light)};">
               <div>
                 <div class="guide-card-top">
-                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(item.category, 'cat-tag-ico')}${escapeHtml(c.label)}</span>
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(item.category, 'cat-tag-ico')}${escapeHtml(badge)}</span>
                   <span class="guide-suburb">${escapeHtml(item.suburb)} · ${escapeHtml(item.price)}</span>
                 </div>
                 <h3>${escapeHtml(item.title)}</h3>
@@ -971,8 +973,14 @@ ${safeJsonLd(roundupGraph)}
         if (btn) btn.textContent = night ? 'Daylight' : 'After-Hours';
         if (meta) meta.setAttribute('content', night ? '#0D1B2E' : '#F8F4DF');
       };
+      const getNzDefault = () => {
+        try {
+          const h = Number(new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', hour12: false }).format(new Date()));
+          return (h >= 18 || h < 6) ? 'afterhours' : 'daylight';
+        } catch { return 'daylight'; }
+      };
       const saved = (() => { try { return localStorage.getItem('ak-theme'); } catch { return null; } })();
-      apply(saved === 'afterhours' ? 'afterhours' : 'daylight');
+      apply((saved === 'afterhours' || saved === 'daylight') ? saved : getNzDefault());
       if (btn) btn.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'afterhours' ? 'daylight' : 'afterhours';
         apply(next);

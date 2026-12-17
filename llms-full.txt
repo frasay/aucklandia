@@ -473,104 +473,174 @@
 
 ## Always Good Auckland Places (Bars, Breweries, Markets, Galleries & Walks)
 
+- **Red Rabbit Coffee Co.** (Bars & kai)
+  - Where: 7 Faraday St, Parnell (Parnell, Auckland)
+  - Hours / cadence: Daily from 7:00am
+  - Cost: Walk-in
+  - Summary: Independent specialty roastery and espresso bar pouring dialled-in filter and flat whites in a sunny Parnell lane. Consistent single-origin espresso and batch brew, with beans roasted on site.
+  - Practical tip: Ask what is on the single-origin filter tap and grab a bag of beans for home.
+  - Official link (Red Rabbit Coffee Co.): https://redrabbitcoffee.co.nz/
+- **Ozone Coffee Roasters** (Bars & kai)
+  - Where: 18 Westmoreland St West, Grey Lynn (Grey Lynn, Auckland)
+  - Hours / cadence: Daily from 7:00am
+  - Cost: Walk-in
+  - Summary: Spacious Grey Lynn roastery, tasting bar, and all-day kitchen built around direct-trade specialty coffee. Reliable West Auckland morning anchor with plenty of bench space and sharp pour-overs.
+  - Practical tip: Sit at the brew bar if you want to chat through the current seasonal roasts.
+  - Official link (Ozone Coffee): https://ozonecoffee.co.nz/
+- **Kōkako Organic Coffee** (Bars & kai)
+  - Where: Commercial Bay & Mt Eden (City Centre / Mt Eden, Auckland)
+  - Hours / cadence: Mon–Fri from 7:00am
+  - Cost: Walk-in
+  - Summary: Auckland Fairtrade organic roaster known for clean, bright espresso, cold brew, and ethical sourcing. One of Tāmaki Makaurau’s longest-running independent roasters with zero gimmicks.
+  - Practical tip: Pick up a nitro cold brew or seasonal filter before catching a downtown ferry.
+  - Official link (Kōkako Organic Coffee): https://www.kokako.co.nz/
+- **Allpress Espresso Roastery** (Bars & kai)
+  - Where: 8 Drake St, Freemans Bay (Freemans Bay, Auckland)
+  - Hours / cadence: Mon–Fri 7:00am–3:00pm
+  - Cost: Walk-in
+  - Summary: Hot-air roastery and courtyard café tucked behind Victoria Park, serving crisp espresso and fresh sandwiches. Classic Auckland coffee institution with a calm courtyard away from the main road.
+  - Practical tip: Best visited mid-morning on a weekday when the roaster is running.
+  - Official link (Allpress Espresso): https://allpress.com/
+- **Dear Deer Coffee Roasting Bar** (Bars & kai)
+  - Where: Onehunga, Ellerslie & Newmarket (Onehunga / Ellerslie, Auckland)
+  - Hours / cadence: Daily from 7:30am
+  - Cost: Walk-in
+  - Summary: Micro-roastery roasting small batches to order from over 30 global green-bean origins. Serious bean selection for filter drinkers, especially the Onehunga and Ellerslie bars.
+  - Practical tip: Order a hand-poured V60 and pick a custom roast profile if you are buying whole beans.
+  - Official link (Dear Deer Coffee): https://deardeercoffee.co.nz/
+- **Coffee Supreme** (Bars & kai)
+  - Where: Good One, 42 Douglas St, Ponsonby (Ponsonby, Auckland)
+  - Hours / cadence: Mon–Sat from 7:00am
+  - Cost: Walk-in
+  - Summary: No-frills Ponsonby tasting room and espresso counter from the veteran NZ roaster. Fast, well-pulled coffee in a stripped-back space with great playlists.
+  - Practical tip: Grab a quick batch brew and toast on your way up to Karangahape Road.
+  - Official link (Coffee Supreme): https://coffeesupreme.com/
+- **Bar Martin** (Bars & kai)
+  - Where: 43 Martin Ave, Mt Albert (Mt Albert, Auckland)
+  - Hours / cadence: Tue–Sat from 3:00pm, Sun from 2:00pm
+  - Cost: Walk-in
+  - Summary: Neighbourhood wine bar, craft beer spot, and bottle shop with a leafy courtyard in Mt Albert. The gold standard for an Auckland suburban local — sharp wine list, good records, and zero pretence.
+  - Practical tip: Walk-ins are easy early evening; you can also buy bottles off the shelf to take home.
+  - Official link (Bar Martin): https://www.barmartin.co.nz/
+- **Freida Margolis** (Bars & kai)
+  - Where: 440 Richmond Rd, Grey Lynn (Grey Lynn, Auckland)
+  - Hours / cadence: Wed–Sun from 4:00pm
+  - Cost: Walk-in
+  - Summary: Snug West Lynn neighbourhood wine bar hosting regular live jazz, acoustic sets, and vinyl nights. Warm timber room where half the suburb ends up on a Friday night.
+  - Practical tip: Check their weekly gig board for intimate Sunday afternoon live music.
+  - Official link (Freida Margolis): https://freidas.co.nz/
+- **Kemuri Hi-Fi** (Bars & kai)
+  - Where: Basement, 1 Queen St, City Centre (City Centre, Auckland)
+  - Hours / cadence: Tue–Sat from 5:00pm
+  - Cost: Walk-in
+  - Summary: Tokyo-inspired basement vinyl listening bar with a custom Tub’s Audio hi-fi sound system, Japanese whisky, and cocktails. Low-lit, acoustically treated refuge built for people who care about how records sound.
+  - Practical tip: Check Resident Advisor or UnderTheRadar for late-night vinyl selector sessions.
+  - Official link (Kemuri Hi-Fi): https://ra.co/clubs/245920
+- **Apéro Food & Wine** (Bars & kai)
+  - Where: 280 Karangahape Rd, City Centre (K’ Road, Auckland)
+  - Hours / cadence: Mon–Fri from 5:00pm (Thu–Fri lunch)
+  - Cost: Walk-in / Book
+  - Summary: Intimate K’ Road wine bar pouring thoughtful French and NZ drops alongside house-made charcuterie. Unpretentious K’ Road staple — pull up a stool at the bar before a gig down the street.
+  - Practical tip: Closed weekends; ideal for a midweek glass of wine and the house sausage.
+  - Official link (Apéro Food & Wine): https://www.apero.co.nz/
+- **Small Gods Taproom** (Bars & kai)
+  - Where: 55B New North Rd, Eden Terrace (Eden Terrace, Auckland)
+  - Hours / cadence: Wed–Sun from 3:00pm
+  - Cost: Walk-in
+  - Summary: Independent small-batch craft brewery and taproom pouring crisp lagers, pale ales, and seasonal releases. Relaxed Eden Terrace brewery right between K’ Road and Kingsland.
+  - Practical tip: Great pre-gig stop before walking to The Powerstation or BIG FAN.
+  - Official link (Small Gods Brewing): https://www.smallgods.co.nz/
 - **Urbanaut Brewing Co.** (Bars & kai)
-  - Where: 597 New North Rd, Kingsland (Taproom) & 63 Fort St (Burgernaut) (Kingsland / City Centre, Auckland)
-  - Hours / cadence: Fortnightly rotation · Kingsland & Fort St
+  - Where: 597 New North Rd, Kingsland (Kingsland, Auckland)
+  - Hours / cadence: Wed–Sun from 3:00pm
   - Cost: Walk-in
-  - Summary: Independent Kingsland warehouse brewery and taproom pouring fresh craft beers alongside Burgernaut smashburgers. Set right inside the working brewhouse on New North Rd — crisp seasonal releases on tap, strong non-alcoholic options, and reliable burgers.
-  - Practical tip: Kingsland Taproom is open daily (from 4pm Mon, noon Tue–Sun); walk-ins welcome and dogs fine on lead.
+  - Summary: Working Kingsland craft brewery pouring fresh tap releases and cans straight from the brewhouse. Unfussy suburban taproom with rotating small-batch beers and Burgernaut next door.
+  - Practical tip: Pair a pint here with a gig up the road at BIG FAN in Morningside.
   - Official link (Urbanaut Brewing Co.): https://www.urbanautbeer.com/
-- **Galbraith’s Alehouse** (Bars & kai)
-  - Where: 2 Mt Eden Rd, Grafton (Grafton, Auckland)
-  - Hours / cadence: Fortnightly rotation · Open daily from noon
-  - Cost: Walk-in
-  - Summary: Auckland’s landmark real-ale brewpub with hand-pulled cask beers and a tiered basalt beer garden. Unpretentious, consistent, and ideally placed five minutes from The Powerstation.
-  - Practical tip: Order a pint off the hand-pull pumps and sit outside in the terraced garden.
-  - Official link (Galbraith’s Alehouse): https://alehouse.co.nz/
-- **Sunset Bar (Sudima Rooftop)** (Bars & kai)
-  - Where: Top floor, 63–67 Nelson St (City Centre, Auckland)
-  - Hours / cadence: Fortnightly rotation · Rooftop bar
-  - Cost: Walk-in
-  - Summary: Open-air rooftop terrace with clear views west toward the Waitākere Ranges. Relaxed seating, strong cocktail list, and genuine late-afternoon sun without feeling overly formal.
-  - Practical tip: Go on a clear evening around 6pm for the best light.
-  - Official link (Sunset Bar): https://sunsetbar.co.nz/
-- **Northcote Tavern** (Bars & kai)
-  - Where: 37 Queen St, Northcote Point (Northcote Point, Auckland)
-  - Hours / cadence: Fortnightly rotation · Open daily from 11am
-  - Cost: Walk-in
-  - Summary: 1884 wooden pub and generous harbourside garden just past the bridge. One of the best sunny afternoon pubs in Tāmaki Makaurau, easy to reach by ferry or car.
-  - Practical tip: Catch the Northcote Point ferry from downtown and walk five minutes up the hill.
-  - Official link (Northcote Tavern): https://northcotetavern.co.nz/
-- **Hallertau Brewery & Biergarten** (Bars & kai)
-  - Where: 1171 Coatesville-Riverhead Hwy (Riverhead) & 26 Clevedon-Kawakawa Rd (Clevedon) (Riverhead / Clevedon, Auckland)
-  - Hours / cadence: Fortnightly rotation · Riverhead & Clevedon
-  - Cost: Walk-in / Book
-  - Summary: Freshly brewed craft beers pouring across two large outdoor biergartens, with wood-fired pizza and weekend DJs. Up to 21 Hallertau beers on tap — from crisp lagers and the Numbers range to zero-alcohol pale ale — with plenty of room to settle in across both West and South-East Auckland.
-  - Practical tip: Book a biergarten table on sunny weekends, or head out midweek for a quieter pint and wood-fired pizza.
-  - Official link (Hallertau Brewery): https://hallertau.co.nz/
-- **Queens Rooftop & Wineshop** (Bars & kai)
-  - Where: Level 21, 1 Queen St (Commercial Bay) (City Centre, Auckland)
-  - Hours / cadence: Fortnightly rotation · Rooftop bar
-  - Cost: Walk-in / Book
-  - Summary: 270-degree views over the Waitematā Harbour, strong wine list, and raw seafood plates. Easy to reach right by Britomart and the ferry terminal — works equally well for one drink or dinner.
-  - Practical tip: Enter via the ground-floor wineshop off Queen St to take the dedicated lift.
-  - Official link (Queens Rooftop): https://www.queensrooftop.co.nz/
-- **Central Flea Market (Balmoral)** (Markets & pop-ups)
-  - Where: 170 Balmoral Rd, Balmoral (Balmoral, Auckland)
-  - Hours / cadence: Fortnightly Sundays · 8:00am–1:00pm
-  - Cost: Free entry
-  - Summary: Curated vintage clothing, recycled furniture, vinyl, and street kai — strictly second-hand and handmade stallholders. One of Auckland’s sharpest flea markets, with genuine vintage and recycled finds rather than mass-produced stalls.
-  - Practical tip: Runs most Sundays through summer (plus occasional Saturday tour dates) — check centralflea.com for exact dates.
-  - Official link (Central Flea Market): https://www.centralflea.com/
-- **Clevedon Village Farmers Market** (Markets & pop-ups)
-  - Where: Clevedon A&P Showgrounds, 107 Monument Rd (Clevedon, Auckland)
-  - Hours / cadence: Every Sunday · 8:00am–1:00pm
-  - Cost: Free entry
-  - Summary: South Auckland growers, artisan cheese, sourdough, pastries, and fresh produce under the trees. Easy Sunday drive out of the city for genuine local produce and kai, with plenty of free parking.
-  - Practical tip: Go early before the best loaves sell out, then pair with lunch at Hallertau Clevedon down the road.
-  - Official link (Clevedon Village Farmers Market): https://www.clevedonfarmersmarket.co.nz/
-- **Waiheke Ostend Saturday Market** (Markets & pop-ups)
-  - Where: Waiheke War Memorial Hall & Anzac Reserve, 76 Ostend Rd (Waiheke Island, Auckland)
-  - Hours / cadence: Every Saturday · 8:00am–1:00pm
-  - Cost: Free entry
-  - Summary: Weekly Waiheke island market mixing fresh produce, baking, vintage goods, and live local music. Worth catching an early Saturday ferry for — relaxed island pace with indoor and outdoor stalls.
-  - Practical tip: Runs rain or shine; take the island bus straight from Matiatia Wharf to Ostend.
-  - Official link (Waiheke Ostend Market): https://www.waihekeostendmarket.co.nz/
+- **Pici** (Bars & kai)
+  - Where: Shop 22, St Kevin’s Arcade, 183 K’ Rd (K’ Road, Auckland)
+  - Hours / cadence: Daily from 5:00pm (Fri–Sat lunch)
+  - Cost: $18–$36
+  - Summary: Handmade pasta and natural wine bar tucked inside St Kevin’s Arcade directly above Whammy Bar. Simple, sharp cacio e pepe and cheesecake in the beating heart of K’ Road.
+  - Practical tip: Walk-ins can grab a glass at Pici Wine Bar next door while waiting for a table.
+  - Official link (Pici): https://www.picipasta.co.nz/
+- **Bar Magda** (Bars & kai)
+  - Where: 25B Cross St, off K’ Road (K’ Road, Auckland)
+  - Hours / cadence: Wed–Mon from 5:00pm (late Fri–Sat)
+  - Cost: $$
+  - Summary: Subterranean Filipino bistro and late-night cocktail bar tucked down Cross Street. Moody basement dining room with bold flavours, sharp cocktails, and late-night hours.
+  - Practical tip: Stays open until 1am on Fridays and Saturdays — rare for Auckland.
+  - Official link (Bar Magda): https://www.barmagda.co.nz/
+- **Gemmayze Street** (Bars & kai)
+  - Where: Shop 16, St Kevin’s Arcade, 183 K’ Rd (K’ Road, Auckland)
+  - Hours / cadence: Tue–Sun from 5:00pm
+  - Cost: $$
+  - Summary: Warm, generous Lebanese dining room in St Kevin’s Arcade built around shared mezze and charcoal-grilled plates. One of Auckland’s most beloved independent restaurants, with views out over Myers Park.
+  - Practical tip: Go with a group and order the Jeeb set menu so you do not have to choose.
+  - Official link (Gemmayze Street): https://www.gemmayzestreet.co.nz/
+- **Lilian** (Bars & kai)
+  - Where: 472 Richmond Rd, Grey Lynn (Grey Lynn, Auckland)
+  - Hours / cadence: Tue–Sun from 5:00pm
+  - Cost: $$
+  - Summary: Walk-in neighbourhood bistro in West Lynn turning out wood-fired flatbreads, seasonal plates, and natural wine. No-bookings neighbourhood buzz — put your name down and have a drink across the road at Freida’s.
+  - Practical tip: Arrive before 6pm for the easiest walk-in seating.
+  - Official link (Lilian): https://www.lilian.co.nz/
+- **Cazador** (Bars & kai)
+  - Where: 854 Dominion Rd, Mt Eden (Mt Eden, Auckland)
+  - Hours / cadence: Tue–Sat from 5:30pm
+  - Cost: $$–$$$
+  - Summary: Independent Dominion Road institution specialising in wild game, house charcuterie, and a deep sherry and wine list. Zero-trend, deeply crafted Auckland dining room that has been doing its own thing since 1987.
+  - Practical tip: Pop into the Cazador Delicatessen next door during the day for terrines and sandwiches.
+  - Official link (Cazador): https://www.cazador.co.nz/
+- **Peach’s Hot Chicken** (Bars & kai)
+  - Where: 100 Queens Rd, Panmure (Panmure, Auckland)
+  - Hours / cadence: Wed–Sun 11:30am–9:00pm
+  - Cost: Under $25
+  - Summary: Cult East Auckland spot serving crisp Nashville-style hot chicken, pickles, waffles, and local craft beers. Worth the trip out to Panmure — serious spice levels and honest, unfussy comfort kai.
+  - Practical tip: Medium is plenty hot for most people; Holy Cluck is strictly for heat-seekers.
+  - Official link (Peach’s Hot Chicken): https://www.peachshotchicken.com/
 - **Objectspace** (Art & galleries)
   - Where: 13 Rose Rd, Ponsonby (Ponsonby, Auckland)
-  - Hours / cadence: Open Tue–Sun · Free
+  - Hours / cadence: Tue–Sun 10:00am–5:00pm (closed Mon)
   - Cost: Free
-  - Summary: Dedicated gallery for design, craft, and architecture in Aotearoa. Consistently thoughtful shows and a well-curated design bookshop inside.
-  - Practical tip: Check the current summer reopening exhibitions before you go.
+  - Summary: Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building. Thoughtful, consistently sharp exhibitions with free entry and zero pretension.
+  - Practical tip: Closed Mondays; pair a visit with coffee on Rose Road or a walk down to K’ Road.
   - Official link (Objectspace): https://www.objectspace.org.nz/
-- **Gow Langsford Gallery** (Art & galleries)
-  - Where: 26 Lorne St (CBD) & 4 Princes St (Onehunga) (City Centre / Onehunga, Auckland)
-  - Hours / cadence: City & Onehunga · Free
+- **Artspace Aotearoa** (Art & galleries)
+  - Where: 292 Karangahape Rd, City Centre (K’ Road, Auckland)
+  - Hours / cadence: Tue–Sat 11:00am–5:00pm (closed Sun–Mon)
   - Cost: Free
-  - Summary: Two contemporary galleries showing leading New Zealand and international artists. Currently showing André Hemer’s To touch a cloud while standing on the ground until 24 December.
-  - Practical tip: Visit both the Lorne St room and the larger Onehunga space on separate trips.
-  - Official link (Gow Langsford Gallery): https://gowlangsfordgallery.co.nz/exhibitions/
-- **Picasso: Designed by Paul Smith** (Art & galleries)
-  - Where: Auckland Art Gallery Toi o Tāmaki (City Centre, Auckland)
-  - Hours / cadence: Until 1 Feb 2027
-  - Cost: Ticketed
-  - Summary: Major Musée Picasso Paris loan exhibition staged by British designer Sir Paul Smith. Clear, engaging hang that brings fresh energy to familiar works.
-  - Practical tip: Weekday mornings are calmest; free general gallery rooms are open downstairs.
-  - Official link (Auckland Art Gallery): https://www.aucklandartgallery.com/
-- **Maungauika (North Head) & Maungawhau** (Walks & maunga)
-  - Where: Devonport & Mt Eden (Devonport / Mt Eden, Auckland)
-  - Hours / cadence: Open daily · Free
+  - Summary: Independent contemporary art space above K’ Road commissioning experimental installations, sound art, and public kōrero. Essential stop for contemporary ngā toi before dinner or a gig on the street.
+  - Practical tip: Watch for late-night Thursday openings and free artist talks.
+  - Official link (Artspace Aotearoa): https://artspace-aotearoa.nz/
+- **Te Uru Waitākere Contemporary Gallery** (Art & galleries)
+  - Where: 420 Titirangi Rd, Titirangi (Titirangi, Auckland)
+  - Hours / cadence: Daily 10:00am–4:30pm
   - Cost: Free
-  - Summary: Two accessible volcanic maunga offering clear 360-degree views of the city and moana. Easy 45-minute walks you can fit into any clear afternoon without driving far.
-  - Practical tip: Take the 12-minute ferry to Devonport for Maungauika, or walk Maungawhau at dusk.
-  - Official link (DOC / Tūpuna Maunga Authority): https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/north-head-historic-reserve/
-- **Mercer Bay Loop (Piha)** (Walks & maunga)
-  - Where: Log Race Rd carpark, Piha (Waitākere Ranges, Auckland)
-  - Hours / cadence: Open daily · 1 hr loop
+  - Summary: West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists. Worth the bush drive up to Titirangi — pair it with a West Coast track or village coffee.
+  - Practical tip: Check their events page for hands-on adult craft workshops and exhibition openings.
+  - Official link (Te Uru): https://teuru.org.nz/
+- **Central Flea Market** (Markets & pop-ups)
+  - Where: 170 Balmoral Rd, Balmoral (Balmoral, Auckland)
+  - Hours / cadence: Selected Sundays 8:30am–1:30pm
+  - Cost: Free entry
+  - Summary: Neighbourhood Sunday market with vintage clothing, vinyl records, local makers, and street kai. Easy Sunday morning wander right beside Dominion Road.
+  - Practical tip: Check centralflea.com for exact Sunday dates and arrive before 10am for the best records.
+  - Official link (Central Flea Market): https://www.centralflea.com/
+- **Clevedon Village Farmers Market** (Markets & pop-ups)
+  - Where: 107 Monument Rd, Clevedon (Clevedon, Auckland)
+  - Hours / cadence: Every Sunday 8:00am–1:00pm
+  - Cost: Free entry
+  - Summary: South Auckland growers’ market with artisan cheese, sourdough, organic produce, and live acoustic sets. Proper Sunday morning drive out of the city with wide-open showgrounds.
+  - Practical tip: Bring a chilly bag for dairy and swing past Maraetai or Duder Regional Park after.
+  - Official link (Clevedon Farmers Market): https://www.clevedonfarmersmarket.co.nz/
+- **Mercer Bay Loop & Te Henga Walkway** (Walks & maunga)
+  - Where: Log Race Rd / Bethells Beach, Waitākere Ranges (Waitākere Ranges, Auckland)
+  - Hours / cadence: Open daily (check DOC track status)
   - Cost: Free
-  - Summary: One-hour clifftop loop with wide views along the west coast and Tasman moana. Short, well-maintained track delivering dramatic sea-cliff views for modest effort.
-  - Practical tip: Go 90 minutes before sunset and bring a windproof layer. Check footwear at the kauri dieback wash station.
-  - Official link (DOC / Auckland Council): https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/aklpaths/Pages/path-detail.aspx?ItemId=120
+  - Summary: Dramatic West Coast sea-cliff tracks overlooking the Tasman Sea with sweeping coastal views. Fastest way to reset your head — wild black-sand coast 45 minutes from town.
+  - Practical tip: Scrub boots at kauri dieback stations and bring a windproof layer even on sunny days.
+  - Official link (DOC Auckland): https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waitakere-ranges/tracks/mercer-bay-loop-track/
 
 ## Weekly Roundup: This week in Tāmaki Makaurau: 17–23 December
 

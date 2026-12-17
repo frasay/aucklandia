@@ -393,10 +393,16 @@ function getRecurringFixturesForDate(isoDate, dow) {
 function isPoolItemOpenOnDate(item, isoDate, dow) {
   const mmdd = isoDate.slice(5);
   const isMajorHoliday = mmdd === '12-25' || mmdd === '01-01';
-  if (isMajorHoliday) return item.group === 'walks';
-  if (item.group === 'markets') return false; // Handled explicitly by verified market fixtures
-  if (item.id === 'gallery-objectspace' && dow === 1) return false;
-  if (item.id === 'gallery-gow-langsford' && (dow === 0 || mmdd === '12-26')) return false;
+  if (isMajorHoliday) return item.category === 'walks';
+  if (item.category === 'markets') return false; // Handled explicitly by verified market fixtures
+  if (item.group === 'coffee' || item.group === 'eats') return false; // Keep runway gap-filler focused on galleries, walks & bars
+  if (item.id === 'out-objectspace' || item.id === 'gallery-objectspace') {
+    if (dow === 1) return false;
+  }
+  if (item.id === 'out-artspace' && (dow === 0 || dow === 1)) return false;
+  if (item.id === 'drink-bar-martin' && dow === 1) return false;
+  if (item.id === 'drink-kemuri-hifi' && (dow === 0 || dow === 1)) return false;
+  if (item.id === 'drink-apero' && (dow === 0 || dow === 6)) return false;
   const untilIso = parseUntilDateIso(item.when);
   if (untilIso && isoDate > untilIso) return false;
   return true;
@@ -408,13 +414,13 @@ function buildRunwayEventFromPool(poolItem, isoDate, usedIds) {
   while (usedIds.has(id)) {
     id = `runway-${poolItem.id}-${isoDate}-${suffix++}`;
   }
-  const time = poolItem.group === 'walks'
+  const time = poolItem.category === 'walks'
     ? 'Open all day'
-    : poolItem.group === 'art'
+    : poolItem.category === 'art'
       ? '10:00am–5:00pm'
-      : poolItem.id === 'bar-urbanaut'
+      : poolItem.id === 'drink-urbanaut'
         ? 'From 4:00pm'
-        : 'From 12:00pm';
+        : 'From 3:00pm';
 
   return {
     id,
@@ -1247,8 +1253,8 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
   if (!Array.isArray(data.bookAhead) || data.bookAhead.length < 4) {
     errors.push(`bookAhead must have at least 4 upcoming items (got ${data.bookAhead?.length ?? 0})`);
   }
-  if (!Array.isArray(data.anytime) || data.anytime.length !== 9) {
-    errors.push(`anytime (Always good) must contain exactly 9 cards (got ${data.anytime?.length ?? 0})`);
+  if (!Array.isArray(data.anytime) || data.anytime.length !== 12) {
+    errors.push(`anytime (Always good) must contain exactly 12 cards (got ${data.anytime?.length ?? 0})`);
   }
   if (!Array.isArray(data.articles) || data.articles.length !== 1) {
     errors.push(`articles must contain exactly 1 weekly roundup post (got ${data.articles?.length ?? 0})`);
@@ -1275,9 +1281,9 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
   }
 }
 
-/* Deterministic fortnightly 9-card selector (3 bars, 2 markets, 2 art galleries, 2 walks)
+/* Deterministic fortnightly 12-card selector (3 coffee, 3 drinking, 3 eats, 3 out & about)
    anchored at 2026-12-07 so each 14-day window smoothly rotates the Always Good pool. */
-function selectFortnightlyAnytime(pool, todayIso) {
+export function selectFortnightlyAnytime(pool, todayIso) {
   const anchorMs = Date.UTC(2026, 11, 7); // 2026-12-07
   const [y, m, d] = todayIso.split('-').map(Number);
   const todayMs = Date.UTC(y, m - 1, d);
@@ -1296,11 +1302,11 @@ function selectFortnightlyAnytime(pool, todayIso) {
   };
 
   return [
-    ...pickFromGroup('bars', 3),
-    ...pickFromGroup('markets', 2),
-    ...pickFromGroup('art', 2),
-    ...pickFromGroup('walks', 2)
-  ].slice(0, 9);
+    ...pickFromGroup('coffee', 3),
+    ...pickFromGroup('drinking', 3),
+    ...pickFromGroup('eats', 3),
+    ...pickFromGroup('out', 3)
+  ].slice(0, 12);
 }
 
 function extractJsonObject(text) {

@@ -372,19 +372,31 @@
   }
 
   /* =========================================================================
-     3. ALWAYS GOOD (FORTNIGHTLY 9-CARD ROTATION: BARS, MARKETS, GALLERIES & WALKS)
+     3. ALWAYS GOOD — TABBED HORIZONTAL RAIL (COFFEE, DRINKING, EATS & OUT)
      ========================================================================= */
   let anyFilter = 'all';
+  const ANY_GROUP_LABEL = {
+    coffee: 'Coffee',
+    drinking: 'Drinking',
+    eats: 'Eats'
+  };
+
+  function anyBadgeLabel(item) {
+    return ANY_GROUP_LABEL[item.group] || catLabel(item.category);
+  }
 
   function renderAnytime() {
     const mount = $('#anytime-grid');
     if (!mount) return;
-    const list = (data.anytime || []).filter(item => anyFilter === 'all' || item.group === anyFilter);
+    const pool = (Array.isArray(data.anytimePool) && data.anytimePool.length) ? data.anytimePool : (data.anytime || []);
+    const list = anyFilter === 'all'
+      ? (data.anytime || [])
+      : pool.filter(item => item.group === anyFilter);
     mount.innerHTML = list.map(item => `
       <article class="guide-card" role="button" tabindex="0" data-open-id="${item.id}" aria-haspopup="dialog" style="--chip-color:${catColor(item.category)};">
         <div>
           <div class="guide-card-top">
-            <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(item.category, 'cat-tag-ico')}${catLabel(item.category)}</span>
+            <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span>${iconSvg(item.category, 'cat-tag-ico')}${anyBadgeLabel(item)}</span>
             <span class="guide-suburb">${item.suburb} · ${item.price}</span>
           </div>
           <h3>${item.title}</h3>
@@ -408,9 +420,20 @@
         b.setAttribute('aria-pressed', String(on));
       });
       renderAnytime();
+      const rail = $('#anytime-grid');
+      if (rail) rail.scrollTo({ left: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
       trackEvent('filter_always_good', { group: anyFilter });
     });
   });
+
+  const scrollAnytimeRail = (dir) => {
+    const rail = $('#anytime-grid');
+    if (!rail) return;
+    const step = Math.max(280, Math.round(rail.clientWidth * 0.72));
+    rail.scrollBy({ left: dir * step, behavior: reduced.matches ? 'auto' : 'smooth' });
+  };
+  $('#anytime-prev')?.addEventListener('click', () => scrollAnytimeRail(-1));
+  $('#anytime-next')?.addEventListener('click', () => scrollAnytimeRail(1));
 
   /* Delegated quick-view trigger for all items */
   document.addEventListener('click', e => {
@@ -434,6 +457,19 @@
      ========================================================================= */
   const tempoBtn = $('#tempo-toggle');
   const metaTheme = $('#meta-theme-color');
+
+  function getDefaultNzTheme() {
+    try {
+      const h = Number(new Intl.DateTimeFormat('en-NZ', {
+        timeZone: 'Pacific/Auckland',
+        hour: '2-digit',
+        hour12: false
+      }).format(new Date()));
+      return (h >= 18 || h < 6) ? 'afterhours' : 'daylight';
+    } catch {
+      return 'daylight';
+    }
+  }
 
   function applyTheme(theme, skipRerender = false) {
     root.setAttribute('data-theme', theme);
@@ -464,9 +500,7 @@
   }
 
   const savedTheme = (() => { try { return localStorage.getItem('ak-theme'); } catch { return null; } })();
-  if (savedTheme === 'afterhours' || savedTheme === 'daylight') {
-    root.setAttribute('data-theme', savedTheme);
-  }
+  root.setAttribute('data-theme', (savedTheme === 'afterhours' || savedTheme === 'daylight') ? savedTheme : getDefaultNzTheme());
   if (tempoBtn) tempoBtn.addEventListener('click', flipTheme);
 
   /* =========================================================================

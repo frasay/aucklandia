@@ -191,8 +191,14 @@
         if (btn) btn.textContent = night ? 'Daylight' : 'After-Hours';
         if (meta) meta.setAttribute('content', night ? '#0D1B2E' : '#F8F4DF');
       };
+      const getNzDefault = () => {
+        try {
+          const h = Number(new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', hour12: false }).format(new Date()));
+          return (h >= 18 || h < 6) ? 'afterhours' : 'daylight';
+        } catch { return 'daylight'; }
+      };
       const saved = (() => { try { return localStorage.getItem('ak-theme'); } catch { return null; } })();
-      apply(saved === 'afterhours' ? 'afterhours' : 'daylight');
+      apply((saved === 'afterhours' || saved === 'daylight') ? saved : getNzDefault());
       if (btn) btn.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'afterhours' ? 'daylight' : 'afterhours';
         apply(next);
