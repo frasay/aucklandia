@@ -1222,64 +1222,64 @@ window.AUCKLANDIA = {
   ],
   "anytimePool": [
     {
-      "id": "coffee-red-rabbit",
+      "id": "coffee-atomic-kingsland",
       "group": "coffee",
       "category": "food",
-      "title": "Red Rabbit Coffee Co.",
-      "venue": "7 Faraday St, Parnell",
-      "suburb": "Parnell",
-      "when": "Daily from 7:00am",
+      "title": "Atomic Coffee Roasters",
+      "venue": "420C New North Rd, Kingsland",
+      "suburb": "Kingsland",
+      "when": "Mon–Fri 7:00am–3:00pm, Sat–Sun 8:00am–3:00pm",
       "price": "Walk-in",
-      "blurb": "Independent specialty roastery and espresso bar pouring dialled-in filter and flat whites in a sunny Parnell lane.",
-      "verdict": "Consistent single-origin espresso and batch brew, with beans roasted on site.",
-      "tip": "Ask what is on the single-origin filter tap and grab a bag of beans for home.",
+      "blurb": "Long-running Kingsland specialty roastery and café pouring small-batch hand-roasted espresso and single origins.",
+      "verdict": "Kingsland institution for over 30 years — two minutes from the train station with consistently sharp coffee.",
+      "tip": "Grab a bag of single-origin beans straight from the roastery counter.",
       "stamps": [
         "Roastery",
-        "Filter coffee",
-        "Parnell"
+        "Kingsland",
+        "Specialty coffee"
       ],
-      "source": "Red Rabbit Coffee Co.",
-      "url": "https://redrabbitcoffee.co.nz/"
+      "source": "Atomic Coffee Roasters",
+      "url": "https://atomiccoffee.co.nz/pages/kingsland"
     },
     {
-      "id": "coffee-ozone",
+      "id": "coffee-mibo",
       "group": "coffee",
       "category": "food",
-      "title": "Ozone Coffee Roasters",
-      "venue": "18 Westmoreland St West, Grey Lynn",
-      "suburb": "Grey Lynn",
-      "when": "Daily from 7:00am",
+      "title": "Mibo",
+      "venue": "30 Enfield St, Mt Eden & 155 Beaumont St, Wynyard Quarter",
+      "suburb": "Mt Eden / Wynyard Quarter",
+      "when": "Daily from 7:30am–2:00pm (7:00am Wynyard)",
       "price": "Walk-in",
-      "blurb": "Spacious Grey Lynn roastery, tasting bar, and all-day kitchen built around direct-trade specialty coffee.",
-      "verdict": "Reliable West Auckland morning anchor with plenty of bench space and sharp pour-overs.",
-      "tip": "Sit at the brew bar if you want to chat through the current seasonal roasts.",
+      "blurb": "Artisan bakery and café pairing Asian-inspired French pastries (pistachio and black sesame croissants) with Flight Coffee and matcha.",
+      "verdict": "Worth lining up early for — serious lamination and one of the best matcha and espresso bars in town.",
+      "tip": "Go before 10am on weekends before the pistachio croissants and cinnamon cruffins sell through.",
       "stamps": [
-        "Roastery",
-        "Grey Lynn",
-        "All-day kitchen"
+        "Bakery & coffee",
+        "Matcha",
+        "Mt Eden"
       ],
-      "source": "Ozone Coffee",
-      "url": "https://ozonecoffee.co.nz/"
+      "source": "Mibo",
+      "url": "https://www.mibo.co.nz/"
     },
     {
-      "id": "coffee-kokako",
+      "id": "coffee-open-krd",
       "group": "coffee",
       "category": "food",
-      "title": "Kōkako Organic Coffee",
-      "venue": "Commercial Bay & Mt Eden",
-      "suburb": "City Centre / Mt Eden",
-      "when": "Mon–Fri from 7:00am",
+      "title": "Open Coffee",
+      "venue": "553 Karangahape Rd, City Centre",
+      "suburb": "K’ Road",
+      "when": "Mon–Fri 7:00am–2:00pm, Sat 8:00am–1:00pm (Thu–Fri bar from 4pm)",
       "price": "Walk-in",
-      "blurb": "Auckland Fairtrade organic roaster known for clean, bright espresso, cold brew, and ethical sourcing.",
-      "verdict": "One of Tāmaki Makaurau’s longest-running independent roasters with zero gimmicks.",
-      "tip": "Pick up a nitro cold brew or seasonal filter before catching a downtown ferry.",
+      "blurb": "Minimalist brick-walled K’ Road coffee shop with a back courtyard, sharp toasties, pastries, and Thursday–Friday evening drinks.",
+      "verdict": "Owner-operated K’ Road staple with honest prices, a sunny garden out back, and zero fuss.",
+      "tip": "Closed Sundays; swings into evening cocktails like the Cold Brew Martini on Thursday and Friday nights.",
       "stamps": [
-        "Organic roaster",
-        "Fairtrade",
-        "Espresso"
+        "K’ Road",
+        "Courtyard",
+        "Toasties & coffee"
       ],
-      "source": "Kōkako Organic Coffee",
-      "url": "https://www.kokako.co.nz/"
+      "source": "Open Coffee",
+      "url": "https://www.aucklandnz.com/explore/open-coffee"
     },
     {
       "id": "coffee-allpress",
@@ -1704,64 +1704,64 @@ window.AUCKLANDIA = {
   ],
   "anytime": [
     {
-      "id": "coffee-red-rabbit",
+      "id": "coffee-atomic-kingsland",
       "group": "coffee",
       "category": "food",
-      "title": "Red Rabbit Coffee Co.",
-      "venue": "7 Faraday St, Parnell",
-      "suburb": "Parnell",
-      "when": "Daily from 7:00am",
+      "title": "Atomic Coffee Roasters",
+      "venue": "420C New North Rd, Kingsland",
+      "suburb": "Kingsland",
+      "when": "Mon–Fri 7:00am–3:00pm, Sat–Sun 8:00am–3:00pm",
       "price": "Walk-in",
-      "blurb": "Independent specialty roastery and espresso bar pouring dialled-in filter and flat whites in a sunny Parnell lane.",
-      "verdict": "Consistent single-origin espresso and batch brew, with beans roasted on site.",
-      "tip": "Ask what is on the single-origin filter tap and grab a bag of beans for home.",
+      "blurb": "Long-running Kingsland specialty roastery and café pouring small-batch hand-roasted espresso and single origins.",
+      "verdict": "Kingsland institution for over 30 years — two minutes from the train station with consistently sharp coffee.",
+      "tip": "Grab a bag of single-origin beans straight from the roastery counter.",
       "stamps": [
         "Roastery",
-        "Filter coffee",
-        "Parnell"
+        "Kingsland",
+        "Specialty coffee"
       ],
-      "source": "Red Rabbit Coffee Co.",
-      "url": "https://redrabbitcoffee.co.nz/"
+      "source": "Atomic Coffee Roasters",
+      "url": "https://atomiccoffee.co.nz/pages/kingsland"
     },
     {
-      "id": "coffee-ozone",
+      "id": "coffee-mibo",
       "group": "coffee",
       "category": "food",
-      "title": "Ozone Coffee Roasters",
-      "venue": "18 Westmoreland St West, Grey Lynn",
-      "suburb": "Grey Lynn",
-      "when": "Daily from 7:00am",
+      "title": "Mibo",
+      "venue": "30 Enfield St, Mt Eden & 155 Beaumont St, Wynyard Quarter",
+      "suburb": "Mt Eden / Wynyard Quarter",
+      "when": "Daily from 7:30am–2:00pm (7:00am Wynyard)",
       "price": "Walk-in",
-      "blurb": "Spacious Grey Lynn roastery, tasting bar, and all-day kitchen built around direct-trade specialty coffee.",
-      "verdict": "Reliable West Auckland morning anchor with plenty of bench space and sharp pour-overs.",
-      "tip": "Sit at the brew bar if you want to chat through the current seasonal roasts.",
+      "blurb": "Artisan bakery and café pairing Asian-inspired French pastries (pistachio and black sesame croissants) with Flight Coffee and matcha.",
+      "verdict": "Worth lining up early for — serious lamination and one of the best matcha and espresso bars in town.",
+      "tip": "Go before 10am on weekends before the pistachio croissants and cinnamon cruffins sell through.",
       "stamps": [
-        "Roastery",
-        "Grey Lynn",
-        "All-day kitchen"
+        "Bakery & coffee",
+        "Matcha",
+        "Mt Eden"
       ],
-      "source": "Ozone Coffee",
-      "url": "https://ozonecoffee.co.nz/"
+      "source": "Mibo",
+      "url": "https://www.mibo.co.nz/"
     },
     {
-      "id": "coffee-kokako",
+      "id": "coffee-open-krd",
       "group": "coffee",
       "category": "food",
-      "title": "Kōkako Organic Coffee",
-      "venue": "Commercial Bay & Mt Eden",
-      "suburb": "City Centre / Mt Eden",
-      "when": "Mon–Fri from 7:00am",
+      "title": "Open Coffee",
+      "venue": "553 Karangahape Rd, City Centre",
+      "suburb": "K’ Road",
+      "when": "Mon–Fri 7:00am–2:00pm, Sat 8:00am–1:00pm (Thu–Fri bar from 4pm)",
       "price": "Walk-in",
-      "blurb": "Auckland Fairtrade organic roaster known for clean, bright espresso, cold brew, and ethical sourcing.",
-      "verdict": "One of Tāmaki Makaurau’s longest-running independent roasters with zero gimmicks.",
-      "tip": "Pick up a nitro cold brew or seasonal filter before catching a downtown ferry.",
+      "blurb": "Minimalist brick-walled K’ Road coffee shop with a back courtyard, sharp toasties, pastries, and Thursday–Friday evening drinks.",
+      "verdict": "Owner-operated K’ Road staple with honest prices, a sunny garden out back, and zero fuss.",
+      "tip": "Closed Sundays; swings into evening cocktails like the Cold Brew Martini on Thursday and Friday nights.",
       "stamps": [
-        "Organic roaster",
-        "Fairtrade",
-        "Espresso"
+        "K’ Road",
+        "Courtyard",
+        "Toasties & coffee"
       ],
-      "source": "Kōkako Organic Coffee",
-      "url": "https://www.kokako.co.nz/"
+      "source": "Open Coffee",
+      "url": "https://www.aucklandnz.com/explore/open-coffee"
     },
     {
       "id": "drink-bar-martin",
