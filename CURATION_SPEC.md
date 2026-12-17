@@ -90,7 +90,7 @@ Auto-discard any scraped event matching these criteria **before scoring** (enfor
 * **Wrong location / online-only:** Must be physically in Auckland / wider Tāmaki Makaurau (or immediate day-trip proximity like Waiheke, Helensville, Matakana, Leigh). No remote-only webinars (unless tied to an in-person Auckland watch party).
 * **Corporate & sales pitches:** No property investment seminars, crypto shills, MLM/B2B lead-gen networking breakfasts, or generic corporate conferences.
 * **Generic fillers:** No routine pub quizzes, generic karaoke, kids-only school holiday camps, or generic club theme nights (*"2000s Pop Appreciation Party"*).
-* **Generic mainstream touring:** No tribute bands, jukebox musicals, or corporate symphony pop crossovers.
+* **Generic mainstream touring:** No tribute bands, jukebox musicals, mainstream country touring acts, or corporate symphony pop crossovers.
 * **Sold-out events:** Verify ticket availability before featuring.
 
 ### 2. Strict Genre & Content Blocklist

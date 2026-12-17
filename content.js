@@ -1163,6 +1163,27 @@ window.AUCKLANDIA = {
       "url": "https://aucklandfc.co.nz/"
     },
     {
+      "id": "ahead-peaches-powerstation-jan2027",
+      "dateLabel": "Sat 9 Jan",
+      "isoDate": "2027-01-09",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Peaches: No Lube So Rude Tour",
+      "venue": "The Powerstation, 33 Mt Eden Rd",
+      "suburb": "Eden Terrace",
+      "price": "Ticketed (R18)",
+      "blurb": "Berlin-based electroclash icon Peaches brings her No Lube So Rude Tour to The Powerstation with support from Vv Pete.",
+      "verdict": "Fearless, funny, high-voltage synth-punk live spectacle — her first New Zealand show since 2023.",
+      "tip": "Tickets via AAA Ticketing; doors open at 8:00pm (R18 licensed venue, valid photo ID required).",
+      "stamps": [
+        "Electroclash",
+        "The Powerstation",
+        "R18"
+      ],
+      "source": "The Powerstation",
+      "url": "https://www.powerstation.net.nz/shows/peaches-no-lube-so-rude-tour-jan-2027"
+    },
+    {
       "id": "david-sedaris-town-hall",
       "isoDate": "2027-01-28",
       "dateLabel": "Thu 28 Jan",
@@ -1180,44 +1201,6 @@ window.AUCKLANDIA = {
       ],
       "source": "Auckland Live",
       "url": "https://www.aucklandlive.co.nz/"
-    },
-    {
-      "id": "nate-smith-powerstation",
-      "isoDate": "2027-03-09",
-      "dateLabel": "Tue 9 Mar",
-      "category": "music",
-      "title": "Nate Smith Live in Auckland",
-      "venue": "The Powerstation, Mt Eden Rd",
-      "suburb": "Mt Eden",
-      "price": "Ticketed",
-      "verdict": "Multi-platinum country star Nate Smith brings his high-energy tour and chart-topping hits to the Powerstation.",
-      "tip": "Secure tickets early via the Powerstation venue site.",
-      "stamps": [
-        "The Powerstation",
-        "Live Music",
-        "Country"
-      ],
-      "source": "The Powerstation",
-      "url": "https://www.powerstation.net.nz/"
-    },
-    {
-      "id": "caamp-powerstation",
-      "isoDate": "2027-04-01",
-      "dateLabel": "Thu 1 Apr",
-      "category": "music",
-      "title": "Caamp Debut New Zealand Tour",
-      "venue": "The Powerstation, Mt Eden Rd",
-      "suburb": "Mt Eden",
-      "price": "Ticketed",
-      "verdict": "American indie folk favourites Caamp perform their first ever headline show in Auckland.",
-      "tip": "Book ahead to catch their debut New Zealand performance.",
-      "stamps": [
-        "The Powerstation",
-        "Indie Folk",
-        "Debut Tour"
-      ],
-      "source": "The Powerstation",
-      "url": "https://www.powerstation.net.nz/"
     }
   ],
   "anytimePool": [
@@ -1965,7 +1948,7 @@ window.AUCKLANDIA = {
         "**Mon 21 Dec — Festive lights and craft beer:** Experience the final magical evening of the Christmas Lights display at MOTAT in Western Springs, then wrap up your evening with a cold craft pint at Urbanaut Brewing Co. in Kingsland.",
         "**Tue 22 Dec — Contemporary art and rooftop wine:** Wander through the spacious Gow Langsford Gallery rooms in central Auckland to view their current summer painting programme, then finish with a quiet glass of wine at Queens Rooftop overlooking Commercial Bay.",
         "**Wed 23 Dec — Cinema bargains and lunar views:** Catch an affordable afternoon screening at Lorne Street's beloved underground cinema, Academy Cinemas, before heading up to Maungawhau at dusk to watch the cold supermoon rise over the Waitematā Harbour.",
-        "**Book ahead:** Secure tickets early for David Sedaris at the Auckland Town Hall in late January or Nate Smith at the Powerstation in March.",
+        "**Book ahead:** Grab tickets early for electroclash icon Peaches at The Powerstation on Saturday 9 January, or David Sedaris at the Auckland Town Hall on Thursday 28 January.",
         "*Good things happen when you go outside.*"
       ]
     }
