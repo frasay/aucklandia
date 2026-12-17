@@ -513,7 +513,7 @@ function buildHomeJsonLd(data, visibleDays, horizonDays) {
       '@type': 'ItemList',
       '@id': `${SITE_URL}/#places-list`,
       name: 'Always good places in Auckland',
-      description: 'Curated Auckland pubs, craft breweries, rooftop bars, weekend markets, free art galleries, and regional maunga or coastal walks.',
+      description: 'Curated independent Auckland coffee roasters, neighbourhood wine and listening bars, cult eats, artist-run galleries, weekend markets, and coastal walks.',
       numberOfItems: (data.anytime || []).length,
       itemListElement: (data.anytime || []).map((item, i) => ({
         '@type': 'ListItem',

@@ -1697,7 +1697,7 @@ async function main() {
   const liveSnapshot = await fetchLiveAucklandSources(nzMonth);
   const prompt = buildPrompt(existing, playbook, curationSpec, toneGuide, buzzbank, nz, liveSnapshot);
 
-  const pool = Array.isArray(existing.anytimePool) && existing.anytimePool.length >= 9
+  const pool = Array.isArray(existing.anytimePool) && existing.anytimePool.length >= 12
     ? existing.anytimePool
     : existing.anytime;
   const rotatedAnytime = selectFortnightlyAnytime(pool, nz.todayIso);
