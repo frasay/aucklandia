@@ -890,6 +890,7 @@ ${safeJsonLd(roundupGraph)}
               <rect x="66" y="10" width="10" height="140" fill="var(--ak-logo-cream)"/>
             </g>
           </g>
+          <circle cx="80" cy="80" r="67.75" fill="none" stroke="var(--ak-logo-ring)" stroke-width="3.5"/>
         </svg>
         <span class="wordmark-text"><span>aucklandia</span><span class="wordmark-dot" aria-hidden="true"></span></span>
       </a>
@@ -951,6 +952,7 @@ ${safeJsonLd(roundupGraph)}
                 <rect x="66" y="10" width="10" height="140" fill="var(--ak-logo-cream)"/>
               </g>
             </g>
+            <circle cx="80" cy="80" r="67.75" fill="none" stroke="var(--ak-logo-ring)" stroke-width="3.5"/>
           </svg>
           <span>aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
         </a>
