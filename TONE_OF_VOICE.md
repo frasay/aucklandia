@@ -17,7 +17,7 @@
 ## 2. The Editorial Recipe
 Aim for this blend in every Weekly Roundup and newsletter intro:
 * **Smart Explainer First (~70%):** Crisp, direct, observant cultural journalism. Tell readers what is happening, where it sits on the map, and why it is worth their time—no poetic flourishes or over-metaphoring.
-* **Subtle Nabokov / Philip K. Dick / Kafka Wit (~30%):** Dry, deadpan observation of modern life and small local absurdities (office workers who logged off mentally weeks ago, a \$5 cinema ticket quietly defying 2026 prices). **Hard guardrails:** Never pile metaphors onto every sentence, and do *not* literally spell out "simulation", "playback file", or "future audience" more than once every 3 months.
+* **Wry Narrator Voiceover (~30%):** Open with a slightly stepped-back, past-tense narrator cadence—like William Holden in *Network* observing modern life with dry, human detachment—blended with subtle Nabokov / Philip K. Dick / Kafka wit (office workers who logged off mentally weeks ago, a \$5 cinema ticket quietly defying 2026 prices). **Hard guardrails:** Never pile metaphors onto every sentence, and do *not* literally spell out "simulation", "playback file", or "future audience" more than once every 3 months.
 * **Grounded Auckland Warmth:** Peer-to-peer and open-door. Give a basement synth room, a suburban flea market, a gallery, and a stadium show the same straightforward respect.
 
 ---
@@ -43,7 +43,7 @@ Aim for this blend in every Weekly Roundup and newsletter intro:
 3. **Group the Weekly Roundup by Auckland geography:**
    Organise the week across **three distinct regions of Tāmaki Makaurau** (e.g., *Central & K’ Road*, *Inner West*, *Waitematā & Outer Edges*) so readers can pick a quadrant and plan a route.
 4. **Trust understatement over hype:**
-   Plain, sharp lines (*"workers who logged off mentally sometime in late November"*, *"a quiet administrative oversight in the 2026 economy"*) beat promotional adjectives or poetic prose.
+   Plain, sharp lines (*"For many Aucklanders, the late December calendar still insisted on business hours..."*, *"a quiet administrative oversight in the 2026 economy"*) beat promotional adjectives or poetic prose.
 5. **Use natural New Zealand English:**
    Always use NZ spelling (*harbour, neighbourhood, programme, theatre, analogue*) and natural te reo Māori (*Tāmaki Makaurau, maunga, moana, kai, pōhutukawa*) without overdoing Kiwi clichés.
 6. **The One Deadpan Buzzword Rule:**
@@ -60,7 +60,7 @@ Aim for this blend in every Weekly Roundup and newsletter intro:
 * **Standfirst / `excerpt` (1–2 sentences):** Crisp mood-setter for the homepage card and meta description, ending with `Good things happen when you go outside.`
 * **Newsletter `emailIntro` (2–3 lines):** Intellectual editorial opener for the Monday/Thursday email (sitting directly above the **Next 7 days** Swiss calendar). Zero buzzy wrap-up — name 2–3 concrete happenings, capture the city’s mood dryly, and invite the reader to pick a quadrant.
 * **Weekly Roundup `paragraphs` (5–6 tight paragraphs, ~180–230 words total, NO day-by-day bullet list):**
-  1. **Opening (1–2 sentences):** Sets the week’s mood plainly without over-writing.
+  1. **Opening (1–2 sentences):** Wry, stepped-back narrator voiceover (past-tense observation setting the city's mood plainly without over-writing).
   2. **Region 1 (`**Central & K’ Road:** ...`):** 2–3 tight sentences covering central/K’ Road picks with accurate days from `WEEK_1_ROUNDUP_TRUTH_TABLE`.
   3. **Region 2 (`**Inner West:** ...`):** 2–3 tight sentences across Ponsonby, Morningside, Kingsland, Balmoral, Western Springs, Mt Eden, or West Auckland.
   4. **Region 3 (`**Waitematā & Outer Edges:** ...`):** 2–3 tight sentences across the waterfront, North Shore, Hobsonville Point, Waiheke, Clevedon, or South/East Auckland.
@@ -87,7 +87,7 @@ Aim for this blend in every Weekly Roundup and newsletter intro:
 >
 > **Weekly Roundup:**
 >
-> Auckland’s calendar still insists on business hours this week, even though half the city’s office workers logged off mentally sometime in late November. If you want to get out of the house, the best of the week splits cleanly into three parts of town—a useful way to start soft launching summer without crossing the motorway twice.
+> For many Aucklanders, the late December calendar still insisted on business hours, even though half the city’s office workers had logged off mentally sometime in late November. If you wanted to get out of the house before turning into an office fixture, the week split cleanly into three parts of town—a useful way to start soft launching summer without crossing the motorway twice.
 >
 > **Central & K’ Road:** Thursday night goes underground at Double Whammy with UK bass producer Silkie, and Friday stays on the ridge for Rosie Langabeer’s *Plasmaphonic Future Orchestra* at the Audio Foundation—experimental ensemble music for \$20. Down in the basin, Saturday’s open-air Battle Chorus fills Aotea Square, Gow Langsford’s summer paintings are open Tuesday on Lorne Street, and Academy Cinemas’ \$5 Wednesday continues to operate like a quiet administrative oversight in the 2026 economy.
 >

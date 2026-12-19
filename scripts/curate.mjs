@@ -1627,7 +1627,7 @@ ADDITIONAL HARD RULES:
    - excerpt: 1–2 crisp standfirst sentences capturing the week's mood and variety, ending with "Good things happen when you go outside."
    - emailIntro: 2–3 tight intellectual editorial lines (Nabokov / Philip K. Dick / Kafka wordsmith register — zero buzzy wrap-up, naming 2–3 concrete happenings and capturing the city's mood) for the Monday/Thursday newsletter opener.
    - paragraphs: Array of 5–6 tight, punchy paragraphs (~180–230 words total — smart explainer first, NOT prose poetry) in **New Zealand English** (centre, neighbourhood, programme, colour, harbour, analogue) following TONE_OF_VOICE.md (NO day-by-day bullet list):
-     * Paragraph 1 (1–2 sentences): Sets the week's mood plainly without over-writing.
+     * Paragraph 1 (1–2 sentences): Wry, stepped-back past-tense narrator voiceover (like William Holden in Network observing modern life with dry warmth) setting the week's mood plainly without over-writing.
      * Paragraphs 2–4 (2–3 sentences each): Three regional Auckland paragraphs grouped by geography (e.g. "**Central & K’ Road:** ...", "**Inner West:** ...", "**Waitematā & Outer Edges:** ...") weaving verified events from "${nz.week1Label}" with exact weekdays from WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess weekdays mentally).
      * Optional Paragraph 5 (when strong 2–4 week out ticket alerts exist in bookAhead): "**Book ahead:** [1–2 high-demand upcoming picks from bookAhead with venue and date.]"
      * Final paragraph: "*Good things happen when you go outside.*"
