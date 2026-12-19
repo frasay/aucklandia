@@ -1626,12 +1626,12 @@ ADDITIONAL HARD RULES:
    - visual: "harbour"
    - excerpt: 1–2 crisp standfirst sentences capturing the week's mood and variety, ending with "Good things happen when you go outside."
    - emailIntro: 2–3 tight intellectual editorial lines (Nabokov / Philip K. Dick / Kafka wordsmith register — zero buzzy wrap-up, naming 2–3 concrete happenings and capturing the city's mood) for the Monday/Thursday newsletter opener.
-   - paragraphs: Array of 5–6 flowing prose paragraphs in **New Zealand English** (centre, neighbourhood, programme, colour, harbour, analogue) following TONE_OF_VOICE.md (NO day-by-day bullet list):
-     * Paragraph 1: Atmospheric opening setting the mood and spatial frame across the isthmus.
-     * Paragraphs 2–4: Three regional Auckland narrative paragraphs grouped by geography (e.g. "**Central & the Karangahape Ridge:** ...", "**The Inner West & Volcanic Fringe:** ...", "**The Waitematā & Outer Edges:** ...") weaving verified events from "${nz.week1Label}" with exact weekdays from WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess weekdays mentally).
+   - paragraphs: Array of 5–6 tight, punchy paragraphs (~180–230 words total — smart explainer first, NOT prose poetry) in **New Zealand English** (centre, neighbourhood, programme, colour, harbour, analogue) following TONE_OF_VOICE.md (NO day-by-day bullet list):
+     * Paragraph 1 (1–2 sentences): Sets the week's mood plainly without over-writing.
+     * Paragraphs 2–4 (2–3 sentences each): Three regional Auckland paragraphs grouped by geography (e.g. "**Central & K’ Road:** ...", "**Inner West:** ...", "**Waitematā & Outer Edges:** ...") weaving verified events from "${nz.week1Label}" with exact weekdays from WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess weekdays mentally).
      * Optional Paragraph 5 (when strong 2–4 week out ticket alerts exist in bookAhead): "**Book ahead:** [1–2 high-demand upcoming picks from bookAhead with venue and date.]"
      * Final paragraph: "*Good things happen when you go outside.*"
-     * Maintain the Nabokov (sensory precision) / Philip K. Dick (subtle implicit uncanniness — do NOT literally say "simulation", "playback", or "future audience") / Kafka (deadpan observation of modern life) wordsmith blend, light natural te reo Māori, and drop **exactly one** deadpan unformatted buzzword from AVAILABLE above across the entire issue (no quotes, no italics, no winking; NEVER reuse any RETIRED term).
+     * Keep it concise and unforced: smart explainer with 1–2 dry Nabokov/PKD/Kafka observations (never over-metaphor every sentence, and do NOT literally say "simulation", "playback", or "future audience"), light natural te reo Māori, and drop **exactly one** deadpan unformatted buzzword from AVAILABLE above across the entire issue (no quotes, no italics, no winking; NEVER reuse any RETIRED term).
      * Self-verify against CURATION_SPEC.md Part 7 (Pre-Publish QA Checklist): zero brochure transitions, zero exclamation-mark spam, zero patronising/cocksure lines, zero "friendly" / demographics / "Sky Tower" / "hidden gem".
 6. "usedBuzzword": string matching the exact term from AVAILABLE above that you used in "articles[0]" (e.g. "side quest" or "-maxxing") so code auto-removes it from buzzbank.json.
 7. "newBuzzwords": ${shouldReplenish
