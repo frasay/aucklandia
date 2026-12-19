@@ -915,8 +915,7 @@ ${safeJsonLd(roundupGraph)}
       <a href="../#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly calendar</a>
       <div class="story-meta"><time datetime="${escapeHtml(data.calendarStart)}">${escapeHtml(article.date || data.updated)}</time> · ${escapeHtml(article.minutes)} min read · Weekly roundup</div>
       <h1>${escapeHtml(article.title)}</h1>
-      <p class="story-lede">${escapeHtml(article.excerpt)}</p>
-      <img class="story-image" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.imageAlt || '')}" width="1600" height="850" fetchpriority="high" decoding="async" />
+      <p class="story-lede">Good things happen when you go outside.</p>
       <div class="story-body">
         ${renderRoundupBodyHtml(article.paragraphs)}
       </div>
@@ -933,6 +932,8 @@ ${safeJsonLd(roundupGraph)}
         <a href="../#calendar" class="btn btn-outline btn-sm">Open full 14-day calendar</a>
         <span id="share-status" class="meta-text" aria-live="polite"></span>
       </div>
+
+      <img class="story-image" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.imageAlt || '')}" width="1600" height="850" loading="lazy" decoding="async" style="margin-top:28px;margin-bottom:0;" />
     </article>
   </main>
 

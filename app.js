@@ -596,14 +596,14 @@
       <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly roundup</a>
       <div class="story-meta">${article.date || 'This week'} · ${article.minutes} min read</div>
       <h1>${escapeStoryHtml(article.title)}</h1>
-      <p class="story-lede">${escapeStoryHtml(article.excerpt)}</p>
-      <img class="story-image" src="${escapeStoryHtml(article.image)}" alt="${escapeStoryHtml(article.imageAlt || '')}" width="1600" height="850" fetchpriority="high" decoding="async" />
+      <p class="story-lede">Good things happen when you go outside.</p>
       <div class="story-body">${renderBody(article.paragraphs)}</div>
       <div class="story-actions">
         <button type="button" id="share-story-btn" class="btn btn-primary btn-sm">Share this post</button>
         <a href="./#calendar" class="btn btn-outline btn-sm">Open weekly calendar</a>
         <span id="share-status" class="meta-text" aria-live="polite"></span>
       </div>
+      <img class="story-image" src="${escapeStoryHtml(article.image)}" alt="${escapeStoryHtml(article.imageAlt || '')}" width="1600" height="850" loading="lazy" decoding="async" style="margin-top:28px;margin-bottom:0;" />
     `;
 
     $('#share-story-btn').addEventListener('click', async () => {
