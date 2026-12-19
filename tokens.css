@@ -42,6 +42,7 @@
   --ak-logo-water: #08709E;               /* Hauraki Cerulean harbour */
   --ak-logo-navy: #0F2236;                /* Deep Waitematā Navy curtain */
   --ak-logo-cream: #EFE7D3;               /* Warm cream curtain edge */
+  --ak-logo-ring: transparent;            /* Subtle dark-mode disc frame */
 
   /* --- Typography Stacks (Never italic in headings) --- */
   --ak-font-display: 'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -111,6 +112,7 @@
   --ak-logo-water: #1285B8;
   --ak-logo-navy: #0D1B2E;
   --ak-logo-cream: #EFE7D3;
+  --ak-logo-ring: rgba(247, 244, 236, 0.24);
 
   --ak-shadow-soft: 0 2px 12px rgba(4, 10, 20, 0.34);
   --ak-shadow-float: 0 14px 34px rgba(4, 10, 20, 0.50);
