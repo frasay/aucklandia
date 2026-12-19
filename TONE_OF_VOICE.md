@@ -34,19 +34,23 @@ Aim for this blend in every Weekly Roundup and newsletter intro:
 
 ---
 
-## 4. Six Golden Rules for Writing Updates
+## 4. Golden Rules for Writing Updates
 
-1. **Keep it short (~180–230 words total for the Weekly Roundup):**
-   Two to three crisp sentences per region. If a metaphor doesn’t clarify or land a dry laugh, cut it.
-2. **Cut brochure transitions:**
-   Never use filler phrases like *"step up a gear"*, *"midweek routines centre around"*, *"as Thursday arrives"*, *"weekend momentum builds"*, *"brings bustling morning trade"*, or *"the week concludes"*.
-3. **Group the Weekly Roundup by Auckland geography:**
-   Organise the week across **three distinct regions of Tāmaki Makaurau** (e.g., *Central & K’ Road*, *Inner West*, *Waitematā & Outer Edges*) so readers can pick a quadrant and plan a route.
-4. **Trust understatement over hype:**
-   Plain, sharp lines (*"For many Aucklanders, the late December calendar still insisted on business hours..."*, *"a quiet administrative oversight in the 2026 economy"*) beat promotional adjectives or poetic prose.
-5. **Use natural New Zealand English:**
+1. **Keep it tight (~200–260 words total for the Weekly Roundup):**
+   Two to three crisp sentences per region. **Be scarce with metaphor** — figurative flourishes and similes often read like overused AI writing. Concrete, literal detail beats poetic prose every time.
+2. **Fewer lists, more scenes (and pair opposites):**
+   Avoid flat "X on Friday, Y on Saturday" chains. Give one pick per region a sharp, concrete frame and let the rest move quickly. Pair contrasting picks side by side (a quiet morning market next to a loud waterfront gig) so both land harder.
+3. **Cut filler verbs and brochure transitions:**
+   Replace weak verbs (*"is open"*, *"runs"*, *"continues"*, *"head out to"*) with specific, literal verbs (*fills, hangs, convenes, closes out, holds out, takes*). Never use brochure transitions (*"step up a gear"*, *"midweek routines centre around"*, *"as Thursday arrives"*, *"weekend momentum builds"*, *"brings bustling morning trade"*, *"the week concludes"*).
+4. **One odd, true fact per region (geography, science, or maths):**
+   Drop in one concrete, verifiable detail readers might repeat at the pub (a ferry crossing time, the height of a maunga, how much larger a supermoon looks, a ticket price comparison). Keep it factual, never lecture.
+5. **Thread the narrator through — vary rhythm and end each region on a turn:**
+   Don't leave the dry narrator voice only in the opening paragraph. Mix longer sentences with short, deadpan 3–6 word lines, and end each region on a quiet, understated button line (*"Same Sunday, different person."*, *"Unexplained."*).
+6. **Group by Auckland geography with sharper weekly labels:**
+   Organise the week across **three distinct regions of Tāmaki Makaurau** with a fresh geographic subtitle each week (e.g. `**Central & K’ Road — the ridge:**`, `**Inner West — the volcanic field:**`, `**Waitematā & Outer Edges — by boat:**`) so readers can pick a quadrant and plan a route.
+7. **Use natural New Zealand English:**
    Always use NZ spelling (*harbour, neighbourhood, programme, theatre, analogue*) and natural te reo Māori (*Tāmaki Makaurau, maunga, moana, kai, pōhutukawa*) without overdoing Kiwi clichés.
-6. **The One Deadpan Buzzword Rule:**
+8. **The One Deadpan Buzzword Rule:**
    Drop **exactly one** current, playful youth/internet slang expression per issue into otherwise classic, crisp prose.
    * **Max one per issue** (more than one feels try-hard).
    * **Zero formatting:** No quotation marks, no italics, no winking, and no explanation. Deliver it completely straight-faced so the contrast creates the humour.
@@ -58,14 +62,15 @@ Aim for this blend in every Weekly Roundup and newsletter intro:
 
 * **Headline:** `This week in Tāmaki Makaurau: [Date Range]`
 * **Standfirst / `excerpt` (1–2 sentences):** Crisp mood-setter for the homepage card and meta description, ending with `Good things happen when you go outside.`
-* **Newsletter `emailIntro` (2–3 lines):** Intellectual editorial opener for the Monday/Thursday email (sitting directly above the **Next 7 days** Swiss calendar). Zero buzzy wrap-up — name 2–3 concrete happenings, capture the city’s mood dryly, and invite the reader to pick a quadrant.
-* **Weekly Roundup `paragraphs` (5–6 tight paragraphs, ~180–230 words total, NO day-by-day bullet list):**
-  1. **Opening (1–2 sentences):** Wry, stepped-back narrator voiceover (past-tense observation setting the city's mood plainly without over-writing).
-  2. **Region 1 (`**Central & K’ Road:** ...`):** 2–3 tight sentences covering central/K’ Road picks with accurate days from `WEEK_1_ROUNDUP_TRUTH_TABLE`.
-  3. **Region 2 (`**Inner West:** ...`):** 2–3 tight sentences across Ponsonby, Morningside, Kingsland, Balmoral, Western Springs, Mt Eden, or West Auckland.
-  4. **Region 3 (`**Waitematā & Outer Edges:** ...`):** 2–3 tight sentences across the waterfront, North Shore, Hobsonville Point, Waiheke, Clevedon, or South/East Auckland.
-  5. **Optional Book Ahead note:** `**Book ahead:** ...` (1 short sentence on 1–2 high-demand upcoming shows).
-  6. **Closing Sign-off:** `*Good things happen when you go outside.*`
+* **Newsletter `emailIntro` (2–3 lines):** Intellectual editorial opener for the Monday/Thursday email (sitting directly above the **Next 7 days** Swiss calendar). Zero buzzy wrap-up, scarce metaphor — name 2–3 concrete happenings, capture the city’s mood dryly, and invite the reader to pick a quadrant.
+* **Weekly Roundup `paragraphs` (6–7 tight paragraphs, ~200–260 words total, NO day-by-day bullet list):**
+  1. **Opening (1–2 sentences):** Wry, stepped-back narrator voiceover (past-tense observation setting the city's mood plainly, varied sentence length, zero over-writing).
+  2. **Region 1 (`**Central & K’ Road — [weekly geographic tag]:** ...`):** 2–3 tight sentences covering central/K’ Road picks with accurate days from `WEEK_1_ROUNDUP_TRUTH_TABLE`, active verbs, one concrete detail, and a dry closing turn.
+  3. **Region 2 (`**Inner West — [weekly geographic tag]:** ...`):** 2–3 tight sentences across Ponsonby, Morningside, Kingsland, Balmoral, Western Springs, Mt Eden, or West Auckland.
+  4. **Region 3 (`**Waitematā & Outer Edges — [weekly geographic tag]:** ...`):** 2–3 tight sentences across the waterfront, North Shore, Hobsonville Point, Waiheke, Clevedon, or South/East Auckland.
+  5. **Recurring Micro-Feature (1 short line):** Either `**Number of the week:**` (one concrete Auckland geography/science/event stat) or `**Route of the week:**` (one crisp 2–3 stop itinerary across the week).
+  6. **Optional Book Ahead note:** `**Book ahead:** ...` (1–2 short sentences on 1–2 high-demand upcoming shows).
+  7. **Closing Sign-off:** `*Good things happen when you go outside.*`
 
 ---
 
@@ -73,9 +78,9 @@ Aim for this blend in every Weekly Roundup and newsletter intro:
 
 | Too Brochure / Buzzy | Too Poetic / Over-Metaphored | Just Right (*Aucklandia*) |
 | :--- | :--- | :--- |
-| *"Get ready for an unforgettable week of culture, music, and fun across Auckland!"* | *"A room whose timber and concrete seem to remember every late night played inside them since the nineties."* | *"UK producer Silkie runs deep bass through Double Whammy on Thursday night, and Audio Foundation hosts Rosie Langabeer’s 20-dollar experimental orchestra on Friday."* |
-| *"Midweek routines centre around Lorne Street with $5 screenings."* | *"The economy glitch module outputs a $5 movie token."* | *"Wednesday’s $5 screenings at Academy Cinemas continue to operate like a quiet administrative oversight in the 2026 economy."* |
-| *"Explore Balmoral’s Central Flea Market on Sunday morning."* | *"Second-hand vinyl circulates in the warm air like artefacts from an earlier build of the neighbourhood."* | *"Sunday morning is for Balmoral’s Central Flea Market (good vinyl, genuine vintage, zero filler)."* |
+| *"Get ready for an unforgettable week of culture, music, and fun across Auckland!"* | *"A room whose timber and concrete seem to remember every late night played inside them since the nineties."* | *"Thursday night is going underground at Double Whammy, where UK bass producer Silkie takes the basement."* |
+| *"Midweek routines centre around Lorne Street with $5 screenings."* | *"The economy glitch module outputs a $5 movie token."* | *"Academy Cinemas’ $5 Wednesday still holds out against the 2026 economy, unexplained."* |
+| *"Explore Balmoral’s Central Flea Market on Sunday morning."* | *"Second-hand vinyl circulates in the warm air like artefacts from an earlier build of the neighbourhood."* | *"Farmers market at breakfast, desert rock by bedtime. Same Sunday, different person."* |
 
 ---
 
@@ -83,17 +88,21 @@ Aim for this blend in every Weekly Roundup and newsletter intro:
 
 > **This week in Tāmaki Makaurau: 17–23 December**
 >
-> **Email intro:** Seven days across the isthmus: experimental brass beneath Poynton Terrace, Queens of the Stone Age shaking the waterfront, and an entire city of workers who logged off mentally sometime in late November. Pick a quadrant, step away from the glowing glass, and let the week unfold.
+> **Email intro:** Seven days across the isthmus: experimental brass on Poynton Terrace, Queens of the Stone Age at the waterfront, and a supermoon over Maungawhau on Wednesday. Most of the city logged off mentally in late November; the calendar has not been told. Pick a quadrant.
 >
 > **Weekly Roundup:**
 >
-> For many Aucklanders, the late December calendar still insisted on business hours, even though half the city’s office workers had logged off mentally sometime in late November. If you wanted to get out of the house before turning into an office fixture, the week split cleanly into three parts of town—a useful way to start soft launching summer without crossing the motorway twice.
+> For many Aucklanders, the late December calendar still insisted on business hours. Most of the people obeying it had logged off mentally in late November. The week split neatly into three parts of town—a useful way to start soft launching summer without crossing the motorway twice.
 >
-> **Central & K’ Road:** Thursday night is going underground at Double Whammy with UK bass producer Silkie, and Friday stays on the ridge for Rosie Langabeer’s *Plasmaphonic Future Orchestra* at the Audio Foundation—experimental ensemble music for \$20. Down in the basin, Saturday’s open-air Battle Chorus fills Aotea Square, Gow Langsford’s summer paintings are open Tuesday on Lorne Street, and Academy Cinemas’ \$5 Wednesday continues to operate like a quiet administrative oversight in the 2026 economy.
+> **Central & K’ Road — the ridge:** Thursday night is going underground at Double Whammy, where UK bass producer Silkie takes the basement. Friday stays on the ridge for Rosie Langabeer’s *Plasmaphonic Future Orchestra* at the Audio Foundation—experimental ensemble music for \$20, roughly the price of two flat whites. Down in the basin, Saturday’s open-air Battle Chorus fills Aotea Square, and Gow Langsford hangs its summer paintings on Lorne Street from Tuesday. Academy Cinemas’ \$5 Wednesday still holds out against the 2026 economy, unexplained.
 >
-> **Inner West:** Objectspace on Rose Road has *Lost and found in translation* open Friday, while Morningside’s BIG FAN runs Crying Ivy on Friday and the Crowdkill Christmas punk bill on Saturday. Sunday morning is for Balmoral’s Central Flea Market, Monday is the final night of MOTAT’s Christmas Lights in Western Springs, and Wednesday dusk brings a December supermoon over Maungawhau.
+> **Inner West — the volcanic field:** Objectspace on Rose Road opens *Lost and found in translation* on Friday. Over in Morningside, BIG FAN books two completely different crowds on back-to-back nights: Crying Ivy on Friday, then the Crowdkill Christmas punk bill on Saturday. Sunday morning belongs to Balmoral’s Central Flea Market; Monday closes out MOTAT’s Christmas Lights in Western Springs. Wednesday dusk brings a December supermoon over Maungawhau—roughly 7% larger than an average full moon, and free.
 >
-> **Waitematā & Outer Edges:** Catch the early evening ferry to Hobsonville Point on Thursday for the Catalina Bay Christmas Night Market, or head out to Waiheke’s Ostend Market on Saturday and Clevedon Village Farmers Market on Sunday morning. By Sunday night, everything converges back at the waterfront for Queens of the Stone Age at Spark Arena.
+> **Waitematā & Outer Edges — by boat:** Catch the early evening ferry to Hobsonville Point on Thursday for the Catalina Bay Christmas Night Market. Saturday puts Waiheke’s Ostend Market a 40-minute crossing away, and Clevedon Village Farmers Market follows on Sunday morning. That night, Queens of the Stone Age play Spark Arena. Farmers market at breakfast, desert rock by bedtime. Same Sunday, different person.
+>
+> **Number of the week:** 196. The height in metres of Maungawhau—the tallest volcanic cone on the isthmus, and the best free seat for Wednesday’s supermoon.
+>
+> **Book ahead:** Peaches plays The Powerstation on Saturday 9 January, and David Sedaris takes the Auckland Town Hall on Thursday 28 January. Both will likely sell out before anyone returns to their desk.
 >
 > *Good things happen when you go outside.*
 
