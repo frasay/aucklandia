@@ -40,10 +40,10 @@ See **[`CURATION_SPEC.md`](CURATION_SPEC.md)** for the complete 31-source crawl 
 5. **Sport (`sport`):**
    - **Auckland FC** (`aucklandfc.co.nz`), **One NZ Warriors** (`warriors.kiwi`), Go Media Stadium (`aucklandstadiums.co.nz`), Eden Park (`edenpark.co.nz`), Spark Arena / BNZ Breakers.
 6. **Coffee, Drinking & Eats (`food`):**
-   - **25-Venue Always Good Pool (12-card fortnightly rotation: 3 Coffee, 3 Drinking, 3 Eats, 3 Out & about — zero hotel-chain gloss):**
-     - *Coffee:* **Atomic Coffee Roasters** (Kingsland), **Mibo** (Mt Eden & Wynyard Quarter), **Open Coffee** (553 K' Road), **Allpress Espresso Roastery** (Freemans Bay), **Dear Deer Coffee** (Onehunga / Ellerslie), **Coffee Supreme** (Ponsonby).
+   - **26-Venue Always Good Pool (12-card fortnightly rotation: 3 Coffee, 3 Drinking, 3 Eats, 3 Out & about — zero hotel-chain gloss):**
+     - *Coffee:* **Gray's** (Dominion Rd), **Mibo** (Mt Eden & Wynyard Quarter), **Open Coffee** (553 K' Road), **Allpress Espresso Roastery** (Freemans Bay), **Dear Deer Coffee** (Onehunga / Ellerslie), **Coffee Supreme** (Ponsonby).
      - *Drinking:* **Bar Martin** (Mt Albert), **Freida Margolis** (Grey Lynn), **309 Acho's** (K' Road), **The Bramble** (Onehunga), **Apéro Food & Wine** (K' Road), **Small Gods Taproom** (Eden Terrace), **Urbanaut Brewing Co.** (Kingsland).
-     - *Eats:* **Pici** (St Kevin's Arcade), **Bar Magda** (Cross St), **Gemmayze Street** (St Kevin's Arcade), **Lilian** (Grey Lynn), **Cazador** (Dominion Rd), **Peach's Hot Chicken** (Panmure).
+     - *Eats:* **Pici** (St Kevin's Arcade), **Bar Magda** (Cross St), **Gemmayze Street** (St Kevin's Arcade), **Lilian** (Grey Lynn), **Cazador** (Dominion Rd), **Peach's Hot Chicken** (Panmure), **Cielito Lindo** (Henderson).
 7. **Markets, Craft Workshops & Pop-Ups (`markets`):**
    - **Regular Auckland Markets:** **Central Flea Market** (`centralflea.com`, 170 Balmoral Rd), **Clevedon Village Farmers Market** (`clevedonfarmersmarket.co.nz`, every Sunday 8am–1pm), **Waiheke Ostend Saturday Market** (`waihekeostendmarket.co.nz`, every Saturday 8am–1pm).
    - **Hands-On Craft & Pop-Ups:** Studio One Toi Tū, DEPOT Artspace, Corban Estate Arts Centre, Te Uru, The Button Factory, Humanitix, The Denizen, Britomart.

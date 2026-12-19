@@ -19,8 +19,8 @@
 
 ## Locked-In Curation Sources & Always Good Pool (Mon 4pm & Thu 7:30am NZT)
 - **31 Verified Sources + Core Pillars:** See **[`CURATION_SPEC.md`](CURATION_SPEC.md)** and **[`UPDATE_PLAYBOOK.md`](UPDATE_PLAYBOOK.md)** for the full 31-source crawl list (UnderTheRadar RSS, Resident Advisor, Audio Foundation, BIG FAN `/events`, CJC, Luma, NZ Tech Events, Humanitix, Hackland, Button Factory, RM Gallery, Gus Fisher, Studio One, Te Tuhi, DEPOT, Te Uru, Corban Estate, Hollywood Avondale, Academy Cinemas, AFS, Stardome, MOTAT, Auckland Live, Powerstation, Tuning Fork, Q Theatre, Basement Theatre, NZIFF + seasonal monitors AAF, Writers Fest, Fringe), strict content blocklist (`R18` liquor-license exception), 10-Point Rubric + Signature Boosts, and Weekly Balance Mandate.
-- **25-Venue Always Good Pool (`anytimePool` → 12 fortnightly rotated cards: 3 Coffee, 3 Drinking, 3 Eats, 3 Out & about):**
-  - *Coffee:* Atomic Coffee Roasters (Kingsland), Mibo (Mt Eden / Wynyard), Open Coffee (553 K' Road), Allpress Espresso Roastery, Dear Deer Coffee, Coffee Supreme.
+- **26-Venue Always Good Pool (`anytimePool` → 12 fortnightly rotated cards: 3 Coffee, 3 Drinking, 3 Eats, 3 Out & about):**
+  - *Coffee:* Gray's (Dominion Rd), Mibo (Mt Eden / Wynyard), Open Coffee (553 K' Road), Allpress Espresso Roastery, Dear Deer Coffee, Coffee Supreme.
   - *Drinking:* Bar Martin (Mt Albert), Freida Margolis (Grey Lynn), 309 Acho's (K' Road), The Bramble (Onehunga), Apéro Food & Wine (K' Road), Small Gods Taproom (Eden Terrace), Urbanaut Brewing Co. (Kingsland).
-  - *Eats:* Pici (St Kevin's Arcade), Bar Magda (Cross St), Gemmayze Street (St Kevin's Arcade), Lilian (Grey Lynn), Cazador (Dominion Rd), Peach's Hot Chicken (Panmure).
+  - *Eats:* Pici (St Kevin's Arcade), Bar Magda (Cross St), Gemmayze Street (St Kevin's Arcade), Lilian (Grey Lynn), Cazador (Dominion Rd), Peach's Hot Chicken (Panmure), Cielito Lindo (Henderson).
   - *Out & about:* Objectspace (Ponsonby), Artspace Aotearoa (K' Road), Te Uru (Titirangi), Central Flea Market (Balmoral), Clevedon Village Farmers Market, Mercer Bay Loop & Te Henga Walkway.

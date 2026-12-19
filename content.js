@@ -1205,24 +1205,24 @@ window.AUCKLANDIA = {
   ],
   "anytimePool": [
     {
-      "id": "coffee-atomic-kingsland",
+      "id": "coffee-grays",
       "group": "coffee",
       "category": "food",
-      "title": "Atomic Coffee Roasters",
-      "venue": "420C New North Rd, Kingsland",
-      "suburb": "Kingsland",
-      "when": "Mon–Fri 7:00am–3:00pm, Sat–Sun 8:00am–3:00pm",
+      "title": "Gray’s",
+      "venue": "771 Dominion Rd, Mt Eden",
+      "suburb": "Mt Eden",
+      "when": "Tue–Sun 8:30am–2:00pm (closed Mon)",
       "price": "Walk-in",
-      "blurb": "Long-running Kingsland specialty roastery and café pouring small-batch hand-roasted espresso and single origins.",
-      "verdict": "Kingsland institution for over 30 years — two minutes from the train station with consistently sharp coffee.",
-      "tip": "Grab a bag of single-origin beans straight from the roastery counter.",
+      "blurb": "Independent Dominion Road café, neighbourhood shop, and wine bar pouring Wellington’s Rich Coffee Roasters alongside bagels and cabinet pastries.",
+      "verdict": "Relaxed Mt Eden local with sharp espresso, filter pours, vintage racks, and local ceramics under one roof.",
+      "tip": "Pair a Rich Coffee filter pour with a Daily Bread or Maison des Lys pastry, then browse the ceramics and vintage shelves.",
       "stamps": [
-        "Roastery",
-        "Kingsland",
-        "Specialty coffee"
+        "Rich Coffee",
+        "Dominion Rd",
+        "Café & shop"
       ],
-      "source": "Atomic Coffee Roasters",
-      "url": "https://atomiccoffee.co.nz/pages/kingsland"
+      "source": "Gray’s",
+      "url": "https://www.grayswinebar.co.nz/"
     },
     {
       "id": "coffee-mibo",
@@ -1585,6 +1585,26 @@ window.AUCKLANDIA = {
       "url": "https://www.peachshotchicken.com/"
     },
     {
+      "id": "eats-cielito-lindo",
+      "group": "eats",
+      "category": "food",
+      "title": "Cielito Lindo",
+      "venue": "14 The Concourse, Henderson",
+      "suburb": "Henderson",
+      "when": "Thu–Sat 10:00am–4:00pm, Sun 11:00am–4:00pm (closed Mon–Wed)",
+      "price": "Under $25",
+      "blurb": "Family-run West Auckland taquería tucked into Henderson’s industrial strip, serving handmade corn tortillas, slow-cooked tacos, sopes, and house salsas.",
+      "verdict": "Unassuming Henderson lunch spot turning out some of the best authentic Mexican street food in Tāmaki Makaurau.",
+      "tip": "Order the lamb and nopales tacos with a side of bean sopes — and go early on weekends before popular fillings sell out.",
+      "stamps": [
+        "Taquería",
+        "Henderson",
+        "Under $25"
+      ],
+      "source": "Cielito Lindo",
+      "url": "https://www.aucklandnz.com/explore/cielito-lindo"
+    },
+    {
       "id": "out-objectspace",
       "group": "out",
       "category": "art",
@@ -1707,24 +1727,24 @@ window.AUCKLANDIA = {
   ],
   "anytime": [
     {
-      "id": "coffee-atomic-kingsland",
+      "id": "coffee-grays",
       "group": "coffee",
       "category": "food",
-      "title": "Atomic Coffee Roasters",
-      "venue": "420C New North Rd, Kingsland",
-      "suburb": "Kingsland",
-      "when": "Mon–Fri 7:00am–3:00pm, Sat–Sun 8:00am–3:00pm",
+      "title": "Gray’s",
+      "venue": "771 Dominion Rd, Mt Eden",
+      "suburb": "Mt Eden",
+      "when": "Tue–Sun 8:30am–2:00pm (closed Mon)",
       "price": "Walk-in",
-      "blurb": "Long-running Kingsland specialty roastery and café pouring small-batch hand-roasted espresso and single origins.",
-      "verdict": "Kingsland institution for over 30 years — two minutes from the train station with consistently sharp coffee.",
-      "tip": "Grab a bag of single-origin beans straight from the roastery counter.",
+      "blurb": "Independent Dominion Road café, neighbourhood shop, and wine bar pouring Wellington’s Rich Coffee Roasters alongside bagels and cabinet pastries.",
+      "verdict": "Relaxed Mt Eden local with sharp espresso, filter pours, vintage racks, and local ceramics under one roof.",
+      "tip": "Pair a Rich Coffee filter pour with a Daily Bread or Maison des Lys pastry, then browse the ceramics and vintage shelves.",
       "stamps": [
-        "Roastery",
-        "Kingsland",
-        "Specialty coffee"
+        "Rich Coffee",
+        "Dominion Rd",
+        "Café & shop"
       ],
-      "source": "Atomic Coffee Roasters",
-      "url": "https://atomiccoffee.co.nz/pages/kingsland"
+      "source": "Gray’s",
+      "url": "https://www.grayswinebar.co.nz/"
     },
     {
       "id": "coffee-mibo",
