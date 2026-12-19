@@ -15,10 +15,11 @@
 ---
 
 ## 2. The Editorial Recipe
-Aim for this blend in every update:
-* **60% *New York Times* ("36 Hours") / *New Yorker* ("Goings On About Town"):** Brisk, sharp, trustworthy curation. Tight sentences where every word earns its keep.
-* **25% Laid-Back Auckland Warmth:** Grounded, peer-to-peer, unpretentious. Give a major art gallery, a suburban flea market, a basement gig, and a harbourside pub the exact same level of respect.
-* **15% Light English / *McSweeney’s* Wit:** Gentle, understated humour and relatable observations—always smiling *with* Aucklanders, never *at* them.
+Aim for this blend in every Weekly Roundup and newsletter intro:
+* **Nabokovian Sensory Precision:** Luminous, exact observation of light, humidity, timber, vinyl, and small human rituals—every word chosen for texture and rhythm, never generic adjectives.
+* **Philip K. Dickian Uncanniness (Subtle & Implicit):** A faint, dry sense that the week is already a preserved moment being watched from slightly outside itself—strange, tender, and unmistakable to late-2026 Auckland. **Hard guardrail:** Do *not* literally spell out "simulation", "playback file", or "future audience" more than once every 3 months; let the eeriness live in the phrasing and detail, not sci-fi buzzwords.
+* **Kafkaesque Deadpan:** Quiet, understated comedy around everyday bureaucracy and modern life—office workers who mentally logged off weeks ago, calendars insisting on order, or a \$5 cinema ticket quietly defying the laws of the 2026 economy.
+* **Grounded Auckland Warmth:** Peer-to-peer and open-door. Give a basement synth room, a suburban flea market, a gallery opening, and a stadium show the exact same literary respect.
 
 ---
 
@@ -26,26 +27,26 @@ Aim for this blend in every update:
 
 | We Are | We Are Not |
 | :--- | :--- |
-| **Inviting & open-door** | **"Too knowing" or cocksure** (no insider flexing or hipster gatekeeping) |
+| **Inviting & literary** | **"Too knowing" or cocksure** (no insider flexing or hipster gatekeeping) |
 | **Peer-to-peer** | **Patronising** (never "give readers permission" to relax, skip a walk, or go to the pub) |
-| **Quietly enthusiastic** | **Corporate PR / council brochure** (no *"vibrant tapestry"*, *"unmissable"*, or exclamation-mark overload) |
-| **Relatably funny** | **Snarky or cynical** (never punch down at venues, artists, crowds, or suburbs) |
-| **Culturally literate** | **Intimidating** (never joke about "pretending to understand art" or "looking clever") |
+| **Observant & understated** | **Corporate PR / council brochure** (no *"vibrant tapestry"*, *"unmissable"*, or exclamation-mark overload) |
+| **Dryly funny** | **Snarky, cynical, or heavy-handed sci-fi** (never punch down, never over-explain a metaphor) |
+| **Culturally & geographically curious** | **Textbook / lecturing** (geography, weather, and oddball facts are seasoning, not a lecture) |
 
 ---
 
 ## 4. Six Golden Rules for Writing Updates
 
 1. **The 70/30 Rule (Not every line needs a joke):**
-   Roughly 70% of an update should be crisp, warm, genuinely helpful recommendation, and 30% light humour. Letting several entries read completely straight and welcoming makes the funnier lines land effortlessly.
+   Roughly 70% of an update should be crisp, observant, genuinely helpful recommendation, and 30% dry wit. Letting several sentences read straight and evocative makes the sharper observations land effortlessly.
 2. **Cut brochure transitions:**
-   Never use filler phrases like *"step up a gear"*, *"midweek routines centre around"*, *"as Thursday arrives"*, *"weekend momentum builds"*, *"brings bustling morning trade"*, or *"the week concludes"*. Jump straight into the day and the vibe.
-3. **Play off natural contrast:**
-   Let the variety of Auckland’s calendar create gentle comedy—e.g., pairing a quiet morning farmers market with a loud stadium rock show, or a waterfront Christmas market with a late-night K’ Road gig.
+   Never use filler phrases like *"step up a gear"*, *"midweek routines centre around"*, *"as Thursday arrives"*, *"weekend momentum builds"*, *"brings bustling morning trade"*, or *"the week concludes"*.
+3. **Group the Weekly Roundup by Auckland geography:**
+   Rather than a mechanical Monday-to-Sunday bullet list, paint a continuous narrative across **three distinct regions of Tāmaki Makaurau** (e.g., *Central & the Karangahape Ridge*, *The Inner West & Volcanic Fringe*, *The Waitematā & Outer Edges*) so readers can picture how their week moves across the isthmus.
 4. **Trust understatement over hype:**
-   Phrases like *"quite possibly the best bargain left in Auckland"* or *"one very loud Sunday night"* sound far more authentic and persuasive than *"an EPIC night you can't miss!"*
+   Quiet, precise lines (*"the kind of basement room where the walls remember every gig since the nineties"*, *"workers who logged off mentally sometime in November"*) carry far more weight than promotional superlatives.
 5. **Use natural New Zealand English:**
-   Always use NZ spelling (*harbour, neighbourhood, programme, theatre*) and natural local idioms (*arvo, pint, K’ Road, Tāmaki Makaurau*) without overdoing Kiwi clichés.
+   Always use NZ spelling (*harbour, neighbourhood, programme, theatre, analogue*) and natural te reo Māori (*Tāmaki Makaurau, maunga, moana, kai, pōhutukawa*) without overdoing Kiwi clichés.
 6. **The One Deadpan Buzzword Rule:**
    Drop **exactly one** current, playful youth/internet slang expression per issue into otherwise classic, crisp prose.
    * **Max one per issue** (more than one feels try-hard).
@@ -54,40 +55,46 @@ Aim for this blend in every update:
 
 ---
 
-## 5. Standard Format (Weekly / Bi-Weekly Update)
-
-Keep updates scannable and mobile-friendly:
+## 5. Standard Format (Weekly Roundup & Email Intro)
 
 * **Headline:** `This week in Tāmaki Makaurau: [Date Range]`
-* **Standfirst / Intro (1–2 sentences):** Snapshot of the week’s mood and variety, ending with `Good things happen when you go outside.`
-* **Day-by-Day Bullets:** `**[Day Date] — [2–5 word vibe hook]:** [1–2 crisp sentences naming the event, venue, and suburb.]`
-* **Closing Sign-off:** `*Good things happen when you go outside.*`
+* **Standfirst / `excerpt` (1–2 sentences):** Crisp mood-setter for the homepage card and meta description, ending with `Good things happen when you go outside.`
+* **Newsletter `emailIntro` (2–3 lines):** Intellectual editorial opener for the Monday/Thursday email (sitting directly above the **Next 7 days** Swiss calendar). Zero buzzy wrap-up — name 2–3 concrete happenings, capture the city’s exact mood in a Nabokov/PKD/Kafka register, and invite the reader out the door.
+* **Weekly Roundup `paragraphs` (5–6 flowing prose paragraphs, NO day-by-day bullet list):**
+  1. **Opening paragraph:** Sets the week’s atmosphere and spatial frame across the isthmus.
+  2. **Region 1 (`**Central & the Karangahape Ridge:** ...`):** Flowing narrative weaving central/K’ Road gigs, galleries, talks, and cinema with accurate days from `WEEK_1_ROUNDUP_TRUTH_TABLE`.
+  3. **Region 2 (`**The Inner West & Volcanic Fringe:** ...`):** Flowing narrative across Ponsonby, Morningside, Kingsland, Balmoral, Western Springs, Mt Eden, or West Auckland.
+  4. **Region 3 (`**The Waitematā & Outer Edges:** ...`):** Flowing narrative across the waterfront, North Shore, Hobsonville Point, Waiheke, Clevedon, or South/East Auckland.
+  5. **Optional Book Ahead note:** `**Book ahead:** ...` (1 crisp sentence on 1–2 high-demand upcoming shows).
+  6. **Closing Sign-off:** `*Good things happen when you go outside.*`
 
 ---
 
 ## 6. Calibration Examples (What to Avoid vs. What to Write)
 
-| Too Brochure (Stiff) | Too Knowing / Cocksure | Just Right (*Aucklandia*) |
+| Too Brochure / Buzzy | Too Literal Sci-Fi | Just Right (*Aucklandia*) |
 | :--- | :--- | :--- |
-| *"Discover architectural exhibitions at Objectspace in Rose Road."* | *"Stare at timber joinery and quietly regret your flat’s floor plan."* | *"Drop into Objectspace on Rose Road for their architectural exhibitions—quiet, thoughtful, and a very nice way to wind down a busy week."* |
-| *"Walk along the Te Henga Walkway and visit Northcote Tavern."* | *"Skipping the walk and heading straight to the pub is completely allowed."* *(Too permission-giving)* | *"Do a bit of clifftop aura farming along the Te Henga Walkway, or head straight for a lazy harbourside arvo at the historic Northcote Tavern."* |
-| *"Midweek routines centre around Lorne Street with $5 screenings."* | *"Look cultured on a budget at Academy Cinemas."* | *"Catch a $5 screening at Lorne Street’s beloved underground cinema, Academy Cinemas (quite possibly the best bargain left in Auckland)."* |
-| *"Evening options expand into live performances."* | *"Choose between suburban wholesomeness and feral school-night chaos."* | *"Pick up something local by the water—or stay up past your bedtime for Goblin Girls at Goblin in Ponsonby (points for the name match)."* |
+| *"Get ready for an unforgettable week of culture, music, and fun across Auckland!"* | *"In the 2026 Auckland simulation playback file, humans attend a concert."* | *"Seven days across the isthmus: experimental brass beneath Poynton Terrace, Queens of the Stone Age shaking the waterfront, and office workers who logged off mentally sometime in late November."* |
+| *"Midweek routines centre around Lorne Street with $5 screenings."* | *"The economy glitch module outputs a $5 movie token."* | *"Wednesday’s $5 screenings at Academy Cinemas continue to operate like a quiet administrative oversight in the 2026 economy."* |
+| *"Explore Balmoral’s Central Flea Market on Sunday morning."* | *"Collect historical artefacts in the Balmoral sector."* | *"Sunday morning drifts through Balmoral’s Central Flea Market, where second-hand vinyl and heavy wool coats change hands in the December humidity like relics from an earlier decade."* |
 
 ---
 
 ## 7. Gold-Standard Reference Example
 
-> **This week in Tāmaki Makaurau: 15–21 December**
-> *A pre-Christmas mix of gallery shows, $5 cinema, harbourside pints, and one very loud Sunday night. Good things happen when you go outside.*
+> **This week in Tāmaki Makaurau: 17–23 December**
 >
-> * **Tue 15 Dec — Gallery hopping:** Ease into the week with *et al. | the fundamental practice* at Auckland Art Gallery Toi o Tāmaki—a rare chance to see the enigmatic New Zealand art collective in full force—then wander up to K’ Road for the summer installations at Artspace Aotearoa.
-> * **Wed 16 Dec — Midweek classics:** Catch a $5 screening at Lorne Street’s beloved underground cinema, Academy Cinemas (quite possibly the best bargain left in Auckland), or head up to Galbraith’s Alehouse in Grafton for hand-pulled cask ales in the beer garden from late afternoon.
-> * **Thu 17 Dec — Markets or late nights:** Pick up something local by the water at Hobsonville Point’s Catalina Bay Christmas Night Market Pop-Up—or stay up past your bedtime for Goblin Girls at Goblin in Ponsonby (points for the name match) or UK bass producer Silkie at Double Whammy in St Kevin’s Arcade.
-> * **Fri 18 Dec — Design inspiration:** Drop into Objectspace on Rose Road for their architectural exhibitions—quiet, thoughtful, and a very nice way to wind down a busy week.
-> * **Sat 19 Dec — Fresh air, or straight to the pub:** Do a bit of clifftop aura farming along the Te Henga Walkway, or head straight for a lazy harbourside arvo at the historic Northcote Tavern.
-> * **Sun 20 Dec — Markets by morning, rock by night:** Start slow at Balmoral’s Central Flea Market or the Clevedon Village Farmers Market, then switch gears completely for Queens of the Stone Age live at Spark Arena.
-> * **Mon 21 Dec — One last festive outing:** Catch the final night of the MOTAT Christmas Lights, then wrap up the week with a cold craft beer at Urbanaut Brewing Co. in Kingsland.
+> **Email intro:** Seven days across the isthmus: experimental brass beneath Poynton Terrace, Queens of the Stone Age shaking the waterfront, and an entire city of workers who logged off mentally sometime in late November. Pick a quadrant, step away from the glowing glass, and let the week unfold.
+>
+> **Weekly Roundup:**
+>
+> There is a brief, slightly uncanny week every December when Auckland’s calendar still insists on business hours, even though half the city’s office workers logged off mentally sometime in late November. The light turns thick and humid, the air smells faintly of warm asphalt and pōhutukawa, and the isthmus begins soft launching summer across three distinct zones.
+>
+> **Central & the Karangahape Ridge:** Up along K’ Road, the week keeps its best secrets below street level. On Thursday night, UK producer Silkie sends deep low-end bass rolling through Double Whammy in St Kevin’s Arcade—a room whose timber and concrete seem to remember every late night played inside them since the nineties. Friday shifts a few doors away to the Audio Foundation on Poynton Terrace for Rosie Langabeer’s *Plasmaphonic Future Orchestra*, a twenty-dollar experimental ensemble that feels like an overheard transmission from a gentler, stranger city. Down in the basin, Saturday’s open-air Battle Chorus gathers strangers in Aotea Square to sing in unison, Tuesday offers an unhurried hour inside Gow Langsford’s Lorne Street rooms, and Wednesday’s \$5 screenings at Academy Cinemas continue to operate like a benevolent administrative oversight in the 2026 economy.
+>
+> **The Inner West & Volcanic Fringe:** Follow the basalt ridge west and the city turns tactile. Objectspace on Rose Road is open Friday with *Lost and found in translation*, a quiet study of objects made to be stood beside rather than scrolled past, while Morningside’s BIG FAN runs back-to-back live rooms—Crying Ivy on Friday, then the Crowdkill Christmas punk bill on Saturday. Sunday morning drifts through Balmoral’s Central Flea Market, where second-hand vinyl and vintage jackets circulate in the warm air like artefacts from an earlier build of the neighbourhood. On Monday, MOTAT’s heritage trams clatter through Western Springs for the final night of the Christmas Lights, and Wednesday dusk draws people up Maungawhau to watch a bright December supermoon clear the Waitematā right on schedule.
+>
+> **The Waitematā & Outer Edges:** Out toward the water, the week slows to ferry speed. Thursday’s Catalina Bay Christmas Night Market at Hobsonville Point turns the evening crossing into an open-air waterfront drift. Saturday stretches across the gulf to Waiheke’s Ostend Market, Sunday heads south to the Clevedon Village Farmers Market for early-summer berries and sourdough, and Sunday night pulls everyone back to the harbour’s edge for Queens of the Stone Age at Spark Arena—loud, analogue, and impossible to mistake for anything else.
 >
 > *Good things happen when you go outside.*
 

@@ -1624,14 +1624,14 @@ ADDITIONAL HARD RULES:
    - image: "assets/harbour.svg"
    - imageAlt: "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau."
    - visual: "harbour"
-   - excerpt: 1–2 crisp, warm standfirst sentences capturing the week's mood and variety, ending with "Good things happen when you go outside."
-   - paragraphs: Array of 8–9 strings in **New Zealand English** (centre, neighbourhood, programme, colour, harbour) following TONE_OF_VOICE.md:
-     * First 7 strings: one day-by-day bullet per day of "${nz.week1Label}" strictly matching WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess weekdays mentally — copy the exact weekday and date for every event), formatted as:
-       "**[Day Date] — [2–5 word vibe hook]:** [1–2 crisp sentences naming the event, venue, and suburb.]"
-       (Example: "**Thu 17 Dec — Full-dome space, tech, and late-night art:** Settle beneath Te Whatu Stardome's 360-degree dome in Epsom ...")
-     * Optional 8th string (when strong 2–4 week out ticket alerts exist in bookAhead): "**Book ahead:** [1–2 high-demand upcoming picks from bookAhead with venue and date.]"
-     * Final string: "*Good things happen when you go outside.*"
-     * Apply the 60% NYT/New Yorker + 25% laid-back Auckland warmth + 15% light McSweeney's wit blend, the 70/30 rule, light natural te reo Māori, and drop **exactly one** deadpan unformatted buzzword from AVAILABLE above across the entire issue (no quotes, no italics, no winking; NEVER reuse any RETIRED term).
+   - excerpt: 1–2 crisp standfirst sentences capturing the week's mood and variety, ending with "Good things happen when you go outside."
+   - emailIntro: 2–3 tight intellectual editorial lines (Nabokov / Philip K. Dick / Kafka wordsmith register — zero buzzy wrap-up, naming 2–3 concrete happenings and capturing the city's mood) for the Monday/Thursday newsletter opener.
+   - paragraphs: Array of 5–6 flowing prose paragraphs in **New Zealand English** (centre, neighbourhood, programme, colour, harbour, analogue) following TONE_OF_VOICE.md (NO day-by-day bullet list):
+     * Paragraph 1: Atmospheric opening setting the mood and spatial frame across the isthmus.
+     * Paragraphs 2–4: Three regional Auckland narrative paragraphs grouped by geography (e.g. "**Central & the Karangahape Ridge:** ...", "**The Inner West & Volcanic Fringe:** ...", "**The Waitematā & Outer Edges:** ...") weaving verified events from "${nz.week1Label}" with exact weekdays from WEEK_1_ROUNDUP_TRUTH_TABLE below (never guess weekdays mentally).
+     * Optional Paragraph 5 (when strong 2–4 week out ticket alerts exist in bookAhead): "**Book ahead:** [1–2 high-demand upcoming picks from bookAhead with venue and date.]"
+     * Final paragraph: "*Good things happen when you go outside.*"
+     * Maintain the Nabokov (sensory precision) / Philip K. Dick (subtle implicit uncanniness — do NOT literally say "simulation", "playback", or "future audience") / Kafka (deadpan observation of modern life) wordsmith blend, light natural te reo Māori, and drop **exactly one** deadpan unformatted buzzword from AVAILABLE above across the entire issue (no quotes, no italics, no winking; NEVER reuse any RETIRED term).
      * Self-verify against CURATION_SPEC.md Part 7 (Pre-Publish QA Checklist): zero brochure transitions, zero exclamation-mark spam, zero patronising/cocksure lines, zero "friendly" / demographics / "Sky Tower" / "hidden gem".
 6. "usedBuzzword": string matching the exact term from AVAILABLE above that you used in "articles[0]" (e.g. "side quest" or "-maxxing") so code auto-removes it from buzzbank.json.
 7. "newBuzzwords": ${shouldReplenish
