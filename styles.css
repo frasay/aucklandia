@@ -12,18 +12,20 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
   background-color: var(--ak-bg-canvas);
   color: var(--ak-ink-primary);
 }
 
 body {
+  padding-top: 72px;
   background-color: var(--ak-bg-canvas);
   color: var(--ak-ink-primary);
   font-family: var(--ak-font-sans);
   font-size: var(--ak-text-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.3s var(--ak-ease-editorial), color 0.3s var(--ak-ease-editorial);
 }
 
@@ -56,36 +58,52 @@ img { max-width: 100%; height: auto; display: block; }
 .skip-link:focus { left: 12px; top: 12px; }
 
 .reading-progress {
-  position: fixed; top: 0; left: 0; width: 0%; height: 2.5px;
+  position: fixed; top: 0; left: 0; width: 100%; height: 2.5px;
   background: var(--ak-accent-pop); z-index: 120; pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .container { width: 100%; max-width: var(--ak-container-max); margin-inline: auto; padding-inline: var(--ak-margin-x); }
 .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ak-gutter); }
 
 /* ==========================================================================
-   COMPRESSING FROSTED MASTHEAD
+   COMPRESSING FROSTED MASTHEAD (FIXED + COMPOSITOR-ONLY, ZERO LAYOUT SHIFT)
    ========================================================================== */
 .site-header {
-  position: sticky; top: 0; z-index: 40;
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 72px; z-index: 40;
+  pointer-events: none;
+}
+.site-header::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  pointer-events: auto;
   border-bottom: 1px solid var(--ak-border-hairline);
-  background: color-mix(in srgb, var(--ak-bg-canvas) 88%, transparent);
+  background: var(--ak-bg-glass);
   backdrop-filter: blur(12px) saturate(135%);
   -webkit-backdrop-filter: blur(12px) saturate(135%);
-  transition: background-color 0.25s var(--ak-ease-editorial), box-shadow 0.25s var(--ak-ease-editorial);
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.24s var(--ak-ease-editorial), background-color 0.24s var(--ak-ease-editorial);
 }
-.site-header.is-scrolled {
-  background: var(--ak-bg-glass);
+.site-header::after {
+  content: "";
+  position: absolute; inset: 0; z-index: -2;
+  pointer-events: none;
   box-shadow: var(--ak-shadow-soft);
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.24s var(--ak-ease-editorial), opacity 0.24s var(--ak-ease-editorial);
 }
 
 .header-inner {
-  height: 72px;
-  display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  transition: height 0.25s var(--ak-ease-editorial);
-}
-.site-header.is-scrolled .header-inner {
   height: 56px;
+  margin-top: 8px;
+  pointer-events: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.24s var(--ak-ease-editorial);
 }
 
 .wordmark {
@@ -93,11 +111,9 @@ img { max-width: 100%; height: auto; display: block; }
   font-family: var(--ak-font-display); font-size: 27px; font-weight: 800; font-style: normal;
   letter-spacing: -0.035em; text-transform: lowercase; line-height: 1;
   color: var(--ak-ink-primary);
-  transition: font-size 0.25s var(--ak-ease-editorial), gap 0.25s var(--ak-ease-editorial);
-}
-.site-header.is-scrolled .wordmark {
-  font-size: 24px;
-  gap: 9px;
+  transform-origin: left center;
+  transform: scale(1);
+  transition: transform 0.24s var(--ak-ease-editorial);
 }
 .wordmark-text {
   display: inline-flex; align-items: baseline; gap: 3px;
@@ -108,15 +124,67 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .brand-mark {
   width: 41px; height: 41px; flex-shrink: 0; display: block;
-  transition: width 0.25s var(--ak-ease-editorial), height 0.25s var(--ak-ease-editorial);
-}
-.site-header.is-scrolled .brand-mark {
-  width: 32px; height: 32px;
 }
 @media (max-width: 440px) {
   .wordmark { font-size: 24px; gap: 9px; }
   .brand-mark { width: 36px; height: 36px; }
-  .site-header.is-scrolled .brand-mark { width: 30px; height: 30px; }
+}
+
+/* Fallback scrolled state (driven with JS hysteresis when scroll-driven animations aren't active) */
+.site-header.is-scrolled::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header.is-scrolled::before,
+  .site-header.is-scrolled::after {
+    transform: translate3d(0, -16px, 0);
+  }
+  .site-header.is-scrolled .header-inner {
+    transform: translate3d(0, -8px, 0);
+  }
+  .site-header.is-scrolled .wordmark {
+    transform: scale(0.82);
+  }
+
+  /* Native CSS Scroll-Driven Animation: compositor-only 1:1 scrub over 0-72px, zero toggle strobe */
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes ak-header-bar-compact {
+      to { transform: translate3d(0, -16px, 0); }
+    }
+    @keyframes ak-header-shadow-compact {
+      to { transform: translate3d(0, -16px, 0); opacity: 1; }
+    }
+    @keyframes ak-header-inner-compact {
+      to { transform: translate3d(0, -8px, 0); }
+    }
+    @keyframes ak-wordmark-compact {
+      to { transform: scale(0.82); }
+    }
+    .site-header::before {
+      transition: background-color 0.24s var(--ak-ease-editorial);
+      animation: ak-header-bar-compact auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 72px;
+    }
+    .site-header::after {
+      transition: none;
+      animation: ak-header-shadow-compact auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 72px;
+    }
+    .header-inner {
+      transition: none;
+      animation: ak-header-inner-compact auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 72px;
+    }
+    .wordmark {
+      transition: none;
+      animation: ak-wordmark-compact auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 72px;
+    }
+  }
 }
 .brand-mark .curtain-panel,
 .brand-mark .curtain-sun {
