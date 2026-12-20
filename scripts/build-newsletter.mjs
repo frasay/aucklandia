@@ -242,6 +242,34 @@ function renderBookAheadHtml(bookAhead, startIso) {
     </table>`;
 }
 
+function extractFactOfTheWeek(article) {
+  let raw = String(article?.factOfTheWeek || '').trim();
+  if (!raw && Array.isArray(article?.paragraphs)) {
+    const match = article.paragraphs.find((p) => /^\*\*(Number|Fact) of the week:\*\*/i.test(String(p || '').trim()));
+    if (match) raw = String(match).trim();
+  }
+  if (!raw) return null;
+  const cleaned = raw.replace(/\*\*/g, '').trim();
+  const m = cleaned.match(/^(Number of the week|Fact of the week)\s*:\s*(.+)$/i);
+  if (m) {
+    return { label: m[1], body: m[2].trim() };
+  }
+  return { label: 'Fact of the week', body: cleaned };
+}
+
+function renderFactOfTheWeekHtml(fact) {
+  if (!fact || !fact.body) return '';
+  return `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EFE9C8;border:1px solid #DBD4B4;border-left:4px solid #145239;border-radius:10px;margin-bottom:18px;">
+      <tr>
+        <td style="padding:16px 20px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#145239;margin-bottom:5px;">${escapeHtml(fact.label)}</div>
+          <p style="margin:0;font-size:14.5px;line-height:1.55;color:#141614;font-weight:500;">${escapeHtml(fact.body)}</p>
+        </td>
+      </tr>
+    </table>`;
+}
+
 function renderTipOffStripHtml() {
   return `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDFCF6;border:1px dashed #DBD4B4;border-radius:10px;margin-bottom:18px;">
@@ -277,6 +305,7 @@ export function buildNewsletterPayload({
   };
 
   const introLine = String(article.emailIntro || '').trim() || cleanExcerpt(article.excerpt);
+  const factOfTheWeek = extractFactOfTheWeek(article);
 
   const subject = `${editionInfo.pill}: ${article.title}`;
   const previewText = introLine || `${editionInfo.label} — Aucklandia guide for Tāmaki Makaurau.`;
@@ -314,7 +343,7 @@ export function buildNewsletterPayload({
             </td>
           </tr>
 
-          <!-- 1. Tight 2-3 Line Editorial Intro -->
+          <!-- 1. Tight 1-2 Line Plain-English Intro -->
           <tr>
             <td>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDFCF6;border:1px solid #DBD4B4;border-radius:12px;margin-bottom:18px;">
@@ -346,7 +375,14 @@ export function buildNewsletterPayload({
             </td>
           </tr>
 
-          <!-- 4. Community Tip-Off Strip -->
+          <!-- 4. Fact / Number of the Week -->
+          ${factOfTheWeek ? `<tr>
+            <td>
+              ${renderFactOfTheWeekHtml(factOfTheWeek)}
+            </td>
+          </tr>` : ''}
+
+          <!-- 5. Community Tip-Off Strip -->
           <tr>
             <td>
               ${renderTipOffStripHtml()}
@@ -400,6 +436,7 @@ export function buildNewsletterPayload({
     '--- NEXT 7 DAYS ---',
     next7DaysText,
     bookAheadText ? `\n--- BOOK AHEAD ---\n${bookAheadText}` : '',
+    factOfTheWeek ? `\n--- ${factOfTheWeek.label.toUpperCase()} ---\n${factOfTheWeek.body}` : '',
     '',
     `Spotted a gig, exhibition, market, or pop-up we should list? Send a tip-off: ${SITE_URL}/#contact`,
     `Full calendar: ${SITE_URL}/`,

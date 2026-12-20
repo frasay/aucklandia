@@ -924,11 +924,36 @@ ${safeJsonLd(roundupGraph)}
       </div>
 
       <section class="noscript-schedule" aria-labelledby="roundup-listings-heading">
-        <h2 id="roundup-listings-heading" style="font-size:18px;font-weight:800;margin-bottom:10px;">This week’s Auckland listings (${escapeHtml(formatSpan(week1))})</h2>
+        <h2 id="roundup-listings-heading" style="font-size:18px;font-weight:800;margin-bottom:10px;">What’s on over the next 7 days (${escapeHtml(formatSpan(week1))})</h2>
         <ul>
           ${highlightsHtml}
         </ul>
       </section>
+
+      <div class="newsletter-bar" id="newsletter" style="margin-top:24px;margin-bottom:0;">
+        <div class="newsletter-bar-copy">
+          <span class="newsletter-kicker">Monday &amp; Thursday email</span>
+          <h2 class="newsletter-title" style="font-size:18px;">Get the Aucklandia newsletter</h2>
+          <p class="newsletter-lead">A short plain-English email with the next 7 days on the calendar, Book Ahead ticket alerts, and one fact for the week.</p>
+        </div>
+        <form id="ak-roundup-newsletter-form" class="ak-newsletter-form" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="ak-rnl-website">Website</label>
+            <input type="text" id="ak-rnl-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="newsletter-input-row">
+            <label class="sr-only" for="ak-rnl-email">Email address</label>
+            <input type="email" id="ak-rnl-email" name="email" placeholder="you@example.com" required maxlength="254" autocomplete="email" />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+          <div class="newsletter-turnstile" hidden>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXxYi45DsrmvA7Y" data-theme="auto"></div>
+          </div>
+          <span class="field-error" data-error-for="email"></span>
+          <span class="field-error" data-error-for="turnstile"></span>
+          <div class="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
 
       <div class="story-actions">
         <button type="button" id="share-story-btn" class="btn btn-primary btn-sm">Share this post</button>
@@ -1009,6 +1034,80 @@ ${safeJsonLd(roundupGraph)}
           if (shareStatus) shareStatus.textContent = 'Copy the address from your browser bar.';
         }
       });
+
+      let turnstileLoaded = false;
+      const loadTurnstile = () => {
+        if (turnstileLoaded) return;
+        turnstileLoaded = true;
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
+      };
+      const nlForm = document.getElementById('ak-roundup-newsletter-form');
+      if (nlForm) {
+        const turnstileWrap = nlForm.querySelector('.newsletter-turnstile');
+        const submitBtn = nlForm.querySelector('button[type="submit"]');
+        const statusBox = nlForm.querySelector('.form-status');
+        const clearErrors = () => {
+          nlForm.querySelectorAll('.field-error').forEach((el) => { el.textContent = ''; });
+          if (statusBox) { statusBox.hidden = true; statusBox.className = 'form-status'; }
+        };
+        const setErr = (f, m) => {
+          const el = nlForm.querySelector(\`[data-error-for="\${f}"]\`);
+          if (el) el.textContent = m;
+        };
+        const showStatus = (type, msg) => {
+          if (!statusBox) return;
+          statusBox.textContent = msg;
+          statusBox.className = \`form-status \${type}\`;
+          statusBox.hidden = false;
+        };
+        nlForm.addEventListener('focusin', () => {
+          if (turnstileWrap) turnstileWrap.hidden = false;
+          loadTurnstile();
+        }, { once: true });
+        nlForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          clearErrors();
+          if (turnstileWrap) turnstileWrap.hidden = false;
+          loadTurnstile();
+          const fd = new FormData(nlForm);
+          const email = String(fd.get('email') || '').trim();
+          const website = String(fd.get('website') || '');
+          const turnstileToken = String(fd.get('cf-turnstile-response') || '').trim();
+          if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+            setErr('email', 'Enter a valid email address.');
+            return;
+          }
+          if (!turnstileToken) {
+            setErr('turnstile', 'Complete the verification check to subscribe.');
+            return;
+          }
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Subscribing...'; }
+          try {
+            const res = await fetch('https://aucklandia-newsletter.formgate-worker.workers.dev/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email, website, turnstile_token: turnstileToken, source: 'roundup-page' })
+            });
+            const result = await res.json().catch(() => ({}));
+            if (res.ok && result.ok) {
+              showStatus('success', result.message || 'Subscribed. Look out for Monday & Thursday editions.');
+              nlForm.reset();
+              if (window.turnstile) window.turnstile.reset();
+            } else {
+              showStatus('error', result.error || 'Could not subscribe right now. Please try again.');
+              if (window.turnstile) window.turnstile.reset();
+            }
+          } catch {
+            showStatus('error', 'Network error while subscribing. Please try again.');
+          } finally {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Subscribe'; }
+          }
+        });
+      }
     })();
   </script>
 </body>
