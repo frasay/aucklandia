@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     question: 'What types of Auckland events and places are listed?',
-    answer: 'Every edition covers eight pillars across Tāmaki Makaurau: live music and gigs, art galleries and exhibitions, talks and comedy, independent film, sport, pubs and breweries, weekend markets and pop-ups, and coastal or maunga walks.'
+    answer: 'Every edition covers eight pillars across Tāmaki Makaurau: live music and gigs, art galleries and exhibitions, talks and comedy, independent film, sport, bars, weekend markets and pop-ups, and coastal or maunga walks.'
   },
   {
     question: 'Are the events and galleries free or ticketed?',
@@ -675,8 +675,8 @@ function replaceBlock(html, startMarker, endMarker, innerContent) {
 
 function buildMetaBlock(data, days) {
   const rangeSpan = formatSpan([days[0], days[days.length - 1]]);
-  const metaDesc = `What’s on in Auckland (${rangeSpan}): live music, art galleries, talks, film, sport, pubs, markets, pop-ups, and walks in Tāmaki Makaurau. Updated Mon & Thu.`;
-  const ogDesc = `Independent twice-weekly guide to what’s on in Auckland (${rangeSpan}): gigs, art galleries, talks, film, sport, pubs, breweries, markets, pop-ups, and walks.`;
+  const metaDesc = `What’s on in Auckland (${rangeSpan}): gigs, galleries, talks, film, sport, bars, markets, and walks. Updated twice a week.`;
+  const ogDesc = `What’s on in Auckland (${rangeSpan}): gigs, galleries, talks, film, sport, bars, markets, and walks. Updated twice a week.`;
 
   return `
   <meta name="description" content="${escapeHtml(metaDesc)}" />
@@ -1835,7 +1835,7 @@ function buildLlmsFullTxt(data, visibleDays, horizonDays) {
   }
   lines.push('');
 
-  lines.push('## Always Good Auckland Places (Bars, Breweries, Markets, Galleries & Walks)');
+  lines.push('## Always Good Auckland Places (Coffee, Bars, Eats, Bookshops, Galleries, Markets & Walks)');
   lines.push('');
   for (const item of pool) {
     const catLabel = (cats[item.category] && cats[item.category].label) || item.category;

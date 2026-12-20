@@ -5,10 +5,11 @@
  * Reads `content.js` and builds a crisp, responsive, inline-CSS email matching
  * `DESIGN_SYSTEM.md` (Daylight Kōwhai Cream `#F8F4DF`, Kauri Green `#145239`,
  * Pōhutukawa Rust `#B53810`) containing:
- *   1. Tight 2–3 line editorial intro (`articles[0].emailIntro` / `excerpt`) + link to `/roundup/`
+ *   1. Tight 1–2 line plain-English intro (`articles[0].emailIntro` / `excerpt`) + link to `/roundup/`
  *   2. "Next 7 days" Swiss oversized-numeral calendar (events-first: excludes routine bars & walks unless new/one-off)
  *   3. Book Ahead ticket alerts (`bookAhead` upcoming items)
- *   4. Community Tip-Off callout strip
+ *   4. Fact / Number of the week (`articles[0].factOfTheWeek`)
+ *   5. Community Tip-Off callout strip & 80/20 sign-off (`sloganbank.json`)
  *
  * Usage:
  *   node scripts/build-newsletter.mjs --out /tmp/newsletter-preview.html
