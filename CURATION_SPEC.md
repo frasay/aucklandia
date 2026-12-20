@@ -181,3 +181,36 @@ Before finalising any update, verify all nine checks:
 - [ ] **70/30 humour balance** (not every single day forces a punchline).
 - [ ] **Exactly ONE deadpan buzzword** used naturally from `buzzbank.json` with zero quotes, italics, or explanation.
 - [ ] **NZ English spelling** used throughout, opening and closing with **`Good things happen when you go outside.`**
+
+---
+
+## PART 8: GA4 ANALYTICS & INTEGRITY-FIRST GROWTH
+
+### 1. Access & Safety Rules
+* **Read-Only Access:** Query GA4 via the MCP server in **read-only mode** only. Never alter GA4 property settings, tags, or goals without explicit human approval.
+* **Monthly Review Cadence:** Run an automated analytics review **once a month** (not daily—avoid knee-jerk reactions to single-week noise) and output a concise **Growth & UX Proposal** for human sign-off before changing site code or curation weights.
+
+### 2. North-Star Metrics (What Success Actually Looks Like)
+Prioritise these metrics over raw pageviews or session duration:
+1. **`outbound_event_click` Rate:** Percentage of visitors clicking through to venue pages or ticket links (broken down by `event_category` and `event_suburb`).
+2. **`newsletter_signup` Rate:** Growth in direct, algorithm-proof subscribers.
+3. **Returning Users (28-Day):** Proof that *Aucklandia* is becoming a trusted local habit.
+4. **Mobile Engagement & Drop-Off:** Identifying layout, speed, or navigation friction on phones.
+
+### 3. The "Taste Firewall" (Strict Growth Guardrails)
+When proposing improvements based on GA4 data, Antigravity **MUST obey** these boundaries:
+
+* **ALLOWED (Packaging, UX & Discovery):**
+  * Propose site speed, mobile layout, calendar filtering, or internal-linking improvements where GA4 shows drop-off.
+  * Identify optimal publish days/times based on peak Auckland visitor traffic.
+  * Surface **underserved niches** (e.g., *"Suburban workshops and 35mm screenings had 2x average outbound clicks this month—expand discovery in these areas"*).
+  * Suggest cleaner, clearer page titles/meta descriptions that remain 100% compliant with `Part 6: Tone of Voice`.
+* **FORBIDDEN (Integrity Violations):**
+  * **Never** recommend dropping low-volume underground, experimental, synth, or artist-run listings simply because mainstream markets or big venues got more clicks. *(Broad picks are the front door; underground picks are the soul.)*
+  * **Never** override the **Part 3 Hard Exclusions** (no dance, cabaret, risqué content, tribute bands, or corporate pitches—regardless of search volume).
+  * **Never** propose clickbait headlines, generic SEO listicles (*"25 Best Things to Do in Auckland"*), aggressive pop-ups, or intrusive newsletter gates.
+  * **Never** let GA4 alter the **Weekly Issue Balance Mandate (Part 5)** without explicit human approval.
+
+### 4. Monthly Analytics Prompt Template (Run Inside Antigravity)
+> *"Query the last 30 days of GA4 data for aucklandia.com via MCP. Summarise: (1) top 5 pages and outbound event clicks by category/suburb, (2) returning visitor trend and newsletter signups, (3) any mobile pages with abnormally high bounce/drop-off, and (4) 3 concrete UX, timing, or discovery-source improvements that strictly respect the Part 8 Taste Firewall."*
+

@@ -849,7 +849,7 @@ function buildRoundupHtml(data, days, archive = []) {
   const highlightsHtml = week1Events.map(ev => {
     const d = week1.find(x => x.iso === ev.date);
     const dayLabel = d ? `${d.dow} ${d.dayNum} ${d.month}` : ev.date;
-    return `<li><strong>${escapeHtml(dayLabel)} · ${escapeHtml(ev.time)}</strong> — <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ev.title)}</a>, ${escapeHtml(ev.venue)} (${escapeHtml(ev.suburb)} · ${escapeHtml(ev.price)})</li>`;
+    return `<li><strong>${escapeHtml(dayLabel)} · ${escapeHtml(ev.time)}</strong> — <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener noreferrer" data-outbound-id="${escapeHtml(ev.id)}" data-outbound-title="${escapeHtml(ev.title)}" data-outbound-cat="${escapeHtml(ev.category)}" data-outbound-suburb="${escapeHtml(ev.suburb || '')}" data-outbound-venue="${escapeHtml(ev.venue || '')}">${escapeHtml(ev.title)}</a>, ${escapeHtml(ev.venue)} (${escapeHtml(ev.suburb)} · ${escapeHtml(ev.price)})</li>`;
   }).join('\n          ');
 
   const isoPublished = `${data.calendarStart}T09:00:00${offset}`;
@@ -1143,6 +1143,9 @@ ${safeJsonLd(roundupGraph)}
             const result = await res.json().catch(() => ({}));
             if (res.ok && result.ok) {
               showStatus('success', result.message || 'Subscribed. Look out for Monday & Thursday editions.');
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'newsletter_signup', { location: 'roundup-page' });
+              }
               nlForm.reset();
               if (window.turnstile) window.turnstile.reset();
             } else {
@@ -1156,6 +1159,20 @@ ${safeJsonLd(roundupGraph)}
           }
         });
       }
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[data-outbound-id]');
+        if (!a || typeof window.gtag !== 'function') return;
+        window.gtag('event', 'outbound_event_click', {
+          event_id: a.dataset.outboundId || '',
+          event_title: a.dataset.outboundTitle || '',
+          event_category: a.dataset.outboundCat || '',
+          event_suburb: a.dataset.outboundSuburb || '',
+          event_venue: a.dataset.outboundVenue || '',
+          event_source: 'roundup',
+          link_url: a.href || '',
+          transport_type: 'beacon'
+        });
+      });
     })();
   </script>
 </body>
@@ -1315,6 +1332,14 @@ function buildArchiveIndexHtml(data, archive = []) {
   <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
   <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
   <meta name="twitter:image" content="${OG_IMAGE_URL}" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JGYSSJ4Y5M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JGYSSJ4Y5M');
+  </script>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1528,6 +1553,14 @@ function buildArchivedRoundupHtml(data, item, archive = [], idx = 0) {
   <meta name="twitter:title" content="${escapeHtml(item.title)} — aucklandia archive" />
   <meta name="twitter:description" content="${escapeHtml(item.excerpt || '')}" />
   <meta name="twitter:image" content="${OG_IMAGE_URL}" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JGYSSJ4Y5M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JGYSSJ4Y5M');
+  </script>
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

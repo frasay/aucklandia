@@ -338,7 +338,7 @@
       event_id: item.id,
       event_title: item.title,
       event_category: item.category,
-      suburb: item.suburb || ''
+      event_suburb: item.suburb || ''
     });
   }
 
@@ -355,12 +355,18 @@
     if (venueLink) {
       venueLink.addEventListener('click', () => {
         if (!activeQuickViewItem) return;
-        trackEvent('click_tickets_info', {
+        const eventSource = activeQuickViewItem.date
+          ? 'calendar'
+          : (activeQuickViewItem.dateLabel ? 'book_ahead' : 'always_good');
+        trackEvent('outbound_event_click', {
           event_id: activeQuickViewItem.id,
           event_title: activeQuickViewItem.title,
           event_category: activeQuickViewItem.category,
-          suburb: activeQuickViewItem.suburb || '',
-          link_url: activeQuickViewItem.url || ''
+          event_suburb: activeQuickViewItem.suburb || '',
+          event_venue: activeQuickViewItem.venue || '',
+          event_source: eventSource,
+          link_url: activeQuickViewItem.url || '',
+          transport_type: 'beacon'
         });
       });
     }
