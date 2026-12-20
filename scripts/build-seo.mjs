@@ -1318,8 +1318,24 @@ function buildArchiveIndexHtml(data, archive = []) {
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../styles.css" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ak-theme');
+        let theme = (saved === 'afterhours' || saved === 'daylight') ? saved : '';
+        if (!theme) {
+          const h = Number(new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', hour12: false }).format(new Date()));
+          theme = (h >= 18 || h < 6) ? 'afterhours' : 'daylight';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        const m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', theme === 'afterhours' ? '#0D1B2E' : '#F8F4DF');
+      } catch {}
+    })();
+  </script>
   <script type="application/ld+json">
 ${safeJsonLd(archiveGraph)}
   </script>
@@ -1515,8 +1531,24 @@ function buildArchivedRoundupHtml(data, item, archive = [], idx = 0) {
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../tokens.css" />
   <link rel="stylesheet" href="../../../styles.css" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ak-theme');
+        let theme = (saved === 'afterhours' || saved === 'daylight') ? saved : '';
+        if (!theme) {
+          const h = Number(new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', hour12: false }).format(new Date()));
+          theme = (h >= 18 || h < 6) ? 'afterhours' : 'daylight';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        const m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', theme === 'afterhours' ? '#0D1B2E' : '#F8F4DF');
+      } catch {}
+    })();
+  </script>
   <script type="application/ld+json">
 ${safeJsonLd(archivedGraph)}
   </script>

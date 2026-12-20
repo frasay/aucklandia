@@ -27,8 +27,24 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens.css" />
   <link rel="stylesheet" href="../../styles.css" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('ak-theme');
+        let theme = (saved === 'afterhours' || saved === 'daylight') ? saved : '';
+        if (!theme) {
+          const h = Number(new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', hour12: false }).format(new Date()));
+          theme = (h >= 18 || h < 6) ? 'afterhours' : 'daylight';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        const m = document.getElementById('meta-theme-color');
+        if (m) m.setAttribute('content', theme === 'afterhours' ? '#0D1B2E' : '#F8F4DF');
+      } catch {}
+    })();
+  </script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aucklandia.com/#organization","name":"aucklandia","url":"https://aucklandia.com/","logo":{"@type":"ImageObject","url":"https://aucklandia.com/assets/logo-512.png","width":512,"height":512}},{"@type":"BreadcrumbList","@id":"https://aucklandia.com/roundup/archive/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"aucklandia","item":"https://aucklandia.com/"},{"@type":"ListItem","position":2,"name":"Weekly roundup","item":"https://aucklandia.com/roundup/"},{"@type":"ListItem","position":3,"name":"Archive","item":"https://aucklandia.com/roundup/archive/"}]},{"@type":"CollectionPage","@id":"https://aucklandia.com/roundup/archive/#collection","name":"Previous weekly roundups — aucklandia","description":"Browse past weekly roundups from aucklandia.com — gigs, art galleries, talks, film, markets, and walks across Tāmaki Makaurau.","url":"https://aucklandia.com/roundup/archive/","inLanguage":"en-NZ","isPartOf":{"@id":"https://aucklandia.com/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"This week in Tāmaki Makaurau: 17–23 December","url":"https://aucklandia.com/roundup/"},{"@type":"ListItem","position":2,"name":"This week in Tāmaki Makaurau: 10–16 December","url":"https://aucklandia.com/roundup/archive/this-week-in-tamaki-makaurau-2026-12-10/"},{"@type":"ListItem","position":3,"name":"This week in Tāmaki Makaurau: 7–13 December","url":"https://aucklandia.com/roundup/archive/this-week-in-tamaki-makaurau-2026-12-07/"}]}}]}
   </script>
