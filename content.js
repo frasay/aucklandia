@@ -560,7 +560,7 @@ window.AUCKLANDIA = {
         "Evening walk"
       ],
       "source": "Stardome / Local pulse",
-      "url": "https://www.stardome.org.nz/"
+      "url": "https://www.google.com/maps/search/?api=1&query=Maungawhau+Mt+Eden+Summit+Auckland"
     },
     {
       "id": "gow-langsford-hemer-final",
@@ -1141,7 +1141,7 @@ window.AUCKLANDIA = {
         "Evening walk"
       ],
       "source": "Stardome / Local pulse",
-      "url": "https://www.stardome.org.nz/"
+      "url": "https://www.google.com/maps/search/?api=1&query=Maungawhau+Mt+Eden+Summit+Auckland"
     },
     {
       "id": "auckland-fc-jan1",
