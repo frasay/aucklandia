@@ -915,7 +915,7 @@ ${safeJsonLd(roundupGraph)}
 
   <main id="main" tabindex="-1">
     <article class="story-view container">
-      <a href="../#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly calendar</a>
+      <a href="../#calendar" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly calendar</a>
       <div class="story-meta"><time datetime="${escapeHtml(data.calendarStart)}">${escapeHtml(article.date || data.updated)}</time> · ${escapeHtml(article.minutes)} min read · Weekly roundup</div>
       <h1>${escapeHtml(article.title)}</h1>
       <p class="story-lede">Good things happen when you go outside.</p>

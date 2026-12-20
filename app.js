@@ -546,7 +546,7 @@
 
     if (!article) {
       document.title = 'Article not found — aucklandia';
-      view.innerHTML = `<a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">Back to calendar</a><h1>Article not found</h1><p class="story-lede">That article is no longer published here.</p>`;
+      view.innerHTML = `<a href="./#calendar" class="btn btn-outline btn-sm" style="margin-bottom:24px;">Back to calendar</a><h1>Article not found</h1><p class="story-lede">That article is no longer published here.</p>`;
       return;
     }
 
@@ -594,7 +594,7 @@
     };
 
     view.innerHTML = `
-      <a href="./#journal" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly roundup</a>
+      <a href="./#calendar" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly calendar</a>
       <div class="story-meta">${article.date || 'This week'} · ${article.minutes} min read</div>
       <h1>${escapeStoryHtml(article.title)}</h1>
       <p class="story-lede">Good things happen when you go outside.</p>
