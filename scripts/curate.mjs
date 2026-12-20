@@ -52,6 +52,7 @@ export const LIVE_SOURCES = [
   { name: 'Humanitix NZ', category: 'B: Talks/Tech/Makers', url: 'https://humanitix.com/nz', limit: 2000 },
   { name: 'Hackland Makerspace', category: 'B: Talks/Tech/Makers', url: 'https://www.hackland.nz/', limit: 1800 },
   { name: 'The Button Factory', category: 'B: Talks/Tech/Makers', url: 'https://thebuttonfactory.co.nz/', limit: 2000 },
+  { name: 'Unity Books Auckland (filter: Auckland / 19 High St only)', category: 'B: Talks/Tech/Makers', url: 'https://www.unitybooks.co.nz/news-and-events', limit: 2000 },
 
   // Category C: Indie Art, Craft Workshops & Artist-Run Spaces (Year-Round)
   { name: 'RM Gallery & Project Space', category: 'C: Art/Craft', url: 'https://rm.org.nz/', limit: 1600 },
@@ -395,7 +396,7 @@ function isPoolItemOpenOnDate(item, isoDate, dow) {
   const isMajorHoliday = mmdd === '12-25' || mmdd === '01-01';
   if (isMajorHoliday) return item.category === 'walks';
   if (item.category === 'markets') return false; // Handled explicitly by verified market fixtures
-  if (item.group === 'coffee' || item.group === 'eats') return false; // Keep runway gap-filler focused on galleries, walks & bars
+  if (item.group === 'coffee' || item.group === 'eats' || item.group === 'books') return false; // Keep runway gap-filler focused on galleries, walks & bars
   if (item.id === 'out-objectspace' || item.id === 'gallery-objectspace') {
     if (dow === 1) return false;
   }
@@ -1281,7 +1282,7 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
   }
 }
 
-/* Deterministic fortnightly 12-card selector (3 coffee, 3 drinking, 3 eats, 3 out & about)
+/* Deterministic fortnightly 12-card selector (3 coffee, 3 drinking, 2 eats, 2 books, 2 out & about)
    anchored at 2026-12-07 so each 14-day window smoothly rotates the Always Good pool. */
 export function selectFortnightlyAnytime(pool, todayIso) {
   const anchorMs = Date.UTC(2026, 11, 7); // 2026-12-07
@@ -1304,8 +1305,9 @@ export function selectFortnightlyAnytime(pool, todayIso) {
   return [
     ...pickFromGroup('coffee', 3),
     ...pickFromGroup('drinking', 3),
-    ...pickFromGroup('eats', 3),
-    ...pickFromGroup('out', 3)
+    ...pickFromGroup('eats', 2),
+    ...pickFromGroup('books', 2),
+    ...pickFromGroup('out', 2)
   ].slice(0, 12);
 }
 

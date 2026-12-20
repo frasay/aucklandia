@@ -38,6 +38,7 @@ Run this five-step workflow every week via `scripts/curate.mjs`:
 | 8 | **Humanitix (Auckland)** | `https://humanitix.com/nz` | Grassroots workshops, indie festivals, community spaces | HTML / JSON scrape (filter: Auckland) |
 | 9 | **Hackland Makerspace** | `https://www.hackland.nz/` | Morningside weekly maker nights, electronics, sewing, 3D printing | HTML scrape (Wix) |
 | 10 | **The Button Factory** | `https://thebuttonfactory.co.nz/` | CreativeMornings Auckland, craft/sewing workshops, indie gigs | HTML / WordPress scrape |
+| 10b | **Unity Books Auckland** | `https://www.unitybooks.co.nz/news-and-events` | In-person author talks, book launches, literary evenings at 19 High St | HTML scrape (strictly filter: Auckland / 19 High St only — exclude Wellington) |
 
 ### Category C: Indie Art, Craft Workshops & Artist-Run Spaces (Year-Round)
 | # | Source | URL | Best For | Crawl Method |

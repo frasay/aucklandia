@@ -215,11 +215,14 @@ function mapEventSchemaType(ev) {
 
 function mapPlaceSchemaType(item) {
   const text = `${item.title || ''} ${item.blurb || ''}`.toLowerCase();
-  if (item.group === 'art') return 'ArtGallery';
-  if (item.group === 'walks') return 'Park';
-  if (item.group === 'bars') {
-    return /brew|alehouse/.test(text) ? 'Brewery' : 'BarOrPub';
+  if (item.group === 'books') return 'BookStore';
+  if (item.group === 'coffee') return 'CafeOrCoffeeShop';
+  if (item.group === 'eats') return 'Restaurant';
+  if (item.group === 'drinking' || item.group === 'bars') {
+    return /brew|taproom|alehouse/.test(text) ? 'Brewery' : 'BarOrPub';
   }
+  if (item.group === 'art' || item.category === 'art') return 'ArtGallery';
+  if (item.group === 'walks' || item.category === 'walks') return 'Park';
   return 'LocalBusiness';
 }
 
@@ -625,7 +628,7 @@ function renderBookAheadHtml(data, visibleDays) {
 
 function renderAnytimeHtml(data) {
   const cats = data.categories || {};
-  const groupLabels = { coffee: 'Coffee', drinking: 'Drinking', eats: 'Eats' };
+  const groupLabels = { coffee: 'Coffee', drinking: 'Drinking', eats: 'Eats', books: 'Books' };
   return (data.anytime || []).map(item => {
     const c = cats[item.category] || { light: '#145239', label: item.category };
     const badge = groupLabels[item.group] || c.label;

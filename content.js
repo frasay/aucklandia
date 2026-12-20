@@ -1605,6 +1605,46 @@ window.AUCKLANDIA = {
       "url": "https://www.aucklandnz.com/explore/cielito-lindo"
     },
     {
+      "id": "books-unity-books",
+      "group": "books",
+      "category": "talks",
+      "title": "Unity Books",
+      "venue": "19 High St, Auckland CBD",
+      "suburb": "City Centre",
+      "when": "Mon–Sat 9:00am–6:00pm, Sun 10:00am–6:00pm",
+      "price": "Walk-in",
+      "blurb": "High Street’s fiercely independent bookshop since 1989, crowned Bookstore of the Year at the 2020 London Book Fair, with deep shelves of NZ fiction, poetry, essays, and regular in-store author talks.",
+      "verdict": "The benchmark Auckland bookshop — razor-sharp staff picks, strong local publishing support, and regular free evening book launches.",
+      "tip": "Check their news & events page for 6pm author kōrero, and duck next door to little Unity on Vulcan Lane for children’s titles.",
+      "stamps": [
+        "Indie bookshop",
+        "High St",
+        "Author talks"
+      ],
+      "source": "Unity Books Auckland",
+      "url": "https://www.unitybooks.co.nz/stores/auckland"
+    },
+    {
+      "id": "books-hard-to-find",
+      "group": "books",
+      "category": "talks",
+      "title": "Hard to Find Books",
+      "venue": "4 Glenside Cres, Eden Terrace",
+      "suburb": "Eden Terrace",
+      "when": "Mon–Sun 9:30am–5:30pm",
+      "price": "Walk-in",
+      "blurb": "Legendary Auckland secondhand and rare bookshop (established 1983) packed floor-to-ceiling with tens of thousands of pre-loved paperbacks, out-of-print NZ history, sci-fi, comics, and collectables.",
+      "verdict": "A proper browser’s labyrinth — recently relocated around the corner from its longtime St Benedicts St home to Glenside Crescent with the same sprawling, treasure-hunt energy.",
+      "tip": "Give yourself at least an hour to get lost in the stacks, and check the rare and signed cabinets near the counter.",
+      "stamps": [
+        "Secondhand",
+        "Eden Terrace",
+        "Rare books"
+      ],
+      "source": "Hard to Find Books",
+      "url": "https://www.hardtofind.co.nz/"
+    },
+    {
       "id": "out-objectspace",
       "group": "out",
       "category": "art",
@@ -1887,24 +1927,44 @@ window.AUCKLANDIA = {
       "url": "https://www.barmagda.co.nz/"
     },
     {
-      "id": "eats-gemmayze-street",
-      "group": "eats",
-      "category": "food",
-      "title": "Gemmayze Street",
-      "venue": "Shop 16, St Kevin’s Arcade, 183 K’ Rd",
-      "suburb": "K’ Road",
-      "when": "Tue–Sun from 5:00pm",
-      "price": "$$",
-      "blurb": "Warm, generous Lebanese dining room in St Kevin’s Arcade built around shared mezze and charcoal-grilled plates.",
-      "verdict": "One of Auckland’s most beloved independent restaurants, with views out over Myers Park.",
-      "tip": "Go with a group and order the Jeeb set menu so you do not have to choose.",
+      "id": "books-unity-books",
+      "group": "books",
+      "category": "talks",
+      "title": "Unity Books",
+      "venue": "19 High St, Auckland CBD",
+      "suburb": "City Centre",
+      "when": "Mon–Sat 9:00am–6:00pm, Sun 10:00am–6:00pm",
+      "price": "Walk-in",
+      "blurb": "High Street’s fiercely independent bookshop since 1989, crowned Bookstore of the Year at the 2020 London Book Fair, with deep shelves of NZ fiction, poetry, essays, and regular in-store author talks.",
+      "verdict": "The benchmark Auckland bookshop — razor-sharp staff picks, strong local publishing support, and regular free evening book launches.",
+      "tip": "Check their news & events page for 6pm author kōrero, and duck next door to little Unity on Vulcan Lane for children’s titles.",
       "stamps": [
-        "Lebanese",
-        "St Kevin’s Arcade",
-        "Shared plates"
+        "Indie bookshop",
+        "High St",
+        "Author talks"
       ],
-      "source": "Gemmayze Street",
-      "url": "https://www.gemmayzestreet.co.nz/"
+      "source": "Unity Books Auckland",
+      "url": "https://www.unitybooks.co.nz/stores/auckland"
+    },
+    {
+      "id": "books-hard-to-find",
+      "group": "books",
+      "category": "talks",
+      "title": "Hard to Find Books",
+      "venue": "4 Glenside Cres, Eden Terrace",
+      "suburb": "Eden Terrace",
+      "when": "Mon–Sun 9:30am–5:30pm",
+      "price": "Walk-in",
+      "blurb": "Legendary Auckland secondhand and rare bookshop (established 1983) packed floor-to-ceiling with tens of thousands of pre-loved paperbacks, out-of-print NZ history, sci-fi, comics, and collectables.",
+      "verdict": "A proper browser’s labyrinth — recently relocated around the corner from its longtime St Benedicts St home to Glenside Crescent with the same sprawling, treasure-hunt energy.",
+      "tip": "Give yourself at least an hour to get lost in the stacks, and check the rare and signed cabinets near the counter.",
+      "stamps": [
+        "Secondhand",
+        "Eden Terrace",
+        "Rare books"
+      ],
+      "source": "Hard to Find Books",
+      "url": "https://www.hardtofind.co.nz/"
     },
     {
       "id": "out-objectspace",
@@ -1945,26 +2005,6 @@ window.AUCKLANDIA = {
       ],
       "source": "Artspace Aotearoa",
       "url": "https://artspace-aotearoa.nz/"
-    },
-    {
-      "id": "out-te-uru",
-      "group": "out",
-      "category": "art",
-      "title": "Te Uru Waitākere Contemporary Gallery",
-      "venue": "420 Titirangi Rd, Titirangi",
-      "suburb": "Titirangi",
-      "when": "Daily 10:00am–4:30pm",
-      "price": "Free",
-      "blurb": "West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists.",
-      "verdict": "Worth the bush drive up to Titirangi — pair it with a West Coast track or village coffee.",
-      "tip": "Check their events page for hands-on adult craft workshops and exhibition openings.",
-      "stamps": [
-        "West Auckland",
-        "Free gallery",
-        "Titirangi"
-      ],
-      "source": "Te Uru",
-      "url": "https://teuru.org.nz/"
     }
   ],
   "articles": [

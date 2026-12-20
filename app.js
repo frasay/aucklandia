@@ -384,7 +384,8 @@
   const ANY_GROUP_LABEL = {
     coffee: 'Coffee',
     drinking: 'Drinking',
-    eats: 'Eats'
+    eats: 'Eats',
+    books: 'Books'
   };
 
   function anyBadgeLabel(item) {
