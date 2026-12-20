@@ -442,11 +442,16 @@ export function buildNewsletterPayload({
             <td style="padding:8px 6px 0;text-align:center;font-size:12.5px;line-height:1.6;color:#505650;">
               <p style="margin:0 0 6px;font-weight:700;color:#141614;">aucklandia.com &mdash; ${escapeHtml(footerSlogan)}</p>
               <p style="margin:0 0 6px;">Sent every Monday &amp; Thursday in line with updates to <a href="${SITE_URL}/" style="color:#145239;font-weight:600;">aucklandia.com</a>.</p>
-              <p style="margin:0;">
-                <a href="${escapeHtml(unsubscribeUrl)}" style="color:#505650;text-decoration:underline;">Unsubscribe</a>
+              <p style="margin:0 0 8px;">
+                <a href="${SITE_URL}/roundup/archive/" style="color:#505650;text-decoration:underline;">Previous roundups</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${SITE_URL}/about/" style="color:#505650;text-decoration:underline;">About</a>
                 &nbsp;&middot;&nbsp;
                 <a href="${SITE_URL}/#contact" style="color:#505650;text-decoration:underline;">Send a tip-off</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${escapeHtml(unsubscribeUrl)}" style="color:#505650;text-decoration:underline;">Unsubscribe</a>
               </p>
+              <p style="margin:0;font-size:11.5px;color:#6E736E;">Heads-up: dates, hours, and entry prices (including free or koha listings) can change at short notice &mdash; always double-check with the venue before heading out.</p>
             </td>
           </tr>
         </table>
@@ -488,7 +493,8 @@ export function buildNewsletterPayload({
     '',
     `aucklandia.com — ${footerSlogan}`,
     `Spotted a gig, exhibition, market, or pop-up we should list? Send a tip-off: ${SITE_URL}/#contact`,
-    `Full calendar: ${SITE_URL}/`,
+    `Full calendar: ${SITE_URL}/ | Previous roundups: ${SITE_URL}/roundup/archive/ | About: ${SITE_URL}/about/`,
+    'Heads-up: dates, hours, and entry prices (including free or koha listings) can change at short notice — always double-check with the venue before heading out.',
     `Unsubscribe: ${unsubscribeUrl}`
   ].filter((line) => line !== undefined).join('\n');
 
