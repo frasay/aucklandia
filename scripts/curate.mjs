@@ -751,7 +751,7 @@ function isPoolItemOpenOnDate(item, isoDate, dow) {
   if (isMajorHoliday) return item.category === 'walks';
   if (item.category === 'markets') return false; // Handled explicitly by verified market fixtures
   if (item.group === 'coffee' || item.group === 'eats' || item.group === 'books') return false; // Keep runway gap-filler focused on galleries, walks & bars
-  if (item.id === 'out-objectspace' || item.id === 'gallery-objectspace') {
+  if (item.id === 'out-objectspace' || item.id === 'gallery-objectspace' || item.id === 'out-pah-homestead') {
     if (dow === 1) return false;
   }
   if (item.id === 'out-artspace' && (dow === 0 || dow === 1)) return false;

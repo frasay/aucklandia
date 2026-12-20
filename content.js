@@ -1705,6 +1705,26 @@ window.AUCKLANDIA = {
       "url": "https://teuru.org.nz/"
     },
     {
+      "id": "out-pah-homestead",
+      "group": "out",
+      "category": "art",
+      "title": "Pah Homestead",
+      "venue": "72 Hillsborough Rd, Monte Cecilia Park",
+      "suburb": "Hillsborough",
+      "when": "Tue–Fri 9:00am–3:00pm, Sat–Sun 8:00am–4:00pm (closed Mon)",
+      "price": "Free (koha)",
+      "blurb": "Historic 1879 Italianate homestead in Monte Cecilia Park housing The Arts House Trust’s contemporary NZ art exhibitions, Hill House Café, and sweeping lawn grounds.",
+      "verdict": "Easy half-day out — pair free contemporary art inside the mansion with coffee or a cinnamon bun at Hill House Café and a wander through the park.",
+      "tip": "Closed Mondays (and 21 Dec–4 Jan over the Christmas break); free onsite parking off Delargey Ave.",
+      "stamps": [
+        "Contemporary art",
+        "Café & grounds",
+        "Hillsborough"
+      ],
+      "source": "The Arts House Trust",
+      "url": "https://www.artshousetrust.co.nz/"
+    },
+    {
       "id": "out-central-flea",
       "group": "out",
       "category": "markets",
