@@ -751,6 +751,30 @@
     return null;
   }
 
+  function interleaveFreeExperiences(items) {
+    const buckets = [
+      items.filter(i => i.category === 'art'),
+      items.filter(i => i.category === 'walks'),
+      items.filter(i => i.group === 'books'),
+      items.filter(i => i.category === 'markets')
+    ];
+    const seen = new Set(buckets.flat().map(i => i.id));
+    const rest = items.filter(i => !seen.has(i.id));
+    if (rest.length) buckets.push(rest);
+    const out = [];
+    let added = true;
+    while (added) {
+      added = false;
+      for (const b of buckets) {
+        if (b.length) {
+          out.push(b.shift());
+          added = true;
+        }
+      }
+    }
+    return out;
+  }
+
   function renderAnytime() {
     const mount = $('#anytime-grid');
     if (!mount) return;
@@ -758,7 +782,7 @@
     const list = anyFilter === 'all'
       ? (data.anytime || [])
       : anyFilter === 'free'
-        ? pool.filter(isFreeExperience)
+        ? interleaveFreeExperiences(pool.filter(isFreeExperience))
         : pool.filter(item => item.group === anyFilter);
     mount.innerHTML = list.map(item => {
       const st = getLiveOpenStatus(item.when);
