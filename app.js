@@ -775,12 +775,59 @@
     return out;
   }
 
+  function interleaveAllAnytime(items) {
+    const outItems = items.filter(i => i.group === 'out');
+    const outMixed = [];
+    const outBuckets = [
+      outItems.filter(i => i.category === 'walks'),
+      outItems.filter(i => i.category === 'art'),
+      outItems.filter(i => i.category === 'markets')
+    ];
+    const outSeen = new Set(outBuckets.flat().map(i => i.id));
+    const outRest = outItems.filter(i => !outSeen.has(i.id));
+    if (outRest.length) outBuckets.push(outRest);
+    let addedOut = true;
+    while (addedOut) {
+      addedOut = false;
+      for (const b of outBuckets) {
+        if (b.length) {
+          outMixed.push(b.shift());
+          addedOut = true;
+        }
+      }
+    }
+
+    const buckets = [
+      items.filter(i => i.group === 'coffee'),
+      items.filter(i => i.group === 'drinking'),
+      items.filter(i => i.group === 'eats'),
+      outMixed,
+      items.filter(i => i.group === 'books')
+    ];
+    const seen = new Set(buckets.flat().map(i => i.id));
+    const rest = items.filter(i => !seen.has(i.id));
+    if (rest.length) buckets.push(rest);
+
+    const out = [];
+    let added = true;
+    while (added) {
+      added = false;
+      for (const b of buckets) {
+        if (b.length) {
+          out.push(b.shift());
+          added = true;
+        }
+      }
+    }
+    return out;
+  }
+
   function renderAnytime() {
     const mount = $('#anytime-grid');
     if (!mount) return;
     const pool = (Array.isArray(data.anytimePool) && data.anytimePool.length) ? data.anytimePool : (data.anytime || []);
     const list = anyFilter === 'all'
-      ? (data.anytime || [])
+      ? interleaveAllAnytime(pool)
       : anyFilter === 'free'
         ? interleaveFreeExperiences(pool.filter(isFreeExperience))
         : pool.filter(item => item.group === anyFilter);

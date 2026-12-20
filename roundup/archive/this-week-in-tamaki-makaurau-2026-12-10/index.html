@@ -54,6 +54,7 @@
       } catch {}
     })();
   </script>
+  <script src="../../../nav.js" defer></script>
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aucklandia.com/#organization","name":"aucklandia","url":"https://aucklandia.com/","logo":{"@type":"ImageObject","url":"https://aucklandia.com/assets/logo-512.png","width":512,"height":512}},{"@type":"BreadcrumbList","@id":"https://aucklandia.com/roundup/archive/this-week-in-tamaki-makaurau-2026-12-10/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"aucklandia","item":"https://aucklandia.com/"},{"@type":"ListItem","position":2,"name":"Weekly roundup","item":"https://aucklandia.com/roundup/"},{"@type":"ListItem","position":3,"name":"Archive","item":"https://aucklandia.com/roundup/archive/"},{"@type":"ListItem","position":4,"name":"This week in Tāmaki Makaurau: 10–16 December","item":"https://aucklandia.com/roundup/archive/this-week-in-tamaki-makaurau-2026-12-10/"}]},{"@type":"Article","@id":"https://aucklandia.com/roundup/archive/this-week-in-tamaki-makaurau-2026-12-10/#article","headline":"This week in Tāmaki Makaurau: 10–16 December","description":"What was on in Auckland from 10 to 16 December: gigs on K’ Road and at The Powerstation, exhibitions, weekend markets, and a ferry to Rangitoto. Good things happen when you go outside.","datePublished":"2026-12-10T09:00:00+13:00","dateModified":"2026-12-10T09:00:00+13:00","inLanguage":"en-NZ","articleSection":"Weekly roundup archive","wordCount":170,"url":"https://aucklandia.com/roundup/archive/this-week-in-tamaki-makaurau-2026-12-10/","mainEntityOfPage":{"@type":"WebPage","@id":"https://aucklandia.com/roundup/archive/this-week-in-tamaki-makaurau-2026-12-10/"},"image":{"@type":"ImageObject","url":"https://aucklandia.com/assets/og-card.png","width":1200,"height":630,"caption":"Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau."},"author":{"@id":"https://aucklandia.com/#organization"},"publisher":{"@id":"https://aucklandia.com/#organization"},"about":{"@type":"City","name":"Auckland","alternateName":"Tāmaki Makaurau","sameAs":"https://www.wikidata.org/wiki/Q37100"}}]}
   </script>
@@ -84,17 +85,39 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="../../../#calendar">Calendar</a>
         <a href="../../../#anytime">Always good</a>
-        <a href="../../" aria-current="page">Weekly roundup</a>
-        <a href="../../../#contact">Send a tip-off</a>
+        <a href="../../../about/">About</a>
+        <a href="../../../#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch colour theme between Daylight and After-Hours">
           After-Hours
         </button>
+        <button id="nav-drawer-open" type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <dialog class="nav-drawer" id="nav-drawer" aria-label="Primary navigation">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-drawer-title">aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
+          <button id="nav-drawer-close" type="button" class="nav-drawer-close" aria-label="Close menu" autofocus>Close</button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../../#calendar">Calendar</a></li>
+          <li><a href="../../../#anytime">Always good</a></li>
+          <li><a href="../../" aria-current="page">Weekly roundup</a></li>
+          <li><a href="../../../about/">About</a></li>
+          <li><a href="../../../#contact">Contact</a></li>
+        </ul>
+        <p class="nav-drawer-foot">Good things happen when you go outside.</p>
+      </nav>
+    </div>
+  </dialog>
 
   <main id="main" tabindex="-1">
     <article class="story-view container">

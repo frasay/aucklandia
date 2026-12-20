@@ -69,6 +69,7 @@
   <link rel="stylesheet" href="styles.css" />
   <script src="content.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="nav.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -98,17 +99,39 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="./#calendar">Calendar</a>
         <a href="./#anytime">Always good</a>
-        <a href="./#journal">Weekly roundup</a>
-        <a href="./#contact">Send a tip-off</a>
+        <a href="about/">About</a>
+        <a href="./#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch colour theme between Daylight and After-Hours">
           After-Hours
         </button>
+        <button id="nav-drawer-open" type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <dialog class="nav-drawer" id="nav-drawer" aria-label="Primary navigation">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-drawer-title">aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
+          <button id="nav-drawer-close" type="button" class="nav-drawer-close" aria-label="Close menu" autofocus>Close</button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="./#calendar">Calendar</a></li>
+          <li><a href="./#anytime">Always good</a></li>
+          <li><a href="roundup/">Weekly roundup</a></li>
+          <li><a href="about/">About</a></li>
+          <li><a href="./#contact">Contact</a></li>
+        </ul>
+        <p class="nav-drawer-foot">Good things happen when you go outside.</p>
+      </nav>
+    </div>
+  </dialog>
 
   <main id="main" tabindex="-1">
     <div id="home-view">
@@ -570,34 +593,6 @@
                 <span>771 Dominion Rd, Mt Eden</span>
                 <span class="guide-cta">Details</span>
               </div>
-            </article><article class="guide-card" role="button" tabindex="0" data-open-id="coffee-mibo" aria-haspopup="dialog" style="--chip-color:#703468;">
-              <div>
-                <div class="guide-card-top">
-                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Coffee</span>
-                  <span class="guide-suburb">Mt Eden / Wynyard Quarter · Walk-in</span>
-                </div>
-                <h3>Mibo</h3>
-                <div class="guide-when">Daily from 7:30am–2:00pm (7:00am Wynyard)</div>
-                <p class="guide-blurb">Artisan bakery and café pairing Asian-inspired French pastries (pistachio and black sesame croissants) with Flight Coffee and matcha.</p>
-              </div>
-              <div class="guide-card-foot">
-                <span>30 Enfield St, Mt Eden &amp; 155 Beaumont St, Wynyard Quarter</span>
-                <span class="guide-cta">Details</span>
-              </div>
-            </article><article class="guide-card" role="button" tabindex="0" data-open-id="coffee-open-krd" aria-haspopup="dialog" style="--chip-color:#703468;">
-              <div>
-                <div class="guide-card-top">
-                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Coffee</span>
-                  <span class="guide-suburb">K’ Road · Walk-in</span>
-                </div>
-                <h3>Open Coffee</h3>
-                <div class="guide-when">Mon–Fri 7:00am–2:00pm, Sat 8:00am–1:00pm (Thu–Fri bar from 4pm)</div>
-                <p class="guide-blurb">Minimalist brick-walled K’ Road coffee shop with a back courtyard, sharp toasties, pastries, and Thursday–Friday evening drinks.</p>
-              </div>
-              <div class="guide-card-foot">
-                <span>553 Karangahape Rd, City Centre</span>
-                <span class="guide-cta">Details</span>
-              </div>
             </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-bar-martin" aria-haspopup="dialog" style="--chip-color:#703468;">
               <div>
                 <div class="guide-card-top">
@@ -610,34 +605,6 @@
               </div>
               <div class="guide-card-foot">
                 <span>43 Martin Ave, Mt Albert</span>
-                <span class="guide-cta">Details</span>
-              </div>
-            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-freida-margolis" aria-haspopup="dialog" style="--chip-color:#703468;">
-              <div>
-                <div class="guide-card-top">
-                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
-                  <span class="guide-suburb">Grey Lynn · Walk-in</span>
-                </div>
-                <h3>Freida Margolis</h3>
-                <div class="guide-when">Wed–Sun from 4:00pm</div>
-                <p class="guide-blurb">Snug West Lynn neighbourhood wine bar hosting regular live jazz, acoustic sets, and vinyl nights.</p>
-              </div>
-              <div class="guide-card-foot">
-                <span>440 Richmond Rd, Grey Lynn</span>
-                <span class="guide-cta">Details</span>
-              </div>
-            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-achos" aria-haspopup="dialog" style="--chip-color:#703468;">
-              <div>
-                <div class="guide-card-top">
-                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
-                  <span class="guide-suburb">K’ Road · Walk-in</span>
-                </div>
-                <h3>309 Acho’s</h3>
-                <div class="guide-when">Mon 5:00pm–12:00am, Tue–Sat 5:00pm–2:00am</div>
-                <p class="guide-blurb">Late-night K’ Road Japanese izakaya and bar pouring Orion beer, whisky highballs, sake, and shochu alongside gyoza, buns, and DJs behind the bar.</p>
-              </div>
-              <div class="guide-card-foot">
-                <span>309 Karangahape Rd, City Centre</span>
                 <span class="guide-cta">Details</span>
               </div>
             </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-pici" aria-haspopup="dialog" style="--chip-color:#703468;">
@@ -654,18 +621,18 @@
                 <span>Shop 22, St Kevin’s Arcade, 183 K’ Rd</span>
                 <span class="guide-cta">Details</span>
               </div>
-            </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-bar-magda" aria-haspopup="dialog" style="--chip-color:#703468;">
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-mercer-bay" aria-haspopup="dialog" style="--chip-color:#3B5E1A;">
               <div>
                 <div class="guide-card-top">
-                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Eats</span>
-                  <span class="guide-suburb">K’ Road · $$</span>
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>Walks &amp; maunga</span>
+                  <span class="guide-suburb">Waitākere Ranges · Free</span>
                 </div>
-                <h3>Bar Magda</h3>
-                <div class="guide-when">Wed–Mon from 5:00pm (late Fri–Sat)</div>
-                <p class="guide-blurb">Subterranean Filipino bistro and late-night cocktail bar tucked down Cross Street.</p>
+                <h3>Mercer Bay Loop &amp; Te Henga Walkway</h3>
+                <div class="guide-when">Open daily (check DOC track status)</div>
+                <p class="guide-blurb">Dramatic West Coast sea-cliff tracks overlooking the Tasman Sea with sweeping coastal views.</p>
               </div>
               <div class="guide-card-foot">
-                <span>25B Cross St, off K’ Road</span>
+                <span>Log Race Rd / Bethells Beach, Waitākere Ranges</span>
                 <span class="guide-cta">Details</span>
               </div>
             </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-unity-books" aria-haspopup="dialog" style="--chip-color:#8A5A00;">
@@ -682,18 +649,46 @@
                 <span>19 High St, Auckland CBD</span>
                 <span class="guide-cta">Details</span>
               </div>
-            </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-hard-to-find" aria-haspopup="dialog" style="--chip-color:#8A5A00;">
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="coffee-mibo" aria-haspopup="dialog" style="--chip-color:#703468;">
               <div>
                 <div class="guide-card-top">
-                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>Books &amp; Vinyl</span>
-                  <span class="guide-suburb">Eden Terrace · Walk-in</span>
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Coffee</span>
+                  <span class="guide-suburb">Mt Eden / Wynyard Quarter · Walk-in</span>
                 </div>
-                <h3>Hard to Find Books</h3>
-                <div class="guide-when">Mon–Sun 9:30am–5:30pm</div>
-                <p class="guide-blurb">Legendary Auckland secondhand and rare bookshop (established 1983) packed floor-to-ceiling with tens of thousands of pre-loved paperbacks, out-of-print NZ history, sci-fi, comics, and collectables.</p>
+                <h3>Mibo</h3>
+                <div class="guide-when">Daily from 7:30am–2:00pm (7:00am Wynyard)</div>
+                <p class="guide-blurb">Artisan bakery and café pairing Asian-inspired French pastries (pistachio and black sesame croissants) with Flight Coffee and matcha.</p>
               </div>
               <div class="guide-card-foot">
-                <span>4 Glenside Cres, Eden Terrace</span>
+                <span>30 Enfield St, Mt Eden &amp; 155 Beaumont St, Wynyard Quarter</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-freida-margolis" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
+                  <span class="guide-suburb">Grey Lynn · Walk-in</span>
+                </div>
+                <h3>Freida Margolis</h3>
+                <div class="guide-when">Wed–Sun from 4:00pm</div>
+                <p class="guide-blurb">Snug West Lynn neighbourhood wine bar hosting regular live jazz, acoustic sets, and vinyl nights.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>440 Richmond Rd, Grey Lynn</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-bar-magda" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Eats</span>
+                  <span class="guide-suburb">K’ Road · $$</span>
+                </div>
+                <h3>Bar Magda</h3>
+                <div class="guide-when">Wed–Mon from 5:00pm (late Fri–Sat)</div>
+                <p class="guide-blurb">Subterranean Filipino bistro and late-night cocktail bar tucked down Cross Street.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>25B Cross St, off K’ Road</span>
                 <span class="guide-cta">Details</span>
               </div>
             </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-objectspace" aria-haspopup="dialog" style="--chip-color:#08709E;">
@@ -710,6 +705,202 @@
                 <span>13 Rose Rd, Ponsonby</span>
                 <span class="guide-cta">Details</span>
               </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-hard-to-find" aria-haspopup="dialog" style="--chip-color:#8A5A00;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>Books &amp; Vinyl</span>
+                  <span class="guide-suburb">Eden Terrace · Walk-in</span>
+                </div>
+                <h3>Hard to Find Books</h3>
+                <div class="guide-when">Mon–Sun 9:30am–5:30pm</div>
+                <p class="guide-blurb">Legendary Auckland secondhand and rare bookshop (established 1983) packed floor-to-ceiling with tens of thousands of pre-loved paperbacks, out-of-print NZ history, sci-fi, comics, and collectables.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>4 Glenside Cres, Eden Terrace</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="coffee-open-krd" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Coffee</span>
+                  <span class="guide-suburb">K’ Road · Walk-in</span>
+                </div>
+                <h3>Open Coffee</h3>
+                <div class="guide-when">Mon–Fri 7:00am–2:00pm, Sat 8:00am–1:00pm (Thu–Fri bar from 4pm)</div>
+                <p class="guide-blurb">Minimalist brick-walled K’ Road coffee shop with a back courtyard, sharp toasties, pastries, and Thursday–Friday evening drinks.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>553 Karangahape Rd, City Centre</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-achos" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
+                  <span class="guide-suburb">K’ Road · Walk-in</span>
+                </div>
+                <h3>309 Acho’s</h3>
+                <div class="guide-when">Mon 5:00pm–12:00am, Tue–Sat 5:00pm–2:00am</div>
+                <p class="guide-blurb">Late-night K’ Road Japanese izakaya and bar pouring Orion beer, whisky highballs, sake, and shochu alongside gyoza, buns, and DJs behind the bar.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>309 Karangahape Rd, City Centre</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-gemmayze-street" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Eats</span>
+                  <span class="guide-suburb">K’ Road · $$</span>
+                </div>
+                <h3>Gemmayze Street</h3>
+                <div class="guide-when">Tue–Sun from 5:00pm</div>
+                <p class="guide-blurb">Warm, generous Lebanese dining room in St Kevin’s Arcade built around shared mezze and charcoal-grilled plates.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>Shop 16, St Kevin’s Arcade, 183 K’ Rd</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-central-flea" aria-haspopup="dialog" style="--chip-color:#0F6B5B;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.83 2.83 0 0 0 5.66 0 2.84 2.84 0 0 0 5.68 0 2.83 2.83 0 0 0 5.66 0"/><path d="M5.5 12v7.5h13V12"/><path d="M9.5 19.5V15h5v4.5"/></svg>Markets &amp; pop-ups</span>
+                  <span class="guide-suburb">Balmoral · Free entry</span>
+                </div>
+                <h3>Central Flea Market</h3>
+                <div class="guide-when">Selected Sundays 8:30am–1:30pm</div>
+                <p class="guide-blurb">Neighbourhood Sunday market with vintage clothing, vinyl records, local makers, and street kai.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>170 Balmoral Rd, Balmoral</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-time-out" aria-haspopup="dialog" style="--chip-color:#8A5A00;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>Books &amp; Vinyl</span>
+                  <span class="guide-suburb">Mt Eden · Walk-in</span>
+                </div>
+                <h3>Time Out Bookstore</h3>
+                <div class="guide-when">Mon–Sun 9:00am–9:00pm</div>
+                <p class="guide-blurb">Beloved Mt Eden Village independent bookshop open until 9pm seven days, stocked with literary fiction, NZ non-fiction, and handwritten staff notes.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>432 Mt Eden Rd, Mt Eden</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="coffee-allpress" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Coffee</span>
+                  <span class="guide-suburb">Freemans Bay · Walk-in</span>
+                </div>
+                <h3>Allpress Espresso Roastery</h3>
+                <div class="guide-when">Mon–Fri 7:00am–3:00pm</div>
+                <p class="guide-blurb">Hot-air roastery and courtyard café tucked behind Victoria Park, serving crisp espresso and fresh sandwiches.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>8 Drake St, Freemans Bay</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-the-bramble" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
+                  <span class="guide-suburb">Onehunga · Walk-in</span>
+                </div>
+                <h3>The Bramble</h3>
+                <div class="guide-when">Mon–Tue 4:00pm–10:00pm, Wed–Thu to 12:00am, Fri–Sat to 2:00am</div>
+                <p class="guide-blurb">Intimate Onehunga neighbourhood wine, craft beer, and cocktail bar opening onto a leafy garden courtyard out the back.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>284 Onehunga Mall, Onehunga</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-lilian" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Eats</span>
+                  <span class="guide-suburb">Grey Lynn · $$</span>
+                </div>
+                <h3>Lilian</h3>
+                <div class="guide-when">Tue–Sun from 5:00pm</div>
+                <p class="guide-blurb">Walk-in neighbourhood bistro in West Lynn turning out wood-fired flatbreads, seasonal plates, and natural wine.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>472 Richmond Rd, Grey Lynn</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-maungawhau" aria-haspopup="dialog" style="--chip-color:#3B5E1A;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>Walks &amp; maunga</span>
+                  <span class="guide-suburb">Mt Eden · Free</span>
+                </div>
+                <h3>Maungawhau / Mt Eden</h3>
+                <div class="guide-when">Open daily (gates close at dusk)</div>
+                <p class="guide-blurb">Short walk up the tallest volcanic cone on the Auckland isthmus with boardwalk views over the crater and 360° harbour lookout.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>Puhi Huia Rd, Mt Eden</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-open-book" aria-haspopup="dialog" style="--chip-color:#8A5A00;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>Books &amp; Vinyl</span>
+                  <span class="guide-suburb">Ponsonby · Walk-in</span>
+                </div>
+                <h3>The Open Book</h3>
+                <div class="guide-when">Mon–Sun 10:00am–5:00pm</div>
+                <p class="guide-blurb">Secondhand bookshop housed in a heritage Ponsonby villa with creaky timber floors, well-curated literature shelves, and a leafy back courtyard.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>201 Ponsonby Rd, Ponsonby</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="coffee-dear-deer" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Coffee</span>
+                  <span class="guide-suburb">Onehunga / Ellerslie · Walk-in</span>
+                </div>
+                <h3>Dear Deer Coffee Roasting Bar</h3>
+                <div class="guide-when">Daily from 7:30am</div>
+                <p class="guide-blurb">Micro-roastery roasting small batches to order from over 30 global green-bean origins.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>Onehunga, Ellerslie &amp; Newmarket</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-apero" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
+                  <span class="guide-suburb">K’ Road · Walk-in / Book</span>
+                </div>
+                <h3>Apéro Food &amp; Wine</h3>
+                <div class="guide-when">Mon–Fri from 5:00pm (Thu–Fri lunch)</div>
+                <p class="guide-blurb">Intimate K’ Road wine bar pouring thoughtful French and NZ drops alongside house-made charcuterie.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>280 Karangahape Rd, City Centre</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-cazador" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Eats</span>
+                  <span class="guide-suburb">Mt Eden · $$–$$$</span>
+                </div>
+                <h3>Cazador</h3>
+                <div class="guide-when">Tue–Sat from 5:30pm</div>
+                <p class="guide-blurb">Independent Dominion Road institution specialising in wild game, house charcuterie, and a deep sherry and wine list.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>854 Dominion Rd, Mt Eden</span>
+                <span class="guide-cta">Details</span>
+              </div>
             </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-artspace" aria-haspopup="dialog" style="--chip-color:#08709E;">
               <div>
                 <div class="guide-card-top">
@@ -722,6 +913,300 @@
               </div>
               <div class="guide-card-foot">
                 <span>292 Karangahape Rd, City Centre</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-green-dolphin" aria-haspopup="dialog" style="--chip-color:#8A5A00;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>Books &amp; Vinyl</span>
+                  <span class="guide-suburb">City Centre · Walk-in</span>
+                </div>
+                <h3>The Green Dolphin Bookshop</h3>
+                <div class="guide-when">Mon &amp; Sun 10:00am–5:00pm, Tue–Sat 10:00am–6:00pm</div>
+                <p class="guide-blurb">Compact Pitt Street secondhand bookshop specialising in crisp literary fiction, philosophy, art monographs, and hard-to-find paperbacks.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>82 Pitt St, Auckland CBD</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="coffee-supreme" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Coffee</span>
+                  <span class="guide-suburb">Ponsonby · Walk-in</span>
+                </div>
+                <h3>Coffee Supreme</h3>
+                <div class="guide-when">Mon–Sat from 7:00am</div>
+                <p class="guide-blurb">No-frills Ponsonby tasting room and espresso counter from the veteran NZ roaster.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>Good One, 42 Douglas St, Ponsonby</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-small-gods" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
+                  <span class="guide-suburb">Eden Terrace · Walk-in</span>
+                </div>
+                <h3>Small Gods Taproom</h3>
+                <div class="guide-when">Wed–Sun from 3:00pm</div>
+                <p class="guide-blurb">Independent small-batch craft brewery and taproom pouring crisp lagers, pale ales, and seasonal releases.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>55B New North Rd, Eden Terrace</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-peachs" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Eats</span>
+                  <span class="guide-suburb">Panmure · Under $25</span>
+                </div>
+                <h3>Peach’s Hot Chicken</h3>
+                <div class="guide-when">Wed–Sun 11:30am–9:00pm</div>
+                <p class="guide-blurb">Cult East Auckland spot serving crisp Nashville-style hot chicken, pickles, waffles, and local craft beers.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>100 Queens Rd, Panmure</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-clevedon-market" aria-haspopup="dialog" style="--chip-color:#0F6B5B;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 5 4.5h14l1.5 5"/><path d="M3.5 9.5a2.83 2.83 0 0 0 5.66 0 2.84 2.84 0 0 0 5.68 0 2.83 2.83 0 0 0 5.66 0"/><path d="M5.5 12v7.5h13V12"/><path d="M9.5 19.5V15h5v4.5"/></svg>Markets &amp; pop-ups</span>
+                  <span class="guide-suburb">Clevedon · Free entry</span>
+                </div>
+                <h3>Clevedon Village Farmers Market</h3>
+                <div class="guide-when">Every Sunday 8:00am–1:00pm</div>
+                <p class="guide-blurb">South Auckland growers’ market with artisan cheese, sourdough, organic produce, and live acoustic sets.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>107 Monument Rd, Clevedon</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-real-groovy" aria-haspopup="dialog" style="--chip-color:#B53810;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>Books &amp; Vinyl</span>
+                  <span class="guide-suburb">City Centre · Walk-in</span>
+                </div>
+                <h3>Real Groovy</h3>
+                <div class="guide-when">Mon–Tue 9:00am–6:00pm, Wed &amp; Sat–Sun 9:00am–7:00pm, Thu–Fri 9:00am–8:00pm</div>
+                <p class="guide-blurb">New Zealand’s longest-running independent record store (since 1981), packed with new and secondhand vinyl, turntables, books, and music culture.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>19 Victoria St W, Auckland CBD</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="coffee-duo" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Coffee</span>
+                  <span class="guide-suburb">Birkenhead · Walk-in</span>
+                </div>
+                <h3>Duo Eatery</h3>
+                <div class="guide-when">Mon–Sun 7:00am–2:30pm</div>
+                <p class="guide-blurb">Birkenhead neighbourhood café pouring sharp espresso alongside seasonal brunch plates and cabinet baking.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>138 Hinemoa St, Birkenhead</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-urbanaut" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
+                  <span class="guide-suburb">Kingsland · Walk-in</span>
+                </div>
+                <h3>Urbanaut Brewing Co.</h3>
+                <div class="guide-when">Wed–Sun from 3:00pm</div>
+                <p class="guide-blurb">Working Kingsland craft brewery pouring fresh tap releases and cans straight from the brewhouse.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>597 New North Rd, Kingsland</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-cielito-lindo" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Eats</span>
+                  <span class="guide-suburb">Henderson · Under $25</span>
+                </div>
+                <h3>Cielito Lindo</h3>
+                <div class="guide-when">Thu–Sat 10:00am–4:00pm, Sun 11:00am–4:00pm (closed Mon–Wed)</div>
+                <p class="guide-blurb">Family-run West Auckland taquería tucked into Henderson’s industrial strip, serving handmade corn tortillas, slow-cooked tacos, sopes, and house salsas.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>14 The Concourse, Henderson</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-omanawanui" aria-haspopup="dialog" style="--chip-color:#3B5E1A;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>Walks &amp; maunga</span>
+                  <span class="guide-suburb">Whatipū · Free</span>
+                </div>
+                <h3>Ōmanawanui Track</h3>
+                <div class="guide-when">Open daily (check Auckland Council track status)</div>
+                <p class="guide-blurb">Steep West Coast ridge walk above the Manukau Heads with wide views across Whatipū Beach and the Tasman Sea.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>Whatipū Rd, Waitākere Ranges</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-flying-nun" aria-haspopup="dialog" style="--chip-color:#B53810;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>Books &amp; Vinyl</span>
+                  <span class="guide-suburb">K’ Road · Walk-in</span>
+                </div>
+                <h3>Flying Nun Records</h3>
+                <div class="guide-when">Mon–Fri &amp; Sun 11:00am–5:00pm, Sat 10:00am–5:00pm</div>
+                <p class="guide-blurb">Flagship K’ Road record shop for New Zealand’s legendary independent label, stocking local pressings, reissues, secondhand vinyl, and band tees.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>202 Karangahape Rd, City Centre</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-vic-road" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
+                  <span class="guide-suburb">Devonport · Walk-in</span>
+                </div>
+                <h3>Vic Road Wine Bar</h3>
+                <div class="guide-when">Tue–Wed &amp; Sun 12:00pm–8:00pm, Thu 12:00pm–9:00pm, Fri–Sat 12:00pm–10:00pm (closed Mon)</div>
+                <p class="guide-blurb">Historic Devonport wine bar, bottle shop, and kitchen pouring independent local and European wines with small plates.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>53/55 Victoria Rd, Devonport</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="eats-eden-noodles" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Eats</span>
+                  <span class="guide-suburb">Mt Eden · Under $25</span>
+                </div>
+                <h3>Eden Noodles</h3>
+                <div class="guide-when">Mon–Sun 10:30am–9:30pm</div>
+                <p class="guide-blurb">Dominion Road’s original Sichuan noodle bar serving dan dan noodles, dumplings in spicy sauce, and smashed cucumber salad.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>105 Dominion Rd, Mt Eden</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-te-uru" aria-haspopup="dialog" style="--chip-color:#08709E;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5 9.5 10l4 4 2.5-2.5L20 15.5"/><circle cx="15" cy="8.5" r="1.2"/></svg>Art &amp; galleries</span>
+                  <span class="guide-suburb">Titirangi · Free</span>
+                </div>
+                <h3>Te Uru Waitākere Contemporary Gallery</h3>
+                <div class="guide-when">Daily 10:00am–4:30pm</div>
+                <p class="guide-blurb">West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>420 Titirangi Rd, Titirangi</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="books-southbound" aria-haspopup="dialog" style="--chip-color:#B53810;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>Books &amp; Vinyl</span>
+                  <span class="guide-suburb">Eden Terrace · Walk-in</span>
+                </div>
+                <h3>Southbound Records</h3>
+                <div class="guide-when">Tue 12:00pm–5:00pm, Wed–Sat 10:00am–5:00pm, Sun 11:00am–4:00pm (closed Mon)</div>
+                <p class="guide-blurb">Specialist Symonds Street record store with one of the deepest new-vinyl ranges in the country alongside a curated secondhand rack.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>132 Symonds St, Eden Terrace</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="drink-northcote-tavern" aria-haspopup="dialog" style="--chip-color:#703468;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-.8 6a3.2 3.2 0 0 1-3.2 2.8 3.2 3.2 0 0 1-3.2-2.8L8 3.5Z"/><path d="M12 12.3v8.2M8.5 20.5h7"/></svg>Drinking</span>
+                  <span class="guide-suburb">Northcote Point · Walk-in</span>
+                </div>
+                <h3>Northcote Tavern</h3>
+                <div class="guide-when">Mon–Wed &amp; Sun 11:00am–10:00pm, Thu 11:00am–11:00pm, Fri–Sat 11:00am–12:00am</div>
+                <p class="guide-blurb">Heritage 1850s North Shore pub tucked beside the harbour bridge with a leafy beer garden, cold pints, and classic pub fare.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>37 Queen St, Northcote Point</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-north-head" aria-haspopup="dialog" style="--chip-color:#3B5E1A;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>Walks &amp; maunga</span>
+                  <span class="guide-suburb">Devonport · Free</span>
+                </div>
+                <h3>North Head / Maungauika</h3>
+                <div class="guide-when">Open daily</div>
+                <p class="guide-blurb">Easy coastal headland walk in Devonport with harbour views, historic gun emplacements, and tunnels to explore.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>Takarunga Rd, Devonport</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-pah-homestead" aria-haspopup="dialog" style="--chip-color:#08709E;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5 9.5 10l4 4 2.5-2.5L20 15.5"/><circle cx="15" cy="8.5" r="1.2"/></svg>Art &amp; galleries</span>
+                  <span class="guide-suburb">Hillsborough · Free (koha)</span>
+                </div>
+                <h3>Pah Homestead</h3>
+                <div class="guide-when">Tue–Fri 9:00am–3:00pm, Sat–Sun 8:00am–4:00pm (closed Mon)</div>
+                <p class="guide-blurb">Historic 1879 Italianate homestead in Monte Cecilia Park housing The Arts House Trust’s contemporary NZ art exhibitions, Hill House Café, and sweeping lawn grounds.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>72 Hillsborough Rd, Monte Cecilia Park</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-rangitoto-summit" aria-haspopup="dialog" style="--chip-color:#3B5E1A;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>Walks &amp; maunga</span>
+                  <span class="guide-suburb">Rangitoto Island · Free track (ferry ticket required)</span>
+                </div>
+                <h3>Rangitoto Summit Track</h3>
+                <div class="guide-when">Daily (check ferry timetable)</div>
+                <p class="guide-blurb">Two-hour return walk across black lava fields and pōhutukawa forest to the crater summit overlooking the Hauraki Gulf.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>Rangitoto Wharf, Hauraki Gulf</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-parnell-baths" aria-haspopup="dialog" style="--chip-color:#3B5E1A;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>Walks &amp; maunga</span>
+                  <span class="guide-suburb">Parnell · $8.50</span>
+                </div>
+                <h3>Parnell Baths</h3>
+                <div class="guide-when">Mon–Sun 6:00am–8:00pm (summer season)</div>
+                <p class="guide-blurb">Iconic 1914 art-deco saltwater swimming complex overlooking Judges Bay with a 60m lap pool, heated lido, and adult spa pools.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>25 Judges Bay Rd, Parnell</span>
+                <span class="guide-cta">Details</span>
+              </div>
+            </article><article class="guide-card" role="button" tabindex="0" data-open-id="out-sentinel-beach" aria-haspopup="dialog" style="--chip-color:#3B5E1A;">
+              <div>
+                <div class="guide-card-top">
+                  <span class="cat-tag"><span class="cat-tag-dot" aria-hidden="true"></span><svg class="cat-tag-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5 9.5 8.5l4.2 5.5 2.8-3.6L21 18.5H3Z"/><circle cx="17" cy="6.5" r="1.6"/></svg>Walks &amp; maunga</span>
+                  <span class="guide-suburb">Herne Bay · Free</span>
+                </div>
+                <h3>Sentinel Beach</h3>
+                <div class="guide-when">Open all day (best near high tide)</div>
+                <p class="guide-blurb">Sheltered inner-harbour sandy cove tucked at the bottom of Sentinel Road with calm Waitematā water and close-up Harbour Bridge views.</p>
+              </div>
+              <div class="guide-card-foot">
+                <span>End of Sentinel Rd, Herne Bay</span>
                 <span class="guide-cta">Details</span>
               </div>
             </article><!-- AUCKLANDIA:ANYTIME:END --></div>
@@ -972,6 +1457,11 @@
           <span>aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
         </a>
         <p class="footer-tagline">Good things happen when you go outside.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="about/">About</a>
+          <a href="roundup/">Weekly roundup</a>
+          <a href="./#contact">Contact</a>
+        </nav>
       </div>
       <div class="footer-newsletter">
         <p class="footer-newsletter-title">Monday &amp; Thursday newsletter</p>

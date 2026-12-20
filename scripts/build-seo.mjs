@@ -626,10 +626,58 @@ function renderBookAheadHtml(data, visibleDays) {
   }).join('');
 }
 
+function interleaveAllAnytime(items) {
+  const outItems = items.filter(i => i.group === 'out');
+  const outMixed = [];
+  const outBuckets = [
+    outItems.filter(i => i.category === 'walks'),
+    outItems.filter(i => i.category === 'art'),
+    outItems.filter(i => i.category === 'markets')
+  ];
+  const outSeen = new Set(outBuckets.flat().map(i => i.id));
+  const outRest = outItems.filter(i => !outSeen.has(i.id));
+  if (outRest.length) outBuckets.push(outRest);
+  let addedOut = true;
+  while (addedOut) {
+    addedOut = false;
+    for (const b of outBuckets) {
+      if (b.length) {
+        outMixed.push(b.shift());
+        addedOut = true;
+      }
+    }
+  }
+
+  const buckets = [
+    items.filter(i => i.group === 'coffee'),
+    items.filter(i => i.group === 'drinking'),
+    items.filter(i => i.group === 'eats'),
+    outMixed,
+    items.filter(i => i.group === 'books')
+  ];
+  const seen = new Set(buckets.flat().map(i => i.id));
+  const rest = items.filter(i => !seen.has(i.id));
+  if (rest.length) buckets.push(rest);
+
+  const out = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const b of buckets) {
+      if (b.length) {
+        out.push(b.shift());
+        added = true;
+      }
+    }
+  }
+  return out;
+}
+
 function renderAnytimeHtml(data) {
   const cats = data.categories || {};
   const groupLabels = { coffee: 'Coffee', drinking: 'Drinking', eats: 'Eats', books: 'Books & Vinyl' };
-  return (data.anytime || []).map(item => {
+  const pool = (Array.isArray(data.anytimePool) && data.anytimePool.length) ? data.anytimePool : (data.anytime || []);
+  return interleaveAllAnytime(pool).map(item => {
     const c = cats[item.category] || { light: '#145239', label: item.category };
     const badge = groupLabels[item.group] || c.label;
     return `<article class="guide-card" role="button" tabindex="0" data-open-id="${escapeHtml(item.id)}" aria-haspopup="dialog" style="--chip-color:${escapeHtml(c.light)};">
@@ -916,6 +964,7 @@ function buildRoundupHtml(data, days, archive = []) {
 
   <link rel="stylesheet" href="../tokens.css" />
   <link rel="stylesheet" href="../styles.css" />
+  <script src="../nav.js" defer></script>
 
   <script type="application/ld+json">
 ${safeJsonLd(roundupGraph)}
@@ -947,17 +996,39 @@ ${safeJsonLd(roundupGraph)}
       <nav class="site-nav" aria-label="Primary">
         <a href="../#calendar">Calendar</a>
         <a href="../#anytime">Always good</a>
-        <a href="../#journal" aria-current="page">Weekly roundup</a>
-        <a href="../#contact">Send a tip-off</a>
+        <a href="../about/">About</a>
+        <a href="../#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch colour theme between Daylight and After-Hours">
           After-Hours
         </button>
+        <button id="nav-drawer-open" type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <dialog class="nav-drawer" id="nav-drawer" aria-label="Primary navigation">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-drawer-title">aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
+          <button id="nav-drawer-close" type="button" class="nav-drawer-close" aria-label="Close menu" autofocus>Close</button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#calendar">Calendar</a></li>
+          <li><a href="../#anytime">Always good</a></li>
+          <li><a href="./" aria-current="page">Weekly roundup</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+        <p class="nav-drawer-foot">Good things happen when you go outside.</p>
+      </nav>
+    </div>
+  </dialog>
 
   <main id="main" tabindex="-1">
     <article class="story-view container">
@@ -1361,6 +1432,7 @@ function buildArchiveIndexHtml(data, archive = []) {
       } catch {}
     })();
   </script>
+  <script src="../../nav.js" defer></script>
   <script type="application/ld+json">
 ${safeJsonLd(archiveGraph)}
   </script>
@@ -1391,17 +1463,39 @@ ${safeJsonLd(archiveGraph)}
       <nav class="site-nav" aria-label="Primary">
         <a href="../../#calendar">Calendar</a>
         <a href="../../#anytime">Always good</a>
-        <a href="../" aria-current="page">Weekly roundup</a>
-        <a href="../../#contact">Send a tip-off</a>
+        <a href="../../about/">About</a>
+        <a href="../../#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch colour theme between Daylight and After-Hours">
           After-Hours
         </button>
+        <button id="nav-drawer-open" type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <dialog class="nav-drawer" id="nav-drawer" aria-label="Primary navigation">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-drawer-title">aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
+          <button id="nav-drawer-close" type="button" class="nav-drawer-close" aria-label="Close menu" autofocus>Close</button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#calendar">Calendar</a></li>
+          <li><a href="../../#anytime">Always good</a></li>
+          <li><a href="../" aria-current="page">Weekly roundup</a></li>
+          <li><a href="../../about/">About</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+        </ul>
+        <p class="nav-drawer-foot">Good things happen when you go outside.</p>
+      </nav>
+    </div>
+  </dialog>
 
   <main id="main" tabindex="-1">
     <section class="story-view container">
@@ -1582,6 +1676,7 @@ function buildArchivedRoundupHtml(data, item, archive = [], idx = 0) {
       } catch {}
     })();
   </script>
+  <script src="../../../nav.js" defer></script>
   <script type="application/ld+json">
 ${safeJsonLd(archivedGraph)}
   </script>
@@ -1612,17 +1707,39 @@ ${safeJsonLd(archivedGraph)}
       <nav class="site-nav" aria-label="Primary">
         <a href="../../../#calendar">Calendar</a>
         <a href="../../../#anytime">Always good</a>
-        <a href="../../" aria-current="page">Weekly roundup</a>
-        <a href="../../../#contact">Send a tip-off</a>
+        <a href="../../../about/">About</a>
+        <a href="../../../#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch colour theme between Daylight and After-Hours">
           After-Hours
         </button>
+        <button id="nav-drawer-open" type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <dialog class="nav-drawer" id="nav-drawer" aria-label="Primary navigation">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-drawer-title">aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
+          <button id="nav-drawer-close" type="button" class="nav-drawer-close" aria-label="Close menu" autofocus>Close</button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../../#calendar">Calendar</a></li>
+          <li><a href="../../../#anytime">Always good</a></li>
+          <li><a href="../../" aria-current="page">Weekly roundup</a></li>
+          <li><a href="../../../about/">About</a></li>
+          <li><a href="../../../#contact">Contact</a></li>
+        </ul>
+        <p class="nav-drawer-foot">Good things happen when you go outside.</p>
+      </nav>
+    </div>
+  </dialog>
 
   <main id="main" tabindex="-1">
     <article class="story-view container">
@@ -1761,6 +1878,12 @@ function buildSitemapXml(data, archive = []) {
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>${SITE_URL}/about/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>${SITE_URL}/roundup/</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
@@ -1793,7 +1916,8 @@ function buildLlmsTxt(data, visibleDays, archive = []) {
     '',
     '## Key Pages',
     '',
-    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 12 fortnightly rotated Auckland staples.`,
+    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 45 Always Good Auckland staples.`,
+    `- [About aucklandia](${SITE_URL}/about/): Independent Auckland events and culture guide launched in December 2026 by a small local team.`,
     `- [Weekly Roundup: ${article ? article.title : 'This week in Tāmaki Makaurau'}](${SITE_URL}/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.`,
     `- [Previous Roundups Archive](${SITE_URL}/roundup/archive/): Archive of past weekly editions (${archive.length} archived ${archive.length === 1 ? 'edition' : 'editions'}).`,
     `- [Full Structured Listings for AI & Answer Engines](${SITE_URL}/llms-full.txt): Complete curated calendar horizon, Book Ahead events, Always Good Auckland venues, and full weekly roundup text.`,
