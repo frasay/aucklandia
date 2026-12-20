@@ -1763,6 +1763,86 @@ window.AUCKLANDIA = {
       ],
       "source": "DOC Auckland",
       "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waitakere-ranges/tracks/mercer-bay-loop-track/"
+    },
+    {
+      "id": "out-maungawhau",
+      "group": "out",
+      "category": "walks",
+      "title": "Maungawhau / Mt Eden",
+      "venue": "Puhi Huia Rd, Mt Eden",
+      "suburb": "Mt Eden",
+      "when": "Open daily (gates close at dusk)",
+      "price": "Free",
+      "blurb": "Short walk up the tallest volcanic cone on the Auckland isthmus with boardwalk views over the crater and 360° harbour lookout.",
+      "verdict": "Easy, central reset — best at sunrise or late afternoon before the vehicle gates close.",
+      "tip": "Stay on the boardwalks to protect the tūpuna maunga, and bring a light jacket for the wind at the top.",
+      "stamps": [
+        "Maunga walk",
+        "Central",
+        "Free"
+      ],
+      "source": "Tūpuna Maunga Authority",
+      "url": "https://www.maunga.nz/maunga/maungawhau/"
+    },
+    {
+      "id": "out-omanawanui",
+      "group": "out",
+      "category": "walks",
+      "title": "Ōmanawanui Track",
+      "venue": "Whatipū Rd, Waitākere Ranges",
+      "suburb": "Whatipū",
+      "when": "Open daily (check Auckland Council track status)",
+      "price": "Free",
+      "blurb": "Steep West Coast ridge walk above the Manukau Heads with wide views across Whatipū Beach and the Tasman Sea.",
+      "verdict": "Big coastal payoff for a half-day mission — lots of stairs, zero filler.",
+      "tip": "Wear proper walking shoes, pack water, and clean boots at the kauri dieback stations before and after.",
+      "stamps": [
+        "Coastal walk",
+        "Waitākere",
+        "Free"
+      ],
+      "source": "Auckland Council",
+      "url": "https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/find-a-walk/Pages/omanawanui-track.aspx"
+    },
+    {
+      "id": "out-north-head",
+      "group": "out",
+      "category": "walks",
+      "title": "North Head / Maungauika",
+      "venue": "Takarunga Rd, Devonport",
+      "suburb": "Devonport",
+      "when": "Open daily",
+      "price": "Free",
+      "blurb": "Easy coastal headland walk in Devonport with harbour views, historic gun emplacements, and tunnels to explore.",
+      "verdict": "Great ferry-and-walk combo — close to the village and easy on the legs.",
+      "tip": "Bring a phone torch if you want to check out the tunnels, then walk back down to Devonport for coffee or a drink.",
+      "stamps": [
+        "Coastal walk",
+        "North Shore",
+        "Free"
+      ],
+      "source": "DOC Auckland",
+      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/north-head-historic-reserve/"
+    },
+    {
+      "id": "out-rangitoto-summit",
+      "group": "out",
+      "category": "walks",
+      "title": "Rangitoto Summit Track",
+      "venue": "Rangitoto Wharf, Hauraki Gulf",
+      "suburb": "Rangitoto Island",
+      "when": "Daily (check ferry timetable)",
+      "price": "Free track (ferry ticket required)",
+      "blurb": "Two-hour return walk across black lava fields and pōhutukawa forest to the crater summit overlooking the Hauraki Gulf.",
+      "verdict": "Classic Auckland day trip — feels far from the city for a 25-minute ferry ride.",
+      "tip": "There are no shops or water on the island, so bring everything you need and check the last ferry back.",
+      "stamps": [
+        "Island walk",
+        "Ferry trip",
+        "Hauraki Gulf"
+      ],
+      "source": "DOC Auckland",
+      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"
     }
   ],
   "anytime": [

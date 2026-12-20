@@ -458,7 +458,7 @@ function buildHomeJsonLd(data, visibleDays, horizonDays) {
       alternateName: ['aucklandia.com', 'Aucklandia Guide'],
       url: `${SITE_URL}/`,
       inLanguage: 'en-NZ',
-      description: 'Independent twice-weekly guide to live music, art galleries, talks, film, sport, pubs, breweries, rooftop bars, markets, pop-ups, and walks in Auckland (Tāmaki Makaurau).',
+      description: 'What’s on in Auckland: gigs, galleries, talks, film, sport, bars, markets, and walks. Updated twice a week.',
       publisher: { '@id': `${SITE_URL}/#organization` }
     },
     {
@@ -1203,7 +1203,7 @@ function buildLlmsTxt(data, visibleDays) {
   const lines = [
     '# aucklandia.com',
     '',
-    '> Independent twice-weekly cultural guide to what’s on in Auckland (Tāmaki Makaurau), New Zealand. Covers verified live music and gigs, art galleries and exhibitions, talks and comedy, independent film, sport, pubs, breweries, rooftop bars, weekend markets, pop-ups, and coastal or maunga walks. Updated Mondays at 4:00pm NZT and Thursdays at 7:30am NZT.',
+    '> What’s on in Auckland (Tāmaki Makaurau): gigs, galleries, talks, film, sport, bars, markets, and walks. Updated Mondays at 4:00pm NZT and Thursdays at 7:30am NZT.',
     '',
     `Current edition: ${data.edition} (Updated ${data.updated}; 14-day schedule ${fullSpan}).`,
     '',
