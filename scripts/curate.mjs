@@ -86,6 +86,9 @@ export const LIVE_SOURCES = [
   { name: 'Objectspace Exhibitions', category: 'Core Pillar', url: 'https://www.objectspace.org.nz/exhibitions/', limit: 2000 },
   { name: 'Gow Langsford Gallery', category: 'Core Pillar', url: 'https://gowlangsfordgallery.co.nz/', limit: 1800 },
   { name: 'Central Flea Market', category: 'Core Pillar', url: 'https://www.centralflea.com/', limit: 1800 },
+  { name: 'General Collective Markets & Pop-Ups', category: 'Core Pillar (Design/Craft Markets)', url: 'https://generalcollective.co.nz/pages/whats-on', limit: 1800 },
+  { name: 'Maungawhau Market (Village Square Trust)', category: 'Core Pillar (Markets)', url: 'https://villagesquare.org.nz/maungawhau-market', limit: 1600 },
+  { name: 'Auckland Night Markets', category: 'Core Pillar (Night Markets)', url: 'https://www.aucklandnightmarkets.co.nz/locations', limit: 1600 },
   { name: 'Auckland FC Home Season', category: 'Core Pillar', url: 'https://www.aucklandstadiums.co.nz/event/auckland-fc-20262027-home-a-league-season', limit: 1800 },
   { name: 'Auckland Art Gallery Exhibitions', category: 'Core Pillar', url: 'https://www.aucklandartgallery.com/visit/exhibitions', limit: 2000 }
 ];
@@ -319,7 +322,7 @@ function parseUntilDateIso(whenStr) {
   return `${year}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-function getRecurringFixturesForDate(isoDate, dow) {
+export function getRecurringFixturesForDate(isoDate, dow) {
   const mmdd = isoDate.slice(5);
   const fixtures = [];
 
@@ -345,8 +348,211 @@ function getRecurringFixturesForDate(isoDate, dow) {
     });
   }
 
-  if (dow === 6 && mmdd !== '12-25' && mmdd !== '12-26' && mmdd !== '01-01') {
+  const isHolidayClosure = mmdd === '12-25' || mmdd === '12-26' || mmdd === '01-01';
+  const weekIdx = getRotationWeekIndex(isoDate);
+  const { nth, isLast, month } = getNthWeekdayInfo(isoDate);
+
+  // Rotating Saturday market pool (1 distinct region per Saturday — zero back-to-back repeats)
+  if (dow === 6 && !isHolidayClosure) {
+    const satMarket = WEEKLY_SAT_MARKETS[weekIdx % WEEKLY_SAT_MARKETS.length];
+    fixtures.push(satMarket.build(isoDate));
+  }
+
+  // Rotating Sunday market pool (1 distinct weekly market per Sunday)
+  if (dow === 0 && mmdd !== '12-25' && mmdd !== '01-01') {
+    const sunMarket = WEEKLY_SUN_MARKETS[weekIdx % WEEKLY_SUN_MARKETS.length];
+    fixtures.push(sunMarket.build(isoDate));
+
+    // Calendar-aware monthly Sunday standout markets (surface only on their exact weekend)
+    if (nth === 1 && month !== 1) {
+      fixtures.push({
+        matchRe: /coatesville\s+market/i,
+        event: {
+          id: `coatesville-market-${isoDate}`,
+          date: isoDate,
+          time: '10:00am–2:00pm',
+          category: 'markets',
+          title: 'Coatesville Market',
+          venue: 'Coatesville Settlers Hall, 4 Mahoenui Valley Rd',
+          suburb: 'Coatesville',
+          price: 'Free entry',
+          blurb: 'First-Sunday country market north of Albany with 100+ stalls, artisan baking, growers, crafts, and live music.',
+          verdict: 'Easy Sunday morning drive out past Albany with wide green lawns and strong local bakeries.',
+          tip: 'Runs the first Sunday of every month except January; arrive before 11am for easy parking.',
+          stamps: ['1st Sunday', 'Coatesville', 'Free entry'],
+          source: 'Coatesville Market',
+          url: 'https://www.coatesvillemarket.co.nz/'
+        }
+      });
+    } else if (nth === 2) {
+      fixtures.push({
+        matchRe: /smales\s+farm\s+market/i,
+        event: {
+          id: `smales-farm-market-${isoDate}`,
+          date: isoDate,
+          time: '9:00am–2:00pm',
+          category: 'markets',
+          title: 'Smales Farm Market',
+          venue: 'Goodside at Smales Farm, 72 Taharoto Rd',
+          suburb: 'Takapuna',
+          price: 'Free entry',
+          blurb: 'Monthly North Shore artisan and makers market set in the leafy Goodside courtyard with organic produce and small-batch food.',
+          verdict: 'Well-curated second-Sunday Shore stop — grab brunch at Goodside or pair it with a walk down to Takapuna Beach.',
+          tip: 'Easy Northern Express bus stop right outside; watch for their twice-yearly 100+ vendor Plant Market editions.',
+          stamps: ['2nd Sunday', 'North Shore', 'Free entry'],
+          source: 'Smales Farm',
+          url: 'https://smalesfarm.co.nz/'
+        }
+      });
+    } else if (nth === 3 && month !== 1 && month !== 2) {
+      fixtures.push({
+        matchRe: /kume[uū]\s+market/i,
+        event: {
+          id: `kumeu-market-${isoDate}`,
+          date: isoDate,
+          time: '9:00am–2:00pm',
+          category: 'markets',
+          title: 'Kumeū Market',
+          venue: 'Kumeū Showgrounds, 35 Access Rd',
+          suburb: 'Kumeū',
+          price: 'Free entry',
+          blurb: 'Third-Sunday north-west market filling Kumeū Showgrounds with 100+ indoor and outdoor food, produce, and craft stalls.',
+          verdict: 'Classic West Auckland wine-country stop — pair it with a cellar door or a drive out to Muriwai.',
+          tip: 'Free parking on site; runs third Sunday of each month excluding January and February (no dogs on showgrounds).',
+          stamps: ['3rd Sunday', 'Kumeū', 'Free entry'],
+          source: 'Kumeū Market',
+          url: 'https://www.aucklandnz.com/explore/kumeu-market'
+        }
+      });
+    } else if (isLast && month !== 12 && month !== 1) {
+      fixtures.push({
+        matchRe: /titirangi\s+village\s+market/i,
+        event: {
+          id: `titirangi-village-market-${isoDate}`,
+          date: isoDate,
+          time: '10:00am–2:00pm',
+          category: 'markets',
+          title: 'Titirangi Village Market',
+          venue: 'Titirangi War Memorial Hall, 500 South Titirangi Rd',
+          suburb: 'Titirangi',
+          price: 'Free entry',
+          blurb: 'Last-Sunday West Auckland arts, ceramics, vintage, and independent makers market in the heart of Titirangi Village.',
+          verdict: 'High craft standard with genuine local makers right next door to Te Uru Waitākere Contemporary Gallery.',
+          tip: 'Pair the market with an exhibition at Te Uru and a bush walk out towards Piha or Arataki.',
+          stamps: ['Last Sunday', 'Titirangi', 'Arts & craft'],
+          source: 'Titirangi Village Market',
+          url: 'https://www.aucklandnz.com/explore/titirangi-village-market'
+        }
+      });
+    }
+  }
+
+  // First Friday of daylight-saving months (Oct–Apr): Te Atatū Food Truck Fridays
+  if (dow === 5 && nth === 1 && (month >= 10 || month <= 4) && !isHolidayClosure) {
     fixtures.push({
+      matchRe: /te\s+atat[uū]\s+food\s+truck/i,
+      event: {
+        id: `te-atatu-food-trucks-${isoDate}`,
+        date: isoDate,
+        time: '4:30pm–8:30pm',
+        category: 'markets',
+        title: 'Te Atatū Food Truck Fridays',
+        venue: 'Te Atatū South Community Centre, 247 Edmonton Rd',
+        suburb: 'Te Atatū South',
+        price: 'Free entry',
+        blurb: 'First-Friday summer street-food gathering out west with rotating Auckland food trucks, desserts, and live local music.',
+        verdict: 'Laid-back West Auckland Friday dinner option during daylight-saving months.',
+        tip: 'Bring a picnic rug and arrive around 5pm before the longest queues build.',
+        stamps: ['1st Friday', 'Street food', 'West Auckland'],
+        source: 'Te Atatū Food Truck Fridays',
+        url: 'https://www.aucklandnz.com/explore/te-atatu-food-truck-fridays'
+      }
+    });
+  }
+
+  return fixtures;
+}
+
+function getRotationWeekIndex(isoDate) {
+  const anchorMs = Date.UTC(2026, 11, 7); // Monday 2026-12-07
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const utcMs = Date.UTC(y, m - 1, d);
+  return Math.max(0, Math.floor((utcMs - anchorMs) / (7 * 86400000)));
+}
+
+function getNthWeekdayInfo(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const nth = Math.ceil(d / 7);
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return { nth, isLast: d + 7 > daysInMonth, month: m };
+}
+
+const WEEKLY_SAT_MARKETS = [
+  {
+    build: (isoDate) => ({
+      matchRe: /[oō]tara\s+(flea\s+)?market/i,
+      event: {
+        id: `otara-markets-${isoDate}`,
+        date: isoDate,
+        time: '6:00am–12:00pm',
+        category: 'markets',
+        title: 'Ōtara Markets',
+        venue: 'Ōtara Town Centre Car Park, Newbury St',
+        suburb: 'Ōtara',
+        price: 'Free entry',
+        blurb: 'Essential Saturday South Auckland institution since 1976 with Samoan umu food, Tongan crafts, Māori carvings, Filipino snacks, and fresh produce.',
+        verdict: 'One of Tāmaki Makaurau’s most vital cultural mornings — zero polish, serious kai, and deep Pacific roots.',
+        tip: 'Arrive before 9am for the best hot food stalls before signature dishes sell out; bring cash.',
+        stamps: ['Every Saturday', 'Ōtara', 'Free entry'],
+        source: 'Ōtara Markets',
+        url: 'https://www.otaramarkets.co.nz/'
+      }
+    })
+  },
+  {
+    build: (isoDate) => ({
+      matchRe: /catalina\s+bay\s+farmers/i,
+      event: {
+        id: `catalina-bay-farmers-market-${isoDate}`,
+        date: isoDate,
+        time: '8:30am–2:00pm',
+        category: 'markets',
+        title: 'Catalina Bay Farmers Market',
+        venue: 'Hudson Bay Rd Extension, Hobsonville Point',
+        suburb: 'Hobsonville Point',
+        price: 'Free entry',
+        blurb: 'Undercover waterfront market beside the Hobsonville ferry wharf with artisan bakers, fresh growers, egg tarts, coffee, and craft stalls.',
+        verdict: 'Easy Saturday morning ferry trip from Downtown — pair it with the Hobsonville coastal walkway or a pint at Little Creatures.',
+        tip: 'Runs undercover rain or shine on both Saturdays and Sundays.',
+        stamps: ['Ferry ride', 'Hobsonville', 'Free entry'],
+        source: 'Catalina Bay Farmers Market',
+        url: 'https://www.catalinabay.co.nz/farmers-market'
+      }
+    })
+  },
+  {
+    build: (isoDate) => ({
+      matchRe: /matakana\s+village\s+farmers/i,
+      event: {
+        id: `matakana-farmers-market-${isoDate}`,
+        date: isoDate,
+        time: '8:00am–1:00pm',
+        category: 'markets',
+        title: 'Matakana Village Farmers’ Market',
+        venue: 'Matakana Square, 2 Matakana Valley Rd',
+        suburb: 'Matakana',
+        price: 'Free entry',
+        blurb: 'Saturday morning growers and artisan food market north of the city with Mahurangi oysters, sourdough, local coffee, and live acoustic music.',
+        verdict: 'Worth the 50-minute drive north — turn it into a full day trip with Omaha Beach or Leigh Sawmill Café.',
+        tip: 'Zero-waste market: bring a reusable cup and tote bag.',
+        stamps: ['Day trip', 'Matakana', 'Free entry'],
+        source: 'Matakana Village',
+        url: 'https://www.matakanavillage.co.nz/'
+      }
+    })
+  },
+  {
+    build: (isoDate) => ({
       matchRe: /waiheke\s+ostend/i,
       event: {
         id: `waiheke-ostend-market-${isoDate}`,
@@ -364,11 +570,139 @@ function getRecurringFixturesForDate(isoDate, dow) {
         source: 'Waiheke Ostend Market',
         url: 'https://www.waihekeostendmarket.co.nz/'
       }
-    });
+    })
+  },
+  {
+    build: (isoDate) => ({
+      matchRe: /britomart\s+saturday\s+market/i,
+      event: {
+        id: `britomart-saturday-market-${isoDate}`,
+        date: isoDate,
+        time: '8:00am–2:00pm',
+        category: 'markets',
+        title: 'Britomart Saturday Market',
+        venue: 'Te Ara Tahuhu Walking Street & Takutai Square',
+        suburb: 'City Centre',
+        price: 'Free entry',
+        blurb: 'Inner-city Saturday morning market right beside Britomart Station with fresh flowers, pastries, seasonal produce, and street food.',
+        verdict: 'Reliable waterfront stop when you want a Saturday market stroll without leaving the city centre.',
+        tip: 'Step straight off the train or ferry; best coffee and pastry selection before 11am.',
+        stamps: ['Every Saturday', 'City Centre', 'Free entry'],
+        source: 'Britomart',
+        url: 'https://britomart.org/the-britomart-saturday-market/'
+      }
+    })
+  },
+  {
+    build: (isoDate) => ({
+      matchRe: /parnell\s+farmers/i,
+      event: {
+        id: `parnell-farmers-market-${isoDate}`,
+        date: isoDate,
+        time: '8:00am–12:00pm',
+        category: 'markets',
+        title: 'Parnell Farmers’ Market',
+        venue: 'Jubilee Building Car Park, 545 Parnell Rd',
+        suburb: 'Parnell',
+        price: 'Free entry',
+        blurb: 'Compact, producer-only Saturday morning farmers market with seasonal fruit, vegetables, cheeses, flowers, and fresh baking.',
+        verdict: 'Quick, well-edited Saturday morning shop — easy to pair with a gallery lap down Parnell Road or Auckland Domain.',
+        tip: 'Runs rain or shine from 8am to midday.',
+        stamps: ['Every Saturday', 'Parnell', 'Free entry'],
+        source: 'The Village Square Trust',
+        url: 'https://villagesquare.org.nz/parnell-farmers-market'
+      }
+    })
   }
+];
 
-  if (dow === 0 && mmdd !== '12-25' && mmdd !== '01-01') {
-    fixtures.push({
+const WEEKLY_SUN_MARKETS = [
+  {
+    build: (isoDate) => ({
+      matchRe: /avondale\s+sunday\s+market/i,
+      event: {
+        id: `avondale-sunday-market-${isoDate}`,
+        date: isoDate,
+        time: '5:00am–12:00pm',
+        category: 'markets',
+        title: 'Avondale Sunday Market',
+        venue: 'Avondale Racecourse, 23 Elm St / Ash St',
+        suburb: 'Avondale',
+        price: 'Free entry',
+        blurb: 'New Zealand’s largest and oldest one-day market, packed with Pacific and Asian produce, fresh fruit, herbs, and sprawling car-boot stalls.',
+        verdict: 'Unfiltered West Auckland institution — unbeatable prices on specialist ingredients you will not find in supermarkets.',
+        tip: 'Bring cash and a big bag; on-site racecourse parking is $3, and Avondale Mainstreet cafés are right next door.',
+        stamps: ['Every Sunday', 'Avondale', 'Free entry'],
+        source: 'Avondale Sunday Market',
+        url: 'https://www.avondalesundaymarkets.co.nz/'
+      }
+    })
+  },
+  {
+    build: (isoDate) => ({
+      matchRe: /takapuna\s+(beach\s+)?sunday\s+market/i,
+      event: {
+        id: `takapuna-sunday-market-${isoDate}`,
+        date: isoDate,
+        time: '7:00am–12:00pm',
+        category: 'markets',
+        title: 'Takapuna Beach Sunday Market',
+        venue: 'Waiwharariki Anzac Square, 38 Hurstmere Rd',
+        suburb: 'Takapuna',
+        price: 'Free entry',
+        blurb: 'Long-running North Shore Sunday market in its Anzac Square home, mixing fresh produce, vintage clothes, antiques, houseplants, and hot food.',
+        verdict: 'Easy Sunday Shore morning — browse the stalls, grab a coffee, and walk five minutes to Takapuna Beach or Lake Pupuke.',
+        tip: 'Best vintage and produce selection before 10:30am.',
+        stamps: ['Every Sunday', 'Takapuna', 'Free entry'],
+        source: 'Takapuna Sunday Market',
+        url: 'https://www.aucklandnz.com/explore/takapuna-sunday-market'
+      }
+    })
+  },
+  {
+    build: (isoDate) => ({
+      matchRe: /maungawhau\s+market/i,
+      event: {
+        id: `maungawhau-market-${isoDate}`,
+        date: isoDate,
+        time: '8:30am–1:30pm',
+        category: 'markets',
+        title: 'Maungawhau Market',
+        venue: 'Maungawhau Station, 27 Shaddock St',
+        suburb: 'Eden Terrace',
+        price: 'Free entry',
+        blurb: 'New weekly Sunday market at the redeveloped Maungawhau Station with 60+ stalls covering fresh produce, street food, handmade goods, and live music.',
+        verdict: 'One of the easiest car-free markets in Auckland — step right off the train and pair it with a walk up Maungawhau.',
+        tip: 'Runs Sundays 8:30am–1:30pm right beside Eden Terrace cafés and Small Gods Taproom.',
+        stamps: ['Every Sunday', 'Eden Terrace', 'Free entry'],
+        source: 'The Village Square Trust',
+        url: 'https://villagesquare.org.nz/maungawhau-market'
+      }
+    })
+  },
+  {
+    build: (isoDate) => ({
+      matchRe: /grey\s+lynn\s+farmers/i,
+      event: {
+        id: `grey-lynn-farmers-market-${isoDate}`,
+        date: isoDate,
+        time: '8:30am–12:00pm',
+        category: 'markets',
+        title: 'Grey Lynn Farmers Market',
+        venue: 'Grey Lynn Community Centre, 510 Richmond Rd',
+        suburb: 'Grey Lynn',
+        price: 'Free entry',
+        blurb: 'Community-run neighbourhood Sunday market focused on ethical local growers, sourdough bakers, cheeses, flowers, and zero commercial bloat.',
+        verdict: 'Sharp inner-west Sunday routine — grab your week’s produce and a coffee on Richmond Road.',
+        tip: 'Bring your own bags and containers; runs indoors and outdoors rain or shine.',
+        stamps: ['Every Sunday', 'Grey Lynn', 'Free entry'],
+        source: 'Grey Lynn Farmers Market',
+        url: 'https://www.greylynnfarmersmarket.co.nz/'
+      }
+    })
+  },
+  {
+    build: (isoDate) => ({
       matchRe: /clevedon\s+village\s+farmers/i,
       event: {
         id: `clevedon-farmers-market-${isoDate}`,
@@ -382,15 +716,34 @@ function getRecurringFixturesForDate(isoDate, dow) {
         blurb: 'Weekly Sunday farmers market with South Auckland growers, artisan cheese, sourdough, and seasonal produce.',
         verdict: 'Consistent Sunday morning staple south of the city with wide-open showgrounds and free parking.',
         tip: 'Bring a chilly bag for dairy and produce, then swing past Hallertau Clevedon nearby.',
-        stamps: ['Every Sunday', 'Farmers market', 'Free entry'],
+        stamps: ['Every Sunday', 'Clevedon', 'Free entry'],
         source: 'Clevedon Village Farmers Market',
         url: 'https://www.clevedonfarmersmarket.co.nz/'
       }
-    });
+    })
+  },
+  {
+    build: (isoDate) => ({
+      matchRe: /central\s+flea/i,
+      event: {
+        id: `central-flea-market-${isoDate}`,
+        date: isoDate,
+        time: '8:00am–1:00pm',
+        category: 'markets',
+        title: 'Central Flea Market',
+        venue: '170 Balmoral Rd',
+        suburb: 'Balmoral',
+        price: 'Free entry',
+        blurb: 'Sunday morning flea market along Balmoral Road packed with vintage clothing, vinyl records, ceramics, and street food.',
+        verdict: 'Best inner-suburb crate-digging and vintage browse — easy to pair with dumplings on Dominion Road.',
+        tip: 'Runs weekly in summer (fortnightly in winter); arrive before 10am for the best vinyl and jacket racks.',
+        stamps: ['Vintage & vinyl', 'Balmoral', 'Free entry'],
+        source: 'Central Flea Market',
+        url: 'https://www.centralflea.com/'
+      }
+    })
   }
-
-  return fixtures;
-}
+];
 
 function isPoolItemOpenOnDate(item, isoDate, dow) {
   const mmdd = isoDate.slice(5);

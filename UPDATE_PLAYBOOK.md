@@ -46,8 +46,11 @@ See **[`CURATION_SPEC.md`](CURATION_SPEC.md)** for the complete 31-source crawl 
      - *Eats:* **Pici** (St Kevin's Arcade), **Bar Magda** (Cross St), **Gemmayze Street** (St Kevin's Arcade), **Lilian** (Grey Lynn), **Cazador** (Dominion Rd), **Peach's Hot Chicken** (Panmure), **Cielito Lindo** (Henderson).
      - *Books:* **Unity Books** (19 High St — also crawled for in-person Auckland author talks & launches), **Hard to Find Books** (4 Glenside Cres, Eden Terrace).
 7. **Markets, Craft Workshops & Pop-Ups (`markets`):**
-   - **Regular Auckland Markets:** **Central Flea Market** (`centralflea.com`, 170 Balmoral Rd), **Clevedon Village Farmers Market** (`clevedonfarmersmarket.co.nz`, every Sunday 8am–1pm), **Waiheke Ostend Saturday Market** (`waihekeostendmarket.co.nz`, every Saturday 8am–1pm).
-   - **Hands-On Craft & Pop-Ups:** Studio One Toi Tū, DEPOT Artspace, Corban Estate Arts Centre, Te Uru, The Button Factory, Humanitix, The Denizen, Britomart.
+   - **Rotating Weekly Markets (auto-rotated 1 Sat + 1 Sun per week in `scripts/curate.mjs` to avoid back-to-back repeats):**
+     - *Saturdays:* **Ōtara Markets** (South), **Catalina Bay Farmers Market** (Hobsonville Point), **Matakana Village Farmers’ Market** (North day trip), **Waiheke Ostend Saturday Market** (Waiheke), **Britomart Saturday Market** (City Centre), **Parnell Farmers’ Market** (Parnell).
+     - *Sundays:* **Avondale Sunday Market** (West), **Takapuna Beach Sunday Market** (Waiwharariki Anzac Square, North Shore), **Maungawhau Market** (Eden Terrace / Maungawhau Station), **Grey Lynn Farmers Market** (Inner West), **Clevedon Village Farmers Market** (South-East), **Central Flea Market** (Balmoral).
+   - **Calendar-Aware Monthly & Seasonal Standouts:** **Coatesville Market** (1st Sun, ex Jan), **Smales Farm Market** (2nd Sun, Takapuna), **Kumeū Market** (3rd Sun, ex Jan/Feb), **Titirangi Village Market** (Last Sun, ex Dec/Jan), **Te Atatū Food Truck Fridays** (1st Fri, Oct–Apr).
+   - **Crawlable Pop-Up & Craft Sources:** **General Collective** (`generalcollective.co.nz/pages/whats-on`), **Auckland Night Markets** (`aucklandnightmarkets.co.nz/locations`), Studio One Toi Tū, DEPOT Artspace, Corban Estate Arts Centre, Te Uru, The Button Factory, Humanitix, Britomart. *(Note: La Cigale is permanently closed.)*
 8. **Walks & Maunga (`walks`):**
    - DOC Auckland tracks, Auckland Council regional parks, coastal & maunga walks (Waitākere / Mercer Bay Loop, Rangitoto, Te Henga, Maungawhau, North Head), plus `r/auckland` and reader tip-offs via FormGate (`fg_aucklandia_com_934b101d`).
 

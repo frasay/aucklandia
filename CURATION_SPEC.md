@@ -79,6 +79,13 @@ Run this five-step workflow every week via `scripts/curate.mjs`:
 | 30 | **Auckland Writers Festival Waituhi o Tāmaki** | `https://www.writersfestival.co.nz/` | **Apr–May** *(Festival: May)* | Offbeat non-fiction, music/culture/science/tech thinkers, *Plot Twist* & *Streetside: Britomart*, free sessions |
 | 31 | **Auckland Fringe Festival** | `https://aucklandfringe.co.nz/` | **Aug–Sep** *(verify dates annually)* | Weird DIY theatre, absurd character comedy, site-specific oddities, spoken word, experimental music |
 
+### Category F: Rotating Regular Markets & Pop-Ups (Anti-Repetition Pool)
+To prevent back-to-back issues from listing the same 2–3 markets every weekend, `getRecurringFixturesForDate()` in `scripts/curate.mjs` deterministically rotates **1 Saturday + 1 Sunday weekly market** across regions and surfaces **monthly standouts** only on their exact scheduled weekend:
+* **Weekly Saturday Rotation (6 regions):** **Ōtara Markets** (South, 6am–12pm), **Catalina Bay Farmers Market** (Hobsonville Point, 8:30am–2pm), **Matakana Village Farmers’ Market** (North day trip, 8am–1pm), **Waiheke Ostend Saturday Market** (Waiheke, 8am–1pm), **Britomart Saturday Market** (City Centre, 8am–2pm), **Parnell Farmers’ Market** (Parnell, 8am–12pm).
+* **Weekly Sunday Rotation (6 regions):** **Avondale Sunday Market** (West, 5am–12pm), **Takapuna Beach Sunday Market** (North Shore / Waiwharariki Anzac Square, 7am–12pm), **Maungawhau Market** (Eden Terrace / Maungawhau Station, 8:30am–1:30pm), **Grey Lynn Farmers Market** (Inner West, 8:30am–12pm), **Clevedon Village Farmers Market** (South-East, 8am–1pm), **Central Flea Market** (Balmoral, 8am–1pm).
+* **Calendar-Aware Monthly Standouts & Seasonal Pop-Ups:** **Coatesville Market** (1st Sun, excl. Jan), **Smales Farm Market** (2nd Sun, Takapuna), **Kumeū Market** (3rd Sun, excl. Jan/Feb), **Titirangi Village Market** (Last Sun, excl. Dec/Jan), **Te Atatū Food Truck Fridays** (1st Fri, Oct–Apr).
+* **Crawlable Pop-Up & Night Market Sources (`LIVE_SOURCES`):** **General Collective** (`https://generalcollective.co.nz/pages/whats-on`), **Maungawhau Market / Village Square Trust** (`https://villagesquare.org.nz/maungawhau-market`), and **Auckland Night Markets** (`https://www.aucklandnightmarkets.co.nz/locations`). *(Note: La Cigale is permanently closed — never list.)*
+
 *(Optional Human Radar Layer: Scan `r/auckland` weekly for local word-of-mouth + monitor a dedicated `radar@aucklandia.com` inbox subscribed to MoveSpace, Waiheke Community Art Gallery, and Leigh Sawmill Café.)*
 
 ---
