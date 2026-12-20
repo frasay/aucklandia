@@ -314,8 +314,15 @@
 
     const link = $('#venue-link');
     if (item.url) {
-      const isFreeOrWalkIn = /\b(?:free|koha|walk[- ]?in)\b/i.test(item.price || '');
-      link.textContent = isFreeOrWalkIn ? 'More info' : 'Tickets & info';
+      const priceStr = String(item.price || '');
+      const isTicketed = /\bticket/i.test(priceStr);
+      const isNonTicketed = !isTicketed && (
+        Boolean(item.group) ||
+        item.category === 'food' ||
+        item.category === 'walks' ||
+        /\b(?:free|koha|walk[- ]?in)\b/i.test(priceStr)
+      );
+      link.textContent = isNonTicketed ? 'More info' : 'Tickets & info';
       link.href = item.url;
       link.hidden = false;
     } else {
