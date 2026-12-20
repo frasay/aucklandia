@@ -1567,6 +1567,11 @@ dialog.ak-quickview::backdrop {
   border-color: var(--ak-accent-cerulean);
   color: #fff;
 }
+.free-toggle.active {
+  background: var(--ak-accent-primary);
+  border-color: var(--ak-accent-primary);
+  color: var(--ak-accent-primary-ink);
+}
 
 .swiss-calendar.is-single-day {
   grid-template-columns: 1fr;

@@ -421,7 +421,25 @@
      ========================================================================= */
   let activeWeekIdx = 0; // 'tonight' | 0 (days 0..6) | 1 (days 7..13)
   let mainCat = 'all';
+  let freeOnly = false;
   let rainyDayOnly = false;
+
+  function isFreeEvent(ev) {
+    if (!ev) return false;
+    if (ev.category === 'food') return false; // bars, cafés & restaurants excluded
+    const p = String(ev.price || '').trim();
+    if (/\$|\bferry\b|\bticket/i.test(p)) return false;
+    return /\b(free|koha)\b/i.test(p);
+  }
+
+  function isFreeExperience(item) {
+    if (!item) return false;
+    if (item.group === 'coffee' || item.group === 'drinking' || item.group === 'eats') return false;
+    if (item.group === 'books') return true; // browsing bookshops & vinyl stores
+    const p = String(item.price || '').trim();
+    if (/\$|\bferry\b|\bticket/i.test(p)) return false;
+    return /\b(free|koha)\b/i.test(p);
+  }
 
   function isIndoorFriendly(ev) {
     if (ev.category === 'walks') return false;
@@ -476,11 +494,12 @@
       ? ALL_DAYS.slice(0, 1)
       : ALL_DAYS.slice(activeWeekIdx * 7, activeWeekIdx * 7 + 7);
     const weekSet = new Set(weekDays.map(d => d.iso));
-    const hasSubFilter = mainCat !== 'all' || rainyDayOnly;
+    const hasSubFilter = mainCat !== 'all' || freeOnly || rainyDayOnly;
 
     const weekEvents = (data.events || []).filter(ev => {
       if (!weekSet.has(ev.date)) return false;
       if (mainCat !== 'all' && ev.category !== mainCat) return false;
+      if (freeOnly && !isFreeEvent(ev)) return false;
       if (rainyDayOnly && !isIndoorFriendly(ev)) return false;
       return true;
     });
@@ -507,6 +526,7 @@
       const label = totalShown === 1 ? '1 listing' : `${totalShown} listings`;
       const parts = [label];
       if (mainCat !== 'all') parts.push(catLabel(mainCat));
+      if (freeOnly) parts.push('Free');
       if (rainyDayOnly) parts.push('Indoor / rainy day');
       countEl.textContent = parts.join(' · ');
     }
@@ -537,7 +557,7 @@
                 <div class="cal-chip-title">${ev.title}</div>
                 <div class="cal-chip-sub">${ev.suburb} · ${ev.price}</div>
               </button>
-            `).join('') : '<div class="cal-empty-note">Quiet day for those filters — try clearing Area or Rainy day, or browse Always good below.</div>'}
+            `).join('') : '<div class="cal-empty-note">Quiet day for those filters — try clearing Free or Rainy day, or browse Always good below.</div>'}
           </div>
         </div>
       `;
@@ -596,6 +616,18 @@
       trackEvent('filter_category', { category: mainCat });
     });
   }
+
+  const freeBtn = $('#free-only-toggle');
+  const setFreeOnly = (next) => {
+    freeOnly = Boolean(next);
+    if (freeBtn) {
+      freeBtn.classList.toggle('active', freeOnly);
+      freeBtn.setAttribute('aria-pressed', String(freeOnly));
+    }
+    renderMainCalendar();
+    trackEvent('toggle_free_only', { enabled: freeOnly });
+  };
+  freeBtn?.addEventListener('click', () => setFreeOnly(!freeOnly));
 
   const rainyBtn = $('#rainy-day-toggle');
   const setRainyDay = (next) => {
@@ -725,7 +757,9 @@
     const pool = (Array.isArray(data.anytimePool) && data.anytimePool.length) ? data.anytimePool : (data.anytime || []);
     const list = anyFilter === 'all'
       ? (data.anytime || [])
-      : pool.filter(item => item.group === anyFilter);
+      : anyFilter === 'free'
+        ? pool.filter(isFreeExperience)
+        : pool.filter(item => item.group === anyFilter);
     mount.innerHTML = list.map(item => {
       const st = getLiveOpenStatus(item.when);
       const statusHtml = st
