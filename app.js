@@ -421,18 +421,7 @@
      ========================================================================= */
   let activeWeekIdx = 0; // 'tonight' | 0 (days 0..6) | 1 (days 7..13)
   let mainCat = 'all';
-  let activeArea = 'all';
   let rainyDayOnly = false;
-
-  function getRegionForEvent(ev) {
-    const s = `${ev.suburb || ''} ${ev.venue || ''}`.toLowerCase();
-    if (/waiheke|rangitoto|matakana|hauraki|leigh|helensville|kaipara/.test(s)) return 'islands';
-    if (/takapuna|devonport|northcote|birkenhead|milford|browns bay|coatesville|albany|riverhead|north shore/.test(s)) return 'north';
-    if (/avondale|henderson|titirangi|hobsonville|west coast|wait[aā]kere|piha|bethells|whatip[uū]|kume[uū]|te atat[uū]|new lynn/.test(s)) return 'west';
-    if (/onehunga|hillsborough|panmure|pakuranga|[oō]tara|penrose|clevedon|howick|ellerslie|m[aā]ngere|[oō]t[aā]huhu|remuera|st johns/.test(s)) return 'south-east';
-    if (/ponsonby|grey lynn|herne bay|mt eden|mount eden|eden terrace|kingsland|morningside|balmoral|parnell|newmarket|epsom|mt albert|western springs|sandringham|pt chev|point chev/.test(s)) return 'fringe';
-    return 'central';
-  }
 
   function isIndoorFriendly(ev) {
     if (ev.category === 'walks') return false;
@@ -487,12 +476,11 @@
       ? ALL_DAYS.slice(0, 1)
       : ALL_DAYS.slice(activeWeekIdx * 7, activeWeekIdx * 7 + 7);
     const weekSet = new Set(weekDays.map(d => d.iso));
-    const hasSubFilter = mainCat !== 'all' || activeArea !== 'all' || rainyDayOnly;
+    const hasSubFilter = mainCat !== 'all' || rainyDayOnly;
 
     const weekEvents = (data.events || []).filter(ev => {
       if (!weekSet.has(ev.date)) return false;
       if (mainCat !== 'all' && ev.category !== mainCat) return false;
-      if (activeArea !== 'all' && getRegionForEvent(ev) !== activeArea) return false;
       if (rainyDayOnly && !isIndoorFriendly(ev)) return false;
       return true;
     });
@@ -606,22 +594,6 @@
       renderMainCatFilters();
       renderMainCalendar();
       trackEvent('filter_category', { category: mainCat });
-    });
-  }
-
-  const areaEl = $('#area-filters');
-  if (areaEl) {
-    areaEl.addEventListener('click', e => {
-      const btn = e.target.closest('[data-area]');
-      if (!btn) return;
-      activeArea = btn.dataset.area;
-      areaEl.querySelectorAll('[data-area]').forEach(b => {
-        const on = b.dataset.area === activeArea;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      renderMainCalendar();
-      trackEvent('filter_area', { area: activeArea });
     });
   }
 
