@@ -27,6 +27,7 @@ const PLAYBOOK_PATH = path.join(ROOT, 'UPDATE_PLAYBOOK.md');
 const CURATION_SPEC_PATH = path.join(ROOT, 'CURATION_SPEC.md');
 const TONE_GUIDE_PATH = path.join(ROOT, 'TONE_OF_VOICE.md');
 const BUZZBANK_PATH = path.join(ROOT, 'buzzbank.json');
+const ROUNDUP_ARCHIVE_PATH = path.join(ROOT, 'roundup-archive.json');
 
 const VALIDATE_ONLY = process.argv.includes('--validate-only');
 const VISIBLE_DAYS = 14;
@@ -1729,6 +1730,7 @@ async function main() {
     return { candidate, fresh: freshDelta };
   });
 
+  archivePreviousRoundup(existing.articles?.[0], existing.calendarStart, merged.articles?.[0], nz.todayIso);
   writeContentJs(merged, nz);
   const buzzResult = updateBuzzbankAfterRun(buzzbank, fresh, merged.articles?.[0], nz);
   writeBuzzbankAndSyncToneGuide(buzzResult.bank);
@@ -1736,8 +1738,55 @@ async function main() {
   validateSeoArtifacts(ROOT, BANNED_PATTERNS);
 
   const finalMix = auditWeeklyMix(merged.events, nz.todayIso);
-  console.log(`Updated content.js, buzzbank.json, TONE_OF_VOICE.md & SEO/AEO artifacts cleanly: ${merged.events.length} events across ${HORIZON_DAYS}-day horizon (${nz.todayIso}..${nz.horizonEndIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards, buzzbank removed=[${buzzResult.removedTerms.join(', ')}] added=[${buzzResult.addedTerms.join(', ')}] (${buzzResult.bank.available.length} available).`);
+  console.log(`Updated content.js, roundup-archive.json, buzzbank.json, TONE_OF_VOICE.md & SEO/AEO artifacts cleanly: ${merged.events.length} events across ${HORIZON_DAYS}-day horizon (${nz.todayIso}..${nz.horizonEndIso}), ${merged.bookAhead.length} bookAhead, ${merged.anytime.length} Always good cards, buzzbank removed=[${buzzResult.removedTerms.join(', ')}] added=[${buzzResult.addedTerms.join(', ')}] (${buzzResult.bank.available.length} available).`);
   console.log(`Mix audit: ${formatMixAuditSummary(finalMix)}${finalMix.gaps.length ? ` | Remaining gaps: ${finalMix.gaps.join('; ')}` : ' | All quotas met'}`);
+}
+
+export function archivePreviousRoundup(prevArticle, prevIsoDate, nextArticle, nextIsoDate, archivePath = ROUNDUP_ARCHIVE_PATH) {
+  if (!prevArticle || !Array.isArray(prevArticle.paragraphs) || prevArticle.paragraphs.length < 2) return false;
+  const prevIso = /^\d{4}-\d{2}-\d{2}$/.test(String(prevIsoDate || '')) ? String(prevIsoDate) : '';
+  const nextIso = /^\d{4}-\d{2}-\d{2}$/.test(String(nextIsoDate || '')) ? String(nextIsoDate) : '';
+  const prevSlug = String(prevArticle.slug || (prevIso ? `this-week-in-tamaki-makaurau-${prevIso}` : '')).trim()
+    .toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+  const nextSlug = String(nextArticle?.slug || (nextIso ? `this-week-in-tamaki-makaurau-${nextIso}` : '')).trim()
+    .toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+
+  // Only archive when rolling forward to a genuinely new edition (different date & slug)
+  if (!prevSlug || prevSlug === nextSlug || (prevIso && nextIso && prevIso === nextIso)) {
+    return false;
+  }
+
+  let archive = [];
+  if (fs.existsSync(archivePath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
+      if (Array.isArray(parsed)) archive = parsed;
+    } catch {
+      archive = [];
+    }
+  }
+
+  const entry = {
+    slug: prevSlug,
+    isoDate: prevIso || (prevSlug.match(/\d{4}-\d{2}-\d{2}/)?.[0] || ''),
+    date: prevArticle.date || prevIso,
+    title: prevArticle.title,
+    minutes: prevArticle.minutes || 3,
+    author: prevArticle.author || 'aucklandia',
+    image: prevArticle.image || 'assets/harbour.svg',
+    imageAlt: prevArticle.imageAlt || 'Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.',
+    excerpt: prevArticle.excerpt || '',
+    ...(prevArticle.factOfTheWeek ? { factOfTheWeek: prevArticle.factOfTheWeek } : {}),
+    paragraphs: prevArticle.paragraphs
+  };
+
+  // Deduplicate by slug or isoDate, keep newest first
+  const filtered = archive.filter(item => item.slug !== entry.slug && (!entry.isoDate || item.isoDate !== entry.isoDate));
+  filtered.unshift(entry);
+  filtered.sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')));
+
+  fs.writeFileSync(archivePath, JSON.stringify(filtered, null, 2) + '\n', 'utf8');
+  return true;
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

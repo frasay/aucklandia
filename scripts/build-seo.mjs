@@ -708,7 +708,50 @@ function buildMetaBlock(data, days) {
   `;
 }
 
-function updateIndexHtml(rootDir, data, visibleDays, horizonDays) {
+function loadRoundupArchive(rootDir, currentSlug = '') {
+  const archivePath = path.join(rootDir, 'roundup-archive.json');
+  if (!fs.existsSync(archivePath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set();
+    return parsed
+      .filter(item => item && item.slug && item.title && Array.isArray(item.paragraphs) && item.paragraphs.length)
+      .filter(item => item.slug !== currentSlug)
+      .filter(item => {
+        if (seen.has(item.slug)) return false;
+        seen.add(item.slug);
+        return true;
+      })
+      .sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')));
+  } catch {
+    return [];
+  }
+}
+
+function renderArchivePreviewHtml(archive, archiveBaseHref = 'roundup/archive/', maxItems = 3) {
+  if (!archive.length) return '';
+  const shown = archive.slice(0, maxItems);
+  const itemsHtml = shown.map(item => `
+              <li>
+                <a class="archive-row" href="${escapeHtml(archiveBaseHref)}${escapeHtml(item.slug)}/">
+                  <span class="archive-row-date">${escapeHtml(item.date || item.isoDate || '')}</span>
+                  <span class="archive-row-title">${escapeHtml(item.title)}</span>
+                  <span class="archive-row-cta" aria-hidden="true">Read →</span>
+                </a>
+              </li>`).join('');
+  return `
+          <div class="archive-strip" aria-labelledby="previous-roundups-heading">
+            <div class="archive-strip-head">
+              <h3 id="previous-roundups-heading" class="archive-strip-title">Previous roundups</h3>
+              <a class="archive-strip-all" href="${escapeHtml(archiveBaseHref)}">All ${archive.length} archived ${archive.length === 1 ? 'edition' : 'editions'} →</a>
+            </div>
+            <ul class="archive-list">${itemsHtml}
+            </ul>
+          </div>`;
+}
+
+function updateIndexHtml(rootDir, data, visibleDays, horizonDays, archive = []) {
   const indexPath = path.join(rootDir, 'index.html');
   let html = fs.readFileSync(indexPath, 'utf8');
 
@@ -760,11 +803,14 @@ function updateIndexHtml(rootDir, data, visibleDays, horizonDays) {
   html = replaceBlock(html, '<!-- AUCKLANDIA:BOOK_AHEAD:START -->', '<!-- AUCKLANDIA:BOOK_AHEAD:END -->', renderBookAheadHtml(data, visibleDays));
   html = replaceBlock(html, '<!-- AUCKLANDIA:ANYTIME:START -->', '<!-- AUCKLANDIA:ANYTIME:END -->', renderAnytimeHtml(data));
   html = replaceBlock(html, '<!-- AUCKLANDIA:ARTICLES:START -->', '<!-- AUCKLANDIA:ARTICLES:END -->', renderArticlesHtml(data));
+  if (html.includes('<!-- AUCKLANDIA:ARCHIVE_PREVIEW:START -->')) {
+    html = replaceBlock(html, '<!-- AUCKLANDIA:ARCHIVE_PREVIEW:START -->', '<!-- AUCKLANDIA:ARCHIVE_PREVIEW:END -->', renderArchivePreviewHtml(archive, 'roundup/archive/', 3));
+  }
 
   fs.writeFileSync(indexPath, html, 'utf8');
 }
 
-function buildRoundupHtml(data, days) {
+function buildRoundupHtml(data, days, archive = []) {
   const article = (data.articles || [])[0];
   if (!article) throw new Error('No weekly roundup article found in content.js');
 
@@ -958,8 +1004,10 @@ ${safeJsonLd(roundupGraph)}
       <div class="story-actions">
         <button type="button" id="share-story-btn" class="btn btn-primary btn-sm">Share this post</button>
         <a href="../#calendar" class="btn btn-outline btn-sm">Open full 14-day calendar</a>
+        ${archive.length ? '<a href="archive/" class="btn btn-outline btn-sm">Previous roundups</a>' : ''}
         <span id="share-status" class="meta-text" aria-live="polite"></span>
       </div>
+      ${renderArchivePreviewHtml(archive, 'archive/', 5)}
 
       <img class="story-image" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.imageAlt || '')}" width="1600" height="850" loading="lazy" decoding="async" style="margin-top:28px;margin-bottom:0;" />
     </article>
@@ -1115,6 +1163,465 @@ ${safeJsonLd(roundupGraph)}
 `;
 }
 
+function buildSubpageThemeScript(includeShare = false) {
+  return `  <script>
+    (() => {
+      const root = document.documentElement;
+      const btn = document.getElementById('tempo-toggle');
+      const meta = document.getElementById('meta-theme-color');
+      const apply = (theme) => {
+        root.setAttribute('data-theme', theme);
+        const night = theme === 'afterhours';
+        if (btn) btn.textContent = night ? 'Daylight' : 'After-Hours';
+        if (meta) meta.setAttribute('content', night ? '#0D1B2E' : '#F8F4DF');
+      };
+      const getNzDefault = () => {
+        try {
+          const h = Number(new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', hour12: false }).format(new Date()));
+          return (h >= 18 || h < 6) ? 'afterhours' : 'daylight';
+        } catch { return 'daylight'; }
+      };
+      const saved = (() => { try { return localStorage.getItem('ak-theme'); } catch { return null; } })();
+      apply((saved === 'afterhours' || saved === 'daylight') ? saved : getNzDefault());
+      if (btn) btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'afterhours' ? 'daylight' : 'afterhours';
+        apply(next);
+        try { localStorage.setItem('ak-theme', next); } catch {}
+      });${includeShare ? `
+      const shareBtn = document.getElementById('share-story-btn');
+      const shareStatus = document.getElementById('share-status');
+      if (shareBtn) shareBtn.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: document.title, url: window.location.href });
+            if (shareStatus) shareStatus.textContent = 'Shared.';
+            return;
+          } catch {}
+        }
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          if (shareStatus) shareStatus.textContent = 'Link copied.';
+        } catch {
+          if (shareStatus) shareStatus.textContent = window.location.href;
+        }
+      });` : ''}
+    })();
+  </script>`;
+}
+
+function buildArchiveIndexHtml(data, archive = []) {
+  const current = (data.articles || [])[0];
+  const year = String(data.calendarStart || '2026').slice(0, 4);
+  const canonicalUrl = `${SITE_URL}/roundup/archive/`;
+  const pageTitle = 'Previous roundups (Archive) — aucklandia';
+  const pageDesc = 'Browse past weekly roundups from aucklandia.com — gigs, art galleries, talks, film, markets, and walks across Tāmaki Makaurau.';
+
+  const archiveGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'aucklandia',
+        url: `${SITE_URL}/`,
+        logo: { '@type': 'ImageObject', url: LOGO_IMAGE_URL, width: 512, height: 512 }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'aucklandia', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Weekly roundup', item: `${SITE_URL}/roundup/` },
+          { '@type': 'ListItem', position: 3, name: 'Archive', item: canonicalUrl }
+        ]
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#collection`,
+        name: 'Previous weekly roundups — aucklandia',
+        description: pageDesc,
+        url: canonicalUrl,
+        inLanguage: 'en-NZ',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: archive.length + (current ? 1 : 0),
+          itemListElement: [
+            ...(current ? [{
+              '@type': 'ListItem',
+              position: 1,
+              name: current.title,
+              url: `${SITE_URL}/roundup/`
+            }] : []),
+            ...archive.map((item, i) => ({
+              '@type': 'ListItem',
+              position: i + (current ? 2 : 1),
+              name: item.title,
+              url: `${SITE_URL}/roundup/archive/${item.slug}/`
+            }))
+          ]
+        }
+      }
+    ]
+  };
+
+  const currentCardHtml = current ? `
+      <a class="archive-card archive-card--current" href="../">
+        <div class="archive-card-meta">
+          <span class="archive-badge">Current edition</span>
+          <span>${escapeHtml(current.date || data.updated)} · ${escapeHtml(current.minutes || 3)} min read</span>
+        </div>
+        <h2>${escapeHtml(current.title)}</h2>
+        <p>${escapeHtml(current.excerpt || '')}</p>
+        <span class="card-read">Read this week’s roundup →</span>
+      </a>` : '';
+
+  const pastCardsHtml = archive.length
+    ? archive.map(item => `
+      <a class="archive-card" href="${escapeHtml(item.slug)}/">
+        <div class="archive-card-meta">
+          <time datetime="${escapeHtml(item.isoDate || '')}">${escapeHtml(item.date || item.isoDate || '')}</time>
+          <span>· ${escapeHtml(item.minutes || 3)} min read</span>
+        </div>
+        <h2>${escapeHtml(item.title)}</h2>
+        <p>${escapeHtml(item.excerpt || '')}</p>
+        <span class="card-read">Read archived roundup →</span>
+      </a>`).join('')
+    : `<p class="story-lede">Past weekly roundups will appear here automatically each time a new edition is published.</p>`;
+
+  return `<!DOCTYPE html>
+<html lang="en-NZ" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(pageTitle)}</title>
+  <meta name="description" content="${escapeHtml(pageDesc)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#F8F4DF" id="meta-theme-color" />
+  <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="en-NZ" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />
+  <meta property="og:site_name" content="aucklandia" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_NZ" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+  <meta property="og:description" content="${escapeHtml(pageDesc)}" />
+  <meta property="og:image" content="${OG_IMAGE_URL}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
+  <meta name="twitter:image" content="${OG_IMAGE_URL}" />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+${safeJsonLd(archiveGraph)}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../../" aria-label="aucklandia home">
+        <svg class="brand-mark" viewBox="9 9 142 142" width="41" height="41" aria-hidden="true">
+          <defs><clipPath id="ak-curtain-archive-header"><circle cx="80" cy="80" r="66"/></clipPath></defs>
+          <g clip-path="url(#ak-curtain-archive-header)">
+            <circle cx="80" cy="80" r="66" fill="var(--ak-logo-sky)"/>
+            <circle class="curtain-sun" cx="106" cy="58" r="20" fill="var(--ak-logo-sun)"/>
+            <rect x="14" y="92" width="132" height="22" fill="var(--ak-logo-kauri)"/>
+            <rect x="14" y="112" width="132" height="38" fill="var(--ak-logo-water)"/>
+            <g class="curtain-panel">
+              <rect x="8" y="10" width="66" height="140" fill="var(--ak-logo-navy)"/>
+              <rect x="66" y="10" width="10" height="140" fill="var(--ak-logo-cream)"/>
+            </g>
+          </g>
+          <circle cx="80" cy="80" r="67.75" fill="none" stroke="var(--ak-logo-ring)" stroke-width="3.5"/>
+        </svg>
+        <span class="wordmark-text"><span>aucklandia</span><span class="wordmark-dot" aria-hidden="true"></span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../#calendar">Calendar</a>
+        <a href="../../#anytime">Always good</a>
+        <a href="../" aria-current="page">Weekly roundup</a>
+        <a href="../../#contact">Send a tip-off</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch colour theme between Daylight and After-Hours">
+          After-Hours
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="story-view container">
+      <a href="../../#calendar" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly calendar</a>
+      <div class="story-meta">Weekly roundup archive · ${archive.length + (current ? 1 : 0)} editions</div>
+      <h1>Previous roundups</h1>
+      <p class="story-lede">Past weekly guides to Tāmaki Makaurau — browse back issues to get a feel for the gigs, galleries, markets, talks, and corners of Auckland we cover.</p>
+
+      <div class="archive-index-list">
+        ${currentCardHtml}
+        ${pastCardsHtml}
+      </div>
+
+      <div class="story-actions">
+        <a href="../" class="btn btn-primary btn-sm">Read this week’s roundup</a>
+        <a href="../../#calendar" class="btn btn-outline btn-sm">Open live 14-day calendar</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../../" class="footer-brand">
+          <svg class="brand-mark" viewBox="9 9 142 142" width="34" height="34" aria-hidden="true">
+            <defs><clipPath id="ak-curtain-archive-footer"><circle cx="80" cy="80" r="66"/></clipPath></defs>
+            <g clip-path="url(#ak-curtain-archive-footer)">
+              <circle cx="80" cy="80" r="66" fill="var(--ak-logo-sky)"/>
+              <circle class="curtain-sun" cx="106" cy="58" r="20" fill="var(--ak-logo-sun)"/>
+              <rect x="14" y="92" width="132" height="22" fill="var(--ak-logo-kauri)"/>
+              <rect x="14" y="112" width="132" height="38" fill="var(--ak-logo-water)"/>
+              <g class="curtain-panel">
+                <rect x="8" y="10" width="66" height="140" fill="var(--ak-logo-navy)"/>
+                <rect x="66" y="10" width="10" height="140" fill="var(--ak-logo-cream)"/>
+              </g>
+            </g>
+            <circle cx="80" cy="80" r="67.75" fill="none" stroke="var(--ak-logo-ring)" stroke-width="3.5"/>
+          </svg>
+          <span>aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
+        </a>
+        <p class="footer-tagline">Good things happen when you go outside.</p>
+      </div>
+      <div class="footer-meta">
+        <span>© ${escapeHtml(year)} aucklandia.com</span>
+      </div>
+    </div>
+  </footer>
+
+${buildSubpageThemeScript(false)}
+</body>
+</html>
+`;
+}
+
+function buildArchivedRoundupHtml(data, item, archive = [], idx = 0) {
+  const iso = item.isoDate || data.calendarStart;
+  const offset = getNzOffsetForDate(iso);
+  const year = String(iso || '2026').slice(0, 4);
+  const canonicalUrl = `${SITE_URL}/roundup/archive/${item.slug}/`;
+  const imgSrc = `../../../${item.image || 'assets/harbour.svg'}`;
+  const newerItem = idx > 0 ? archive[idx - 1] : null;
+  const olderItem = idx + 1 < archive.length ? archive[idx + 1] : null;
+
+  const archivedGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'aucklandia',
+        url: `${SITE_URL}/`,
+        logo: { '@type': 'ImageObject', url: LOGO_IMAGE_URL, width: 512, height: 512 }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'aucklandia', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Weekly roundup', item: `${SITE_URL}/roundup/` },
+          { '@type': 'ListItem', position: 3, name: 'Archive', item: `${SITE_URL}/roundup/archive/` },
+          { '@type': 'ListItem', position: 4, name: item.title, item: canonicalUrl }
+        ]
+      },
+      {
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        headline: item.title,
+        description: item.excerpt || '',
+        datePublished: `${iso}T09:00:00${offset}`,
+        dateModified: `${iso}T09:00:00${offset}`,
+        inLanguage: 'en-NZ',
+        articleSection: 'Weekly roundup archive',
+        wordCount: (item.paragraphs || []).join(' ').trim().split(/\s+/).filter(Boolean).length,
+        url: canonicalUrl,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+        image: {
+          '@type': 'ImageObject',
+          url: OG_IMAGE_URL,
+          width: 1200,
+          height: 630,
+          caption: item.imageAlt || OG_IMAGE_ALT
+        },
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        about: {
+          '@type': 'City',
+          name: 'Auckland',
+          alternateName: 'Tāmaki Makaurau',
+          sameAs: 'https://www.wikidata.org/wiki/Q37100'
+        }
+      }
+    ]
+  };
+
+  const pagerHtml = (newerItem || olderItem) ? `
+      <nav class="archive-pager" aria-label="Adjacent archived editions">
+        ${newerItem
+          ? `<a class="archive-pager-link" href="../${escapeHtml(newerItem.slug)}/"><span class="archive-pager-dir">← Newer edition</span><span class="archive-pager-title">${escapeHtml(newerItem.title)}</span></a>`
+          : `<a class="archive-pager-link" href="../../"><span class="archive-pager-dir">← Current edition</span><span class="archive-pager-title">This week’s roundup</span></a>`}
+        ${olderItem
+          ? `<a class="archive-pager-link archive-pager-link--next" href="../${escapeHtml(olderItem.slug)}/"><span class="archive-pager-dir">Older edition →</span><span class="archive-pager-title">${escapeHtml(olderItem.title)}</span></a>`
+          : ''}
+      </nav>` : '';
+
+  return `<!DOCTYPE html>
+<html lang="en-NZ" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(item.title)} (Archive) — aucklandia</title>
+  <meta name="description" content="${escapeHtml(item.excerpt || '')}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#F8F4DF" id="meta-theme-color" />
+  <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="en-NZ" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />
+  <meta property="og:site_name" content="aucklandia" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_NZ" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:title" content="${escapeHtml(item.title)} — aucklandia archive" />
+  <meta property="og:description" content="${escapeHtml(item.excerpt || '')}" />
+  <meta property="og:image" content="${OG_IMAGE_URL}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escapeHtml(item.imageAlt || OG_IMAGE_ALT)}" />
+  <meta property="article:published_time" content="${iso}T09:00:00${offset}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(item.title)} — aucklandia archive" />
+  <meta name="twitter:description" content="${escapeHtml(item.excerpt || '')}" />
+  <meta name="twitter:image" content="${OG_IMAGE_URL}" />
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../../styles.css" />
+  <script type="application/ld+json">
+${safeJsonLd(archivedGraph)}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../../../" aria-label="aucklandia home">
+        <svg class="brand-mark" viewBox="9 9 142 142" width="41" height="41" aria-hidden="true">
+          <defs><clipPath id="ak-curtain-archived-header"><circle cx="80" cy="80" r="66"/></clipPath></defs>
+          <g clip-path="url(#ak-curtain-archived-header)">
+            <circle cx="80" cy="80" r="66" fill="var(--ak-logo-sky)"/>
+            <circle class="curtain-sun" cx="106" cy="58" r="20" fill="var(--ak-logo-sun)"/>
+            <rect x="14" y="92" width="132" height="22" fill="var(--ak-logo-kauri)"/>
+            <rect x="14" y="112" width="132" height="38" fill="var(--ak-logo-water)"/>
+            <g class="curtain-panel">
+              <rect x="8" y="10" width="66" height="140" fill="var(--ak-logo-navy)"/>
+              <rect x="66" y="10" width="10" height="140" fill="var(--ak-logo-cream)"/>
+            </g>
+          </g>
+          <circle cx="80" cy="80" r="67.75" fill="none" stroke="var(--ak-logo-ring)" stroke-width="3.5"/>
+        </svg>
+        <span class="wordmark-text"><span>aucklandia</span><span class="wordmark-dot" aria-hidden="true"></span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../../#calendar">Calendar</a>
+        <a href="../../../#anytime">Always good</a>
+        <a href="../../" aria-current="page">Weekly roundup</a>
+        <a href="../../../#contact">Send a tip-off</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="tempo-toggle" type="button" class="tempo-btn" aria-label="Switch colour theme between Daylight and After-Hours">
+          After-Hours
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="story-view container">
+      <a href="../" class="btn btn-outline btn-sm" style="margin-bottom:20px;">← All previous roundups</a>
+
+      <div class="archive-notice" role="note">
+        <span><strong>Archived edition</strong> from ${escapeHtml(item.date || iso)} — these events have passed.</span>
+        <a href="../../">Read this week’s roundup →</a>
+      </div>
+
+      <div class="story-meta"><time datetime="${escapeHtml(iso)}">${escapeHtml(item.date || iso)}</time> · ${escapeHtml(item.minutes || 3)} min read · Weekly roundup archive</div>
+      <h1>${escapeHtml(item.title)}</h1>
+      <p class="story-lede">Good things happen when you go outside.</p>
+      <div class="story-body">
+        ${renderRoundupBodyHtml(item.paragraphs)}
+      </div>
+
+      ${pagerHtml}
+
+      <div class="story-actions">
+        <button type="button" id="share-story-btn" class="btn btn-primary btn-sm">Share this post</button>
+        <a href="../../" class="btn btn-outline btn-sm">This week’s roundup</a>
+        <a href="../../../#calendar" class="btn btn-outline btn-sm">Open live 14-day calendar</a>
+        <span id="share-status" class="meta-text" aria-live="polite"></span>
+      </div>
+
+      <img class="story-image" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.imageAlt || '')}" width="1600" height="850" loading="lazy" decoding="async" style="margin-top:28px;margin-bottom:0;" />
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../../../" class="footer-brand">
+          <svg class="brand-mark" viewBox="9 9 142 142" width="34" height="34" aria-hidden="true">
+            <defs><clipPath id="ak-curtain-archived-footer"><circle cx="80" cy="80" r="66"/></clipPath></defs>
+            <g clip-path="url(#ak-curtain-archived-footer)">
+              <circle cx="80" cy="80" r="66" fill="var(--ak-logo-sky)"/>
+              <circle class="curtain-sun" cx="106" cy="58" r="20" fill="var(--ak-logo-sun)"/>
+              <rect x="14" y="92" width="132" height="22" fill="var(--ak-logo-kauri)"/>
+              <rect x="14" y="112" width="132" height="38" fill="var(--ak-logo-water)"/>
+              <g class="curtain-panel">
+                <rect x="8" y="10" width="66" height="140" fill="var(--ak-logo-navy)"/>
+                <rect x="66" y="10" width="10" height="140" fill="var(--ak-logo-cream)"/>
+              </g>
+            </g>
+            <circle cx="80" cy="80" r="67.75" fill="none" stroke="var(--ak-logo-ring)" stroke-width="3.5"/>
+          </svg>
+          <span>aucklandia<span class="footer-dot" aria-hidden="true">.</span></span>
+        </a>
+        <p class="footer-tagline">Good things happen when you go outside.</p>
+      </div>
+      <div class="footer-meta">
+        <span>© ${escapeHtml(year)} aucklandia.com</span>
+      </div>
+    </div>
+  </footer>
+
+${buildSubpageThemeScript(true)}
+</body>
+</html>
+`;
+}
+
 function buildRobotsTxt() {
   return `# robots.txt for https://aucklandia.com
 # Search engines and AI answer/search engines are welcome to crawl, index, and cite this guide.
@@ -1172,8 +1679,14 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 }
 
-function buildSitemapXml(data) {
+function buildSitemapXml(data, archive = []) {
   const lastmod = data.calendarStart;
+  const archiveUrls = archive.map(item => `  <url>
+    <loc>${SITE_URL}/roundup/archive/${escapeHtml(item.slug)}/</loc>
+    <lastmod>${escapeHtml(item.isoDate || lastmod)}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -1188,11 +1701,17 @@ function buildSitemapXml(data) {
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>${SITE_URL}/roundup/archive/</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>${archiveUrls ? `\n${archiveUrls}` : ''}
 </urlset>
 `;
 }
 
-function buildLlmsTxt(data, visibleDays) {
+function buildLlmsTxt(data, visibleDays, archive = []) {
   const week1 = visibleDays.slice(0, 7);
   const fullSpan = formatSpan([visibleDays[0], visibleDays[visibleDays.length - 1]]);
   const article = (data.articles || [])[0];
@@ -1209,9 +1728,10 @@ function buildLlmsTxt(data, visibleDays) {
     '',
     '## Key Pages',
     '',
-    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 9 fortnightly rotated Auckland staples.`,
+    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 12 fortnightly rotated Auckland staples.`,
     `- [Weekly Roundup: ${article ? article.title : 'This week in Tāmaki Makaurau'}](${SITE_URL}/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.`,
-    `- [Full Structured Listings for AI & Answer Engines](${SITE_URL}/llms-full.txt): Complete curated calendar horizon, Book Ahead events, all 14 Always Good Auckland venues/markets/galleries/walks, and full weekly roundup text.`,
+    `- [Previous Roundups Archive](${SITE_URL}/roundup/archive/): Archive of past weekly editions (${archive.length} archived ${archive.length === 1 ? 'edition' : 'editions'}).`,
+    `- [Full Structured Listings for AI & Answer Engines](${SITE_URL}/llms-full.txt): Complete curated calendar horizon, Book Ahead events, Always Good Auckland venues, and full weekly roundup text.`,
     '',
     `## This Week’s Auckland Highlights (${formatSpan(week1)})`,
     '',
@@ -1333,33 +1853,50 @@ export function buildSeoArtifacts(rootDir = process.cwd()) {
   const data = loadContent(rootDir);
   const visibleDays = buildDateRange(data.calendarStart, data.calendarDays || 14);
   const horizonDays = buildDateRange(data.calendarStart, data.horizonDays || data.calendarDays || 14);
+  const currentSlug = (data.articles && data.articles[0] && data.articles[0].slug) || '';
+  const archive = loadRoundupArchive(rootDir, currentSlug);
 
-  updateIndexHtml(rootDir, data, visibleDays, horizonDays);
+  updateIndexHtml(rootDir, data, visibleDays, horizonDays, archive);
 
   const roundupDir = path.join(rootDir, 'roundup');
   fs.mkdirSync(roundupDir, { recursive: true });
-  fs.writeFileSync(path.join(roundupDir, 'index.html'), buildRoundupHtml(data, visibleDays), 'utf8');
+  fs.writeFileSync(path.join(roundupDir, 'index.html'), buildRoundupHtml(data, visibleDays, archive), 'utf8');
+
+  const archiveDir = path.join(roundupDir, 'archive');
+  fs.mkdirSync(archiveDir, { recursive: true });
+  fs.writeFileSync(path.join(archiveDir, 'index.html'), buildArchiveIndexHtml(data, archive), 'utf8');
+
+  archive.forEach((item, idx) => {
+    const slugDir = path.join(archiveDir, item.slug);
+    fs.mkdirSync(slugDir, { recursive: true });
+    fs.writeFileSync(path.join(slugDir, 'index.html'), buildArchivedRoundupHtml(data, item, archive, idx), 'utf8');
+  });
 
   fs.writeFileSync(path.join(rootDir, 'robots.txt'), buildRobotsTxt(), 'utf8');
-  fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), buildSitemapXml(data), 'utf8');
-  fs.writeFileSync(path.join(rootDir, 'llms.txt'), buildLlmsTxt(data, visibleDays), 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), buildSitemapXml(data, archive), 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'llms.txt'), buildLlmsTxt(data, visibleDays, archive), 'utf8');
   fs.writeFileSync(path.join(rootDir, 'llms-full.txt'), buildLlmsFullTxt(data, visibleDays, horizonDays), 'utf8');
 
   return {
     eventsCount: (data.events || []).length,
     bookAheadCount: (data.bookAhead || []).length,
     anytimeCount: (data.anytime || []).length,
+    archiveCount: archive.length,
     calendarStart: data.calendarStart
   };
 }
 
 export function validateSeoArtifacts(rootDir = process.cwd(), bannedPatterns = []) {
   const data = loadContent(rootDir);
+  const currentSlug = (data.articles && data.articles[0] && data.articles[0].slug) || '';
+  const archive = loadRoundupArchive(rootDir, currentSlug);
   const errors = [];
 
   const requiredFiles = [
     'index.html',
     'roundup/index.html',
+    'roundup/archive/index.html',
+    ...archive.map(item => `roundup/archive/${item.slug}/index.html`),
     'robots.txt',
     'sitemap.xml',
     'llms.txt',
@@ -1397,15 +1934,19 @@ export function validateSeoArtifacts(rootDir = process.cwd(), bannedPatterns = [
     errors.push(`index.html pre-rendered SSR calendar is out of sync with calendarStart="${data.calendarStart}"`);
   }
 
-  const roundupHtml = fs.readFileSync(path.join(rootDir, 'roundup/index.html'), 'utf8');
-  const roundupSchemaMatch = roundupHtml.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
-  if (!roundupSchemaMatch) {
-    errors.push('roundup/index.html is missing JSON-LD structured data');
-  } else {
-    try {
-      JSON.parse(roundupSchemaMatch[1]);
-    } catch (e) {
-      errors.push(`roundup/index.html JSON-LD is invalid JSON: ${e.message}`);
+  for (const rel of ['roundup/index.html', 'roundup/archive/index.html', ...archive.map(item => `roundup/archive/${item.slug}/index.html`)]) {
+    const filePath = path.join(rootDir, rel);
+    if (!fs.existsSync(filePath)) continue;
+    const html = fs.readFileSync(filePath, 'utf8');
+    const match = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+    if (!match) {
+      errors.push(`${rel} is missing JSON-LD structured data`);
+    } else {
+      try {
+        JSON.parse(match[1]);
+      } catch (e) {
+        errors.push(`${rel} JSON-LD is invalid JSON: ${e.message}`);
+      }
     }
   }
 
@@ -1414,8 +1955,10 @@ export function validateSeoArtifacts(rootDir = process.cwd(), bannedPatterns = [
     errors.push(`sitemap.xml lastmod is out of sync with ${data.calendarStart}`);
   }
 
-  for (const rel of ['index.html', 'roundup/index.html', 'llms.txt', 'llms-full.txt']) {
-    const text = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+  for (const rel of ['index.html', 'roundup/index.html', 'roundup/archive/index.html', ...archive.map(item => `roundup/archive/${item.slug}/index.html`), 'llms.txt', 'llms-full.txt']) {
+    const filePath = path.join(rootDir, rel);
+    if (!fs.existsSync(filePath)) continue;
+    const text = fs.readFileSync(filePath, 'utf8');
     for (const re of bannedPatterns) {
       if (re.test(text)) {
         errors.push(`SEO/AEO file ${rel} matched banned pattern ${re}`);
