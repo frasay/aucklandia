@@ -1214,7 +1214,7 @@ function buildArchiveIndexHtml(data, archive = []) {
   const year = String(data.calendarStart || '2026').slice(0, 4);
   const canonicalUrl = `${SITE_URL}/roundup/archive/`;
   const pageTitle = 'Previous roundups (Archive) — aucklandia';
-  const pageDesc = 'Browse past weekly roundups from aucklandia.com — gigs, art galleries, talks, film, markets, and walks across Tāmaki Makaurau.';
+  const pageDesc = 'Past weekly guides to Auckland: gigs, galleries, talks, film, sport, bars, markets, and walks from aucklandia.com.';
 
   const archiveGraph = {
     '@context': 'https://schema.org',
@@ -1383,7 +1383,7 @@ ${safeJsonLd(archiveGraph)}
       <a href="../../#calendar" class="btn btn-outline btn-sm" style="margin-bottom:24px;">← Back to weekly calendar</a>
       <div class="story-meta">Weekly roundup archive · ${archive.length + (current ? 1 : 0)} editions</div>
       <h1>Previous roundups</h1>
-      <p class="story-lede">Past weekly guides to Tāmaki Makaurau — browse back issues to get a feel for the gigs, galleries, markets, talks, and corners of Auckland we cover.</p>
+      <p class="story-lede">Past weekly guides to Auckland. Browse previous editions to see the gigs, galleries, talks, film, sport, bars, markets, and walks we cover.</p>
 
       <div class="archive-index-list">
         ${currentCardHtml}
