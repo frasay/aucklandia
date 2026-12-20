@@ -838,6 +838,10 @@
   const headerEl = $('#site-header');
   const dockWrap = $('#frosted-dock');
   const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+  const supportsScrollTimeline = Boolean(
+    window.CSS && CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')
+  );
+  let headerScrolled = false;
   let ticking = false;
 
   function onScrollFrame() {
@@ -846,10 +850,17 @@
 
     if (bar) {
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = h > 0 ? `${Math.min(100, (y / h) * 100)}%` : '0%';
+      const ratio = h > 0 ? Math.min(1, Math.max(0, y / h)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
-    if (headerEl) {
-      headerEl.classList.toggle('is-scrolled', y > 20);
+    if (headerEl && (!supportsScrollTimeline || reduced.matches)) {
+      if (!headerScrolled && y > 48) {
+        headerScrolled = true;
+        headerEl.classList.add('is-scrolled');
+      } else if (headerScrolled && y < 16) {
+        headerScrolled = false;
+        headerEl.classList.remove('is-scrolled');
+      }
     }
     if (dockWrap) {
       const top = dockWrap.getBoundingClientRect().top;
