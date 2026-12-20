@@ -1,19 +1,14 @@
 {
   "permanent": "Good things happen when you go outside.",
+  "primaryRate": 0.8,
   "rotating": [
     "Go to more things.",
     "Stay curious. Show up.",
     "Turn up for the good stuff.",
     "Pick one thing and actually go.",
     "Put your shoes on. Go see what’s on.",
-    "A full week feels better than a quiet one.",
-    "Don’t save all the fun for Friday.",
-    "Good nights rarely plan themselves.",
-    "You’ll never regret going to the gig.",
-    "One new plan a week is enough to change it.",
     "Less scrolling, more leaving the house.",
     "Your couch will still be there later.",
-    "See more of the city you already live in.",
     "You live in a good city. Use it."
   ]
 }

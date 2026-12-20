@@ -270,18 +270,47 @@ function renderFactOfTheWeekHtml(fact) {
     </table>`;
 }
 
-export function pickRotatingSlogan(nzDate, sloganPath = path.join(ROOT, 'sloganbank.json')) {
+export function pickFooterSlogan(nzDate, weekEvents = [], sloganPath = path.join(ROOT, 'sloganbank.json')) {
+  const fallback = 'Good things happen when you go outside.';
   try {
     const bank = JSON.parse(fs.readFileSync(sloganPath, 'utf8'));
+    const permanent = bank.permanent || fallback;
     const list = Array.isArray(bank.rotating) ? bank.rotating.filter(Boolean) : [];
-    if (!list.length) return '';
-    // Twice-weekly deterministic rotation (~1 slot per Mon/Thu update)
+    if (!list.length) return permanent;
+
+    // Twice-weekly deterministic slot (~1 slot per Mon/Thu edition)
     const [y, m, d] = String(nzDate || '').split('-').map(Number);
     const daysSinceEpoch = Math.floor(Date.UTC(y || 2026, (m || 1) - 1, d || 1) / 86400000);
     const slot = Math.floor(daysSinceEpoch / 3.5);
-    return list[((slot % list.length) + list.length) % list.length];
+
+    // 80% main tagline (4 of 5 editions), 20% relevant rotating sign-off (1 of 5 editions)
+    if (((slot % 5) + 5) % 5 !== 0) return permanent;
+
+    const counts = {};
+    for (const ev of weekEvents || []) {
+      if (ev?.category) counts[ev.category] = (counts[ev.category] || 0) + 1;
+    }
+
+    const candidates = [];
+    if ((counts.talks || 0) + (counts.art || 0) >= 3) {
+      candidates.push('Stay curious. Show up.');
+    }
+    if ((counts.walks || 0) + (counts.markets || 0) >= 2) {
+      candidates.push('Put your shoes on. Go see what’s on.');
+    }
+    if ((counts.music || 0) >= 4) {
+      candidates.push('Turn up for the good stuff.', 'Your couch will still be there later.');
+    }
+    if (Object.keys(counts).length >= 5) {
+      candidates.push('You live in a good city. Use it.', 'Go to more things.');
+    }
+
+    const matched = candidates.filter((line) => list.includes(line));
+    const pool = matched.length ? matched : list;
+    const cycle = Math.floor(slot / 5);
+    return pool[((cycle % pool.length) + pool.length) % pool.length];
   } catch {
-    return '';
+    return fallback;
   }
 }
 
@@ -321,7 +350,9 @@ export function buildNewsletterPayload({
 
   const introLine = String(article.emailIntro || '').trim() || cleanExcerpt(article.excerpt);
   const factOfTheWeek = extractFactOfTheWeek(article);
-  const rotatingSlogan = pickRotatingSlogan(nzDate);
+  const week7Dates = new Set([0, 1, 2, 3, 4, 5, 6].map((offset) => addDaysIso(nzDate, offset)));
+  const week7Events = (data.events || []).filter((e) => week7Dates.has(e.date) && isNewsletterWorthyEvent(e));
+  const footerSlogan = pickFooterSlogan(nzDate, week7Events);
 
   const subject = `${editionInfo.pill}: ${article.title}`;
   const previewText = introLine || `${editionInfo.label} — Aucklandia guide for Tāmaki Makaurau.`;
@@ -408,8 +439,7 @@ export function buildNewsletterPayload({
           <!-- Footer -->
           <tr>
             <td style="padding:8px 6px 0;text-align:center;font-size:12.5px;line-height:1.6;color:#505650;">
-              ${rotatingSlogan ? `<p style="margin:0 0 6px;font-size:13.5px;font-weight:700;color:#145239;">${escapeHtml(rotatingSlogan)}</p>` : ''}
-              <p style="margin:0 0 6px;font-weight:700;color:#141614;">aucklandia.com &mdash; Good things happen when you go outside.</p>
+              <p style="margin:0 0 6px;font-weight:700;color:#141614;">aucklandia.com &mdash; ${escapeHtml(footerSlogan)}</p>
               <p style="margin:0 0 6px;">Sent every Monday &amp; Thursday in line with updates to <a href="${SITE_URL}/" style="color:#145239;font-weight:600;">aucklandia.com</a>.</p>
               <p style="margin:0;">
                 <a href="${escapeHtml(unsubscribeUrl)}" style="color:#505650;text-decoration:underline;">Unsubscribe</a>
@@ -455,7 +485,7 @@ export function buildNewsletterPayload({
     bookAheadText ? `\n--- BOOK AHEAD ---\n${bookAheadText}` : '',
     factOfTheWeek ? `\n--- ${factOfTheWeek.label.toUpperCase()} ---\n${factOfTheWeek.body}` : '',
     '',
-    rotatingSlogan ? `${rotatingSlogan}\n` : '',
+    `aucklandia.com — ${footerSlogan}`,
     `Spotted a gig, exhibition, market, or pop-up we should list? Send a tip-off: ${SITE_URL}/#contact`,
     `Full calendar: ${SITE_URL}/`,
     `Unsubscribe: ${unsubscribeUrl}`

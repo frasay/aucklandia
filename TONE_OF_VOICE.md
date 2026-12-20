@@ -134,21 +134,16 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 
 ---
 
-## 9. Rotating Sign-Off Slogans
-Managed in [`sloganbank.json`](sloganbank.json). Keep *Good things happen when you go outside.* as the permanent site tagline, and rotate these 14 lines across Monday/Thursday newsletter footers (roughly 7 weeks before any line repeats):
+## 9. Sign-Off Slogans (80/20 Rule)
+Managed in [`sloganbank.json`](sloganbank.json). Use **Good things happen when you go outside.** roughly **80% of the time** (4 in 5 editions). Roughly **20% of the time** (1 in 5 editions), swap in one of these 8 lines that best fits what is on that week:
 
 1. Go to more things.
 2. Stay curious. Show up.
 3. Turn up for the good stuff.
 4. Pick one thing and actually go.
 5. Put your shoes on. Go see what’s on.
-6. A full week feels better than a quiet one.
-7. Don’t save all the fun for Friday.
-8. Good nights rarely plan themselves.
-9. You’ll never regret going to the gig.
-10. One new plan a week is enough to change it.
-11. Less scrolling, more leaving the house.
-12. Your couch will still be there later.
-13. See more of the city you already live in.
-14. You live in a good city. Use it.
+6. Less scrolling, more leaving the house.
+7. Your couch will still be there later.
+8. You live in a good city. Use it.
+
 
