@@ -270,6 +270,21 @@ function renderFactOfTheWeekHtml(fact) {
     </table>`;
 }
 
+export function pickRotatingSlogan(nzDate, sloganPath = path.join(ROOT, 'sloganbank.json')) {
+  try {
+    const bank = JSON.parse(fs.readFileSync(sloganPath, 'utf8'));
+    const list = Array.isArray(bank.rotating) ? bank.rotating.filter(Boolean) : [];
+    if (!list.length) return '';
+    // Twice-weekly deterministic rotation (~1 slot per Mon/Thu update)
+    const [y, m, d] = String(nzDate || '').split('-').map(Number);
+    const daysSinceEpoch = Math.floor(Date.UTC(y || 2026, (m || 1) - 1, d || 1) / 86400000);
+    const slot = Math.floor(daysSinceEpoch / 3.5);
+    return list[((slot % list.length) + list.length) % list.length];
+  } catch {
+    return '';
+  }
+}
+
 function renderTipOffStripHtml() {
   return `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDFCF6;border:1px dashed #DBD4B4;border-radius:10px;margin-bottom:18px;">
@@ -306,6 +321,7 @@ export function buildNewsletterPayload({
 
   const introLine = String(article.emailIntro || '').trim() || cleanExcerpt(article.excerpt);
   const factOfTheWeek = extractFactOfTheWeek(article);
+  const rotatingSlogan = pickRotatingSlogan(nzDate);
 
   const subject = `${editionInfo.pill}: ${article.title}`;
   const previewText = introLine || `${editionInfo.label} — Aucklandia guide for Tāmaki Makaurau.`;
@@ -392,6 +408,7 @@ export function buildNewsletterPayload({
           <!-- Footer -->
           <tr>
             <td style="padding:8px 6px 0;text-align:center;font-size:12.5px;line-height:1.6;color:#505650;">
+              ${rotatingSlogan ? `<p style="margin:0 0 6px;font-size:13.5px;font-weight:700;color:#145239;">${escapeHtml(rotatingSlogan)}</p>` : ''}
               <p style="margin:0 0 6px;font-weight:700;color:#141614;">aucklandia.com &mdash; Good things happen when you go outside.</p>
               <p style="margin:0 0 6px;">Sent every Monday &amp; Thursday in line with updates to <a href="${SITE_URL}/" style="color:#145239;font-weight:600;">aucklandia.com</a>.</p>
               <p style="margin:0;">
@@ -438,6 +455,7 @@ export function buildNewsletterPayload({
     bookAheadText ? `\n--- BOOK AHEAD ---\n${bookAheadText}` : '',
     factOfTheWeek ? `\n--- ${factOfTheWeek.label.toUpperCase()} ---\n${factOfTheWeek.body}` : '',
     '',
+    rotatingSlogan ? `${rotatingSlogan}\n` : '',
     `Spotted a gig, exhibition, market, or pop-up we should list? Send a tip-off: ${SITE_URL}/#contact`,
     `Full calendar: ${SITE_URL}/`,
     `Unsubscribe: ${unsubscribeUrl}`

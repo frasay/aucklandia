@@ -131,3 +131,24 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 * ~~side quest~~ *(used 2026-12-16 — 16–22 December)*
 * ~~aura farming~~ *(used 2026-12-15 — 15–21 December)*
 <!-- BUZZBANK:END -->
+
+---
+
+## 9. Rotating Sign-Off Slogans
+Managed in [`sloganbank.json`](sloganbank.json). Keep *Good things happen when you go outside.* as the permanent site tagline, and rotate these 14 lines across Monday/Thursday newsletter footers (roughly 7 weeks before any line repeats):
+
+1. Go to more things.
+2. Stay curious. Show up.
+3. Turn up for the good stuff.
+4. Pick one thing and actually go.
+5. Put your shoes on. Go see what’s on.
+6. A full week feels better than a quiet one.
+7. Don’t save all the fun for Friday.
+8. Good nights rarely plan themselves.
+9. You’ll never regret going to the gig.
+10. One new plan a week is enough to change it.
+11. Less scrolling, more leaving the house.
+12. Your couch will still be there later.
+13. See more of the city you already live in.
+14. You live in a good city. Use it.
+
