@@ -320,7 +320,7 @@ window.AUCKLANDIA = {
         "Free"
       ],
       "source": "DOC Auckland",
-      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waitakere-ranges/tracks/te-henga-walkway/"
+      "url": "https://www.google.com/maps/search/?api=1&query=Te+Henga+Walkway+Bethells+Beach+Auckland"
     },
     {
       "id": "waiheke-ostend-market-w2",
@@ -620,7 +620,7 @@ window.AUCKLANDIA = {
         "Free"
       ],
       "source": "DOC / Tūpuna Maunga Authority",
-      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/north-head-historic-reserve/"
+      "url": "https://www.google.com/maps/search/?api=1&query=North+Head+Maungauika+Devonport+Auckland"
     },
     {
       "id": "mercer-bay-loop-dec25",
@@ -640,7 +640,7 @@ window.AUCKLANDIA = {
         "Free"
       ],
       "source": "DOC / Auckland Council",
-      "url": "https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/aklpaths/Pages/path-detail.aspx?ItemId=120"
+      "url": "https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland"
     },
     {
       "id": "matakana-market-boxing-day",
@@ -780,7 +780,7 @@ window.AUCKLANDIA = {
         "Evening walk"
       ],
       "source": "Auckland Council",
-      "url": "https://www.aucklandcouncil.govt.nz/"
+      "url": "https://www.maunga.nz/maunga/maungawhau/"
     },
     {
       "id": "runway-bar-galbraiths-2026-12-29",
@@ -860,7 +860,7 @@ window.AUCKLANDIA = {
         "Sunset walk"
       ],
       "source": "Aucklandia curated",
-      "url": "https://www.aucklandcouncil.govt.nz/"
+      "url": "https://www.maunga.nz/maunga/maungawhau/"
     },
     {
       "id": "runway-bar-urbanaut-2026-12-31",
@@ -1060,7 +1060,7 @@ window.AUCKLANDIA = {
         "Evening walk"
       ],
       "source": "Auckland Council",
-      "url": "https://www.aucklandcouncil.govt.nz/"
+      "url": "https://www.maunga.nz/maunga/maungawhau/"
     },
     {
       "id": "urbanaut-tuesday-jan5",
@@ -1525,6 +1525,46 @@ window.AUCKLANDIA = {
       "url": "https://www.northcotetavern.co.nz/"
     },
     {
+      "id": "drink-hallertau",
+      "group": "drinking",
+      "category": "food",
+      "title": "Hallertau Brewery & Biergarten",
+      "venue": "1171 Coatesville-Riverhead Hwy & 26 Clevedon-Kawakawa Rd",
+      "suburb": "Riverhead / Clevedon",
+      "when": "Tue–Sun from 12:00pm (closed Mon)",
+      "price": "Walk-in / Book",
+      "blurb": "Independent Auckland craft brewery pouring fresh tap releases alongside wood-fired pizza across two shaded outdoor biergartens.",
+      "verdict": "Spacious outdoor tables and up to 21 beers on tap, including strong zero-alcohol pours — an easy weekend lunch out northwest or south.",
+      "tip": "Book ahead for sunny weekend afternoons or pair Clevedon with the Sunday farmers market nearby.",
+      "stamps": [
+        "Craft brewery",
+        "Biergarten",
+        "Two locations"
+      ],
+      "source": "Hallertau Brewery",
+      "url": "https://hallertau.co.nz/"
+    },
+    {
+      "id": "drink-galbraiths",
+      "group": "drinking",
+      "category": "food",
+      "title": "Galbraith’s Alehouse",
+      "venue": "2 Mt Eden Rd, Grafton",
+      "suburb": "Grafton",
+      "when": "Mon–Wed 12:00pm–9:30pm, Thu–Sun 12:00pm–10:00pm",
+      "price": "Walk-in",
+      "blurb": "Auckland’s landmark real-ale brewpub pouring hand-pulled cask beers on site with classic pub food and a tiered basalt beer garden.",
+      "verdict": "Unpretentious, consistent, and five minutes’ walk from The Powerstation — one of the city’s most reliable proper pubs.",
+      "tip": "Ask what is pouring on the hand-pulls at the bar, and head out back to the courtyard on warm evenings.",
+      "stamps": [
+        "Real ale",
+        "Beer garden",
+        "Grafton"
+      ],
+      "source": "Galbraith’s Alehouse",
+      "url": "https://alehouse.co.nz/"
+    },
+    {
       "id": "eats-pici",
       "group": "eats",
       "category": "food",
@@ -1982,7 +2022,7 @@ window.AUCKLANDIA = {
         "Free"
       ],
       "source": "DOC Auckland",
-      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waitakere-ranges/tracks/mercer-bay-loop-track/"
+      "url": "https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland"
     },
     {
       "id": "out-maungawhau",
@@ -2022,7 +2062,7 @@ window.AUCKLANDIA = {
         "Free"
       ],
       "source": "Auckland Council",
-      "url": "https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/find-a-walk/Pages/omanawanui-track.aspx"
+      "url": "https://www.google.com/maps/search/?api=1&query=Omanawanui+Track+Whatipu+Auckland"
     },
     {
       "id": "out-north-head",
@@ -2042,7 +2082,7 @@ window.AUCKLANDIA = {
         "Free"
       ],
       "source": "DOC Auckland",
-      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/north-head-historic-reserve/"
+      "url": "https://www.google.com/maps/search/?api=1&query=North+Head+Maungauika+Devonport+Auckland"
     },
     {
       "id": "out-rangitoto-summit",
@@ -2102,7 +2142,27 @@ window.AUCKLANDIA = {
         "Free"
       ],
       "source": "Auckland Council",
-      "url": "https://www.aucklandcouncil.govt.nz/parks-recreation/Pages/park-details.aspx?Location=160"
+      "url": "https://www.google.com/maps/search/?api=1&query=Sentinel+Beach+Herne+Bay+Auckland"
+    },
+    {
+      "id": "out-minnehaha-beach",
+      "group": "out",
+      "category": "walks",
+      "title": "Minnehaha Beach (Thorne Bay)",
+      "venue": "End of Minnehaha Ave, Takapuna",
+      "suburb": "Takapuna",
+      "when": "Open all day (access via coastal walkway)",
+      "price": "Free",
+      "blurb": "Secluded North Shore sandy cove tucked between Takapuna and Milford with volcanic rock pools, calm swimming water, and Rangitoto views.",
+      "verdict": "Quieter than main Takapuna Beach and shaded by pōhutukawa — reached on foot along the lava-rock coastal path.",
+      "tip": "Park near Minnehaha Avenue and walk down the coastal path; low tide opens up the rock pools.",
+      "stamps": [
+        "North Shore swim",
+        "Takapuna",
+        "Free"
+      ],
+      "source": "Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query=Minnehaha+Beach+Thorne+Bay+Takapuna+Auckland"
     }
   ],
   "anytime": [

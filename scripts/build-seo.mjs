@@ -1916,7 +1916,7 @@ function buildLlmsTxt(data, visibleDays, archive = []) {
     '',
     '## Key Pages',
     '',
-    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 45 Always Good Auckland staples.`,
+    `- [Auckland 14-Day Events Calendar & Always Good Guide](${SITE_URL}/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and ${(Array.isArray(data.anytimePool) && data.anytimePool.length) ? data.anytimePool.length : (data.anytime || []).length} Always Good Auckland staples.`,
     `- [About aucklandia](${SITE_URL}/about/): Independent Auckland events and culture guide launched in December 2026 by a small local team.`,
     `- [Weekly Roundup: ${article ? article.title : 'This week in Tāmaki Makaurau'}](${SITE_URL}/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.`,
     `- [Previous Roundups Archive](${SITE_URL}/roundup/archive/): Archive of past weekly editions (${archive.length} archived ${archive.length === 1 ? 'edition' : 'editions'}).`,

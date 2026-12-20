@@ -108,7 +108,7 @@
   - Cost: Free
   - Summary: High coastal ridgeline trail linking Bethells Beach and Muriwai above black-sand bays. One of the most dramatic day walks in the Auckland region. Walk as an out-and-back as far as your legs allow.
   - Practical tip: Walk 45–60 minutes out from Bethells for the best views without needing a two-car shuttle.
-  - Official link (DOC Auckland): https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waitakere-ranges/tracks/te-henga-walkway/
+  - Official link (DOC Auckland): https://www.google.com/maps/search/?api=1&query=Te+Henga+Walkway+Bethells+Beach+Auckland
 - **Waiheke Ostend Saturday Market** (Markets & pop-ups)
   - When: 2026-12-19 · 8:00am–1:00pm
   - Where: Waiheke War Memorial Hall & Anzac Reserve, 76 Ostend Rd (Waiheke Island, Auckland)
@@ -231,14 +231,14 @@
   - Cost: Free
   - Summary: Two accessible volcanic maunga open all day with 360-degree views across Tāmaki Makaurau and the moana. Always open, free, and an easy 45-minute stretch outdoors on a quiet public holiday.
   - Practical tip: Pack water and sunscreen; paths and tunnels at Maungauika are best explored in clear afternoon light.
-  - Official link (DOC / Tūpuna Maunga Authority): https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/north-head-historic-reserve/
+  - Official link (DOC / Tūpuna Maunga Authority): https://www.google.com/maps/search/?api=1&query=North+Head+Maungauika+Devonport+Auckland
 - **Mercer Bay Loop (Piha)** (Walks & maunga)
   - When: 2026-12-25 · Open all day
   - Where: Log Race Rd carpark, Piha (Waitākere Ranges, Auckland)
   - Cost: Free
   - Summary: One-hour clifftop loop with wide views along the west coast and Tasman moana. Dramatic coastal views for modest effort, open year-round with no bookings needed.
   - Practical tip: Go 90 minutes before sunset and clean footwear at the kauri dieback wash station.
-  - Official link (DOC / Auckland Council): https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/aklpaths/Pages/path-detail.aspx?ItemId=120
+  - Official link (DOC / Auckland Council): https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland
 
 ### Sat 26 Dec (2026-12-26)
 
@@ -299,7 +299,7 @@
   - Cost: Free
   - Summary: Gentle evening walk around the historic scoria cone and deep crater. Unmatched 360-degree views across the city, Waitematā, and Manukau harbours.
   - Practical tip: Walk up via the eastern slopes from Clive Road for a quieter ascent.
-  - Official link (Auckland Council): https://www.aucklandcouncil.govt.nz/
+  - Official link (Auckland Council): https://www.maunga.nz/maunga/maungawhau/
 - **Galbraith’s Alehouse** (Bars & kai)
   - When: 2026-12-29 · From 12:00pm
   - Where: 2 Mt Eden Rd, Grafton (Grafton, Auckland)
@@ -333,7 +333,7 @@
   - Cost: Free
   - Summary: Watch the final sunset of 2026 from the highest natural point in the central city. An expansive 360-degree vantage point across the harbour and maunga with no ticket required.
   - Practical tip: Bring a windproof jacket and a flashlight for the return walk down.
-  - Official link (Aucklandia curated): https://www.aucklandcouncil.govt.nz/
+  - Official link (Aucklandia curated): https://www.maunga.nz/maunga/maungawhau/
 - **Urbanaut Brewing Co.** (Bars & kai)
   - When: 2026-12-31 · From 4:00pm
   - Where: 597 New North Rd, Kingsland (Taproom) & 63 Fort St (Burgernaut) (Kingsland / City Centre, Auckland)
@@ -418,7 +418,7 @@
   - Cost: Free
   - Summary: A relaxed evening walk to the summit of Maungawhau with panoramic views across Tāmaki Makaurau. An easy-going way to catch the late afternoon sun over the harbour and maunga.
   - Practical tip: Start from the bottom of Hillview Road and wear comfortable shoes for the gravel paths.
-  - Official link (Auckland Council): https://www.aucklandcouncil.govt.nz/
+  - Official link (Auckland Council): https://www.maunga.nz/maunga/maungawhau/
 - **Urbanaut Brewing Co. Taproom & Burgernaut** (Bars & kai)
   - When: 2027-01-05 · From 4:00pm
   - Where: 597 New North Rd (Kingsland, Auckland)
@@ -579,6 +579,20 @@
   - Summary: Heritage 1850s North Shore pub tucked beside the harbour bridge with a leafy beer garden, cold pints, and classic pub fare. The quintessential Auckland Sunday-afternoon pub — historic timber rooms, sprawling lawn, and effortless local atmosphere.
   - Practical tip: Pair a pint in the garden with a movie up the road at Bridgeway Cinema.
   - Official link (Northcote Tavern): https://www.northcotetavern.co.nz/
+- **Hallertau Brewery & Biergarten** (Bars & kai)
+  - Where: 1171 Coatesville-Riverhead Hwy & 26 Clevedon-Kawakawa Rd (Riverhead / Clevedon, Auckland)
+  - Hours / cadence: Tue–Sun from 12:00pm (closed Mon)
+  - Cost: Walk-in / Book
+  - Summary: Independent Auckland craft brewery pouring fresh tap releases alongside wood-fired pizza across two shaded outdoor biergartens. Spacious outdoor tables and up to 21 beers on tap, including strong zero-alcohol pours — an easy weekend lunch out northwest or south.
+  - Practical tip: Book ahead for sunny weekend afternoons or pair Clevedon with the Sunday farmers market nearby.
+  - Official link (Hallertau Brewery): https://hallertau.co.nz/
+- **Galbraith’s Alehouse** (Bars & kai)
+  - Where: 2 Mt Eden Rd, Grafton (Grafton, Auckland)
+  - Hours / cadence: Mon–Wed 12:00pm–9:30pm, Thu–Sun 12:00pm–10:00pm
+  - Cost: Walk-in
+  - Summary: Auckland’s landmark real-ale brewpub pouring hand-pulled cask beers on site with classic pub food and a tiered basalt beer garden. Unpretentious, consistent, and five minutes’ walk from The Powerstation — one of the city’s most reliable proper pubs.
+  - Practical tip: Ask what is pouring on the hand-pulls at the bar, and head out back to the courtyard on warm evenings.
+  - Official link (Galbraith’s Alehouse): https://alehouse.co.nz/
 - **Pici** (Bars & kai)
   - Where: Shop 22, St Kevin’s Arcade, 183 K’ Rd (K’ Road, Auckland)
   - Hours / cadence: Daily from 5:00pm (Fri–Sat lunch)
@@ -739,7 +753,7 @@
   - Cost: Free
   - Summary: Dramatic West Coast sea-cliff tracks overlooking the Tasman Sea with sweeping coastal views. Fastest way to reset your head — wild black-sand coast 45 minutes from town.
   - Practical tip: Scrub boots at kauri dieback stations and bring a windproof layer even on sunny days.
-  - Official link (DOC Auckland): https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/waitakere-ranges/tracks/mercer-bay-loop-track/
+  - Official link (DOC Auckland): https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland
 - **Maungawhau / Mt Eden** (Walks & maunga)
   - Where: Puhi Huia Rd, Mt Eden (Mt Eden, Auckland)
   - Hours / cadence: Open daily (gates close at dusk)
@@ -753,14 +767,14 @@
   - Cost: Free
   - Summary: Steep West Coast ridge walk above the Manukau Heads with wide views across Whatipū Beach and the Tasman Sea. Big coastal payoff for a half-day mission — lots of stairs, zero filler.
   - Practical tip: Wear proper walking shoes, pack water, and clean boots at the kauri dieback stations before and after.
-  - Official link (Auckland Council): https://www.aucklandcouncil.govt.nz/parks-recreation/get-outdoors/find-a-walk/Pages/omanawanui-track.aspx
+  - Official link (Auckland Council): https://www.google.com/maps/search/?api=1&query=Omanawanui+Track+Whatipu+Auckland
 - **North Head / Maungauika** (Walks & maunga)
   - Where: Takarunga Rd, Devonport (Devonport, Auckland)
   - Hours / cadence: Open daily
   - Cost: Free
   - Summary: Easy coastal headland walk in Devonport with harbour views, historic gun emplacements, and tunnels to explore. Great ferry-and-walk combo — close to the village and easy on the legs.
   - Practical tip: Bring a phone torch if you want to check out the tunnels, then walk back down to Devonport for coffee or a drink.
-  - Official link (DOC Auckland): https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/north-head-historic-reserve/
+  - Official link (DOC Auckland): https://www.google.com/maps/search/?api=1&query=North+Head+Maungauika+Devonport+Auckland
 - **Rangitoto Summit Track** (Walks & maunga)
   - Where: Rangitoto Wharf, Hauraki Gulf (Rangitoto Island, Auckland)
   - Hours / cadence: Daily (check ferry timetable)
@@ -781,7 +795,14 @@
   - Cost: Free
   - Summary: Sheltered inner-harbour sandy cove tucked at the bottom of Sentinel Road with calm Waitematā water and close-up Harbour Bridge views. One of the easiest inner-city harbour dips — shaded by pōhutukawa with zero surf and clear water at high tide.
   - Practical tip: Check the tide before heading down — best within two hours either side of high tide.
-  - Official link (Auckland Council): https://www.aucklandcouncil.govt.nz/parks-recreation/Pages/park-details.aspx?Location=160
+  - Official link (Auckland Council): https://www.google.com/maps/search/?api=1&query=Sentinel+Beach+Herne+Bay+Auckland
+- **Minnehaha Beach (Thorne Bay)** (Walks & maunga)
+  - Where: End of Minnehaha Ave, Takapuna (Takapuna, Auckland)
+  - Hours / cadence: Open all day (access via coastal walkway)
+  - Cost: Free
+  - Summary: Secluded North Shore sandy cove tucked between Takapuna and Milford with volcanic rock pools, calm swimming water, and Rangitoto views. Quieter than main Takapuna Beach and shaded by pōhutukawa — reached on foot along the lava-rock coastal path.
+  - Practical tip: Park near Minnehaha Avenue and walk down the coastal path; low tide opens up the rock pools.
+  - Official link (Google Maps): https://www.google.com/maps/search/?api=1&query=Minnehaha+Beach+Thorne+Bay+Takapuna+Auckland
 
 ## Weekly Roundup: This week in Tāmaki Makaurau: 17–23 December
 
