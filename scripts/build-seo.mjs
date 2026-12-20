@@ -215,7 +215,7 @@ function mapEventSchemaType(ev) {
 
 function mapPlaceSchemaType(item) {
   const text = `${item.title || ''} ${item.blurb || ''}`.toLowerCase();
-  if (item.group === 'books') return 'BookStore';
+  if (item.group === 'books') return item.category === 'music' ? 'MusicStore' : 'BookStore';
   if (item.group === 'coffee') return 'CafeOrCoffeeShop';
   if (item.group === 'eats') return 'Restaurant';
   if (item.group === 'drinking' || item.group === 'bars') {
@@ -628,7 +628,7 @@ function renderBookAheadHtml(data, visibleDays) {
 
 function renderAnytimeHtml(data) {
   const cats = data.categories || {};
-  const groupLabels = { coffee: 'Coffee', drinking: 'Drinking', eats: 'Eats', books: 'Books' };
+  const groupLabels = { coffee: 'Coffee', drinking: 'Drinking', eats: 'Eats', books: 'Books & Vinyl' };
   return (data.anytime || []).map(item => {
     const c = cats[item.category] || { light: '#145239', label: item.category };
     const badge = groupLabels[item.group] || c.label;

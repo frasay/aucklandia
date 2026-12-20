@@ -1478,3 +1478,265 @@ dialog.ak-quickview::backdrop {
   .js-motion .reveal-band { opacity: 1; transform: none; }
   .js-motion .swiss-col { animation: none; }
 }
+
+/* ==========================================================================
+   LIVE TELEMETRY, AREA & RAINY DAY FILTERS, OPEN NOW, AND WEEKEND PLAN TRAY
+   ========================================================================== */
+.telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ak-border-hairline);
+  font-family: var(--ak-font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ak-ink-muted);
+}
+.telemetry-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ak-accent-primary);
+  flex-shrink: 0;
+}
+.telemetry-strip.is-rainy .telemetry-dot {
+  background: var(--ak-accent-cerulean);
+}
+.telemetry-rain-cta {
+  margin-left: auto;
+  padding: 2px 10px;
+  border: 1px solid var(--ak-border-hairline);
+  border-radius: var(--ak-radius-pill);
+  background: var(--ak-bg-surface);
+  font-family: var(--ak-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ak-accent-pop-text);
+  cursor: pointer;
+}
+.telemetry-rain-cta:hover {
+  border-color: var(--ak-accent-pop);
+  background: var(--ak-bg-subtle);
+}
+
+.calendar-subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ak-border-hairline);
+}
+.area-filter-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  align-items: center;
+}
+.area-filter-row::-webkit-scrollbar { display: none; }
+.area-pill,
+.rainy-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--ak-radius-pill);
+  border: 1px solid var(--ak-border-hairline);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ak-ink-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.area-pill:hover,
+.rainy-toggle:hover {
+  background: var(--ak-bg-subtle);
+  color: var(--ak-ink-primary);
+}
+.area-pill.active {
+  background: var(--ak-ink-primary);
+  border-color: var(--ak-ink-primary);
+  color: var(--ak-bg-surface);
+}
+.rainy-toggle.active {
+  background: var(--ak-accent-cerulean);
+  border-color: var(--ak-accent-cerulean);
+  color: #fff;
+}
+
+.swiss-calendar.is-single-day {
+  grid-template-columns: 1fr;
+}
+.swiss-calendar.is-single-day .swiss-col-events {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.guide-when-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+}
+.guide-when-row .guide-when { margin-bottom: 0; }
+.open-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--ak-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.open-status.is-open { color: var(--ak-accent-primary); }
+.open-status.is-closed { color: var(--ak-ink-muted); }
+[data-theme="afterhours"] .open-status.is-open { color: #67D69F; }
+.open-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.venue-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#venue-save-btn.is-saved {
+  border-color: var(--ak-accent-primary);
+  color: var(--ak-accent-primary);
+  background: var(--ak-bg-subtle);
+}
+
+.plan-tray {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.plan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--ak-radius-pill);
+  border: 1.5px solid var(--ak-border-strong);
+  background: var(--ak-bg-surface);
+  color: var(--ak-ink-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: var(--ak-shadow-float);
+  cursor: pointer;
+}
+.plan-pill:hover { border-color: var(--ak-accent-pop); }
+.plan-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ak-accent-pop);
+}
+.plan-drawer {
+  width: min(340px, calc(100vw - 32px));
+  max-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1.5px solid var(--ak-border-strong);
+  background: var(--ak-bg-surface);
+  color: var(--ak-ink-primary);
+  box-shadow: var(--ak-shadow-float);
+  overflow: hidden;
+}
+.plan-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ak-border-hairline);
+  font-size: 14px;
+}
+.plan-clear-btn {
+  border: none;
+  background: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ak-ink-muted);
+  cursor: pointer;
+}
+.plan-clear-btn:hover { color: var(--ak-accent-pop-text); text-decoration: underline; }
+.plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  overflow-y: auto;
+}
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--ak-border-hairline);
+}
+.plan-item:last-child { border-bottom: none; }
+.plan-item-open {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  color: var(--ak-ink-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.plan-item-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+.plan-item-open:hover .plan-item-title { color: var(--ak-accent-pop-text); }
+.plan-item-meta { font-size: 12px; color: var(--ak-ink-muted); }
+.plan-item-rm {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--ak-border-hairline);
+  background: transparent;
+  color: var(--ak-ink-muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.plan-item-rm:hover { border-color: var(--ak-accent-pop); color: var(--ak-accent-pop-text); }
+.plan-drawer-foot {
+  padding: 12px 14px;
+  border-top: 1px solid var(--ak-border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.plan-copy-status {
+  font-size: 12px;
+  color: var(--ak-accent-primary);
+  text-align: center;
+  min-height: 1em;
+}
+

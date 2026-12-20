@@ -42,13 +42,13 @@ const MODEL_CANDIDATES = [
 export const LIVE_SOURCES = [
   // Category A: Underground, Indie, Synth & Experimental Music (Year-Round)
   { name: 'UnderTheRadar NZ Shows RSS (filter: Auckland)', category: 'A: Music', url: 'https://feeds.feedburner.com/UndertheradarconzShows', limit: 4500 },
-  { name: 'Resident Advisor Auckland', category: 'A: Music', url: 'https://ra.co/events/nz/auckland', limit: 2200 },
+  { name: 'Resident Advisor Auckland', category: 'A: Music', url: 'https://ra.co/events/nz/auckland', limit: 2200, jsRendered: true },
   { name: 'Audio Foundation', category: 'A: Music (Priority 1: Synth/ModFest/MEL)', url: 'https://www.audiofoundation.org.nz/', limit: 2400 },
   { name: 'BIG FAN Events', category: 'A: Music', url: 'https://www.bigfan.co.nz/events', limit: 2400 },
   { name: 'CJC Creative Jazz Club', category: 'A: Music', url: 'https://www.creativejazzclub.co.nz/', limit: 2200 },
 
   // Category B: Talks, Tech, Makers & Community Meetups (Year-Round)
-  { name: 'Luma Auckland Discovery', category: 'B: Talks/Tech/Makers', url: 'https://lu.ma/auckland', limit: 2200 },
+  { name: 'Luma Auckland Discovery', category: 'B: Talks/Tech/Makers', url: 'https://lu.ma/auckland', limit: 2200, jsRendered: true },
   { name: 'NZ Tech Events', category: 'B: Talks/Tech/Makers', url: 'https://techevents.co.nz/', limit: 2400 },
   { name: 'Humanitix NZ', category: 'B: Talks/Tech/Makers', url: 'https://humanitix.com/nz', limit: 2000 },
   { name: 'Hackland Makerspace', category: 'B: Talks/Tech/Makers', url: 'https://www.hackland.nz/', limit: 1800 },
@@ -65,8 +65,8 @@ export const LIVE_SOURCES = [
   { name: 'Corban Estate Arts Centre', category: 'C: Art/Craft', url: 'https://ceac.org.nz/', limit: 2000 },
 
   // Category D: Indie Film, Full-Dome Projection & Light Art (Year-Round)
-  { name: 'The Hollywood Avondale', category: 'D: Film/Projection/Light', url: 'https://www.hollywoodavondale.nz/', limit: 2600 },
-  { name: 'Academy Cinemas', category: 'D: Film/Projection/Light', url: 'https://www.academycinemas.co.nz/', limit: 2200 },
+  { name: 'The Hollywood Avondale', category: 'D: Film/Projection/Light', url: 'https://www.hollywoodavondale.nz/', limit: 2600, jsRendered: true },
+  { name: 'Academy Cinemas', category: 'D: Film/Projection/Light', url: 'https://www.academycinemas.co.nz/', limit: 2200, jsRendered: true },
   { name: 'Auckland Film Society', category: 'D: Film/Projection/Light', url: 'https://www.nzfilmsociety.org.nz/', limit: 2000 },
   { name: 'Te Whatu Stardome', category: 'D: Film/Projection/Light', url: 'https://www.stardome.org.nz/', limit: 2200 },
   { name: 'MOTAT', category: 'D: Film/Projection/Light', url: 'https://www.motat.nz/', limit: 2200 },
@@ -225,8 +225,61 @@ export function getActiveSourcesForMonth(month) {
   return LIVE_SOURCES.filter(src => !Array.isArray(src.activeMonths) || src.activeMonths.includes(month));
 }
 
+async function fetchJsSourcesWithPlaywright(jsSources) {
+  if (!jsSources.length) return new Map();
+  const out = new Map();
+  let pw;
+  try {
+    pw = await import('playwright-core');
+  } catch {
+    try {
+      pw = await import('playwright');
+    } catch {
+      console.log('Playwright not installed — skipping headless JS fallback.');
+      return out;
+    }
+  }
+  let browser;
+  try {
+    browser = await pw.chromium.launch({ headless: true });
+    const context = await browser.newContext({
+      userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      locale: 'en-NZ',
+      timezoneId: 'Pacific/Auckland'
+    });
+    for (const src of jsSources) {
+      let page;
+      try {
+        page = await context.newPage();
+        await page.goto(src.url, { waitUntil: 'domcontentloaded', timeout: 15000 });
+        await page.waitForTimeout(2200);
+        const bodyText = await page.evaluate(() => (document.body?.innerText || '').replace(/\s+/g, ' ').trim());
+        if (bodyText && bodyText.length >= 120) {
+          const clipped = bodyText.slice(0, src.limit || 2200);
+          out.set(src.url, clipped);
+          console.log(`Source fetched via Playwright (${clipped.length} chars): [${src.category}] ${src.name}`);
+        } else {
+          console.log(`Playwright skip (short body): ${src.name}`);
+        }
+      } catch (err) {
+        console.log(`Playwright unreachable (${err.name || 'err'}): ${src.name}`);
+      } finally {
+        if (page) await page.close().catch(() => {});
+      }
+    }
+  } catch (err) {
+    console.log(`Playwright launch skipped (${err.message || err})`);
+  } finally {
+    if (browser) await browser.close().catch(() => {});
+  }
+  return out;
+}
+
 async function fetchLiveAucklandSources(nzMonth = Number(getNzDateInfo().todayIso.slice(5, 7))) {
   const activeSources = getActiveSourcesForMonth(nzMonth);
+  const usePlaywright = process.env.ENABLE_PLAYWRIGHT_FALLBACK === 'true';
+  const needsJsFallback = [];
+
   const results = await Promise.all(activeSources.map(async (src) => {
     try {
       const res = await fetch(src.url, {
@@ -236,12 +289,16 @@ async function fetchLiveAucklandSources(nzMonth = Number(getNzDateInfo().todayIs
         }
       });
       if (!res.ok) {
-        console.log(`Source skip (${res.status}): ${src.name}`);
+        if (src.jsRendered && usePlaywright) needsJsFallback.push(src);
+        else console.log(`Source skip (${res.status}): ${src.name}`);
         return null;
       }
       const html = await res.text();
       let text = stripHtmlToText(html, src.limit);
-      if (text.length < 100) return null;
+      if (text.length < 180) {
+        if (src.jsRendered && usePlaywright) needsJsFallback.push(src);
+        return null;
+      }
 
       // Priority 1 Audio Foundation enrichment: homepage only lists bare titles, so follow up to 2 /event/ pages for exact time, price & lineup
       if (/audiofoundation\.org\.nz/i.test(src.url)) {
@@ -266,11 +323,21 @@ async function fetchLiveAucklandSources(nzMonth = Number(getNzDateInfo().todayIs
       console.log(`Source fetched (${text.length} chars): [${src.category}] ${src.name}`);
       return `### [${src.category}] ${src.name} (${src.url})\n${text}`;
     } catch (err) {
-      console.log(`Source unreachable (${err.name || 'err'}): ${src.name}`);
+      if (src.jsRendered && usePlaywright) needsJsFallback.push(src);
+      else console.log(`Source unreachable (${err.name || 'err'}): ${src.name}`);
       return null;
     }
   }));
-  return results.filter(Boolean).join('\n\n');
+
+  const blocks = results.filter(Boolean);
+  if (needsJsFallback.length) {
+    const pwMap = await fetchJsSourcesWithPlaywright(needsJsFallback);
+    for (const src of needsJsFallback) {
+      const txt = pwMap.get(src.url);
+      if (txt) blocks.push(`### [${src.category}] ${src.name} (${src.url})\n${txt}`);
+    }
+  }
+  return blocks.join('\n\n');
 }
 
 const BANNED_PATTERNS = [

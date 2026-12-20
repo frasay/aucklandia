@@ -76,12 +76,19 @@ jobs:
             exit 1
           fi
 
+      - name: Install Playwright Chromium for JS-rendered sources (RA, Luma, Hollywood Avondale, Academy)
+        if: steps.guard.outputs.skip != 'true' && inputs.newsletter_only != true
+        run: |
+          npm install --no-save playwright-core@latest
+          npx playwright-core install chromium
+
       - name: Fetch live Auckland sources & run Gemini curation
         if: steps.guard.outputs.skip != 'true' && inputs.newsletter_only != true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
           ENABLE_SEARCH_GROUNDING: ${{ vars.ENABLE_SEARCH_GROUNDING || 'false' }}
+          ENABLE_PLAYWRIGHT_FALLBACK: 'true'
         run: |
           node scripts/curate.mjs
           node --check content.js

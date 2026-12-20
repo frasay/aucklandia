@@ -1325,6 +1325,26 @@ window.AUCKLANDIA = {
       "url": "https://coffeesupreme.com/"
     },
     {
+      "id": "coffee-duo",
+      "group": "coffee",
+      "category": "food",
+      "title": "Duo Eatery",
+      "venue": "138 Hinemoa St, Birkenhead",
+      "suburb": "Birkenhead",
+      "when": "Mon–Sun 7:00am–2:30pm",
+      "price": "Walk-in",
+      "blurb": "Birkenhead neighbourhood café pouring sharp espresso alongside seasonal brunch plates and cabinet baking.",
+      "verdict": "Worth crossing the bridge for — relaxed North Shore local with tight cooking and no queue theatrics.",
+      "tip": "Pair a morning coffee with a stroll down Hinemoa Street or out to Birkenhead Wharf.",
+      "stamps": [
+        "North Shore",
+        "Specialty coffee",
+        "Birkenhead"
+      ],
+      "source": "Duo Eatery",
+      "url": "https://www.duoeatery.co.nz/"
+    },
+    {
       "id": "drink-bar-martin",
       "group": "drinking",
       "category": "food",
@@ -1463,6 +1483,46 @@ window.AUCKLANDIA = {
       ],
       "source": "Urbanaut Brewing Co.",
       "url": "https://www.urbanautbeer.com/"
+    },
+    {
+      "id": "drink-vic-road",
+      "group": "drinking",
+      "category": "food",
+      "title": "Vic Road Wine Bar",
+      "venue": "53/55 Victoria Rd, Devonport",
+      "suburb": "Devonport",
+      "when": "Tue–Wed & Sun 12:00pm–8:00pm, Thu 12:00pm–9:00pm, Fri–Sat 12:00pm–10:00pm (closed Mon)",
+      "price": "Walk-in",
+      "blurb": "Historic Devonport wine bar, bottle shop, and kitchen pouring independent local and European wines with small plates.",
+      "verdict": "Easy twelve-minute ferry trip from Downtown — sharp bottle list and zero tourist-strip gloss.",
+      "tip": "Grab a table by the window before catching the evening ferry back across the Waitematā.",
+      "stamps": [
+        "Wine bar",
+        "Devonport",
+        "Ferry ride"
+      ],
+      "source": "Vic Road Wine Bar",
+      "url": "https://www.vicroadwinebar.co.nz/"
+    },
+    {
+      "id": "drink-northcote-tavern",
+      "group": "drinking",
+      "category": "food",
+      "title": "Northcote Tavern",
+      "venue": "37 Queen St, Northcote Point",
+      "suburb": "Northcote Point",
+      "when": "Mon–Wed & Sun 11:00am–10:00pm, Thu 11:00am–11:00pm, Fri–Sat 11:00am–12:00am",
+      "price": "Walk-in",
+      "blurb": "Heritage 1850s North Shore pub tucked beside the harbour bridge with a leafy beer garden, cold pints, and classic pub fare.",
+      "verdict": "The quintessential Auckland Sunday-afternoon pub — historic timber rooms, sprawling lawn, and effortless local atmosphere.",
+      "tip": "Pair a pint in the garden with a movie up the road at Bridgeway Cinema.",
+      "stamps": [
+        "Heritage pub",
+        "Beer garden",
+        "Northcote Point"
+      ],
+      "source": "Northcote Tavern",
+      "url": "https://www.northcotetavern.co.nz/"
     },
     {
       "id": "eats-pici",
@@ -1605,6 +1665,26 @@ window.AUCKLANDIA = {
       "url": "https://www.aucklandnz.com/explore/cielito-lindo"
     },
     {
+      "id": "eats-eden-noodles",
+      "group": "eats",
+      "category": "food",
+      "title": "Eden Noodles",
+      "venue": "105 Dominion Rd, Mt Eden",
+      "suburb": "Mt Eden",
+      "when": "Mon–Sun 10:30am–9:30pm",
+      "price": "Under $25",
+      "blurb": "Dominion Road’s original Sichuan noodle bar serving dan dan noodles, dumplings in spicy sauce, and smashed cucumber salad.",
+      "verdict": "Unbeatable cheap-eats institution — fast, fiery, and still the benchmark on Dominion Road.",
+      "tip": "Order the dumplings in spicy sauce with extra broth, and dial your spice level with respect.",
+      "stamps": [
+        "Sichuan noodles",
+        "Dominion Rd",
+        "Under $25"
+      ],
+      "source": "Eden Noodles",
+      "url": "https://www.aucklandnz.com/explore/eden-noodles-cafe"
+    },
+    {
       "id": "books-unity-books",
       "group": "books",
       "category": "talks",
@@ -1643,6 +1723,126 @@ window.AUCKLANDIA = {
       ],
       "source": "Hard to Find Books",
       "url": "https://www.hardtofind.co.nz/"
+    },
+    {
+      "id": "books-time-out",
+      "group": "books",
+      "category": "talks",
+      "title": "Time Out Bookstore",
+      "venue": "432 Mt Eden Rd, Mt Eden",
+      "suburb": "Mt Eden",
+      "when": "Mon–Sun 9:00am–9:00pm",
+      "price": "Walk-in",
+      "blurb": "Beloved Mt Eden Village independent bookshop open until 9pm seven days, stocked with literary fiction, NZ non-fiction, and handwritten staff notes.",
+      "verdict": "Rare late-night Auckland browsing — drop in after dinner in Mt Eden Village and leave with something you never meant to buy.",
+      "tip": "Check their events board for regular in-store author talks and book launches.",
+      "stamps": [
+        "Indie bookshop",
+        "Open till 9pm",
+        "Mt Eden"
+      ],
+      "source": "Time Out Bookstore",
+      "url": "https://www.timeout.co.nz/"
+    },
+    {
+      "id": "books-open-book",
+      "group": "books",
+      "category": "talks",
+      "title": "The Open Book",
+      "venue": "201 Ponsonby Rd, Ponsonby",
+      "suburb": "Ponsonby",
+      "when": "Mon–Sun 10:00am–5:00pm",
+      "price": "Walk-in",
+      "blurb": "Secondhand bookshop housed in a heritage Ponsonby villa with creaky timber floors, well-curated literature shelves, and a leafy back courtyard.",
+      "verdict": "A calm pocket of old Ponsonby — far better curated than a standard charity-shop shelf.",
+      "tip": "Wander out to the sunny garden courtyard out back with a paperback.",
+      "stamps": [
+        "Secondhand",
+        "Heritage villa",
+        "Ponsonby"
+      ],
+      "source": "The Open Book",
+      "url": "https://www.theopenbook.co.nz/"
+    },
+    {
+      "id": "books-green-dolphin",
+      "group": "books",
+      "category": "talks",
+      "title": "The Green Dolphin Bookshop",
+      "venue": "82 Pitt St, Auckland CBD",
+      "suburb": "City Centre",
+      "when": "Mon & Sun 10:00am–5:00pm, Tue–Sat 10:00am–6:00pm",
+      "price": "Walk-in",
+      "blurb": "Compact Pitt Street secondhand bookshop specialising in crisp literary fiction, philosophy, art monographs, and hard-to-find paperbacks.",
+      "verdict": "Small footprint, high hit rate — almost every shelf feels hand-picked.",
+      "tip": "Easy stop on the walk up to Karangahape Road before dinner or a gig.",
+      "stamps": [
+        "Secondhand",
+        "Art & lit",
+        "Pitt St"
+      ],
+      "source": "The Green Dolphin Bookshop",
+      "url": "https://www.aucklandnz.com/explore/the-green-dolphin-bookshop"
+    },
+    {
+      "id": "books-real-groovy",
+      "group": "books",
+      "category": "music",
+      "title": "Real Groovy",
+      "venue": "19 Victoria St W, Auckland CBD",
+      "suburb": "City Centre",
+      "when": "Mon–Tue 9:00am–6:00pm, Wed & Sat–Sun 9:00am–7:00pm, Thu–Fri 9:00am–8:00pm",
+      "price": "Walk-in",
+      "blurb": "New Zealand’s longest-running independent record store (since 1981), packed with new and secondhand vinyl, turntables, books, and music culture.",
+      "verdict": "Still the biggest crate-digging room in the country, now settled into Victoria Street West.",
+      "tip": "Ask at the counter about weekend parking validation, and check the bargain bins upstairs.",
+      "stamps": [
+        "Vinyl & books",
+        "Since 1981",
+        "City Centre"
+      ],
+      "source": "Real Groovy",
+      "url": "https://www.realgroovy.co.nz/"
+    },
+    {
+      "id": "books-flying-nun",
+      "group": "books",
+      "category": "music",
+      "title": "Flying Nun Records",
+      "venue": "202 Karangahape Rd, City Centre",
+      "suburb": "K’ Road",
+      "when": "Mon–Fri & Sun 11:00am–5:00pm, Sat 10:00am–5:00pm",
+      "price": "Walk-in",
+      "blurb": "Flagship K’ Road record shop for New Zealand’s legendary independent label, stocking local pressings, reissues, secondhand vinyl, and band tees.",
+      "verdict": "Essential K’ Road crate-digging stop for Aotearoa indie, post-punk, and shoegaze history.",
+      "tip": "Watch their window and socials for free weekend in-store live sets.",
+      "stamps": [
+        "NZ indie vinyl",
+        "K’ Road",
+        "Record shop"
+      ],
+      "source": "Flying Nun Records",
+      "url": "https://www.flyingnun.co.nz/"
+    },
+    {
+      "id": "books-southbound",
+      "group": "books",
+      "category": "music",
+      "title": "Southbound Records",
+      "venue": "132 Symonds St, Eden Terrace",
+      "suburb": "Eden Terrace",
+      "when": "Tue 12:00pm–5:00pm, Wed–Sat 10:00am–5:00pm, Sun 11:00am–4:00pm (closed Mon)",
+      "price": "Walk-in",
+      "blurb": "Specialist Symonds Street record store with one of the deepest new-vinyl ranges in the country alongside a curated secondhand rack.",
+      "verdict": "The shop to visit when you want a specific pressing, electronic reissue, or knowledgeable staff who will track it down.",
+      "tip": "Closed Mondays; ten-minute walk from K’ Road and right near Hard to Find Books.",
+      "stamps": [
+        "Vinyl",
+        "Symonds St",
+        "Eden Terrace"
+      ],
+      "source": "Southbound Records",
+      "url": "https://www.southbound.co.nz/"
     },
     {
       "id": "out-objectspace",
@@ -1863,6 +2063,46 @@ window.AUCKLANDIA = {
       ],
       "source": "DOC Auckland",
       "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/tracks/rangitoto-summit-track/"
+    },
+    {
+      "id": "out-parnell-baths",
+      "group": "out",
+      "category": "walks",
+      "title": "Parnell Baths",
+      "venue": "25 Judges Bay Rd, Parnell",
+      "suburb": "Parnell",
+      "when": "Mon–Sun 6:00am–8:00pm (summer season)",
+      "price": "$8.50",
+      "blurb": "Iconic 1914 art-deco saltwater swimming complex overlooking Judges Bay with a 60m lap pool, heated lido, and adult spa pools.",
+      "verdict": "Peak Auckland summer ritual — crisp harbour saltwater, heritage architecture, and easy evening laps until 8pm.",
+      "tip": "Go after 5:30pm on a warm weekday for quieter lanes and golden light over Rangitoto.",
+      "stamps": [
+        "Saltwater pool",
+        "Art deco",
+        "Parnell"
+      ],
+      "source": "Parnell Baths",
+      "url": "https://www.clmnz.co.nz/parnell-baths/"
+    },
+    {
+      "id": "out-sentinel-beach",
+      "group": "out",
+      "category": "walks",
+      "title": "Sentinel Beach",
+      "venue": "End of Sentinel Rd, Herne Bay",
+      "suburb": "Herne Bay",
+      "when": "Open all day (best near high tide)",
+      "price": "Free",
+      "blurb": "Sheltered inner-harbour sandy cove tucked at the bottom of Sentinel Road with calm Waitematā water and close-up Harbour Bridge views.",
+      "verdict": "One of the easiest inner-city harbour dips — shaded by pōhutukawa with zero surf and clear water at high tide.",
+      "tip": "Check the tide before heading down — best within two hours either side of high tide.",
+      "stamps": [
+        "Harbour swim",
+        "Herne Bay",
+        "Free"
+      ],
+      "source": "Auckland Council",
+      "url": "https://www.aucklandcouncil.govt.nz/parks-recreation/Pages/park-details.aspx?Location=160"
     }
   ],
   "anytime": [

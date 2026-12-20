@@ -168,10 +168,131 @@
   }
 
   /* =========================================================================
-     1. ACCESSIBLE QUICK-VIEW <dialog>
+     1. ACCESSIBLE QUICK-VIEW <dialog> + .ICS EXPORT + WEEKEND PLAN TRAY
      ========================================================================= */
   const venueDialog = $('#venue-dialog');
   let activeQuickViewItem = null;
+
+  const PLAN_KEY = 'ak-saved-plan-v1';
+  const loadSavedPlan = () => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(PLAN_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.filter(id => ITEM_BY_ID.has(id)) : [];
+    } catch { return []; }
+  };
+  let savedPlanIds = loadSavedPlan();
+  const persistSavedPlan = () => {
+    try { localStorage.setItem(PLAN_KEY, JSON.stringify(savedPlanIds)); } catch {}
+  };
+
+  function parseEventStartEndMinutes(timeStr) {
+    const s = String(timeStr || '').toLowerCase();
+    const matches = [...s.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/g)];
+    if (!matches.length) return null;
+    const toMin = (m) => {
+      let h = Number(m[1]);
+      const min = Number(m[2] || 0);
+      const ap = m[3];
+      if (ap === 'pm' && h < 12) h += 12;
+      if (ap === 'am' && h === 12) h = 0;
+      return h * 60 + min;
+    };
+    const start = toMin(matches[0]);
+    const end = matches[1] ? toMin(matches[1]) : Math.min(start + 120, 23 * 60 + 45);
+    return { start, end: end > start ? end : Math.min(start + 120, 23 * 60 + 59) };
+  }
+
+  function downloadEventIcs(item) {
+    if (!item) return;
+    const iso = item.date || resolveBookAheadIso(item, EFFECTIVE_START);
+    if (!iso) return;
+    const ymd = iso.replace(/-/g, '');
+    const mins = parseEventStartEndMinutes(item.time);
+    const pad2 = n => String(n).padStart(2, '0');
+    const fmtTime = (m) => `${pad2(Math.floor(m / 60))}${pad2(m % 60)}00`;
+    const esc = (t) => String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const dtStart = mins ? `DTSTART;TZID=Pacific/Auckland:${ymd}T${fmtTime(mins.start)}` : `DTSTART;VALUE=DATE:${ymd}`;
+    const dtEnd = mins ? `DTEND;TZID=Pacific/Auckland:${ymd}T${fmtTime(mins.end)}` : `DTEND;VALUE=DATE:${ymd}`;
+    const desc = [item.blurb, item.tip ? `Tip: ${item.tip}` : '', item.url || 'https://aucklandia.com/'].filter(Boolean).join('\n');
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//aucklandia.com//Auckland Events//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      `UID:${item.id}@aucklandia.com`,
+      `DTSTAMP:${nowStamp}`,
+      dtStart,
+      dtEnd,
+      `SUMMARY:${esc(item.title)}`,
+      `LOCATION:${esc([item.venue, item.suburb, 'Auckland'].filter(Boolean).join(', '))}`,
+      `DESCRIPTION:${esc(desc)}`,
+      ...(item.url ? [`URL:${item.url}`] : []),
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `aucklandia-${item.id}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 250);
+    trackEvent('download_ics', { event_id: item.id, event_title: item.title });
+  }
+
+  function updateModalSaveButton(item) {
+    const saveBtn = $('#venue-save-btn');
+    if (!saveBtn || !item) return;
+    const isSaved = savedPlanIds.includes(item.id);
+    saveBtn.textContent = isSaved ? '✓ Saved' : 'Save to plan';
+    saveBtn.setAttribute('aria-pressed', String(isSaved));
+    saveBtn.classList.toggle('is-saved', isSaved);
+  }
+
+  function renderPlanTray() {
+    const tray = $('#plan-tray');
+    const pillLabel = $('#plan-pill-label');
+    const listEl = $('#plan-list');
+    const drawer = $('#plan-drawer');
+    if (!tray || !pillLabel || !listEl) return;
+    if (!savedPlanIds.length) {
+      tray.hidden = true;
+      if (drawer) drawer.hidden = true;
+      return;
+    }
+    tray.hidden = false;
+    pillLabel.textContent = `${savedPlanIds.length} saved · Plan`;
+    listEl.innerHTML = savedPlanIds.map(id => {
+      const it = ITEM_BY_ID.get(id);
+      if (!it) return '';
+      const dObj = it.date ? ALL_DAYS.find(d => d.iso === it.date) : null;
+      const meta = it.date
+        ? `${dObj ? `${dObj.dow} ${dObj.dayNum} ${dObj.month}` : it.date} · ${it.time || ''}`
+        : (it.dateLabel || it.suburb || '');
+      return `
+        <li class="plan-item">
+          <button type="button" class="plan-item-open" data-open-id="${it.id}">
+            <span class="plan-item-title">${it.title}</span>
+            <span class="plan-item-meta">${meta} · ${it.suburb || ''}</span>
+          </button>
+          <button type="button" class="plan-item-rm" data-remove-plan="${it.id}" aria-label="Remove ${it.title}">×</button>
+        </li>`;
+    }).join('');
+  }
+
+  function toggleSavedPlan(id) {
+    if (!id || !ITEM_BY_ID.has(id)) return;
+    if (savedPlanIds.includes(id)) {
+      savedPlanIds = savedPlanIds.filter(x => x !== id);
+    } else {
+      savedPlanIds = [...savedPlanIds, id];
+    }
+    persistSavedPlan();
+    renderPlanTray();
+    if (activeQuickViewItem && activeQuickViewItem.id === id) updateModalSaveButton(activeQuickViewItem);
+  }
 
   function openQuickView(item) {
     if (!venueDialog || !item) return;
@@ -201,6 +322,13 @@
       link.hidden = true;
     }
 
+    const icsBtn = $('#venue-ics-btn');
+    if (icsBtn) {
+      const hasDate = Boolean(item.date || resolveBookAheadIso(item, EFFECTIVE_START));
+      icsBtn.hidden = !hasDate;
+    }
+    updateModalSaveButton(item);
+
     $('#venue-stamps').innerHTML = (item.stamps || [])
       .map(s => `<span class="venue-tag">${s}</span>`)
       .join('');
@@ -217,6 +345,12 @@
   if (venueDialog) {
     $('#close-venue').addEventListener('click', () => venueDialog.close());
     venueDialog.addEventListener('click', e => { if (e.target === venueDialog) venueDialog.close(); });
+    $('#venue-save-btn')?.addEventListener('click', () => {
+      if (activeQuickViewItem) toggleSavedPlan(activeQuickViewItem.id);
+    });
+    $('#venue-ics-btn')?.addEventListener('click', () => {
+      if (activeQuickViewItem) downloadEventIcs(activeQuickViewItem);
+    });
     const venueLink = $('#venue-link');
     if (venueLink) {
       venueLink.addEventListener('click', () => {
@@ -232,15 +366,81 @@
     }
   }
 
+  const planPill = $('#plan-pill');
+  const planDrawer = $('#plan-drawer');
+  if (planPill && planDrawer) {
+    planPill.addEventListener('click', () => {
+      const open = planDrawer.hidden;
+      planDrawer.hidden = !open;
+      planPill.setAttribute('aria-expanded', String(open));
+    });
+    $('#plan-clear-btn')?.addEventListener('click', () => {
+      savedPlanIds = [];
+      persistSavedPlan();
+      renderPlanTray();
+      if (activeQuickViewItem) updateModalSaveButton(activeQuickViewItem);
+    });
+    $('#plan-list')?.addEventListener('click', e => {
+      const rm = e.target.closest('[data-remove-plan]');
+      if (rm) {
+        e.stopPropagation();
+        toggleSavedPlan(rm.dataset.removePlan);
+      }
+    });
+    $('#plan-copy-btn')?.addEventListener('click', async () => {
+      const lines = ['Aucklandia plan (aucklandia.com):'];
+      savedPlanIds.forEach(id => {
+        const it = ITEM_BY_ID.get(id);
+        if (!it) return;
+        const dObj = it.date ? ALL_DAYS.find(d => d.iso === it.date) : null;
+        const when = it.date
+          ? `${dObj ? `${dObj.dow} ${dObj.dayNum} ${dObj.month}` : it.date}${it.time ? ` (${it.time})` : ''}`
+          : (it.dateLabel || it.when || '');
+        lines.push(`• ${when ? `${when} — ` : ''}${it.title} @ ${it.venue}${it.url ? `\n  ${it.url}` : ''}`);
+      });
+      const status = $('#plan-copy-status');
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        if (status) status.textContent = 'Copied — ready to paste to mates.';
+      } catch {
+        if (status) status.textContent = 'Could not copy automatically.';
+      }
+      setTimeout(() => { if (status) status.textContent = ''; }, 3000);
+    });
+  }
+  renderPlanTray();
+
   /* =========================================================================
      2. FLOATING FROSTED FILTER BAR + OVERSIZED SWISS 7-DAY CALENDAR
      ========================================================================= */
-  let activeWeekIdx = 0; // 0 = days 0..6, 1 = days 7..13
+  let activeWeekIdx = 0; // 'tonight' | 0 (days 0..6) | 1 (days 7..13)
   let mainCat = 'all';
+  let activeArea = 'all';
+  let rainyDayOnly = false;
+
+  function getRegionForEvent(ev) {
+    const s = `${ev.suburb || ''} ${ev.venue || ''}`.toLowerCase();
+    if (/waiheke|rangitoto|matakana|hauraki|leigh|helensville|kaipara/.test(s)) return 'islands';
+    if (/takapuna|devonport|northcote|birkenhead|milford|browns bay|coatesville|albany|riverhead|north shore/.test(s)) return 'north';
+    if (/avondale|henderson|titirangi|hobsonville|west coast|wait[aā]kere|piha|bethells|whatip[uū]|kume[uū]|te atat[uū]|new lynn/.test(s)) return 'west';
+    if (/onehunga|hillsborough|panmure|pakuranga|[oō]tara|penrose|clevedon|howick|ellerslie|m[aā]ngere|[oō]t[aā]huhu|remuera|st johns/.test(s)) return 'south-east';
+    if (/ponsonby|grey lynn|herne bay|mt eden|mount eden|eden terrace|kingsland|morningside|balmoral|parnell|newmarket|epsom|mt albert|western springs|sandringham|pt chev|point chev/.test(s)) return 'fringe';
+    return 'central';
+  }
+
+  function isIndoorFriendly(ev) {
+    if (ev.category === 'walks') return false;
+    const text = `${ev.title || ''} ${ev.venue || ''} ${ev.blurb || ''}`.toLowerCase();
+    if (/catalina bay farmers/.test(text)) return true; // undercover market
+    if (ev.category === 'markets' && !/indoor|undercover|hall|arcade|gallery/.test(text)) return false;
+    if (/aotea square|car boot|racecourse|alleyway|showgrounds|supermoon|beer garden/.test(text)) return false;
+    return true;
+  }
 
   function updateWeekButtonLabels() {
     const w1 = ALL_DAYS.slice(0, 7);
     const w2 = ALL_DAYS.slice(7, 14);
+    const bt = $('#week-tonight-btn');
     const b1 = $('#week-1-btn');
     const b2 = $('#week-2-btn');
     const formatSpan = (days) => {
@@ -249,6 +449,10 @@
         ? `${first.dayNum}–${last.dayNum} ${last.month}`
         : `${first.dayNum} ${first.month}–${last.dayNum} ${last.month}`;
     };
+    if (bt) {
+      const nzH = Number(new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: '2-digit', hour12: false }).format(new Date()));
+      bt.textContent = nzH >= 17 ? 'Tonight' : 'Today';
+    }
     if (b1 && w1.length) b1.textContent = `This week (${formatSpan(w1)})`;
     if (b2 && w2.length) b2.textContent = `Next week (${formatSpan(w2)})`;
   }
@@ -272,31 +476,52 @@
     const rangeEl = $('#week-range-label');
     if (!squaresMount) return;
 
-    const weekDays = ALL_DAYS.slice(activeWeekIdx * 7, activeWeekIdx * 7 + 7);
+    const isTonightMode = activeWeekIdx === 'tonight';
+    const weekDays = isTonightMode
+      ? ALL_DAYS.slice(0, 1)
+      : ALL_DAYS.slice(activeWeekIdx * 7, activeWeekIdx * 7 + 7);
     const weekSet = new Set(weekDays.map(d => d.iso));
-    const weekEvents = (data.events || []).filter(ev => weekSet.has(ev.date) && (mainCat === 'all' || ev.category === mainCat));
+    const hasSubFilter = mainCat !== 'all' || activeArea !== 'all' || rainyDayOnly;
+
+    const weekEvents = (data.events || []).filter(ev => {
+      if (!weekSet.has(ev.date)) return false;
+      if (mainCat !== 'all' && ev.category !== mainCat) return false;
+      if (activeArea !== 'all' && getRegionForEvent(ev) !== activeArea) return false;
+      if (rainyDayOnly && !isIndoorFriendly(ev)) return false;
+      return true;
+    });
 
     const dayBuckets = weekDays.map(day => {
       const matched = weekEvents.filter(ev => ev.date === day.iso);
-      const events = (matched.length === 0 && mainCat === 'all') ? getFallbackEventsForDay(day) : matched;
+      const events = (matched.length === 0 && !hasSubFilter) ? getFallbackEventsForDay(day) : matched;
       return { day, events };
     });
 
     const totalShown = dayBuckets.reduce((sum, b) => sum + b.events.length, 0);
 
     if (rangeEl && weekDays.length) {
-      const first = weekDays[0], last = weekDays[weekDays.length - 1];
-      rangeEl.textContent = `${first.dow} ${first.dayNum} ${first.month} – ${last.dow} ${last.dayNum} ${last.month}`;
+      if (isTonightMode) {
+        const d = weekDays[0];
+        rangeEl.textContent = `${d.dow} ${d.dayNum} ${d.month} (Today in Tāmaki Makaurau)`;
+      } else {
+        const first = weekDays[0], last = weekDays[weekDays.length - 1];
+        rangeEl.textContent = `${first.dow} ${first.dayNum} ${first.month} – ${last.dow} ${last.dayNum} ${last.month}`;
+      }
     }
 
     if (countEl) {
       const label = totalShown === 1 ? '1 listing' : `${totalShown} listings`;
-      countEl.textContent = mainCat === 'all' ? label : `${label} in ${catLabel(mainCat)}`;
+      const parts = [label];
+      if (mainCat !== 'all') parts.push(catLabel(mainCat));
+      if (rainyDayOnly) parts.push('Indoor / rainy day');
+      countEl.textContent = parts.join(' · ');
     }
+
+    squaresMount.classList.toggle('is-single-day', isTonightMode);
 
     let colIdx = 0;
     const renderedCols = dayBuckets.map(({ day, events: dayEvents }) => {
-      if (mainCat !== 'all' && dayEvents.length === 0) return '';
+      if (hasSubFilter && !isTonightMode && dayEvents.length === 0) return '';
 
       const idx = colIdx++;
       return `
@@ -318,13 +543,13 @@
                 <div class="cal-chip-title">${ev.title}</div>
                 <div class="cal-chip-sub">${ev.suburb} · ${ev.price}</div>
               </button>
-            `).join('') : '<div class="cal-empty-note">Quiet day — try a place from Always good below.</div>'}
+            `).join('') : '<div class="cal-empty-note">Quiet day for those filters — try clearing Area or Rainy day, or browse Always good below.</div>'}
           </div>
         </div>
       `;
     }).join('');
 
-    squaresMount.innerHTML = renderedCols || `<div class="cal-empty-state">No ${catLabel(mainCat).toLowerCase()} listings this week. Try switching to ${activeWeekIdx === 0 ? 'Next week' : 'This week'} or selecting All.</div>`;
+    squaresMount.innerHTML = renderedCols || `<div class="cal-empty-state">No listings match those filters right now. Try switching to All areas, turning off Rainy day, or checking ${activeWeekIdx === 0 ? 'Next week' : 'This week'}.</div>`;
   }
 
   function renderBookAhead() {
@@ -354,14 +579,15 @@
 
   document.querySelectorAll('[data-week-idx]').forEach(btn => {
     btn.addEventListener('click', () => {
-      activeWeekIdx = Number(btn.dataset.weekIdx);
+      const rawIdx = btn.dataset.weekIdx;
+      activeWeekIdx = rawIdx === 'tonight' ? 'tonight' : Number(rawIdx);
       document.querySelectorAll('[data-week-idx]').forEach(b => {
-        const on = Number(b.dataset.weekIdx) === activeWeekIdx;
+        const on = String(b.dataset.weekIdx) === String(rawIdx);
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', String(on));
       });
       renderMainCalendar();
-      trackEvent('switch_calendar_week', { week_number: activeWeekIdx + 1 });
+      trackEvent('switch_calendar_week', { week: String(rawIdx) });
     });
   });
 
@@ -377,19 +603,142 @@
     });
   }
 
+  const areaEl = $('#area-filters');
+  if (areaEl) {
+    areaEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-area]');
+      if (!btn) return;
+      activeArea = btn.dataset.area;
+      areaEl.querySelectorAll('[data-area]').forEach(b => {
+        const on = b.dataset.area === activeArea;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      renderMainCalendar();
+      trackEvent('filter_area', { area: activeArea });
+    });
+  }
+
+  const rainyBtn = $('#rainy-day-toggle');
+  const setRainyDay = (next) => {
+    rainyDayOnly = Boolean(next);
+    if (rainyBtn) {
+      rainyBtn.classList.toggle('active', rainyDayOnly);
+      rainyBtn.setAttribute('aria-pressed', String(rainyDayOnly));
+    }
+    renderMainCalendar();
+    trackEvent('toggle_rainy_day', { enabled: rainyDayOnly });
+  };
+  rainyBtn?.addEventListener('click', () => setRainyDay(!rainyDayOnly));
+
   /* =========================================================================
-     3. ALWAYS GOOD — TABBED HORIZONTAL RAIL (COFFEE, DRINKING, EATS & OUT)
+     3. ALWAYS GOOD — TABBED HORIZONTAL RAIL + LIVE "OPEN NOW" STATUS (NZT)
      ========================================================================= */
   let anyFilter = 'all';
   const ANY_GROUP_LABEL = {
     coffee: 'Coffee',
     drinking: 'Drinking',
     eats: 'Eats',
-    books: 'Books'
+    books: 'Books & Vinyl'
   };
 
   function anyBadgeLabel(item) {
     return ANY_GROUP_LABEL[item.group] || catLabel(item.category);
+  }
+
+  function getNzNowDowAndMinutes() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-NZ', {
+        timeZone: 'Pacific/Auckland',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const dowMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const dow = dowMap[map.weekday.slice(0, 3)];
+      const h = Number(map.hour) % 24;
+      const m = Number(map.minute);
+      return { dow, mins: h * 60 + m };
+    } catch {
+      return null;
+    }
+  }
+
+  function getLiveOpenStatus(whenStr) {
+    const raw = String(whenStr || '').trim();
+    if (!raw) return null;
+    if (/open all day/i.test(raw)) return { open: true, label: 'Open now' };
+    const now = getNzNowDowAndMinutes();
+    if (!now || now.dow === undefined) return null;
+
+    const DAY_IDX = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+    const parseTimeToMin = (str) => {
+      const m = String(str).toLowerCase().match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/);
+      if (!m) return null;
+      let h = Number(m[1]);
+      const min = Number(m[2] || 0);
+      if (m[3] === 'pm' && h < 12) h += 12;
+      if (m[3] === 'am' && h === 12) h = 0;
+      return h * 60 + min;
+    };
+
+    // Strip parenthetical notes like "(closed Mon)" after checking explicit closure
+    const closedMatch = raw.match(/closed\s+([a-z–,&\s]+)/i);
+    const parseDaySet = (dayExpr) => {
+      const set = new Set();
+      if (/daily|every day/i.test(dayExpr)) return new Set([0, 1, 2, 3, 4, 5, 6]);
+      const parts = dayExpr.toLowerCase().split(/\s*(?:&|,)\s*/);
+      for (const p of parts) {
+        const range = p.match(/(sun|mon|tue|wed|thu|fri|sat)[a-z]*\s*[–-]\s*(sun|mon|tue|wed|thu|fri|sat)/);
+        if (range) {
+          let cur = DAY_IDX[range[1]];
+          const end = DAY_IDX[range[2]];
+          for (let guard = 0; guard < 7; guard++) {
+            set.add(cur);
+            if (cur === end) break;
+            cur = (cur + 1) % 7;
+          }
+        } else {
+          const single = p.match(/(sun|mon|tue|wed|thu|fri|sat)/);
+          if (single) set.add(DAY_IDX[single[1]]);
+        }
+      }
+      return set;
+    };
+
+    if (closedMatch && parseDaySet(closedMatch[1]).has(now.dow)) {
+      return { open: false, label: 'Closed today' };
+    }
+
+    const clean = raw.replace(/\([^)]*\)/g, '').trim();
+    const segments = clean.split(/\s*,\s*/);
+    let matchedDayRule = false;
+
+    for (const seg of segments) {
+      const timeTokens = [...seg.matchAll(/(\d{1,2}(?::\d{2})?\s*(?:am|pm))/gi)].map(m => m[1]);
+      if (!timeTokens.length) continue;
+      const firstTimeIdx = seg.search(/\d{1,2}(?::\d{2})?\s*(?:am|pm)/i);
+      const dayPart = seg.slice(0, firstTimeIdx).replace(/\bfrom\b/i, '').trim();
+      const days = dayPart ? parseDaySet(dayPart) : new Set([0, 1, 2, 3, 4, 5, 6]);
+      if (!days.size || !days.has(now.dow)) continue;
+      matchedDayRule = true;
+      const startMin = parseTimeToMin(timeTokens[0]);
+      if (startMin === null) continue;
+      let endMin = timeTokens[1] ? parseTimeToMin(timeTokens[1]) : (startMin >= 15 * 60 ? 23 * 60 + 30 : 21 * 60);
+      if (endMin !== null && endMin <= startMin) endMin += 24 * 60; // crosses midnight (e.g. 5pm–2am)
+      const nowAdj = (now.mins < startMin && endMin > 24 * 60 && now.mins + 24 * 60 < endMin) ? now.mins + 24 * 60 : now.mins;
+      if (nowAdj >= startMin && nowAdj < endMin) {
+        return { open: true, label: 'Open now' };
+      }
+      return { open: false, label: now.mins < startMin ? `Opens ${timeTokens[0]}` : 'Closed now' };
+    }
+
+    if (!matchedDayRule && /\b(sun|mon|tue|wed|thu|fri|sat)/i.test(clean)) {
+      return { open: false, label: 'Closed today' };
+    }
+    return null;
   }
 
   function renderAnytime() {
@@ -399,7 +748,12 @@
     const list = anyFilter === 'all'
       ? (data.anytime || [])
       : pool.filter(item => item.group === anyFilter);
-    mount.innerHTML = list.map(item => `
+    mount.innerHTML = list.map(item => {
+      const st = getLiveOpenStatus(item.when);
+      const statusHtml = st
+        ? `<span class="open-status ${st.open ? 'is-open' : 'is-closed'}"><span class="open-dot" aria-hidden="true"></span>${st.label}</span>`
+        : '';
+      return `
       <article class="guide-card" role="button" tabindex="0" data-open-id="${item.id}" aria-haspopup="dialog" style="--chip-color:${catColor(item.category)};">
         <div>
           <div class="guide-card-top">
@@ -407,7 +761,10 @@
             <span class="guide-suburb">${item.suburb} · ${item.price}</span>
           </div>
           <h3>${item.title}</h3>
-          <div class="guide-when">${item.when}</div>
+          <div class="guide-when-row">
+            <span class="guide-when">${item.when}</span>
+            ${statusHtml}
+          </div>
           <p class="guide-blurb">${item.blurb}</p>
         </div>
         <div class="guide-card-foot">
@@ -415,7 +772,8 @@
           <span class="guide-cta">Details</span>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
   }
 
   document.querySelectorAll('[data-any-cat]').forEach(btn => {
@@ -1007,9 +1365,90 @@
     initialTheme === 'daylight'
   );
 
+  /* =========================================================================
+     9. WAITEMATĀ LIVE MICRO-TELEMETRY (OPEN-METEO, 30-MIN CACHE)
+     ========================================================================= */
+  async function initAucklandTelemetry() {
+    const strip = $('#telemetry-strip');
+    const textEl = $('#telemetry-text');
+    const rainCta = $('#telemetry-rain-cta');
+    if (!strip || !textEl) return;
+
+    const CACHE_KEY = 'ak-meteo-v1';
+    const wmoLabel = (code) => {
+      if (code === 0) return 'FINE';
+      if (code <= 2) return 'PARTLY CLOUDY';
+      if (code === 3) return 'OVERCAST';
+      if (code <= 48) return 'MISTY';
+      if (code <= 57) return 'DRIZZLE';
+      if (code <= 67) return 'RAIN';
+      if (code <= 82) return 'SHOWERS';
+      return 'SQUALLS';
+    };
+    const degToCompass = (deg) => {
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+      return dirs[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+    };
+    const fmtSunset = (isoStr) => {
+      const m = String(isoStr || '').match(/T(\d{2}):(\d{2})/);
+      if (!m) return '';
+      const h24 = Number(m[1]);
+      const h12 = h24 % 12 || 12;
+      return `${h12}:${m[2]}${h24 >= 12 ? 'PM' : 'AM'}`;
+    };
+
+    const renderTelemetry = (payload) => {
+      if (!payload || !payload.current) return;
+      const temp = Math.round(payload.current.temperature_2m);
+      const code = Number(payload.current.weather_code || 0);
+      const windKt = Math.round(Number(payload.current.wind_speed_10m || 0) * 0.539957);
+      const dir = degToCompass(Number(payload.current.wind_direction_10m || 0));
+      const sunset = fmtSunset(payload.daily?.sunset?.[0]);
+      const isRainy = code >= 51;
+
+      const parts = [
+        'TĀMAKI MAKAURAU',
+        `${temp}°C ${wmoLabel(code)}`,
+        `WIND ${windKt}KT ${dir}`
+      ];
+      if (sunset) parts.push(`SUNSET ${sunset}`);
+      textEl.textContent = parts.join(' · ');
+      strip.classList.toggle('is-rainy', isRainy);
+      strip.hidden = false;
+
+      if (rainCta) {
+        rainCta.hidden = !isRainy;
+        rainCta.onclick = () => {
+          setRainyDay(true);
+          $('#calendar')?.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth' });
+        };
+      }
+    };
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && cached.ts && (Date.now() - cached.ts) < 30 * 60 * 1000 && cached.data) {
+        renderTelemetry(cached.data);
+        return;
+      }
+    } catch {}
+
+    try {
+      const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-36.8485&longitude=174.7633&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=sunset&timezone=Pacific%2FAuckland&forecast_days=1', {
+        signal: AbortSignal.timeout(5000)
+      });
+      if (!res.ok) return;
+      const json = await res.json();
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: json })); } catch {}
+      renderTelemetry(json);
+    } catch {}
+  }
+
   initHeroMotifRotation();
   updateWeekButtonLabels();
   applyTheme(initialTheme, isSsrFresh);
+  renderAnytime();
+  initAucklandTelemetry();
   if (!$('#articles')?.children.length) renderArticles();
   if (storySlug) renderStory(storySlug);
 })();
