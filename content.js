@@ -2166,24 +2166,44 @@ window.AUCKLANDIA = {
       "url": "https://www.clmnz.co.nz/parnell-baths/"
     },
     {
-      "id": "out-sentinel-beach",
+      "id": "out-grannys-bay",
       "group": "out",
       "category": "walks",
-      "title": "Sentinel Beach",
-      "venue": "End of Sentinel Rd, Herne Bay",
-      "suburb": "Herne Bay",
-      "when": "Open all day (best near high tide)",
+      "title": "Granny’s Bay",
+      "venue": "Long Bay Regional Park, Beach Rd",
+      "suburb": "Long Bay",
+      "when": "Open daily 6:00am–9:00pm (short coastal walk from north carpark)",
       "price": "Free",
-      "blurb": "Sheltered inner-harbour sandy cove tucked at the bottom of Sentinel Road with calm Waitematā water and close-up Harbour Bridge views.",
-      "verdict": "One of the easiest inner-city harbour dips — shaded by pōhutukawa with zero surf and clear water at high tide.",
-      "tip": "Check the tide before heading down — best within two hours either side of high tide.",
+      "blurb": "Sheltered sandy cove tucked just north of Long Bay along the clifftop coastal track inside the Long Bay–Ōkura Marine Reserve.",
+      "verdict": "Much quieter than the main Long Bay beach — clear Hauraki Gulf water, coastal bush, and an easy 15-minute clifftop stroll in.",
+      "tip": "Park at the northern end of Long Bay Regional Park and follow the Coastal Track north past the wetland.",
       "stamps": [
-        "Harbour swim",
-        "Herne Bay",
+        "Marine reserve",
+        "Long Bay",
         "Free"
       ],
       "source": "Auckland Council",
-      "url": "https://www.google.com/maps/search/?api=1&query=Sentinel+Beach+Herne+Bay+Auckland"
+      "url": "https://www.google.com/maps/search/?api=1&query=Grannys+Bay+Long+Bay+Regional+Park+Auckland"
+    },
+    {
+      "id": "out-st-leonards-beach",
+      "group": "out",
+      "category": "walks",
+      "title": "St Leonards Beach",
+      "venue": "End of St Leonards Rd, Hauraki",
+      "suburb": "Hauraki",
+      "when": "Open all day (access via 113-step cliffside stairs)",
+      "price": "Free",
+      "blurb": "Quiet North Shore sandy cove south of Takapuna Beach reached by a 113-step cliffside staircase, dotted with tidal rock pools and Rangitoto views.",
+      "verdict": "A calmer local alternative to main Takapuna Beach, with 24/7 off-leash dog access and wide sand to roam at low tide.",
+      "tip": "Head down at low to mid tide for the rock pools and coastal walk towards Takapuna; park along St Leonards Rd.",
+      "stamps": [
+        "North Shore swim",
+        "Off-leash dogs",
+        "Free"
+      ],
+      "source": "Auckland Council",
+      "url": "https://www.google.com/maps/search/?api=1&query=St+Leonards+Beach+Hauraki+Takapuna+Auckland"
     },
     {
       "id": "out-minnehaha-beach",
