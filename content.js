@@ -1084,42 +1084,44 @@ window.AUCKLANDIA = {
       "url": "https://www.tuningfork.co.nz/"
     },
     {
-      "id": "ahead-tao-dance-theater-aotea",
-      "isoDate": "2027-03-05",
-      "dateLabel": "Fri 5 Mar",
-      "category": "talks",
-      "title": "TAO Dance Theater",
-      "venue": "Aotea Centre",
-      "suburb": "City Centre",
-      "price": "Ticketed",
-      "verdict": "A breathtaking fusion of minimalist movement and precise choreography.",
-      "tip": "Book via Auckland Live.",
+      "id": "ahead-pil-powerstation-jan2027",
+      "isoDate": "2027-01-20",
+      "dateLabel": "Wed 20 Jan",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Public Image Ltd (PiL)",
+      "venue": "The Powerstation, 33 Mt Eden Rd",
+      "suburb": "Eden Terrace",
+      "price": "Ticketed (R18)",
+      "verdict": "John Lydon’s post-punk pioneers bring their dub-heavy catalogue back to Auckland’s best mid-sized rock room.",
+      "tip": "Book via The Powerstation; doors open 8:00pm (R18 venue).",
       "stamps": [
-        "Auckland Live",
-        "Aotea Centre",
-        "Performance"
+        "Post-punk",
+        "The Powerstation",
+        "R18"
       ],
-      "source": "Auckland Live",
-      "url": "https://www.aucklandlive.co.nz/"
+      "source": "The Powerstation",
+      "url": "https://www.powerstation.net.nz/shows/coming"
     },
     {
-      "id": "ahead-cirque-empire-civic",
-      "isoDate": "2027-03-11",
-      "dateLabel": "Thu 11 Mar",
-      "category": "talks",
-      "title": "Cirque Empire",
-      "venue": "The Civic, 267 Wellesley St W",
-      "suburb": "City Centre",
-      "price": "Ticketed",
-      "verdict": "High-impact circus spectacular taking over the historic Civic theatre stage.",
-      "tip": "Book early for prime stalls seating.",
+      "id": "ahead-theo-parrish-powerstation-mar2027",
+      "isoDate": "2027-03-06",
+      "dateLabel": "Sat 6 Mar",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Theo Parrish: All Night Long",
+      "venue": "The Powerstation, 33 Mt Eden Rd",
+      "suburb": "Eden Terrace",
+      "price": "Ticketed (R18)",
+      "verdict": "Detroit deep-house and vinyl legend marking 30 years of Sound Signature with a marathon all-night set.",
+      "tip": "Rare extended Auckland set — grab tickets early via The Powerstation.",
       "stamps": [
-        "The Civic",
-        "Auckland Live",
-        "Theatre"
+        "Detroit House",
+        "All Night Long",
+        "The Powerstation"
       ],
-      "source": "Auckland Live",
-      "url": "https://www.aucklandlive.co.nz/"
+      "source": "The Powerstation",
+      "url": "https://www.powerstation.net.nz/shows/coming"
     }
   ],
   "anytimePool": [
@@ -1484,6 +1486,46 @@ window.AUCKLANDIA = {
       "url": "https://alehouse.co.nz/"
     },
     {
+      "id": "drink-bon-pinard",
+      "group": "drinking",
+      "category": "food",
+      "title": "Bon Pinard",
+      "venue": "134A Hinemoa St, Birkenhead",
+      "suburb": "Birkenhead",
+      "when": "Wed–Thu 3:00pm–9:45pm, Fri–Sat 2:00pm–10:00pm, Sun 2:00pm–8:00pm (closed Mon–Tue)",
+      "price": "Walk-in",
+      "blurb": "Intimate neighbourhood French wine bar and bottle shop tucked along Hinemoa Street serving small-producer European pours and charcuterie.",
+      "verdict": "Relaxed North Shore neighbourhood bar — proper French wine list, warm hosts, and zero city-centre bustle.",
+      "tip": "Walk in for a late-afternoon glass and cheese board, or pick a bottle off the shelf to take home.",
+      "stamps": [
+        "French wine bar",
+        "Birkenhead",
+        "North Shore"
+      ],
+      "source": "Bon Pinard",
+      "url": "https://www.google.com/maps/search/?api=1&query=Bon+Pinard+134A+Hinemoa+Street+Birkenhead+Auckland"
+    },
+    {
+      "id": "drink-caretaker",
+      "group": "drinking",
+      "category": "food",
+      "title": "Caretaker",
+      "venue": "Downstairs, 40 Customs St East (off Roukai Lane)",
+      "suburb": "City Centre",
+      "when": "Daily 5:00pm–3:00am",
+      "price": "Walk-in",
+      "blurb": "Subterranean New York-style cocktail lounge tucked down a Britomart alley with dim booths, jazz on the speakers, and no printed menu.",
+      "verdict": "One of Auckland’s best late-night drinking rooms — tell the bartender what spirits or flavours you like and they mix to order.",
+      "tip": "No bookings for small groups; slip down the stairs off Roukai Lane early on Fridays or head in late after a gig.",
+      "stamps": [
+        "Basement bar",
+        "Bespoke cocktails",
+        "Late night"
+      ],
+      "source": "Caretaker",
+      "url": "https://www.google.com/maps/search/?api=1&query=Caretaker+40+Customs+Street+East+Auckland"
+    },
+    {
       "id": "eats-pici",
       "group": "eats",
       "category": "food",
@@ -1642,6 +1684,46 @@ window.AUCKLANDIA = {
       ],
       "source": "Eden Noodles",
       "url": "https://www.aucklandnz.com/explore/eden-noodles-cafe"
+    },
+    {
+      "id": "eats-sims-kitchen",
+      "group": "eats",
+      "category": "food",
+      "title": "Sim’s Kitchen",
+      "venue": "1/59 Victoria St, Onehunga",
+      "suburb": "Onehunga",
+      "when": "Tue–Sun 9:00am–2:00pm (closed Mon)",
+      "price": "Under $25",
+      "blurb": "Cult Onehunga Malaysian lunch spot dishing up fragrant nasi lemak with crispy fried chicken, rich curry laksa, and wok-charred nasi goreng.",
+      "verdict": "Proper local favourite — unassuming counter, generous plates, and well worth the lunchtime detour to Onehunga.",
+      "tip": "Go before 1:30pm (they close sharp at 2pm) and order the nasi lemak with fried chicken combo.",
+      "stamps": [
+        "Malaysian",
+        "Onehunga",
+        "Under $25"
+      ],
+      "source": "Sim’s Kitchen",
+      "url": "https://simskitchenonehunga.co.nz/"
+    },
+    {
+      "id": "eats-ghost-street",
+      "group": "eats",
+      "category": "food",
+      "title": "Ghost Street",
+      "venue": "Basement level, Tuawhiti Lane, 27 Galway St",
+      "suburb": "City Centre",
+      "when": "Mon–Sat 5:30pm–8:30pm, Sun 5:30pm–8:00pm",
+      "price": "$$",
+      "blurb": "Subterranean Britomart eatery inspired by Beijing’s Ghost Street, serving hand-pulled Xi’an biang biang noodles, wontons, and cumin lamb.",
+      "verdict": "Tucked below street level with big northern Chinese flavours and quick counter-side energy — ideal before a gig or film downtown.",
+      "tip": "Grab a seat at the kitchen counter and order the biang biang noodles alongside the spicy pork wontons.",
+      "stamps": [
+        "Underground eatery",
+        "Xi’an noodles",
+        "Britomart"
+      ],
+      "source": "Ghost Street",
+      "url": "https://www.google.com/maps/search/?api=1&query=Ghost+Street+27+Galway+Street+Britomart+Auckland"
     },
     {
       "id": "books-unity-books",

@@ -77,12 +77,16 @@ export const LIVE_SOURCES = [
   { name: 'The Tuning Fork', category: 'E: Major/Indie/Festivals', url: 'https://www.tuningfork.co.nz/', limit: 2400 },
   { name: 'Q Theatre', category: 'E: Major/Indie/Festivals', url: 'https://www.qtheatre.co.nz/', limit: 2200 },
   { name: 'The Basement (Basement Theatre)', category: 'E: Major/Indie/Festivals (Underground Comedy/Music/Theatre)', url: 'https://basementtheatre.co.nz/', limit: 2400 },
+  { name: 'The Classic: Comedy Club', category: 'E: Major/Indie/Festivals (Stand-up Comedy — cool/sharp acts only)', url: 'https://www.comedy.co.nz/', limit: 2000 },
+  { name: 'Dolphin Theatre (Onehunga)', category: 'E: Major/Indie/Festivals (Community Theatre — no musicals/pantomime)', url: 'https://dolphintheatre.org.nz/', limit: 1800 },
   { name: 'NZIFF', category: 'E: Major/Indie/Festivals', url: 'https://www.nziff.co.nz/', limit: 2200 },
+  { name: 'Auckland Council Movies in Parks', category: 'D: Summer Outdoor Film (Dec–Apr — cult/classic/adult-friendly films)', url: 'https://ourauckland.aucklandcouncil.govt.nz/movies-in-parks/movies/', limit: 2000, activeMonths: [12, 1, 2, 3, 4] },
+  { name: 'Auckland Studio Potters (Big Clay Day Out)', category: 'C: Art/Craft (Annual Dec Pottery Fair & Ceramics)', url: 'https://www.ceramics.co.nz/events', limit: 1800 },
   { name: 'Auckland Arts Festival', category: 'E: Seasonal Festival (Feb–Mar)', url: 'https://www.aaf.co.nz/', limit: 2400, activeMonths: [2, 3] },
   { name: 'Auckland Writers Festival', category: 'E: Seasonal Festival (Apr–May)', url: 'https://www.writersfestival.co.nz/', limit: 2400, activeMonths: [4, 5] },
   { name: 'Auckland Fringe Festival', category: 'E: Seasonal Festival (Aug–Sep)', url: 'https://aucklandfringe.co.nz/', limit: 2400, activeMonths: [8, 9] },
 
-  // Core Aucklandia Pillars (preserved alongside the 31 verified sources)
+  // Core Aucklandia Pillars (preserved alongside the verified sources)
   { name: 'Objectspace Exhibitions', category: 'Core Pillar', url: 'https://www.objectspace.org.nz/exhibitions/', limit: 2000 },
   { name: 'Gow Langsford Gallery', category: 'Core Pillar', url: 'https://gowlangsfordgallery.co.nz/', limit: 1800 },
   { name: 'Central Flea Market', category: 'Core Pillar', url: 'https://www.centralflea.com/', limit: 1800 },
@@ -376,7 +380,8 @@ export function normalizeBookAhead(items, refIso) {
       const isoDate = resolveBookAheadIso(ev, refIso);
       return isoDate ? { ...ev, isoDate } : { ...ev };
     })
-    .filter(ev => !ev.isoDate || !refIso || ev.isoDate >= refIso);
+    .filter(ev => !ev.isoDate || !refIso || ev.isoDate >= refIso)
+    .filter(ev => !checkHardExclusions(ev));
 }
 
 function parseUntilDateIso(whenStr) {
@@ -1046,10 +1051,17 @@ const HARD_EXCLUSION_RULES = [
     }
   },
   {
-    name: 'generic mainstream touring (tribute/jukebox)',
+    name: 'generic mainstream touring (tribute/musicals/crossover)',
     test(ev) {
-      const text = `${ev.title || ''} ${ev.blurb || ''}`;
-      return /\b(?:tribute\s+(?:band|show|act|night)|jukebox\s+musical|symphony\s+pop\s+crossover)\b/i.test(text);
+      const text = normalizeMatchText(`${ev.title || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`);
+      return /\b(?:tribute\s+(?:band|show|act|night)|musicals|musical\s+(?:theat(?:re|er)|show|comedy|production|spectacular|extravaganza|revue|adaptation|classic)|jukebox\s+musical|broadway\s+(?:musical|hit|show)|west\s+end\s+musical|rock\s+musical|pantomime|symphony\s+pop\s+crossover)\b/i.test(text);
+    }
+  },
+  {
+    name: 'family-oriented / kids-only show',
+    test(ev) {
+      const text = normalizeMatchText(`${ev.title || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`);
+      return /\b(?:family[- ]oriented|family\s+(?:show|spectacular|musical|entertainment)|kids[- ]?only|children'?s\s+(?:show|theatre|theater|musical)|school\s+holiday\s+(?:camp|show|programme))\b/i.test(text);
     }
   },
   {
@@ -1060,11 +1072,12 @@ const HARD_EXCLUSION_RULES = [
     }
   },
   {
-    name: 'blocked genre: dance / movement / circus',
+    name: 'blocked genre: dance / movement / circus / cirque',
     test(ev) {
-      // Note: deliberately avoids false positives on electronic/indie "dance-punk" or "dance floor"
-      const text = normalizeMatchText(`${ev.title || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`);
-      return /\b(?:contemporary\s+dance|ballet|choreograph(?:y|er|ed)|dance[- ]theatre|dance[- ]led|aerial(?:ist|s)?|acrobat(?:ics|s)?|circus|physical\s+theatre|dance\s+(?:show|performance|company|piece|work|production|recital|festival|collective|solo))\b/i.test(text);
+      // Strip safe electronic/indie music idioms ("dance-punk", "dancefloor", "dance floor", "dance music") before checking
+      const raw = normalizeMatchText(`${ev.title || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`);
+      const text = raw.replace(/\b(?:dance[- ]?punk|dance[- ]?floor|dance\s+music|indie\s+dance)\b/gi, '');
+      return /\b(?:dance|dancing|dancer(?:s)?|ballet|choreograph(?:y|er|ed)|aerial(?:ist|s)?|acrobat(?:ics|s)?|trapeze|circus|cirque(?:\s+du\s+soleil)?|physical\s+theat(?:re|er)|ballroom|flamenco|tango|salsa\s+class)\b/i.test(text);
     }
   },
   {
@@ -1674,6 +1687,11 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
 
   if (!Array.isArray(data.bookAhead) || data.bookAhead.length < 4) {
     errors.push(`bookAhead must have at least 4 upcoming items (got ${data.bookAhead?.length ?? 0})`);
+  } else {
+    for (const ba of data.bookAhead) {
+      const blocked = checkHardExclusions(ba);
+      if (blocked) errors.push(`bookAhead: ${blocked}`);
+    }
   }
   if (!Array.isArray(data.anytime) || data.anytime.length !== 12) {
     errors.push(`anytime (Always good) must contain exactly 12 cards (got ${data.anytime?.length ?? 0})`);
@@ -2028,9 +2046,10 @@ ADDITIONAL HARD RULES:
    "addEvents", "removeEventIds", "bookAhead", "articles", "usedBuzzword", "newBuzzwords"
 2. "addEvents": array of ALL standout NEW verified dated events (typically 8–16 items) to add inside ${nz.todayIso}..${nz.horizonEndIso}:
    - IMPORTANT: Do NOT stop adding events just because a date already has 2 existing listings! Many preserved slots are ongoing galleries or routine Always Good pubs/walks. Actively harvest EVERY standout dated gig, experimental/synth/jazz show (especially from Audio Foundation, UnderTheRadar RSS, BIG FAN, The Tuning Fork, CJC), exhibition opening, hands-on workshop, talk/maker night, and full-dome/light/film event visible in LIVE_AUCKLAND_SOURCE_SNAPSHOTS that is NOT already in EXISTING_PRESERVED_EVENTS!
-   - Apply CURATION_SPEC.md Parts 3–5 strictly before adding any candidate:
-     * Auto-discard online-only webinars (unless tied to an in-person Auckland watch party), corporate sales/property/crypto/MLM/B2B pitches, generic weekly pub quizzes / routine karaoke / kids school holiday camps / generic club theme nights, tribute bands / jukebox musicals, sold-out events, and ALL blocklisted genres/content (dance/ballet/choreography/aerial/circus/physical theatre, cabaret/burlesque/vaudeville/spiegeltent, risqué/nudity/erotic/kink/fetish/strip).
-     * CRITICAL R18 RULE: Do NOT reject gigs solely for an R18 liquor-license tag (Powerstation, Tuning Fork, Double Whammy, Neck of the Woods) — only reject if the description triggers the blocklist above.
+   - Apply CURATION_SPEC.md Parts 3–5 strictly before adding any candidate (in BOTH "addEvents" AND "bookAhead"):
+     * Auto-discard online-only webinars (unless tied to an in-person Auckland watch party), corporate sales/property/crypto/MLM/B2B pitches, generic weekly pub quizzes / routine karaoke / family-oriented or kids-only shows / school holiday camps / generic club theme nights, tribute bands, sold-out events, and ALL blocklisted genres/content: NO Dance of any kind (contemporary dance, dance theater/theatre, ballet, choreography, physical theatre), NO Circus or Cirque du Soleil (cirque, aerial, acrobatics, trapeze, spiegeltent), NO Cabaret/Burlesque/Vaudeville, NO Musicals/Pantomime, and NO risqué/nudity/erotic/kink/fetish/strip content.
+     * Venue nuance: For The Classic: Comedy Club, only pick acts/lineups that sound genuinely interesting, sharp, or cool (skip generic tourist showcases). For Movies in Parks (summer), prioritise cult, classic, or adult-friendly outdoor films (skip kids-only cartoons).
+     * CRITICAL R18 RULE: Do NOT reject gigs solely for an R18 liquor-license tag (Powerstation, Tuning Fork, Double Whammy, Neck of the Woods, The Classic) — only reject if the description triggers the blocklist above.
      * Score candidates using the 10-Point "Aucklandia Score" Rubric (7+ strong, 5–6 quiet-day backups, <5 dropped) PLUS stackable **+2 Synth & Projection Mapping Auto-Boost** (synth/modular/darkwave/ModFest, projection mapping/360° full-dome/Stardome/VJ/light installations) and **+2 Weird & Smart Festival Gem Boost**.
      * Actively close every gap listed in WEEK_1_MIX_AUDIT below (underground/synth/indie music, artist-run spaces, talks/tech/makers, hands-on craft/workshops/markets, indie film/full-dome/wildcards, <=50% central, >=3 outer-suburb picks, and Festival Cap <=3 per single festival).
      * Deduplicate events appearing on multiple platforms (e.g. BIG FAN shows listed on both UTR and RA).

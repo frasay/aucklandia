@@ -70,14 +70,18 @@ Run this five-step workflow every week via `scripts/curate.mjs`:
 | 25 | **The Tuning Fork** | `https://www.tuningfork.co.nz/` | Intimate international indie, alt-folk, shoegaze, touring cult comedy | HTML/JS scrape (exclude generic theme parties) |
 | 26 | **Q Theatre** | `https://www.qtheatre.co.nz/` | High-concept indie theatre, alt-comedy, AAF & May Comedy Fest hub | Apply strict Part 3 content blocklist |
 | 27 | **The Basement (Basement Theatre)** | `https://basementtheatre.co.nz/` | Underground comedy, live music, offbeat emerging indie theatre, Fringe hub | Shopify HTML; apply strict Part 3 blocklist |
-| 28 | **NZIFF (Year-Round + Festival)** | `https://www.nziff.co.nz/` | Main festival (**Jul–Aug**) + year-round **NZIFF Presents** cult restorations & indie docs | Crawl weekly year-round; ramp up Jun–Aug |
+| 28 | **The Classic: Comedy Club** | `https://www.comedy.co.nz/` | Stand-up comedy (321 Queen St) — curate only when the act/lineup sounds interesting, sharp, or cool | HTML scrape (skip generic tourist showcases) |
+| 29 | **Dolphin Theatre** | `https://dolphintheatre.org.nz/` | Onehunga independent/community theatre (12 Spring St) | Squarespace HTML (exclude musicals & pantomimes) |
+| 30 | **NZIFF (Year-Round + Festival)** | `https://www.nziff.co.nz/` | Main festival (**Jul–Aug**) + year-round **NZIFF Presents** cult restorations & indie docs | Crawl weekly year-round; ramp up Jun–Aug |
+| 31 | **Auckland Studio Potters (Big Clay Day Out)** | `https://www.ceramics.co.nz/events` | Annual early-December **Big Clay Day Out** pottery fair (Onehunga) + ceramics open days/workshops | Clean HTML scrape (peak: Nov–Dec) |
 
-**Seasonal Festival Monitors (Auto-Activated During Active Months):**
+**Seasonal Festival & Summer Monitors (Auto-Activated During Active Months):**
 | # | Festival | URL | Active Window | Target Highlights |
 | :--- | :--- | :--- | :--- | :--- |
-| 29 | **Te Ahurei Toi o Tāmaki \| Auckland Arts Festival** | `https://www.aaf.co.nz/` | **Feb–Mar** *(Festival: March)* | Weird/high-concept theatre, live-scored cinema, international indie music, sound/light installations, free talks |
-| 30 | **Auckland Writers Festival Waituhi o Tāmaki** | `https://www.writersfestival.co.nz/` | **Apr–May** *(Festival: May)* | Offbeat non-fiction, music/culture/science/tech thinkers, *Plot Twist* & *Streetside: Britomart*, free sessions |
-| 31 | **Auckland Fringe Festival** | `https://aucklandfringe.co.nz/` | **Aug–Sep** *(verify dates annually)* | Weird DIY theatre, absurd character comedy, site-specific oddities, spoken word, experimental music |
+| 32 | **Auckland Council Movies in Parks** | `https://ourauckland.aucklandcouncil.govt.nz/movies-in-parks/movies/` | **Dec–Apr** *(Summer)* | Free outdoor screenings in Auckland parks — prioritise cult, classic, and adult-friendly films (skip kids-only cartoons) |
+| 33 | **Te Ahurei Toi o Tāmaki \| Auckland Arts Festival** | `https://www.aaf.co.nz/` | **Feb–Mar** *(Festival: March)* | Weird/high-concept theatre, live-scored cinema, international indie music, sound/light installations, free talks (strictly NO dance, cirque, cabaret, or musicals) |
+| 34 | **Auckland Writers Festival Waituhi o Tāmaki** | `https://www.writersfestival.co.nz/` | **Apr–May** *(Festival: May)* | Offbeat non-fiction, music/culture/science/tech thinkers, *Plot Twist* & *Streetside: Britomart*, free sessions |
+| 35 | **Auckland Fringe Festival** | `https://aucklandfringe.co.nz/` | **Aug–Sep** *(verify dates annually)* | Weird DIY theatre, absurd character comedy, site-specific oddities, spoken word, experimental music |
 
 ### Category F: Rotating Regular Markets & Pop-Ups (Anti-Repetition Pool)
 To prevent back-to-back issues from listing the same 2–3 markets every weekend, `getRecurringFixturesForDate()` in `scripts/curate.mjs` deterministically rotates **1 Saturday + 1 Sunday weekly market** across regions and surfaces **monthly standouts** only on their exact scheduled weekend:
@@ -92,23 +96,25 @@ To prevent back-to-back issues from listing the same 2–3 markets every weekend
 
 ## PART 3: HARD EXCLUSIONS & CONTENT GUARDRAILS
 
-Auto-discard any scraped event matching these criteria **before scoring** (enforced both in the curation prompt and deterministically via `checkHardExclusions()` in `scripts/curate.mjs`):
+Auto-discard any scraped event (in **both** `events` and `bookAhead`) matching these criteria **before scoring** (enforced both in the curation prompt and deterministically via `checkHardExclusions()` in `scripts/curate.mjs`):
 
 ### 1. Logistics & Spam Exclusions
 * **Wrong location / online-only:** Must be physically in Auckland / wider Tāmaki Makaurau (or immediate day-trip proximity like Waiheke, Helensville, Matakana, Leigh). No remote-only webinars (unless tied to an in-person Auckland watch party).
 * **Corporate & sales pitches:** No property investment seminars, crypto shills, MLM/B2B lead-gen networking breakfasts, or generic corporate conferences.
-* **Generic fillers:** No routine pub quizzes, generic karaoke, kids-only school holiday camps, or generic club theme nights (*"2000s Pop Appreciation Party"*).
-* **Generic mainstream touring:** No tribute bands, jukebox musicals, mainstream country touring acts, or corporate symphony pop crossovers.
+* **Generic fillers & family/kids shows:** No routine pub quizzes, generic karaoke, family-oriented spectaculars, kids/children's shows, school holiday camps, pantomimes, or generic club theme nights (*"2000s Pop Appreciation Party"*).
+* **Generic mainstream touring:** No tribute bands, mainstream country touring acts, or corporate symphony pop crossovers.
 * **Sold-out events:** Verify ticket availability before featuring.
 
-### 2. Strict Genre & Content Blocklist
+### 2. Strict Genre & Content Blocklist (Zero Exceptions — Calendar & Book Ahead)
 Automatically reject any show whose tags, title, synopsis, or content warnings match:
-* **No Dance / Movement-Led Shows:** `dance`, `contemporary dance`, `ballet`, `choreography`, `dance-theatre`, `aerial`, `acrobatics`, `circus`, `dance-led physical theatre`.
-* **No Cabaret / Burlesque / Variety:** `cabaret`, `burlesque`, `boylesque`, `vaudeville`, `spiegeltent`, `circus cabaret`, `variety cabaret`, `drag cabaret`, `late-night cabaret`.
+* **No Dance (Completely):** `dance`, `dance theater`, `dance theatre`, `contemporary dance`, `ballet`, `choreography`, `dance-led`, `ballroom`, `tango`, `flamenco`, `salsa`, `tap dance`, `physical theatre`. *(Only spare electronic/indie music terms like `dance-punk` or `dancefloor`.)*
+* **No Circus or Cirque du Soleil:** `circus`, `cirque`, `cirque du soleil`, `aerial`, `acrobatics`, `trapeze`, `spiegeltent`.
+* **No Cabaret / Burlesque / Variety:** `cabaret`, `burlesque`, `boylesque`, `vaudeville`, `circus cabaret`, `variety cabaret`, `drag cabaret`, `late-night cabaret`.
+* **No Musicals:** `musical`, `musicals`, `musical theatre`, `musical theater`, `jukebox musical`, `broadway musical`, `west end musical`, `pantomime`.
 * **No Risqué / Nude / Shock-Value Content:** `nudity`, `full frontal`, `partial nudity`, `nude`, `risqué`, `raunchy`, `erotic`, `sexual content`, `kink`, `fetish`, `strip`, `explicit adult cabaret`.
 
 > **CRITICAL TECHNICAL RULE — Liquor License vs. Content Rating:**  
-> Do **NOT** auto-reject events simply for carrying an `R18` ticket tag. Most Auckland live music venues (Powerstation, Tuning Fork, Double Whammy, Neck of the Woods) tag gigs `R18` solely for liquor licensing. Only reject `R18` events if the **description or content advisory** triggers the dance, cabaret, or risqué/nudity keywords above.
+> Do **NOT** auto-reject events simply for carrying an `R18` ticket tag. Most Auckland live music venues (Powerstation, Tuning Fork, Double Whammy, Neck of the Woods) tag gigs `R18` solely for liquor licensing. Only reject `R18` events if the **description or content advisory** triggers the dance, circus/cirque, cabaret, musical, or risqué/nudity keywords above.
 
 ---
 
