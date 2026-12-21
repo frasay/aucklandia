@@ -293,11 +293,8 @@ export function pickFooterSlogan(nzDate, weekEvents = [], sloganPath = path.join
     }
 
     const candidates = [];
-    if ((counts.talks || 0) + (counts.art || 0) >= 3) {
-      candidates.push('Stay curious. Show up.');
-    }
     if ((counts.walks || 0) + (counts.markets || 0) >= 2) {
-      candidates.push('Put your shoes on. Go see what’s on.');
+      candidates.push('Put your shoes on.');
     }
     if ((counts.music || 0) >= 4) {
       candidates.push('Turn up for the good stuff.', 'Your couch will still be there later.');

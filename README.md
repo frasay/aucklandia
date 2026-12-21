@@ -26,7 +26,7 @@ An independent, twice-weekly cultural guide to what's on in Tāmaki Makaurau / A
 | `DESIGN_SYSTEM.md` | Locked brand, colour, typography, iconography, and tone spec (synced with Google Drive `/Style guides/aucklandia`). |
 | `TONE_OF_VOICE.md` | Editorial voice guide for Weekly Roundup updates, `/roundup/`, and newsletters (brief, friendly, searchable GOV.UK plain English, zero metaphors, 1 deadpan buzzword per issue, `Fact / Number of the week`, 80/20 sign-offs). |
 | `buzzbank.json` | Live state for the Weekly Roundup deadpan buzzword bank — auto-removes every buzzword once used, replenishes fresh terms weekly (keeping ~8 active), retires terms unused > 90 days, and syncs Section 8 of `TONE_OF_VOICE.md`. |
-| `sloganbank.json` | Permanent tagline (*Good things happen when you go outside.*) plus 8 event-matched sign-offs used under the 80/20 rule in `scripts/build-newsletter.mjs`. |
+| `sloganbank.json` | Permanent tagline (*Good things happen when you go outside.*) plus 5 event-matched sign-offs used under the 80/20 rule in `scripts/build-newsletter.mjs`. |
 | `UPDATE_PLAYBOOK.md` | Editorial voice rules, 8 pillars, Always Good pool, and twice-weekly update workflow. |
 | `CNAME` & `.nojekyll` | Custom domain (`aucklandia.com`) and static GitHub Pages configuration. |
 | `assets/` | Official **Curtain Slide Disc** trademark mark (`logo-curtain-slide.svg`, full-bleed `favicon.svg`, `logo-512.png`), `og-card.png` (`1200×630` social/schema card), Weekly Roundup `harbour.svg`, and the official 8-piece Auckland fine-line illustration suite (`assets/illustrations/`). |

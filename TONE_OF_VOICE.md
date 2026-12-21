@@ -138,15 +138,12 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 ---
 
 ## 9. Sign-Off Slogans (80/20 Rule)
-Managed in [`sloganbank.json`](sloganbank.json). Use **Good things happen when you go outside.** roughly **80% of the time** (4 in 5 editions). Roughly **20% of the time** (1 in 5 editions), swap in one of these 8 lines that best fits what is on that week:
+Managed in [`sloganbank.json`](sloganbank.json). Use **Good things happen when you go outside.** roughly **80% of the time** (4 in 5 editions). Roughly **20% of the time** (1 in 5 editions), swap in one of these 5 lines that best fits what is on that week:
 
 1. Go to more things.
-2. Stay curious. Show up.
-3. Turn up for the good stuff.
-4. Pick one thing and actually go.
-5. Put your shoes on. Go see what’s on.
-6. Less scrolling, more leaving the house.
-7. Your couch will still be there later.
-8. You live in a good city. Use it.
+2. Turn up for the good stuff.
+3. Put your shoes on.
+4. Your couch will still be there later.
+5. You live in a good city. Use it.
 
 
