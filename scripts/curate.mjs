@@ -55,18 +55,30 @@ export const LIVE_SOURCES = [
   { name: 'The Button Factory', category: 'B: Talks/Tech/Makers', url: 'https://thebuttonfactory.co.nz/', limit: 2000 },
   { name: 'Unity Books Auckland (filter: Auckland / 19 High St only)', category: 'B: Talks/Tech/Makers', url: 'https://www.unitybooks.co.nz/news-and-events', limit: 2000 },
 
-  // Category C: Indie Art, Craft Workshops & Artist-Run Spaces (Year-Round)
+  // Category C: Indie Art, Contemporary Galleries, Craft Workshops & Artist-Run Spaces (Year-Round)
   { name: 'RM Gallery & Project Space', category: 'C: Art/Craft', url: 'https://rm.org.nz/', limit: 1600 },
+  { name: 'Artspace Aotearoa', category: 'C: Art/Craft', url: 'https://artspace-aotearoa.nz/', limit: 1800 },
   { name: 'Gus Fisher Gallery', category: 'C: Art/Craft', url: 'https://gusfishergallery.auckland.ac.nz/', limit: 1800 },
   { name: 'Studio One Toi Tū', category: 'C: Art/Craft', url: 'https://www.studioone.org.nz/', limit: 2000 },
   { name: 'Te Tuhi', category: 'C: Art/Craft', url: 'https://tetuhi.art/', limit: 1800 },
   { name: 'DEPOT Artspace', category: 'C: Art/Craft', url: 'https://depot.org.nz/depot-whats-on/', limit: 2000 },
   { name: 'Te Uru', category: 'C: Art/Craft', url: 'https://teuru.org.nz/pages/exhibitions-events', limit: 2000 },
   { name: 'Corban Estate Arts Centre', category: 'C: Art/Craft', url: 'https://ceac.org.nz/', limit: 2000 },
+  { name: 'Two Rooms', category: 'C: Art/Craft', url: 'https://tworooms.co.nz/', limit: 1600 },
+  { name: 'Melanie Roger Gallery', category: 'C: Art/Craft', url: 'https://melanierogergallery.com/exhibitions/', limit: 1600 },
+  { name: 'Anna Miles Gallery', category: 'C: Art/Craft', url: 'https://annamilesgallery.com/exhibitions/', limit: 1600 },
+  { name: 'Fresh Gallery Ōtara', category: 'C: Art/Craft', url: 'https://ourauckland.aucklandcouncil.govt.nz/pages/community-venues/fresh-gallery-otara/', limit: 1600 },
+  { name: 'Ivan Anthony Gallery', category: 'C: Art/Craft', url: 'https://www.ivananthony.com/', limit: 1600 },
+  { name: 'NorthArt', category: 'C: Art/Craft', url: 'https://northart.co.nz/events/', limit: 1800 },
+  { name: 'Sanderson Contemporary', category: 'C: Art/Craft', url: 'https://sanderson.co.nz/', limit: 1600 },
+  { name: 'Starkwhite', category: 'C: Art/Craft', url: 'https://starkwhite.co.nz/', limit: 1600 },
 
-  // Category D: Indie Film, Full-Dome Projection & Light Art (Year-Round)
+  // Category D: Indie & Boutique Film, Full-Dome Projection & Light Art (Year-Round)
   { name: 'The Hollywood Avondale', category: 'D: Film/Projection/Light', url: 'https://www.hollywoodavondale.nz/', limit: 2600, jsRendered: true },
   { name: 'Academy Cinemas', category: 'D: Film/Projection/Light', url: 'https://www.academycinemas.co.nz/', limit: 2200, jsRendered: true },
+  { name: 'The Lido Cinema (Epsom)', category: 'D: Film/Projection/Light', url: 'https://www.lido.co.nz/', limit: 1800 },
+  { name: 'The Capitol Cinema (Balmoral)', category: 'D: Film/Projection/Light', url: 'https://www.capitol.co.nz/', limit: 1800 },
+  { name: 'The Bridgeway Cinema (Northcote Point)', category: 'D: Film/Projection/Light', url: 'https://www.bridgeway.co.nz/', limit: 1800 },
   { name: 'Auckland Film Society', category: 'D: Film/Projection/Light', url: 'https://www.nzfilmsociety.org.nz/', limit: 2000 },
   { name: 'Te Whatu Stardome', category: 'D: Film/Projection/Light', url: 'https://www.stardome.org.nz/', limit: 2200 },
   { name: 'MOTAT', category: 'D: Film/Projection/Light', url: 'https://www.motat.nz/', limit: 2200 },

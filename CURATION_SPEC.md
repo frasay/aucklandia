@@ -40,22 +40,34 @@ Run this five-step workflow every week via `scripts/curate.mjs`:
 | 10 | **The Button Factory** | `https://thebuttonfactory.co.nz/` | CreativeMornings Auckland, craft/sewing workshops, indie gigs | HTML / WordPress scrape |
 | 10b | **Unity Books Auckland** | `https://www.unitybooks.co.nz/news-and-events` | In-person author talks, book launches, literary evenings at 19 High St | HTML scrape (strictly filter: Auckland / 19 High St only — exclude Wellington) |
 
-### Category C: Indie Art, Craft Workshops & Artist-Run Spaces (Year-Round)
+### Category C: Indie Art, Contemporary Galleries, Craft Workshops & Artist-Run Spaces (Year-Round)
 | # | Source | URL | Best For | Crawl Method |
 | :--- | :--- | :--- | :--- | :--- |
 | 11 | **RM Gallery & Project Space** | `https://rm.org.nz/` | NZ’s longest-running artist-run space (Samoa House Lane) | HTML / WordPress feed |
+| 11b | **Artspace Aotearoa** | `https://artspace-aotearoa.nz/` | Contemporary art exhibitions, late nights & public talks (292 K’ Road) | HTML scrape *(note: the old NZ Film Archive branch at 300 K’ Rd closed in 2015)* |
 | 12 | **Gus Fisher Gallery** | `https://gusfishergallery.auckland.ac.nz/` | Contemporary art, artist kōrero, experimental film screenings | HTML scrape |
 | 13 | **Studio One Toi Tū** | `https://www.studioone.org.nz/` | Ponsonby ceramics, printmaking, craft workshops & pop-ups | HTML / WordPress scrape |
 | 14 | **Te Tuhi** | `https://tetuhi.art/` | Pakuranga contemporary art, book fairs, carving/wānanga | HTML / WordPress scrape |
 | 15 | **DEPOT Artspace** | `https://depot.org.nz/depot-whats-on/` | Devonport ceramic workshops, First Thursdays, indie exhibitions | HTML / WordPress scrape |
 | 16 | **Te Uru** | `https://teuru.org.nz/pages/exhibitions-events` | Titirangi contemporary art, adult workshops, talks | HTML / Shopify-backed scrape |
 | 17 | **Corban Estate Arts Centre** | `https://ceac.org.nz/` | Henderson galleries, hands-on craft workshops, open studios | Clean HTML scrape |
+| 17b | **Two Rooms** | `https://tworooms.co.nz/` | Warehouse contemporary art exhibitions (16 Putiki St, Grey Lynn) | HTML / WordPress scrape |
+| 17c | **Melanie Roger Gallery** | `https://melanierogergallery.com/exhibitions/` | Contemporary NZ & Australian art openings (444 K’ Road, Newton) | Clean HTML scrape |
+| 17d | **Anna Miles Gallery** | `https://annamilesgallery.com/exhibitions/` | Contemporary art, ceramics & photography (10/30 Upper Queen St) | HTML / WordPress scrape |
+| 17e | **Fresh Gallery Ōtara** | `https://ourauckland.aucklandcouncil.govt.nz/pages/community-venues/fresh-gallery-otara/` | Contemporary Pasifika & South Auckland art, talks & workshops (Ōtara) | Clean HTML scrape |
+| 17f | **Ivan Anthony Gallery** | `https://www.ivananthony.com/` | Contemporary NZ art exhibitions (564 Great North Rd, Grey Lynn) | Clean HTML scrape |
+| 17g | **NorthArt** | `https://northart.co.nz/events/` | North Shore public contemporary art gallery (1 Ernie Mays St, Northcote) | HTML / WordPress scrape |
+| 17h | **Sanderson Contemporary** | `https://sanderson.co.nz/` | Contemporary NZ art exhibitions (Osborne Lane, Newmarket) | Clean HTML scrape |
+| 17i | **Starkwhite** | `https://starkwhite.co.nz/` | Interdisciplinary contemporary art (94 Newton Rd, Eden Terrace) | HTML / WordPress scrape |
 
-### Category D: Indie Film, Full-Dome Projection & Light Art (Year-Round)
+### Category D: Indie & Boutique Film, Full-Dome Projection & Light Art (Year-Round)
 | # | Source | URL | Best For | Crawl Method |
 | :--- | :--- | :--- | :--- | :--- |
 | 18 | **The Hollywood Avondale** | `https://www.hollywoodavondale.nz/` | 35mm cult screenings, movie marathons, indie live shows | HTML scrape (Wix) |
 | 19 | **Academy Cinemas** | `https://www.academycinemas.co.nz/` | $5 Wednesdays, arthouse/cult retrospectives, Q&As | HTML / JS scrape |
+| 19b | **The Lido Cinema** | `https://www.lido.co.nz/` | Epsom boutique arthouse, festival screenings & Q&As (427 Manukau Rd) | HTML / JS scrape |
+| 19c | **The Capitol Cinema** | `https://www.capitol.co.nz/` | Heritage Balmoral boutique cinema, indie & cult screenings (610 Dominion Rd) | HTML / JS scrape |
+| 19d | **The Bridgeway Cinema** | `https://www.bridgeway.co.nz/` | Northcote Point boutique cinema, arthouse & NZIFF venue (122 Queen St) | HTML / JS scrape |
 | 20 | **Auckland Film Society** | `https://www.nzfilmsociety.org.nz/` | Curated Monday world/classic cinema (public screenings marked) | Static HTML scrape (seasonal) |
 | 21 | **Te Whatu Stardome** | `https://www.stardome.org.nz/` | 360° full-dome projection shows, astronomy visuals, live AV nights | Clean HTML scrape (Epsom) |
 | 22 | **MOTAT** | `https://www.motat.nz/` | Nocturnal light installations (e.g. La Lumiere), science/tech late nights | Clean HTML scrape (Western Springs) |
