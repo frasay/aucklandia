@@ -5,27 +5,10 @@
 - Website: https://aucklandia.com/
 - Weekly Roundup: https://aucklandia.com/roundup/
 - Edition: December 2026
-- Last updated: 21 Dec 2026 (2026-12-21)
-- Curated horizon (21 days): 21 Dec–10 Jan (2026-12-21 to 2027-01-10)
+- Last updated: 22 Dec 2026 (2026-12-22)
+- Curated horizon (21 days): 22 Dec–11 Jan (2026-12-22 to 2027-01-11)
 
 ## 21-Day Auckland Events Calendar
-
-### Mon 21 Dec (2026-12-21)
-
-- **MOTAT Christmas Lights (Final Night)** (Markets & pop-ups)
-  - When: 2026-12-21 · 8:00pm–11:00pm
-  - Where: MOTAT, 805 Great North Rd (Western Springs, Auckland)
-  - Cost: From $5
-  - Summary: Last night of MOTAT’s evening lights programme with lit heritage buildings, night tram rides, and food stalls. Well-run evening outing with heritage trams running after dark and plenty of outdoor space across the Great North Rd site.
-  - Practical tip: Book timed tickets online in advance — the final night fills early, and parking on Great North Rd is limited.
-  - Official link (MOTAT): https://www.motat.nz/events/christmas-lights-2026/
-- **Urbanaut Brewing Co. Taproom & Burgernaut** (Bars & kai)
-  - When: 2026-12-21 · From 4:00pm
-  - Where: 597 New North Rd, Kingsland (Kingsland, Auckland)
-  - Cost: Walk-in
-  - Summary: Fresh craft pours straight from the Kingsland brewhouse alongside Burgernaut smashburgers. Straightforward Monday evening option when many hospitality rooms are closed — reliable taps and crisp non-alcoholic choices.
-  - Practical tip: Kingsland Taproom opens at 4pm on Mondays; take the Western Line train to Kingsland Station.
-  - Official link (Urbanaut Brewing Co.): https://www.urbanautbeer.com/
 
 ### Tue 22 Dec (2026-12-22)
 
@@ -333,6 +316,13 @@
   - Summary: Explore rotating contemporary exhibitions showcasing emerging Auckland makers. Quiet, inspiring, and completely free in the heart of Ponsonby.
   - Practical tip: Drop by anytime during gallery hours; no booking needed.
   - Official link (Studio One Toi Tū): https://www.studioone.org.nz/
+- **Auckland Founders & Builders Meetup** (Talks & comedy)
+  - When: 2027-01-06 · 5:30pm
+  - Where: Cracker Bay, 58 Gaunt Street (Wynyard Quarter, Auckland)
+  - Cost: Free
+  - Summary: An informal evening gathering for Auckland product builders, designers, and startup founders overlooking the Waitematā. Great conversation and local tech insights without the corporate slide decks.
+  - Practical tip: RSVP via Luma; casual drop-ins welcome from 5:30pm.
+  - Official link (Luma Auckland): https://lu.ma/auckland
 
 ### Thu 7 Jan (2027-01-07)
 
@@ -409,6 +399,23 @@
   - Practical tip: Easily accessible via train or a short walk from Mt Eden Road.
   - Official link (Maungawhau Market): https://villagesquare.org.nz/maungawhau-market
 
+### Mon 11 Jan (2027-01-11)
+
+- **Hackland Weekly Maker Tour & Open Night** (Talks & comedy)
+  - When: 2027-01-11 · 6:00pm
+  - Where: Hackland Studios, 2 Taylors Rd (Morningside, Auckland)
+  - Cost: Free
+  - Summary: Explore Morningside's community workshop space featuring electronics benches, 3D printers, woodworking, and textiles gear. An inspiring look inside one of Auckland's best grassroots maker collectives.
+  - Practical tip: Meet at the main workshop entrance at 6:00pm; all curious makers welcome.
+  - Official link (Hackland Makerspace): https://www.hackland.nz/
+- **Stardome 360° Full-Dome Planetarium Experience** (Film)
+  - When: 2027-01-11 · 7:00pm
+  - Where: Te Whatu Stardome, 670 Manukau Rd (Epsom, Auckland)
+  - Cost: Ticketed
+  - Summary: Immersive full-dome astronomy projection and live-narrated night sky tour inside the Epsom planetarium. A brilliant audiovisual escape into the cosmos under 360 degrees of projection.
+  - Practical tip: Book tickets online in advance; doors open 15 minutes prior.
+  - Official link (Te Whatu Stardome): https://www.stardome.org.nz/
+
 ## Worth Booking Early (Upcoming Auckland Highlights)
 
 - **Peaches: No Lube So Rude Tour** (Music & gigs · Sat 9 Jan)
@@ -417,6 +424,12 @@
   - Summary: Fearless, funny, high-voltage synth-punk live spectacle — her first New Zealand show since 2023.
   - Practical tip: Tickets via AAA Ticketing; doors open at 8:00pm (R18 licensed venue, valid photo ID required).
   - Official link (The Powerstation): https://www.powerstation.net.nz/shows/peaches-no-lube-so-rude-tour-jan-2027
+- **Public Image Ltd (PiL)** (Music & gigs · Wed 20 Jan)
+  - Where: The Powerstation, 33 Mt Eden Rd (Eden Terrace, Auckland)
+  - Cost: Ticketed (R18)
+  - Summary: John Lydon’s post-punk pioneers bring their dub-heavy catalogue back to Auckland’s best mid-sized rock room.
+  - Practical tip: Book via The Powerstation; doors open 8:00pm (R18 venue).
+  - Official link (The Powerstation): https://www.powerstation.net.nz/shows/coming
 - **An Evening with David Sedaris** (Talks & comedy · Thu 28 Jan)
   - Where: Auckland Town Hall (City Centre, Auckland)
   - Cost: Ticketed
@@ -429,12 +442,6 @@
   - Summary: Shoegaze pioneers Chapterhouse perform live in an intimate venue setting.
   - Practical tip: Secure tickets early via The Tuning Fork.
   - Official link (The Tuning Fork): https://www.tuningfork.co.nz/
-- **Public Image Ltd (PiL)** (Music & gigs · Wed 20 Jan)
-  - Where: The Powerstation, 33 Mt Eden Rd (Eden Terrace, Auckland)
-  - Cost: Ticketed (R18)
-  - Summary: John Lydon’s post-punk pioneers bring their dub-heavy catalogue back to Auckland’s best mid-sized rock room.
-  - Practical tip: Book via The Powerstation; doors open 8:00pm (R18 venue).
-  - Official link (The Powerstation): https://www.powerstation.net.nz/shows/coming
 - **Theo Parrish: All Night Long** (Music & gigs · Sat 6 Mar)
   - Where: The Powerstation, 33 Mt Eden Rd (Eden Terrace, Auckland)
   - Cost: Ticketed (R18)
@@ -830,19 +837,21 @@
   - Practical tip: Park near Minnehaha Avenue and walk down the coastal path; low tide opens up the rock pools.
   - Official link (Google Maps): https://www.google.com/maps/search/?api=1&query=Minnehaha+Beach+Thorne+Bay+Takapuna+Auckland
 
-## Weekly Roundup: This week in Tāmaki Makaurau: 21–27 December
+## Weekly Roundup: This week in Tāmaki Makaurau: 22–28 December
 
-Published: 21 December 2026 · Canonical URL: https://aucklandia.com/roundup/
+Published: 22 December 2026 · Canonical URL: https://aucklandia.com/roundup/
 
-A plain guide to what is on in Auckland this week—gigs, exhibitions, and weekend markets if you are locked in for the summer break.
+A short guide to what is on in Auckland this week, from gallery exhibitions and $5 cinema screenings to Boxing Day gigs and coastal walks. Good things happen when you go outside.
 
-A quick guide to what is on in Auckland from 21 to 27 December—gigs, gallery exhibitions, weekend markets, and outdoor walks across Tāmaki Makaurau.
+Here is what is on across Tāmaki Makaurau this week if you are soft launching your summer break with gallery visits, local gigs, and outdoor walks.
 
-**Monday to Wednesday:** Monday is the final night of MOTAT’s Christmas Lights in Western Springs. Gow Langsford Gallery on Princes Street showcases contemporary works on Tuesday, while Wednesday brings Academy Cinemas’ $5 Wednesday on Lorne Street, A Very Whammy Xmas on K’ Road, and a cold supermoon rising over Maungawhau.
+**Tuesday and Wednesday:** Gow Langsford Gallery on Princes Street and Objectspace in Ponsonby run daytime exhibitions on Tuesday. Wednesday brings A Very Whammy Xmas at Whammy Bar on K’ Road, $5 screenings at Academy Cinemas, the DAYBUS Jazz Orchestra at Goblin in Ponsonby, and a December supermoon rising over Maungawhau.
 
-**Thursday and Friday:** Thursday features André Hemer’s final day at Gow Langsford Gallery and craft brews at Hallertau Brewery. On Christmas Day, maunga walks across Maungauika and Maungawhau remain open all day alongside coastal loops in Piha.
+**Thursday and Friday:** Gow Langsford Gallery on Lorne Street hosts the final day of André Hemer’s exhibition on Thursday, and Hallertau Brewery opens in Riverhead and Clevedon. Friday is Christmas Day, with coastal trails open all day at Maungauika on North Head, the Mercer Bay Loop at Piha, and Maungawhau.
 
-**Saturday and Sunday:** Saturday brings the Boxing Day market in Matakana and indie gigs at Dos Donkeys. Sunday features Picasso at Auckland Art Gallery Toi o Tāmaki, T20 cricket at Eden Park, and Day We Ran playing live at The Tuning Fork.
+**Saturday and Sunday:** Saturday features the Church Presents Friends First gig at Dos Donkeys, the Boxing Day market at Matakana Village, and ferry trips to Rangitoto Island. Sunday brings Day We Ran at The Tuning Fork, the opening screening of The Debut at Academy Cinemas, Picasso at Auckland Art Gallery, and Super Smash T20 cricket at Eden Park.
+
+**Monday:** Monday features morning ferry sailings to the Rangitoto summit and lava caves, alongside open galleries at Te Uru in Titirangi.
 
 **Number of the week:** 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for Wednesday’s supermoon.
 

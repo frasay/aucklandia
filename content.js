@@ -7,8 +7,8 @@
 */
 window.AUCKLANDIA = {
   "edition": "December 2026",
-  "updated": "21 Dec 2026",
-  "calendarStart": "2026-12-21",
+  "updated": "22 Dec 2026",
+  "calendarStart": "2026-12-22",
   "calendarDays": 14,
   "horizonDays": 21,
   "categories": {
@@ -62,46 +62,6 @@ window.AUCKLANDIA = {
     }
   },
   "events": [
-    {
-      "id": "motat-christmas-lights-final",
-      "date": "2026-12-21",
-      "time": "8:00pm–11:00pm",
-      "category": "markets",
-      "title": "MOTAT Christmas Lights (Final Night)",
-      "venue": "MOTAT, 805 Great North Rd",
-      "suburb": "Western Springs",
-      "price": "From $5",
-      "blurb": "Last night of MOTAT’s evening lights programme with lit heritage buildings, night tram rides, and food stalls.",
-      "verdict": "Well-run evening outing with heritage trams running after dark and plenty of outdoor space across the Great North Rd site.",
-      "tip": "Book timed tickets online in advance — the final night fills early, and parking on Great North Rd is limited.",
-      "stamps": [
-        "Final night",
-        "Heritage trams",
-        "Western Springs"
-      ],
-      "source": "MOTAT",
-      "url": "https://www.motat.nz/events/christmas-lights-2026/"
-    },
-    {
-      "id": "urbanaut-monday-taproom",
-      "date": "2026-12-21",
-      "time": "From 4:00pm",
-      "category": "food",
-      "title": "Urbanaut Brewing Co. Taproom & Burgernaut",
-      "venue": "597 New North Rd, Kingsland",
-      "suburb": "Kingsland",
-      "price": "Walk-in",
-      "blurb": "Fresh craft pours straight from the Kingsland brewhouse alongside Burgernaut smashburgers.",
-      "verdict": "Straightforward Monday evening option when many hospitality rooms are closed — reliable taps and crisp non-alcoholic choices.",
-      "tip": "Kingsland Taproom opens at 4pm on Mondays; take the Western Line train to Kingsland Station.",
-      "stamps": [
-        "Open Monday",
-        "Craft brewery",
-        "Kingsland"
-      ],
-      "source": "Urbanaut Brewing Co.",
-      "url": "https://www.urbanautbeer.com/"
-    },
     {
       "id": "gow-langsford-always-song-water",
       "date": "2026-12-22",
@@ -843,6 +803,26 @@ window.AUCKLANDIA = {
       "url": "https://www.studioone.org.nz/"
     },
     {
+      "id": "luma-tech-meetup-jan2027",
+      "date": "2027-01-06",
+      "time": "5:30pm",
+      "category": "talks",
+      "title": "Auckland Founders & Builders Meetup",
+      "venue": "Cracker Bay, 58 Gaunt Street",
+      "suburb": "Wynyard Quarter",
+      "price": "Free",
+      "blurb": "An informal evening gathering for Auckland product builders, designers, and startup founders overlooking the Waitematā.",
+      "verdict": "Great conversation and local tech insights without the corporate slide decks.",
+      "tip": "RSVP via Luma; casual drop-ins welcome from 5:30pm.",
+      "stamps": [
+        "Tech",
+        "Makers",
+        "Wynyard Quarter"
+      ],
+      "source": "Luma Auckland",
+      "url": "https://lu.ma/auckland"
+    },
+    {
       "id": "jan7-hackland-maker-tour",
       "date": "2027-01-07",
       "time": "6:00pm",
@@ -1021,6 +1001,46 @@ window.AUCKLANDIA = {
       ],
       "source": "Maungawhau Market",
       "url": "https://villagesquare.org.nz/maungawhau-market"
+    },
+    {
+      "id": "hackland-maker-tour-jan11",
+      "date": "2027-01-11",
+      "time": "6:00pm",
+      "category": "talks",
+      "title": "Hackland Weekly Maker Tour & Open Night",
+      "venue": "Hackland Studios, 2 Taylors Rd",
+      "suburb": "Morningside",
+      "price": "Free",
+      "blurb": "Explore Morningside's community workshop space featuring electronics benches, 3D printers, woodworking, and textiles gear.",
+      "verdict": "An inspiring look inside one of Auckland's best grassroots maker collectives.",
+      "tip": "Meet at the main workshop entrance at 6:00pm; all curious makers welcome.",
+      "stamps": [
+        "Maker",
+        "Morningside",
+        "Workshop"
+      ],
+      "source": "Hackland Makerspace",
+      "url": "https://www.hackland.nz/"
+    },
+    {
+      "id": "stardome-dome-show-jan11",
+      "date": "2027-01-11",
+      "time": "7:00pm",
+      "category": "film",
+      "title": "Stardome 360° Full-Dome Planetarium Experience",
+      "venue": "Te Whatu Stardome, 670 Manukau Rd",
+      "suburb": "Epsom",
+      "price": "Ticketed",
+      "blurb": "Immersive full-dome astronomy projection and live-narrated night sky tour inside the Epsom planetarium.",
+      "verdict": "A brilliant audiovisual escape into the cosmos under 360 degrees of projection.",
+      "tip": "Book tickets online in advance; doors open 15 minutes prior.",
+      "stamps": [
+        "Full-Dome",
+        "Stardome",
+        "Epsom"
+      ],
+      "source": "Te Whatu Stardome",
+      "url": "https://www.stardome.org.nz/"
     }
   ],
   "bookAhead": [
@@ -1044,6 +1064,26 @@ window.AUCKLANDIA = {
       ],
       "source": "The Powerstation",
       "url": "https://www.powerstation.net.nz/shows/peaches-no-lube-so-rude-tour-jan-2027"
+    },
+    {
+      "id": "ahead-pil-powerstation-jan2027",
+      "isoDate": "2027-01-20",
+      "dateLabel": "Wed 20 Jan",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Public Image Ltd (PiL)",
+      "venue": "The Powerstation, 33 Mt Eden Rd",
+      "suburb": "Eden Terrace",
+      "price": "Ticketed (R18)",
+      "verdict": "John Lydon’s post-punk pioneers bring their dub-heavy catalogue back to Auckland’s best mid-sized rock room.",
+      "tip": "Book via The Powerstation; doors open 8:00pm (R18 venue).",
+      "stamps": [
+        "Post-punk",
+        "The Powerstation",
+        "R18"
+      ],
+      "source": "The Powerstation",
+      "url": "https://www.powerstation.net.nz/shows/coming"
     },
     {
       "id": "david-sedaris-town-hall",
@@ -1082,26 +1122,6 @@ window.AUCKLANDIA = {
       ],
       "source": "The Tuning Fork",
       "url": "https://www.tuningfork.co.nz/"
-    },
-    {
-      "id": "ahead-pil-powerstation-jan2027",
-      "isoDate": "2027-01-20",
-      "dateLabel": "Wed 20 Jan",
-      "time": "8:00pm",
-      "category": "music",
-      "title": "Public Image Ltd (PiL)",
-      "venue": "The Powerstation, 33 Mt Eden Rd",
-      "suburb": "Eden Terrace",
-      "price": "Ticketed (R18)",
-      "verdict": "John Lydon’s post-punk pioneers bring their dub-heavy catalogue back to Auckland’s best mid-sized rock room.",
-      "tip": "Book via The Powerstation; doors open 8:00pm (R18 venue).",
-      "stamps": [
-        "Post-punk",
-        "The Powerstation",
-        "R18"
-      ],
-      "source": "The Powerstation",
-      "url": "https://www.powerstation.net.nz/shows/coming"
     },
     {
       "id": "ahead-theo-parrish-powerstation-mar2027",
@@ -2470,24 +2490,25 @@ window.AUCKLANDIA = {
   ],
   "articles": [
     {
-      "slug": "this-week-in-tamaki-makaurau-2026-12-21",
-      "title": "This week in Tāmaki Makaurau: 21–27 December",
+      "slug": "this-week-in-tamaki-makaurau-2026-12-22",
+      "title": "This week in Tāmaki Makaurau: 22–28 December",
       "category": "Weekly roundup",
       "minutes": 3,
       "author": "aucklandia",
-      "date": "21 December 2026",
+      "date": "22 December 2026",
       "label": "Weekly roundup",
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "A plain guide to what is on in Auckland this week—gigs, exhibitions, and weekend markets if you are locked in for the summer break.",
-      "emailIntro": "Here is what is on in Auckland over the next seven days, including Christmas lights at MOTAT, jazz at Goblin, and Boxing Day markets in Matakana.",
+      "excerpt": "A short guide to what is on in Auckland this week, from gallery exhibitions and $5 cinema screenings to Boxing Day gigs and coastal walks. Good things happen when you go outside.",
+      "emailIntro": "Here is what is on in Auckland over the next seven days, including gallery visits on Princes Street, $5 movies on Lorne Street, and Boxing Day gigs on K’ Road.",
       "factOfTheWeek": "Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for Wednesday’s supermoon.",
       "paragraphs": [
-        "A quick guide to what is on in Auckland from 21 to 27 December—gigs, gallery exhibitions, weekend markets, and outdoor walks across Tāmaki Makaurau.",
-        "**Monday to Wednesday:** Monday is the final night of MOTAT’s Christmas Lights in Western Springs. Gow Langsford Gallery on Princes Street showcases contemporary works on Tuesday, while Wednesday brings Academy Cinemas’ $5 Wednesday on Lorne Street, A Very Whammy Xmas on K’ Road, and a cold supermoon rising over Maungawhau.",
-        "**Thursday and Friday:** Thursday features André Hemer’s final day at Gow Langsford Gallery and craft brews at Hallertau Brewery. On Christmas Day, maunga walks across Maungauika and Maungawhau remain open all day alongside coastal loops in Piha.",
-        "**Saturday and Sunday:** Saturday brings the Boxing Day market in Matakana and indie gigs at Dos Donkeys. Sunday features Picasso at Auckland Art Gallery Toi o Tāmaki, T20 cricket at Eden Park, and Day We Ran playing live at The Tuning Fork.",
+        "Here is what is on across Tāmaki Makaurau this week if you are soft launching your summer break with gallery visits, local gigs, and outdoor walks.",
+        "**Tuesday and Wednesday:** Gow Langsford Gallery on Princes Street and Objectspace in Ponsonby run daytime exhibitions on Tuesday. Wednesday brings A Very Whammy Xmas at Whammy Bar on K’ Road, $5 screenings at Academy Cinemas, the DAYBUS Jazz Orchestra at Goblin in Ponsonby, and a December supermoon rising over Maungawhau.",
+        "**Thursday and Friday:** Gow Langsford Gallery on Lorne Street hosts the final day of André Hemer’s exhibition on Thursday, and Hallertau Brewery opens in Riverhead and Clevedon. Friday is Christmas Day, with coastal trails open all day at Maungauika on North Head, the Mercer Bay Loop at Piha, and Maungawhau.",
+        "**Saturday and Sunday:** Saturday features the Church Presents Friends First gig at Dos Donkeys, the Boxing Day market at Matakana Village, and ferry trips to Rangitoto Island. Sunday brings Day We Ran at The Tuning Fork, the opening screening of The Debut at Academy Cinemas, Picasso at Auckland Art Gallery, and Super Smash T20 cricket at Eden Park.",
+        "**Monday:** Monday features morning ferry sailings to the Rangitoto summit and lava caves, alongside open galleries at Te Uru in Titirangi.",
         "**Number of the week:** 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for Wednesday’s supermoon.",
         "**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and David Sedaris at the Auckland Town Hall on Thursday 28 January.",
         "*Good things happen when you go outside.*"

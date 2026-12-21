@@ -1,5 +1,5 @@
 {
-  "lastReplenishedIso": "2026-12-21",
+  "lastReplenishedIso": "2026-12-22",
   "targetSize": 8,
   "maxUnusedDays": 90,
   "available": [
@@ -28,19 +28,30 @@
       "addedDate": "2026-12-16"
     },
     {
-      "term": "soft launching",
-      "meaning": "introducing something new or casual without making a massive deal of it",
-      "useCase": "ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus",
-      "addedDate": "2026-12-16"
-    },
-    {
       "term": "soft launch",
       "meaning": "introducing something new or casual without making a massive deal of it",
       "useCase": "ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus",
       "addedDate": "2026-12-21"
+    },
+    {
+      "term": "beige flag",
+      "meaning": "a quirky habit or harmless trait that is neither good nor bad",
+      "useCase": "great for describing quirky venue features or niche local market stalls",
+      "addedDate": "2026-12-22"
+    },
+    {
+      "term": "lore",
+      "meaning": "backstory or rich local history behind a place or event",
+      "useCase": "ideal for heritage walks, old Auckland venues, and neighbourhood history",
+      "addedDate": "2026-12-22"
     }
   ],
   "used": [
+    {
+      "term": "soft launching",
+      "usedDate": "2026-12-22",
+      "edition": "22–28 December"
+    },
     {
       "term": "locked in",
       "usedDate": "2026-12-21",
