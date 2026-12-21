@@ -511,8 +511,28 @@
       return true;
     });
 
+    const getTimeSortKey = timeStr => {
+      const s = String(timeStr || '').trim().toLowerCase();
+      if (!s || /\b(all\s*day|all\s*sessions|open\s*daily|check\s*event\s*times|tbc|tbd|various)\b/.test(s)) return -1;
+      const m12 = s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+      if (m12) {
+        let h = Number(m12[1]) % 12;
+        if (m12[3] === 'pm') h += 12;
+        return h * 60 + Number(m12[2] || 0);
+      }
+      const m24 = s.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+      if (m24) return Number(m24[1]) * 60 + Number(m24[2]);
+      if (/\bmorning\b/.test(s)) return 540;
+      if (/\b(midday|lunch|noon)\b/.test(s)) return 720;
+      if (/\b(afternoon|arvo)\b/.test(s)) return 840;
+      if (/\b(evening|sunset|dusk|moonrise)\b/.test(s)) return 1080;
+      if (/\b(night|late)\b/.test(s)) return 1260;
+      return -1;
+    };
+    const sortByTime = list => list.slice().sort((a, b) => getTimeSortKey(a.time) - getTimeSortKey(b.time));
+
     const dayBuckets = weekDays.map(day => {
-      const matched = weekEvents.filter(ev => ev.date === day.iso);
+      const matched = sortByTime(weekEvents.filter(ev => ev.date === day.iso));
       const events = (matched.length === 0 && !hasSubFilter) ? getFallbackEventsForDay(day) : matched;
       return { day, events };
     });

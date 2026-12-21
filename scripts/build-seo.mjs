@@ -554,13 +554,36 @@ function renderCatFiltersHtml(data) {
   ].join('');
 }
 
+function getTimeSortKey(timeStr) {
+  const s = String(timeStr || '').trim().toLowerCase();
+  if (!s || /\b(all\s*day|all\s*sessions|open\s*daily|check\s*event\s*times|tbc|tbd|various)\b/.test(s)) return -1;
+  const m12 = s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+  if (m12) {
+    let h = Number(m12[1]) % 12;
+    if (m12[3] === 'pm') h += 12;
+    return h * 60 + Number(m12[2] || 0);
+  }
+  const m24 = s.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+  if (m24) return Number(m24[1]) * 60 + Number(m24[2]);
+  if (/\bmorning\b/.test(s)) return 540;
+  if (/\b(midday|lunch|noon)\b/.test(s)) return 720;
+  if (/\b(afternoon|arvo)\b/.test(s)) return 840;
+  if (/\b(evening|sunset|dusk|moonrise)\b/.test(s)) return 1080;
+  if (/\b(night|late)\b/.test(s)) return 1260;
+  return -1;
+}
+
+function sortEventsByTime(list) {
+  return (list || []).slice().sort((a, b) => getTimeSortKey(a.time) - getTimeSortKey(b.time));
+}
+
 function renderWeek1CalendarHtml(data, week1Days) {
   const cats = data.categories || {};
   const weekSet = new Set(week1Days.map(d => d.iso));
   const weekEvents = (data.events || []).filter(ev => weekSet.has(ev.date));
 
   return week1Days.map((day, idx) => {
-    const dayEvents = weekEvents.filter(ev => ev.date === day.iso);
+    const dayEvents = sortEventsByTime(weekEvents.filter(ev => ev.date === day.iso));
     return `<div class="swiss-col ${day.isWeekend ? 'is-weekend' : ''} ${day.isToday ? 'is-today' : ''}" style="--col-i:${idx};">
             <div class="swiss-col-head">
               <div class="swiss-col-meta">
@@ -588,7 +611,10 @@ function renderWeek1CalendarHtml(data, week1Days) {
 
 function renderNoscriptWeek2Html(data, week2Days) {
   const week2Set = new Set(week2Days.map(d => d.iso));
-  const w2Events = (data.events || []).filter(ev => week2Set.has(ev.date));
+  const w2Events = (data.events || [])
+    .filter(ev => week2Set.has(ev.date))
+    .slice()
+    .sort((a, b) => a.date.localeCompare(b.date) || (getTimeSortKey(a.time) - getTimeSortKey(b.time)));
   const rangeSpan = formatSpan(week2Days);
   const items = w2Events.map(ev => {
     const d = week2Days.find(x => x.iso === ev.date);
@@ -1962,7 +1988,7 @@ function buildLlmsFullTxt(data, visibleDays, horizonDays) {
   ];
 
   for (const day of horizonDays) {
-    const dayEvents = (data.events || []).filter(ev => ev.date === day.iso);
+    const dayEvents = sortEventsByTime((data.events || []).filter(ev => ev.date === day.iso));
     if (!dayEvents.length) continue;
     lines.push(`### ${day.dow} ${day.dayNum} ${day.month} (${day.iso})`);
     lines.push('');

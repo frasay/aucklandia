@@ -124,14 +124,37 @@ function cleanExcerpt(excerpt) {
     .trim();
 }
 
+export function getTimeSortKey(timeStr) {
+  const s = String(timeStr || '').trim().toLowerCase();
+  if (!s || /\b(all\s*day|all\s*sessions|open\s*daily|check\s*event\s*times|tbc|tbd|various)\b/.test(s)) return -1;
+  const m12 = s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+  if (m12) {
+    let h = Number(m12[1]) % 12;
+    if (m12[3] === 'pm') h += 12;
+    return h * 60 + Number(m12[2] || 0);
+  }
+  const m24 = s.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+  if (m24) return Number(m24[1]) * 60 + Number(m24[2]);
+  if (/\bmorning\b/.test(s)) return 540;
+  if (/\b(midday|lunch|noon)\b/.test(s)) return 720;
+  if (/\b(afternoon|arvo)\b/.test(s)) return 840;
+  if (/\b(evening|sunset|dusk|moonrise)\b/.test(s)) return 1080;
+  if (/\b(night|late)\b/.test(s)) return 1260;
+  return -1;
+}
+
+function sortEventsByTime(list) {
+  return (list || []).slice().sort((a, b) => getTimeSortKey(a.time) - getTimeSortKey(b.time));
+}
+
 function renderNext7DaysHtml(events, categories, startIso) {
   const days = [0, 1, 2, 3, 4, 5, 6].map((offset) => addDaysIso(startIso, offset));
   const grouped = days
     .map((iso) => ({
       iso,
       ...getSwissDayParts(iso),
-      items: (events || [])
-        .filter((ev) => ev.date === iso && isNewsletterWorthyEvent(ev))
+      items: sortEventsByTime((events || [])
+        .filter((ev) => ev.date === iso && isNewsletterWorthyEvent(ev)))
         .slice(0, 4)
     }))
     .filter((g) => g.items.length > 0);
@@ -461,8 +484,8 @@ export function buildNewsletterPayload({
   const next7DaysText = [0, 1, 2, 3, 4, 5, 6]
     .map((offset) => addDaysIso(nzDate, offset))
     .map((iso) => {
-      const items = (data.events || [])
-        .filter((e) => e.date === iso && isNewsletterWorthyEvent(e))
+      const items = sortEventsByTime((data.events || [])
+        .filter((e) => e.date === iso && isNewsletterWorthyEvent(e)))
         .slice(0, 4);
       if (!items.length) return '';
       const lines = items.map((e) => `  - ${e.title} (${[e.time, e.venue, e.price].filter(Boolean).join(' · ')}) ${e.url || SITE_URL}`);
