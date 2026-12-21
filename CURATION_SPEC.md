@@ -59,6 +59,7 @@ Run this five-step workflow every week via `scripts/curate.mjs`:
 | 17g | **NorthArt** | `https://northart.co.nz/events/` | North Shore public contemporary art gallery (1 Ernie Mays St, Northcote) | HTML / WordPress scrape |
 | 17h | **Sanderson Contemporary** | `https://sanderson.co.nz/` | Contemporary NZ art exhibitions (Osborne Lane, Newmarket) | Clean HTML scrape |
 | 17i | **Starkwhite** | `https://starkwhite.co.nz/` | Interdisciplinary contemporary art (94 Newton Rd, Eden Terrace) | HTML / WordPress scrape |
+| 17j | **Coastal Signs** | `https://coastal-signs.net/` | Artist-led contemporary gallery on K’ Road (Sarah Hopkinson’s active successor to Hopkinson Mossman, which closed in 2019) | Clean HTML scrape |
 
 ### Category D: Indie & Boutique Film, Full-Dome Projection & Light Art (Year-Round)
 | # | Source | URL | Best For | Crawl Method |

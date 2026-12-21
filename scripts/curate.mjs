@@ -72,6 +72,7 @@ export const LIVE_SOURCES = [
   { name: 'NorthArt', category: 'C: Art/Craft', url: 'https://northart.co.nz/events/', limit: 1800 },
   { name: 'Sanderson Contemporary', category: 'C: Art/Craft', url: 'https://sanderson.co.nz/', limit: 1600 },
   { name: 'Starkwhite', category: 'C: Art/Craft', url: 'https://starkwhite.co.nz/', limit: 1600 },
+  { name: 'Coastal Signs', category: 'C: Art/Craft', url: 'https://coastal-signs.net/', limit: 1600 },
 
   // Category D: Indie & Boutique Film, Full-Dome Projection & Light Art (Year-Round)
   { name: 'The Hollywood Avondale', category: 'D: Film/Projection/Light', url: 'https://www.hollywoodavondale.nz/', limit: 2600, jsRendered: true },

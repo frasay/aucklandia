@@ -1526,6 +1526,26 @@ window.AUCKLANDIA = {
       "url": "https://www.google.com/maps/search/?api=1&query=Caretaker+40+Customs+Street+East+Auckland"
     },
     {
+      "id": "drink-dice-and-fork",
+      "group": "drinking",
+      "category": "food",
+      "title": "Dice & Fork",
+      "venue": "Shop 10A, Victoria Park Market, 210 Victoria St W",
+      "suburb": "City Centre",
+      "when": "Tue–Fri 12:00pm–3:00pm, 5:00pm–10:00pm (Fri 11pm), Sat 12:00pm–11:00pm, Sun 12:00pm–9:00pm",
+      "price": "Walk-in / Book",
+      "blurb": "Auckland’s board game bar and eatery inside Victoria Park Market with a library of 350+ games, regular tabletop meetups, craft beer, and burgers.",
+      "verdict": "Easy, low-pressure night out with mates or solo board gamers — games are free to pull off the shelf while you eat and drink.",
+      "tip": "Book a table for Friday or Saturday nights, or drop into the casual Saturday afternoon board-game meetup from midday.",
+      "stamps": [
+        "Board games",
+        "Meetups",
+        "Victoria Park"
+      ],
+      "source": "Dice & Fork",
+      "url": "https://www.diceandfork.co.nz/"
+    },
+    {
       "id": "eats-pici",
       "group": "eats",
       "category": "food",
@@ -1964,6 +1984,26 @@ window.AUCKLANDIA = {
       ],
       "source": "The Arts House Trust",
       "url": "https://www.artshousetrust.co.nz/"
+    },
+    {
+      "id": "out-coastal-signs",
+      "group": "out",
+      "category": "art",
+      "title": "Coastal Signs",
+      "venue": "312A Karangahape Rd (cnr East St)",
+      "suburb": "K’ Road",
+      "when": "Wed–Fri 11:00am–5:00pm, Sat 11:00am–3:00pm (closed Sun–Tue)",
+      "price": "Free",
+      "blurb": "Artist-led contemporary gallery founded by Sarah Hopkinson (formerly of Hopkinson Mossman) showing sharp solo and group exhibitions by leading Aotearoa artists.",
+      "verdict": "Thoughtful, unhurried K’ Road exhibition room — easy to pair with Artspace Aotearoa right across the street.",
+      "tip": "Walk-ins welcome Wed–Sat; check their website for opening nights and artist talks.",
+      "stamps": [
+        "Contemporary art",
+        "K’ Road",
+        "Free"
+      ],
+      "source": "Coastal Signs",
+      "url": "https://coastal-signs.net/"
     },
     {
       "id": "out-central-flea",
