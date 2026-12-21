@@ -830,12 +830,74 @@ const WEEKLY_SUN_MARKETS = [
   }
 ];
 
+export const WALK_COOLDOWN_DAYS = 90;
+export const EVENTS_ONLY_BARS_EFFECTIVE = '2026-12-28';
+const WALK_HISTORY_PATH = path.join(ROOT, 'walk-history.json');
+
+const EVENT_SIGNAL_RE = /\b(gig|gigs|live\s+music|live\s+set|dj|djs|vinyl|jazz|band|acoustic|concert|show|launch|opening|pop-?up|takeover|party|tasting|tap\s*takeover|quiz|talk|comedy|screening|festival|special|one-?off|anniversary|edition|night\s+market|session|workshop)\b/i;
+
+export function hasSpecificEventSignal(ev) {
+  if (!ev || typeof ev !== 'object') return false;
+  if (ev.category && ev.category !== 'food' && ev.category !== 'walks') return true;
+  const text = `${ev.title || ''} ${ev.blurb || ''}`;
+  return EVENT_SIGNAL_RE.test(text);
+}
+
+export function isRoutineBarWithoutEvent(ev) {
+  if (!ev || typeof ev !== 'object') return false;
+  if (/^runway-drink-/i.test(String(ev.id || ''))) return true;
+  return isDrinkingEvent(ev) && !hasSpecificEventSignal(ev);
+}
+
+export function getWalkCanonicalKey(ev) {
+  const raw = `${ev?.title || ''} ${ev?.venue || ''}`.toLowerCase();
+  if (/rangitoto/.test(raw)) return 'rangitoto';
+  if (/maungawhau|mt\s*eden|mount\s*eden/.test(raw)) return 'maungawhau';
+  if (/[oō]manawanui/.test(raw)) return 'omanawanui';
+  if (/north\s*head|maungauika/.test(raw)) return 'north-head';
+  if (/mercer\s*bay/.test(raw)) return 'mercer-bay';
+  if (/te\s*henga|bethells/.test(raw)) return 'te-henga';
+  if (/maungakiekie|one\s*tree\s*hill/.test(raw)) return 'maungakiekie';
+  if (/takarunga|mt\s*victoria|mount\s*victoria/.test(raw)) return 'takarunga';
+  if (/waitekere|waitākere/.test(raw) && /cascade|falls/.test(raw)) return 'waitakere-falls';
+  return String(ev?.title || '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\b(walk|track|loop|summit|trail|hike|new\s*year'?s?\s*day|boxing\s*day|coastal|maunga|guided|morning|afternoon|evening|lava\s*caves)\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function loadWalkHistory(filePath = WALK_HISTORY_PATH) {
+  try {
+    if (!fs.existsSync(filePath)) return {};
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveWalkHistory(events, filePath = WALK_HISTORY_PATH) {
+  const history = loadWalkHistory(filePath);
+  for (const ev of events || []) {
+    if (!ev || ev.category !== 'walks' || !/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) continue;
+    const key = getWalkCanonicalKey(ev);
+    if (!key) continue;
+    if (!history[key] || ev.date > history[key]) {
+      history[key] = ev.date;
+    }
+  }
+  fs.writeFileSync(filePath, `${JSON.stringify(history, null, 2)}\n`, 'utf8');
+}
+
 function isPoolItemOpenOnDate(item, isoDate, dow) {
   const mmdd = isoDate.slice(5);
   const isMajorHoliday = mmdd === '12-25' || mmdd === '01-01';
   if (isMajorHoliday) return item.category === 'walks';
   if (item.category === 'markets') return false; // Handled explicitly by verified market fixtures
-  if (item.group === 'coffee' || item.group === 'eats' || item.group === 'books') return false; // Keep runway gap-filler focused on galleries, walks & bars
+  if (item.group === 'coffee' || item.group === 'eats' || item.group === 'books') return false; // Keep runway gap-filler event/culture focused
+  if (isoDate >= EVENTS_ONLY_BARS_EFFECTIVE && isRoutineBarWithoutEvent(item)) return false; // No routine bars from next week on
   if (item.id === 'out-objectspace' || item.id === 'gallery-objectspace' || item.id === 'out-pah-homestead') {
     if (dow === 1) return false;
   }
@@ -893,13 +955,17 @@ export function isDrinkingEvent(ev) {
 /**
  * Deterministic safety net: guarantees every single day across the full 21-day horizon
  * has at least `minPerDay` verified listings (default 2), preventing any "Quiet day" gaps
- * as the 14-day calendar rolls forward daily between Monday and Thursday runs, while
- * strictly enforcing a cap of at most MAX_DRINKING_PER_WEEK (2) drinking/bar events per 7-day week.
+ * as the 14-day calendar rolls forward daily between Monday and Thursday runs.
+ * Starting EVENTS_ONLY_BARS_EFFECTIVE (2026-12-28):
+ *   - Drops routine bars without a specific event (gig/DJ/pop-up/tasting/etc.).
+ *   - Enforces WALK_COOLDOWN_DAYS (90 days / once per quarter) per canonical walk.
  */
 export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZON_DAYS, anytimePool = [], minPerDay = 2) {
   const endIso = addDaysIso(startIso, horizonDays - 1);
   const usedIds = new Set();
   const kept = [];
+  const walkHistory = loadWalkHistory();
+  const seenWalkDates = new Map();
   const weekIdxForDate = (iso) => {
     const [sy, sm, sd] = startIso.split('-').map(Number);
     const [ey, em, ed] = iso.split('-').map(Number);
@@ -907,8 +973,23 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
     return Math.max(0, Math.floor(diffDays / 7));
   };
 
-  for (const ev of (events || [])) {
+  const orderedIncoming = (events || []).slice().sort((a, b) => (a?.date || '').localeCompare(b?.date || ''));
+  for (const ev of orderedIncoming) {
     if (!ev || !ev.date || ev.date < startIso || ev.date > endIso) continue;
+    // From next week on: skip routine bars without a specific event
+    if (ev.date >= EVENTS_ONLY_BARS_EFFECTIVE && isRoutineBarWithoutEvent(ev)) continue;
+    // From next week on: max once per quarter (90 days) per canonical walk
+    if (ev.date >= EVENTS_ONLY_BARS_EFFECTIVE && ev.category === 'walks') {
+      const wKey = getWalkCanonicalKey(ev);
+      if (wKey) {
+        const lastHist = walkHistory[wKey];
+        const lastKept = seenWalkDates.get(wKey);
+        const tooSoonHist = lastHist && lastHist < ev.date && Math.abs(daysBetweenIso(lastHist, ev.date)) < WALK_COOLDOWN_DAYS;
+        const tooSoonKept = lastKept && Math.abs(daysBetweenIso(lastKept, ev.date)) < WALK_COOLDOWN_DAYS;
+        if (tooSoonHist || tooSoonKept) continue;
+        seenWalkDates.set(wKey, ev.date);
+      }
+    }
     let id = String(ev.id || '').trim() || `event-${ev.date}-${kept.length + 1}`;
     let n = 2;
     while (usedIds.has(id)) {
@@ -918,7 +999,7 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
     kept.push({ ...ev, id });
   }
 
-  // Enforce max 2 drinking/bar listings per 7-day week (drop runway/duplicate bars first)
+  // Enforce max 2 drinking/bar listings per 7-day week for pre-2026-12-28 dates
   const drinkingByWeek = new Map();
   for (const ev of kept) {
     if (!isDrinkingEvent(ev)) continue;
@@ -1000,6 +1081,15 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
         }))
         .filter(({ item, isDrink }) => {
           if (isDrink && weekDrinks >= MAX_DRINKING_PER_WEEK) return false;
+          if (isoDate >= EVENTS_ONLY_BARS_EFFECTIVE && item.category === 'walks') {
+            const wKey = getWalkCanonicalKey(item);
+            if (wKey) {
+              const lastHist = walkHistory[wKey];
+              const lastKept = seenWalkDates.get(wKey);
+              if (lastHist && lastHist < isoDate && Math.abs(daysBetweenIso(lastHist, isoDate)) < WALK_COOLDOWN_DAYS) return false;
+              if (lastKept && Math.abs(daysBetweenIso(lastKept, isoDate)) < WALK_COOLDOWN_DAYS) return false;
+            }
+          }
           const titleKey = item.title.toLowerCase();
           return !dayList.some(ev =>
             (ev.title || '').toLowerCase().includes(titleKey) ||
@@ -1020,6 +1110,10 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
       usedIds.add(synth.id);
       dayList.push(synth);
       kept.push(synth);
+      if (synth.category === 'walks') {
+        const wKey = getWalkCanonicalKey(synth);
+        if (wKey) seenWalkDates.set(wKey, isoDate);
+      }
       if (isDrinkingEvent(synth)) {
         drinkingCountByWeek.set(weekIdx, (drinkingCountByWeek.get(weekIdx) || 0) + 1);
       }
@@ -1989,6 +2083,9 @@ export function mergeDeltaEvents(existingEvents, fresh, startIso, horizonDays = 
     // Auto-discard any incoming addition matching CURATION_SPEC.md Section 2 Hard Exclusions
     if (checkHardExclusions({ ...raw, date, title, venue, category, url })) return;
 
+    // From next week on (2026-12-28): keep calendar focused on events; skip routine bars without a gig/event
+    if (date >= EVENTS_ONLY_BARS_EFFECTIVE && isRoutineBarWithoutEvent({ ...raw, date, title, venue, category, url })) return;
+
     // Cross-platform deduplication (e.g. same gig listed on both UTR and RA)
     const { titleKey, venueTitleKey } = normalizeEventDedupeKey(date, title, venue);
     if (seenKeys.has(titleKey) || seenKeys.has(venueTitleKey)) return;
@@ -2136,7 +2233,7 @@ ADDITIONAL HARD RULES:
      * Venue nuance: For The Classic: Comedy Club, only pick acts/lineups that sound genuinely interesting, sharp, or cool (skip generic tourist showcases). For Movies in Parks (summer), prioritise cult, classic, or adult-friendly outdoor films (skip kids-only cartoons).
      * CRITICAL R18 RULE: Do NOT reject gigs solely for an R18 liquor-license tag (Powerstation, Tuning Fork, Double Whammy, Neck of the Woods, The Classic) — only reject if the description triggers the blocklist above.
      * Score candidates using the 10-Point "Aucklandia Score" Rubric (7+ strong, 5–6 quiet-day backups, <5 dropped) PLUS stackable **+2 Synth & Projection Mapping Auto-Boost** (synth/modular/darkwave/ModFest, projection mapping/360° full-dome/Stardome/VJ/light installations) and **+2 Weird & Smart Festival Gem Boost**.
-     * Actively close every gap listed in WEEK_1_MIX_AUDIT below (underground/synth/indie music, artist-run spaces, talks/tech/makers, hands-on craft/workshops/markets, indie film/full-dome/wildcards, <=50% central, >=3 outer-suburb picks, Festival Cap <=3 per single festival, and **Drinking / Bar Cap: NEVER include more than 1–2 drinking/bar/pub/brewery listings per 7-day calendar week**).
+     * Actively close every gap listed in WEEK_1_MIX_AUDIT below (underground/synth/indie music, artist-run spaces, talks/tech/makers, hands-on craft/workshops/markets, indie film/full-dome/wildcards, <=50% central, >=3 outer-suburb picks, Festival Cap <=3 per single festival). **Events-only bars rule:** Do NOT add routine bars, pubs, breweries, or taprooms unless they are hosting a specific event (gig, DJ, live music, vinyl night, pop-up, launch, tasting, etc.). **Quarterly walk cooldown:** Do NOT add the same walk more than once per quarter (90 days).
      * Deduplicate events appearing on multiple platforms (e.g. BIG FAN shows listed on both UTR and RA).
    - Keep copy crisp, direct, factual GOV.UK plain English (what, where, when, cost — do NOT apply the newsletter humour or buzzwords to calendar listings).
    - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings. Respect venue opening days (Objectspace is closed Mondays; Artspace Aotearoa is closed Sun–Mon; Gow Langsford is closed Sundays; on Christmas Day 25 Dec and New Year's Day 1 Jan use always-open maunga/coastal walks).
@@ -2197,6 +2294,7 @@ function writeContentJs(data, nz) {
 window.AUCKLANDIA = `;
   const out = `${header}${JSON.stringify(data, null, 2)};\n`;
   fs.writeFileSync(CONTENT_PATH, out, 'utf8');
+  saveWalkHistory(data.events);
 }
 
 async function main() {

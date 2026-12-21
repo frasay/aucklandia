@@ -101,7 +101,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true' && inputs.newsletter_only != true
         id: diff
         run: |
-          if [ -z "$(git status --porcelain content.js index.html roundup roundup-archive.json sitemap.xml robots.txt llms.txt llms-full.txt buzzbank.json TONE_OF_VOICE.md)" ]; then
+          if [ -z "$(git status --porcelain content.js index.html roundup roundup-archive.json sitemap.xml robots.txt llms.txt llms-full.txt buzzbank.json walk-history.json TONE_OF_VOICE.md)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -115,7 +115,7 @@ jobs:
         run: |
           git config user.name "aucklandia-curator[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add content.js index.html roundup roundup-archive.json sitemap.xml robots.txt llms.txt llms-full.txt buzzbank.json TONE_OF_VOICE.md
+          git add content.js index.html roundup roundup-archive.json sitemap.xml robots.txt llms.txt llms-full.txt buzzbank.json walk-history.json TONE_OF_VOICE.md
           git commit -m "Scheduled curation update (${{ steps.diff.outputs.nz_date }} NZT)"
           git push origin HEAD:main
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

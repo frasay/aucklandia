@@ -168,7 +168,8 @@ Every 7-day update (targeting **10–14+ featured events** across all 7 days) mu
 * **Indie Film / Full-Dome / Weird Wildcard:** At least **1 pick** (Hollywood Avondale, Academy, AFS, NZIFF, Stardome, or offbeat community gathering).
 * **Geographic Spread Rule:** Maximum **50% CBD / K’ Road / Ponsonby**. At least **3 picks per issue** must cover suburban or edge-of-Auckland areas (e.g., Epsom, Morningside, Avondale, Grey Lynn, Western Springs, Devonport, Pakuranga, Henderson, Titirangi, Hobsonville, Waiheke, Helensville).
 * **Festival Cap Rule:** During major festivals (March AAF, May Writers Fest, Jul/Aug NZIFF, Sep Fringe), cap any single festival at **2–3 standout highlights per issue** so it never drowns out grassroots listings.
-* **Drinking / Bar Cap Rule:** Maximum **1–2 drinking/bar/pub/brewery listings per 7-day calendar week** (enforced deterministically in `scripts/curate.mjs` via `MAX_DRINKING_PER_WEEK = 2`). Keep drinking picks curated and occasional — never pad quiet days with 3–4 nights of bars in a single week.
+* **Events-Only Bars Rule (from 2026-12-28):** Keep the calendar focused on **events**. Do **not** add routine bars, pubs, breweries, or taprooms unless they are hosting a specific dated event (gig, DJ, live music, vinyl night, launch, pop-up, tasting, talk, etc.). Always Good bars stay permanently in the Always Good section.
+* **Quarterly Walk Cooldown (from 2026-12-28):** Do **not** add the same walk to the calendar more than **once per quarter (90 days)** — tracked deterministically via `walk-history.json` in `scripts/curate.mjs`.
 * **Early-Warning Slot (`Book ahead:`):** Include **1–2 standout picks** happening 2–4 weeks out that are likely to sell out (e.g., international indie/synth touring shows or one-off NZIFF Presents screenings).
 
 ---
