@@ -123,24 +123,24 @@ window.AUCKLANDIA = {
       "url": "https://gowlangsfordgallery.co.nz/exhibitions/539-always-song-in-the-water/"
     },
     {
-      "id": "queens-rooftop-tue",
+      "id": "runway-out-objectspace-2026-12-22",
       "date": "2026-12-22",
-      "time": "From 4:00pm",
-      "category": "food",
-      "title": "Queens Rooftop & Wineshop",
-      "venue": "Level 21, 1 Queen St (Commercial Bay)",
-      "suburb": "City Centre",
-      "price": "Walk-in / Book",
-      "blurb": "Harbour views over the Waitematā, focused wine list, and raw seafood plates 21 floors above Queen St.",
-      "verdict": "Calm early-week spot for a sunset drink right beside the ferries and Waitematā Station.",
-      "tip": "Enter via the ground-floor wineshop off Queen St to catch the direct lift.",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Objectspace",
+      "venue": "13 Rose Rd, Ponsonby",
+      "suburb": "Ponsonby",
+      "price": "Free",
+      "blurb": "Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building.",
+      "verdict": "Thoughtful, consistently sharp exhibitions with free entry and zero pretension.",
+      "tip": "Closed Mondays; pair a visit with coffee on Rose Road or a walk down to K’ Road.",
       "stamps": [
-        "Rooftop bar",
-        "Waitematā views",
-        "City Centre"
+        "Design & craft",
+        "Free entry",
+        "Ponsonby"
       ],
-      "source": "Queens Rooftop",
-      "url": "https://www.queensrooftop.co.nz/"
+      "source": "Objectspace",
+      "url": "https://www.objectspace.org.nz/"
     },
     {
       "id": "a-very-whammy-xmas-2026",
@@ -463,24 +463,24 @@ window.AUCKLANDIA = {
       "url": "https://www.fullers.co.nz/"
     },
     {
-      "id": "runway-bar-urbanaut-2026-12-28",
+      "id": "runway-out-te-uru-2026-12-28",
       "date": "2026-12-28",
-      "time": "From 4:00pm",
-      "category": "food",
-      "title": "Urbanaut Brewing Co.",
-      "venue": "597 New North Rd, Kingsland (Taproom) & 63 Fort St (Burgernaut)",
-      "suburb": "Kingsland / City Centre",
-      "price": "Walk-in",
-      "blurb": "Independent Kingsland warehouse brewery and taproom pouring fresh craft beers alongside Burgernaut smashburgers.",
-      "verdict": "Set right inside the working brewhouse on New North Rd — crisp seasonal releases on tap, strong non-alcoholic options, and reliable burgers.",
-      "tip": "Kingsland Taproom is open daily (from 4pm Mon, noon Tue–Sun); walk-ins welcome and dogs fine on lead.",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Te Uru Waitākere Contemporary Gallery",
+      "venue": "420 Titirangi Rd, Titirangi",
+      "suburb": "Titirangi",
+      "price": "Free",
+      "blurb": "West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists.",
+      "verdict": "Worth the bush drive up to Titirangi — pair it with a West Coast track or village coffee.",
+      "tip": "Check their events page for hands-on adult craft workshops and exhibition openings.",
       "stamps": [
-        "Craft brewery",
-        "Kingsland",
-        "Smashburgers"
+        "West Auckland",
+        "Free gallery",
+        "Titirangi"
       ],
-      "source": "Urbanaut Brewing Co.",
-      "url": "https://www.urbanautbeer.com/"
+      "source": "Te Uru",
+      "url": "https://teuru.org.nz/"
     },
     {
       "id": "maungawhau-sunset-stroll-dec29",
@@ -683,6 +683,26 @@ window.AUCKLANDIA = {
       "url": "https://www.waihekeostendmarket.co.nz/"
     },
     {
+      "id": "grey-lynn-farmers-market-2027-01-03",
+      "date": "2027-01-03",
+      "time": "8:30am–12:00pm",
+      "category": "markets",
+      "title": "Grey Lynn Farmers Market",
+      "venue": "Grey Lynn Community Centre, 510 Richmond Rd",
+      "suburb": "Grey Lynn",
+      "price": "Free entry",
+      "blurb": "Community-run neighbourhood Sunday market focused on ethical local growers, sourdough bakers, cheeses, flowers, and zero commercial bloat.",
+      "verdict": "Sharp inner-west Sunday routine — grab your week’s produce and a coffee on Richmond Road.",
+      "tip": "Bring your own bags and containers; runs indoors and outdoors rain or shine.",
+      "stamps": [
+        "Every Sunday",
+        "Grey Lynn",
+        "Free entry"
+      ],
+      "source": "Grey Lynn Farmers Market",
+      "url": "https://www.greylynnfarmersmarket.co.nz/"
+    },
+    {
       "id": "jan3-clevedon-farmers-market",
       "date": "2027-01-03",
       "time": "8:00am–1:00pm",
@@ -703,64 +723,44 @@ window.AUCKLANDIA = {
       "url": "https://www.clevedonfarmersmarket.co.nz/"
     },
     {
-      "id": "runway-bar-galbraiths-2027-01-03",
-      "date": "2027-01-03",
-      "time": "From 12:00pm",
-      "category": "food",
-      "title": "Galbraith’s Alehouse",
-      "venue": "2 Mt Eden Rd, Grafton",
-      "suburb": "Grafton",
-      "price": "Walk-in",
-      "blurb": "Auckland’s landmark real-ale brewpub with hand-pulled cask beers and a tiered basalt beer garden.",
-      "verdict": "Unpretentious, consistent, and ideally placed five minutes from The Powerstation.",
-      "tip": "Order a pint off the hand-pull pumps and sit outside in the terraced garden.",
+      "id": "runway-out-coastal-signs-2027-01-04",
+      "date": "2027-01-04",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Coastal Signs",
+      "venue": "312A Karangahape Rd (cnr East St)",
+      "suburb": "K’ Road",
+      "price": "Free",
+      "blurb": "Artist-led contemporary gallery founded by Sarah Hopkinson (formerly of Hopkinson Mossman) showing sharp solo and group exhibitions by leading Aotearoa artists.",
+      "verdict": "Thoughtful, unhurried K’ Road exhibition room — easy to pair with Artspace Aotearoa right across the street.",
+      "tip": "Walk-ins welcome Wed–Sat; check their website for opening nights and artist talks.",
       "stamps": [
-        "Always good pub",
-        "Real ale",
-        "Beer garden"
+        "Contemporary art",
+        "K’ Road",
+        "Free"
       ],
-      "source": "Galbraith’s Alehouse",
-      "url": "https://alehouse.co.nz/"
+      "source": "Coastal Signs",
+      "url": "https://coastal-signs.net/"
     },
     {
-      "id": "jan4-urbanaut-taproom-monday",
+      "id": "runway-out-mercer-bay-2027-01-04",
       "date": "2027-01-04",
-      "time": "From 4:00pm",
-      "category": "food",
-      "title": "Urbanaut Brewing Co. Taproom & Burgernaut",
-      "venue": "597 New North Rd",
-      "suburb": "Kingsland",
-      "price": "Free entry",
-      "blurb": "Settle into the courtyard for fresh craft IPAs paired with smash burgers.",
-      "verdict": "An easygoing local brewery taproom with rotating seasonal releases on tap.",
-      "tip": "Try the pilot batch hazy IPA brewed on-site.",
+      "time": "Open all day",
+      "category": "walks",
+      "title": "Mercer Bay Loop & Te Henga Walkway",
+      "venue": "Log Race Rd / Bethells Beach, Waitākere Ranges",
+      "suburb": "Waitākere Ranges",
+      "price": "Free",
+      "blurb": "Dramatic West Coast sea-cliff tracks overlooking the Tasman Sea with sweeping coastal views.",
+      "verdict": "Fastest way to reset your head — wild black-sand coast 45 minutes from town.",
+      "tip": "Scrub boots at kauri dieback stations and bring a windproof layer even on sunny days.",
       "stamps": [
-        "Craft beer",
-        "Kingsland",
-        "Brewery"
+        "Coastal walk",
+        "Waitākere",
+        "Free"
       ],
-      "source": "Urbanaut Brewing Co.",
-      "url": "https://urbanautbeer.com/"
-    },
-    {
-      "id": "runway-bar-sunset-rooftop-2027-01-04",
-      "date": "2027-01-04",
-      "time": "From 12:00pm",
-      "category": "food",
-      "title": "Sunset Bar (Sudima Rooftop)",
-      "venue": "Top floor, 63–67 Nelson St",
-      "suburb": "City Centre",
-      "price": "Walk-in",
-      "blurb": "Open-air rooftop terrace with clear views west toward the Waitākere Ranges.",
-      "verdict": "Relaxed seating, strong cocktail list, and genuine late-afternoon sun without feeling overly formal.",
-      "tip": "Go on a clear evening around 6pm for the best light.",
-      "stamps": [
-        "Rooftop bar",
-        "Cocktails",
-        "West views"
-      ],
-      "source": "Sunset Bar",
-      "url": "https://sunsetbar.co.nz/"
+      "source": "DOC Auckland",
+      "url": "https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland"
     },
     {
       "id": "maungawhau-stroll-jan5",
@@ -783,24 +783,24 @@ window.AUCKLANDIA = {
       "url": "https://www.maunga.nz/maunga/maungawhau/"
     },
     {
-      "id": "urbanaut-tuesday-jan5",
+      "id": "runway-out-artspace-2027-01-05",
       "date": "2027-01-05",
-      "time": "From 4:00pm",
-      "category": "food",
-      "title": "Urbanaut Brewing Co. Taproom & Burgernaut",
-      "venue": "597 New North Rd",
-      "suburb": "Kingsland",
-      "price": "Free entry",
-      "blurb": "Fresh local craft beers and smash burgers in the heart of Kingsland.",
-      "verdict": "A reliable spot for a relaxed weekday pint and casual dinner.",
-      "tip": "Grab a table in the courtyard if the evening weather plays ball.",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Artspace Aotearoa",
+      "venue": "292 Karangahape Rd, City Centre",
+      "suburb": "K’ Road",
+      "price": "Free",
+      "blurb": "Independent contemporary art space above K’ Road commissioning experimental installations, sound art, and public kōrero.",
+      "verdict": "Essential stop for contemporary ngā toi before dinner or a gig on the street.",
+      "tip": "Watch for late-night Thursday openings and free artist talks.",
       "stamps": [
-        "Craft beer",
-        "Kingsland",
-        "Local brewery"
+        "Contemporary art",
+        "Free entry",
+        "K’ Road"
       ],
-      "source": "Urbanaut Brewing Co.",
-      "url": "https://www.urbanautbeer.com/"
+      "source": "Artspace Aotearoa",
+      "url": "https://artspace-aotearoa.nz/"
     },
     {
       "id": "jan6-stardome-evening-show",

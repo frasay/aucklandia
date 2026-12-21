@@ -168,6 +168,7 @@ Every 7-day update (targeting **10–14+ featured events** across all 7 days) mu
 * **Indie Film / Full-Dome / Weird Wildcard:** At least **1 pick** (Hollywood Avondale, Academy, AFS, NZIFF, Stardome, or offbeat community gathering).
 * **Geographic Spread Rule:** Maximum **50% CBD / K’ Road / Ponsonby**. At least **3 picks per issue** must cover suburban or edge-of-Auckland areas (e.g., Epsom, Morningside, Avondale, Grey Lynn, Western Springs, Devonport, Pakuranga, Henderson, Titirangi, Hobsonville, Waiheke, Helensville).
 * **Festival Cap Rule:** During major festivals (March AAF, May Writers Fest, Jul/Aug NZIFF, Sep Fringe), cap any single festival at **2–3 standout highlights per issue** so it never drowns out grassroots listings.
+* **Drinking / Bar Cap Rule:** Maximum **1–2 drinking/bar/pub/brewery listings per 7-day calendar week** (enforced deterministically in `scripts/curate.mjs` via `MAX_DRINKING_PER_WEEK = 2`). Keep drinking picks curated and occasional — never pad quiet days with 3–4 nights of bars in a single week.
 * **Early-Warning Slot (`Book ahead:`):** Include **1–2 standout picks** happening 2–4 weeks out that are likely to sell out (e.g., international indie/synth touring shows or one-off NZIFF Presents screenings).
 
 ---

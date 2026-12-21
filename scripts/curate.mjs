@@ -880,15 +880,32 @@ function buildRunwayEventFromPool(poolItem, isoDate, usedIds) {
   };
 }
 
+export const MAX_DRINKING_PER_WEEK = 2;
+
+export function isDrinkingEvent(ev) {
+  if (!ev || typeof ev !== 'object') return false;
+  if (ev.group === 'drinking') return true;
+  if (ev.category !== 'food') return false;
+  const text = `${ev.title || ''} ${ev.venue || ''} ${ev.blurb || ''} ${ev.verdict || ''} ${(Array.isArray(ev.stamps) ? ev.stamps.join(' ') : '')}`;
+  return /\b(?:bar|bars|pub|pubs|tavern|brew(?:ery|pub|house)|taproom|alehouse|biergarten|wine\s*(?:bar|shop)|cocktail|rooftop|craft\s*beer|cask\s*beer|pours|drinks?)\b/i.test(text);
+}
+
 /**
  * Deterministic safety net: guarantees every single day across the full 21-day horizon
  * has at least `minPerDay` verified listings (default 2), preventing any "Quiet day" gaps
- * as the 14-day calendar rolls forward daily between Monday and Thursday runs.
+ * as the 14-day calendar rolls forward daily between Monday and Thursday runs, while
+ * strictly enforcing a cap of at most MAX_DRINKING_PER_WEEK (2) drinking/bar events per 7-day week.
  */
 export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZON_DAYS, anytimePool = [], minPerDay = 2) {
   const endIso = addDaysIso(startIso, horizonDays - 1);
   const usedIds = new Set();
   const kept = [];
+  const weekIdxForDate = (iso) => {
+    const [sy, sm, sd] = startIso.split('-').map(Number);
+    const [ey, em, ed] = iso.split('-').map(Number);
+    const diffDays = Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000);
+    return Math.max(0, Math.floor(diffDays / 7));
+  };
 
   for (const ev of (events || [])) {
     if (!ev || !ev.date || ev.date < startIso || ev.date > endIso) continue;
@@ -901,12 +918,44 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
     kept.push({ ...ev, id });
   }
 
+  // Enforce max 2 drinking/bar listings per 7-day week (drop runway/duplicate bars first)
+  const drinkingByWeek = new Map();
+  for (const ev of kept) {
+    if (!isDrinkingEvent(ev)) continue;
+    const w = weekIdxForDate(ev.date);
+    if (!drinkingByWeek.has(w)) drinkingByWeek.set(w, []);
+    drinkingByWeek.get(w).push(ev);
+  }
+  const droppedDrinkingIds = new Set();
+  for (const [, list] of drinkingByWeek.entries()) {
+    if (list.length <= MAX_DRINKING_PER_WEEK) continue;
+    // Prefer keeping real dated non-runway events over synthetic runway-bar-* fillers
+    const ranked = [...list].sort((a, b) => {
+      const aRunway = /^runway-bar-/i.test(a.id) ? 1 : 0;
+      const bRunway = /^runway-bar-/i.test(b.id) ? 1 : 0;
+      return aRunway - bRunway || (a.date || '').localeCompare(b.date || '');
+    });
+    for (const extra of ranked.slice(MAX_DRINKING_PER_WEEK)) {
+      droppedDrinkingIds.add(extra.id);
+    }
+  }
+  if (droppedDrinkingIds.size) {
+    const filteredKept = kept.filter(ev => !droppedDrinkingIds.has(ev.id));
+    kept.length = 0;
+    kept.push(...filteredKept);
+  }
+
   const byDate = new Map();
   for (let i = 0; i < horizonDays; i++) {
     byDate.set(addDaysIso(startIso, i), []);
   }
+  const drinkingCountByWeek = new Map();
   for (const ev of kept) {
     if (byDate.has(ev.date)) byDate.get(ev.date).push(ev);
+    if (isDrinkingEvent(ev)) {
+      const w = weekIdxForDate(ev.date);
+      drinkingCountByWeek.set(w, (drinkingCountByWeek.get(w) || 0) + 1);
+    }
   }
 
   const lastUsedDayIdx = new Map();
@@ -914,6 +963,7 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
 
   for (let dayIdx = 0; dayIdx < horizonDays; dayIdx++) {
     const isoDate = addDaysIso(startIso, dayIdx);
+    const weekIdx = Math.floor(dayIdx / 7);
     const [y, m, d] = isoDate.split('-').map(Number);
     const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
     const dayList = byDate.get(isoDate);
@@ -940,13 +990,16 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
     let guard = 0;
     while (dayList.length < minPerDay && safePool.length > 0 && guard < safePool.length * 2) {
       guard++;
+      const weekDrinks = drinkingCountByWeek.get(weekIdx) || 0;
       const sortedCandidates = safePool
         .map((item, idx) => ({
           item,
+          isDrink: isDrinkingEvent(item),
           order: (idx - (poolCursor % safePool.length) + safePool.length) % safePool.length,
           lastDay: lastUsedDayIdx.has(item.id) ? lastUsedDayIdx.get(item.id) : -999
         }))
-        .filter(({ item }) => {
+        .filter(({ item, isDrink }) => {
+          if (isDrink && weekDrinks >= MAX_DRINKING_PER_WEEK) return false;
           const titleKey = item.title.toLowerCase();
           return !dayList.some(ev =>
             (ev.title || '').toLowerCase().includes(titleKey) ||
@@ -957,16 +1010,19 @@ export function ensureFullHorizonCoverage(events, startIso, horizonDays = HORIZO
 
       if (!sortedCandidates.length) break;
 
-      // Prefer items not used within the last 6 days, then rotate cleanly
+      // Prefer non-drinking items and items not used within the last 6 days
       const freshCandidates = sortedCandidates.filter(c => dayIdx - c.lastDay >= 6);
       const bucket = freshCandidates.length ? freshCandidates : sortedCandidates;
-      bucket.sort((a, b) => a.lastDay - b.lastDay || a.order - b.order);
+      bucket.sort((a, b) => (a.isDrink ? 1 : 0) - (b.isDrink ? 1 : 0) || a.lastDay - b.lastDay || a.order - b.order);
 
       const chosen = bucket[0].item;
       const synth = buildRunwayEventFromPool(chosen, isoDate, usedIds);
       usedIds.add(synth.id);
       dayList.push(synth);
       kept.push(synth);
+      if (isDrinkingEvent(synth)) {
+        drinkingCountByWeek.set(weekIdx, (drinkingCountByWeek.get(weekIdx) || 0) + 1);
+      }
       lastUsedDayIdx.set(chosen.id, dayIdx);
       poolCursor++;
     }
@@ -1696,6 +1752,22 @@ export function validatePayload(data, expectedStart, expectedHorizonEnd, require
         errors.push(`Zero events scheduled for ${iso} — every day in the ${expectedHorizonDays}-day horizon must have at least 1 listing`);
       }
     }
+
+    // Hard drinking/bar cap: max 2 drinking listings per 7-day calendar week
+    const [sy, sm, sd] = expectedStart.split('-').map(Number);
+    const drinkingPerWeek = new Map();
+    for (const ev of data.events) {
+      if (!isDrinkingEvent(ev) || !/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) continue;
+      const [ey, em, ed] = ev.date.split('-').map(Number);
+      const wIdx = Math.max(0, Math.floor(Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000) / 7));
+      if (!drinkingPerWeek.has(wIdx)) drinkingPerWeek.set(wIdx, []);
+      drinkingPerWeek.get(wIdx).push(`${ev.date} ${ev.title}`);
+    }
+    for (const [wIdx, items] of drinkingPerWeek.entries()) {
+      if (items.length > MAX_DRINKING_PER_WEEK) {
+        errors.push(`Week ${wIdx + 1} has ${items.length} drinking/bar listings (max ${MAX_DRINKING_PER_WEEK} per week): ${items.join('; ')}`);
+      }
+    }
   }
 
   if (!Array.isArray(data.bookAhead) || data.bookAhead.length < 4) {
@@ -2064,7 +2136,7 @@ ADDITIONAL HARD RULES:
      * Venue nuance: For The Classic: Comedy Club, only pick acts/lineups that sound genuinely interesting, sharp, or cool (skip generic tourist showcases). For Movies in Parks (summer), prioritise cult, classic, or adult-friendly outdoor films (skip kids-only cartoons).
      * CRITICAL R18 RULE: Do NOT reject gigs solely for an R18 liquor-license tag (Powerstation, Tuning Fork, Double Whammy, Neck of the Woods, The Classic) — only reject if the description triggers the blocklist above.
      * Score candidates using the 10-Point "Aucklandia Score" Rubric (7+ strong, 5–6 quiet-day backups, <5 dropped) PLUS stackable **+2 Synth & Projection Mapping Auto-Boost** (synth/modular/darkwave/ModFest, projection mapping/360° full-dome/Stardome/VJ/light installations) and **+2 Weird & Smart Festival Gem Boost**.
-     * Actively close every gap listed in WEEK_1_MIX_AUDIT below (underground/synth/indie music, artist-run spaces, talks/tech/makers, hands-on craft/workshops/markets, indie film/full-dome/wildcards, <=50% central, >=3 outer-suburb picks, and Festival Cap <=3 per single festival).
+     * Actively close every gap listed in WEEK_1_MIX_AUDIT below (underground/synth/indie music, artist-run spaces, talks/tech/makers, hands-on craft/workshops/markets, indie film/full-dome/wildcards, <=50% central, >=3 outer-suburb picks, Festival Cap <=3 per single festival, and **Drinking / Bar Cap: NEVER include more than 1–2 drinking/bar/pub/brewery listings per 7-day calendar week**).
      * Deduplicate events appearing on multiple platforms (e.g. BIG FAN shows listed on both UTR and RA).
    - Keep copy crisp, direct, factual GOV.UK plain English (what, where, when, cost — do NOT apply the newsletter humour or buzzwords to calendar listings).
    - Populate EVERY date listed in DATES_NEEDING_EVENTS below with verified listings. Respect venue opening days (Objectspace is closed Mondays; Artspace Aotearoa is closed Sun–Mon; Gow Langsford is closed Sundays; on Christmas Day 25 Dec and New Year's Day 1 Jan use always-open maunga/coastal walks).
