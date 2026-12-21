@@ -1,5 +1,5 @@
 {
-  "lastReplenishedIso": "2026-12-16",
+  "lastReplenishedIso": "2026-12-21",
   "targetSize": 8,
   "maxUnusedDays": 90,
   "available": [
@@ -22,12 +22,6 @@
       "addedDate": "2026-12-15"
     },
     {
-      "term": "locked in",
-      "meaning": "fully committed to a great plan",
-      "useCase": "early-morning market runs, stacked weekends",
-      "addedDate": "2026-12-15"
-    },
-    {
       "term": "main character energy",
       "meaning": "radiating high confidence and enjoying your surroundings to the absolute fullest",
       "useCase": "great for sunny weekend walks, ferry trips, and standout gigs",
@@ -38,9 +32,20 @@
       "meaning": "introducing something new or casual without making a massive deal of it",
       "useCase": "ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus",
       "addedDate": "2026-12-16"
+    },
+    {
+      "term": "soft launch",
+      "meaning": "introducing something new or casual without making a massive deal of it",
+      "useCase": "ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus",
+      "addedDate": "2026-12-21"
     }
   ],
   "used": [
+    {
+      "term": "locked in",
+      "usedDate": "2026-12-21",
+      "edition": "21–27 December"
+    },
     {
       "term": "having motion",
       "usedDate": "2026-12-17",

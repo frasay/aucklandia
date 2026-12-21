@@ -7,8 +7,8 @@
 */
 window.AUCKLANDIA = {
   "edition": "December 2026",
-  "updated": "17 Dec 2026",
-  "calendarStart": "2026-12-17",
+  "updated": "21 Dec 2026",
+  "calendarStart": "2026-12-21",
   "calendarDays": 14,
   "horizonDays": 21,
   "categories": {
@@ -62,386 +62,6 @@ window.AUCKLANDIA = {
     }
   },
   "events": [
-    {
-      "id": "catalina-bay-popup",
-      "date": "2026-12-17",
-      "time": "5:00pm–9:00pm",
-      "category": "markets",
-      "title": "Catalina Bay Christmas Night Market Pop-Up",
-      "venue": "Catalina Bay, Hobsonville Point",
-      "suburb": "Hobsonville Point",
-      "price": "Free entry",
-      "blurb": "Waterfront pop-up night market with food trucks, local makers, and harbour views.",
-      "verdict": "A relaxed summer evening out by the water, especially if you arrive by ferry from downtown.",
-      "tip": "Check the evening Hobsonville Point ferry timetable from Downtown Pier before heading out.",
-      "stamps": [
-        "Pop-up market",
-        "Street kai",
-        "Waterfront"
-      ],
-      "source": "Discover Auckland",
-      "url": "https://www.aucklandnz.com/events/all-events/christmas-night-market-at-catalina-bay"
-    },
-    {
-      "id": "goblin-girls-thu",
-      "date": "2026-12-17",
-      "time": "8:00pm–late",
-      "category": "music",
-      "title": "Goblin Girls at Goblin",
-      "venue": "Goblin, 134 Ponsonby Rd",
-      "suburb": "Ponsonby",
-      "price": "Ticketed",
-      "blurb": "Final edition of Goblin’s recurring Thursday club night on Ponsonby Rd.",
-      "verdict": "High-fidelity sound system in a tucked-away room. Worth catching if you have not checked out Goblin yet.",
-      "tip": "Book via Humanitix ahead of time; capacity is intimate.",
-      "stamps": [
-        "Goblin",
-        "Ponsonby Rd",
-        "Club night"
-      ],
-      "source": "Goblin / Humanitix",
-      "url": "https://events.humanitix.com/last-ever-goblin-girls"
-    },
-    {
-      "id": "gridakl-migrants-in-tech-dec17",
-      "date": "2026-12-17",
-      "time": "6:00pm–8:30pm",
-      "category": "talks",
-      "title": "Migrants in Tech Auckland Meet-Up #24",
-      "venue": "GridAKL, 101 Pakenham Street West",
-      "suburb": "City Centre",
-      "price": "Free",
-      "blurb": "A casual networking evening celebrating four years of the Auckland tech community.",
-      "verdict": "A welcoming space to connect with local software builders and founders.",
-      "tip": "RSVP via NZ Tech Events to secure entry.",
-      "stamps": [
-        "Free",
-        "Tech",
-        "Networking"
-      ],
-      "source": "NZ Tech Events",
-      "url": "https://techevents.co.nz/"
-    },
-    {
-      "id": "silkie-double-whammy",
-      "date": "2026-12-17",
-      "time": "9:00pm",
-      "category": "music",
-      "title": "Silkie (UK) at Double Whammy",
-      "venue": "Double Whammy, St Kevin’s Arcade",
-      "suburb": "K’ Rd",
-      "price": "Ticketed",
-      "blurb": "South London dubstep and bass producer playing a dedicated sound-system set.",
-      "verdict": "Deep, musical low-end built for Double Whammy’s room.",
-      "tip": "Bring ear protection — the sub-bass runs loud.",
-      "stamps": [
-        "Double Whammy",
-        "UK guest",
-        "Electronic"
-      ],
-      "source": "UnderTheRadar",
-      "url": "https://www.undertheradar.co.nz/utr/gigRegion/Auckland"
-    },
-    {
-      "id": "audio-foundation-plasmaphonic-dec18",
-      "date": "2026-12-18",
-      "time": "8:00pm–11:00pm",
-      "category": "music",
-      "title": "Plasmaphonic Future Orchestra",
-      "venue": "The Audio Foundation, 4 Poynton Terrace",
-      "suburb": "City Centre",
-      "price": "$20 (members free)",
-      "blurb": "Audio Foundation’s final gig of 2026 featuring new experimental music by Rosie Langabeer and a multi-piece ensemble on vocals, drums, saxophones, flute, and contrabass clarinet.",
-      "verdict": "One-off end-of-year experimental big-band blowout in Auckland’s subterranean sound-art basement.",
-      "tip": "General $20 tickets are available online — doors open at 8pm just off Karangahape Road.",
-      "stamps": [
-        "Experimental",
-        "Poynton Terrace",
-        "$20"
-      ],
-      "source": "Audio Foundation",
-      "url": "https://audiofoundation.org.nz/event/plasmaphonic-future-orchestra/"
-    },
-    {
-      "id": "button-factory-deep-fried-dub-dec18",
-      "date": "2026-12-18",
-      "time": "8:00pm",
-      "category": "music",
-      "title": "Deep Fried Dub & Burning Soundz",
-      "venue": "The Button Factory, 2 Abbey St",
-      "suburb": "City Centre",
-      "price": "Ticketed",
-      "blurb": "Heavy dub and sound-system night at The Button Factory off Karangahape Road.",
-      "verdict": "Low-end grassroots dub session in one of central Auckland’s best independent warehouse spaces.",
-      "tip": "Check UnderTheRadar for set times and door tickets.",
-      "stamps": [
-        "Dub",
-        "Button Factory",
-        "Live gig"
-      ],
-      "source": "UnderTheRadar",
-      "url": "https://www.undertheradar.co.nz/utr/show/SID/105989/N/Deep-Fried-Dub-And-Burning-Soundz.utr"
-    },
-    {
-      "id": "crying-ivy-big-fan",
-      "date": "2026-12-18",
-      "time": "8:00pm",
-      "category": "music",
-      "title": "Crying Ivy Live",
-      "venue": "BIG FAN, 25 McDonald St",
-      "suburb": "Morningside",
-      "price": "$20",
-      "blurb": "Gritty indie rock and sharp garage hooks live at Morningside's dedicated creative music hub.",
-      "verdict": "An energetic Friday night showcase from one of Auckland's rising independent bands.",
-      "tip": "Grab a craft beer from the bar before the first set starts.",
-      "stamps": [
-        "BIG FAN",
-        "Indie Rock",
-        "Live Music"
-      ],
-      "source": "BIG FAN",
-      "url": "https://www.bigfan.co.nz/events"
-    },
-    {
-      "id": "objectspace-lost-found-dec18",
-      "date": "2026-12-18",
-      "time": "10:00am",
-      "category": "art",
-      "title": "Lost and found in translation",
-      "venue": "Objectspace, 13 Rose Rd",
-      "suburb": "Ponsonby",
-      "price": "Free",
-      "blurb": "Exhibition examining cultural narratives through contemporary object design.",
-      "verdict": "Precise works highlighting material innovation and storytelling.",
-      "tip": "Combine with a coffee at a nearby Ponsonby café.",
-      "stamps": [
-        "Free",
-        "Objectspace",
-        "Exhibition"
-      ],
-      "source": "Objectspace",
-      "url": "https://www.objectspace.org.nz/"
-    },
-    {
-      "id": "tuning-fork-head-lock-grave-dec18",
-      "date": "2026-12-18",
-      "time": "8:00pm",
-      "category": "music",
-      "title": "Head Lock Grave: Rewake In The Mold Of Travail Tour",
-      "venue": "The Tuning Fork, 42 Mahuhu Cres",
-      "suburb": "City Centre",
-      "price": "Ticketed",
-      "blurb": "Auckland album tour stop at The Tuning Fork.",
-      "verdict": "Intimate room with crisp sound right beside Spark Arena.",
-      "tip": "Doors open early for food and drinks in the Tuning Fork bar before the support acts.",
-      "stamps": [
-        "Album tour",
-        "Tuning Fork",
-        "Live gig"
-      ],
-      "source": "The Tuning Fork",
-      "url": "https://www.undertheradar.co.nz/utr/show/SID/105926/N/Head-Lock-Grave-Rewake-In-The-Mold-Of-Travail-Album-Tour.utr"
-    },
-    {
-      "id": "battle-chorus-xmas-aotea",
-      "date": "2026-12-19",
-      "time": "2:00pm",
-      "category": "talks",
-      "title": "Battle Chorus Xmas",
-      "venue": "Aotea Square, Queen St",
-      "suburb": "City Centre",
-      "price": "Free",
-      "blurb": "An interactive public singing celebration where the audience becomes part of the choir.",
-      "verdict": "A wholesome, joyful community singalong right in the heart of town.",
-      "tip": "Gather near the central steps for the best acoustic spread.",
-      "stamps": [
-        "Auckland Live",
-        "Free",
-        "Community"
-      ],
-      "source": "Auckland Live",
-      "url": "https://www.aucklandlive.co.nz/"
-    },
-    {
-      "id": "crowdkill-christmas-big-fan",
-      "date": "2026-12-19",
-      "time": "7:30pm",
-      "category": "music",
-      "title": "Crowdkill Christmas w/ Late To Chelsea & Friends",
-      "venue": "BIG FAN, 25 McDonald St",
-      "suburb": "Morningside",
-      "price": "$25",
-      "blurb": "A heavy end-of-year lineup featuring Late To Chelsea, Slow Rage, Starlet90, and Scrum Reset.",
-      "verdict": "Loud, fast, and fiercely local garage punk to kick off the weekend properly.",
-      "tip": "Earplugs recommended as things get rowdy near the front.",
-      "stamps": [
-        "BIG FAN",
-        "Punk",
-        "Live Music"
-      ],
-      "source": "BIG FAN",
-      "url": "https://www.bigfan.co.nz/events"
-    },
-    {
-      "id": "northcote-tavern-sat",
-      "date": "2026-12-19",
-      "time": "12:00pm–late",
-      "category": "food",
-      "title": "Northcote Tavern Harbourside Afternoon",
-      "venue": "Northcote Tavern, 37 Queen St",
-      "suburb": "Northcote Point",
-      "price": "Walk-in",
-      "blurb": "1884 wooden tavern and sunny beer garden overlooking the Waitematā.",
-      "verdict": "A classic Auckland pub with plenty of outdoor space and harbour views right by the bridge.",
-      "tip": "Take the Birkenhead/Northcote Point ferry or walk from the wharf up Queen St for lunch in the garden.",
-      "stamps": [
-        "Always good pub",
-        "Harbour garden",
-        "Northcote Point"
-      ],
-      "source": "Northcote Tavern",
-      "url": "https://northcotetavern.co.nz/"
-    },
-    {
-      "id": "te-henga-sat-walk",
-      "date": "2026-12-19",
-      "time": "Morning / Afternoon",
-      "category": "walks",
-      "title": "Te Henga Walkway (Bethells Beach)",
-      "venue": "Constable Rd carpark, Muriwai / Bethells Rd",
-      "suburb": "West Coast",
-      "price": "Free",
-      "blurb": "High coastal ridgeline trail linking Bethells Beach and Muriwai above black-sand bays.",
-      "verdict": "One of the most dramatic day walks in the Auckland region. Walk as an out-and-back as far as your legs allow.",
-      "tip": "Walk 45–60 minutes out from Bethells for the best views without needing a two-car shuttle.",
-      "stamps": [
-        "Coastal track",
-        "West coast",
-        "Free"
-      ],
-      "source": "DOC Auckland",
-      "url": "https://www.google.com/maps/search/?api=1&query=Te+Henga+Walkway+Bethells+Beach+Auckland"
-    },
-    {
-      "id": "waiheke-ostend-market-w2",
-      "date": "2026-12-19",
-      "time": "8:00am–1:00pm",
-      "category": "markets",
-      "title": "Waiheke Ostend Saturday Market",
-      "venue": "Waiheke War Memorial Hall & Anzac Reserve, 76 Ostend Rd",
-      "suburb": "Waiheke Island",
-      "price": "Free entry",
-      "blurb": "Waiheke’s weekly Saturday island market with fresh baking, local produce, vintage finds, and live music.",
-      "verdict": "Easy Saturday ferry escape — grab coffee and pastries at the stalls, then walk or bus down to Palm Beach or Onetangi.",
-      "tip": "Runs rain or shine, with stalls moving inside the War Memorial Hall in wet weather.",
-      "stamps": [
-        "Every Saturday",
-        "Waiheke Island",
-        "Free entry"
-      ],
-      "source": "Waiheke Ostend Market",
-      "url": "https://www.waihekeostendmarket.co.nz/"
-    },
-    {
-      "id": "central-flea-balmoral-dec20",
-      "date": "2026-12-20",
-      "time": "8:00am–1:00pm",
-      "category": "markets",
-      "title": "Central Flea Market (Balmoral)",
-      "venue": "170 Balmoral Rd, Balmoral",
-      "suburb": "Balmoral",
-      "price": "Free entry",
-      "blurb": "Pre-Christmas Sunday edition of Balmoral’s curated vintage, vinyl, recycled furniture, and street kai flea market.",
-      "verdict": "Strict second-hand and handmade policy keeps the stalls sharp — ideal for last-minute vintage gifts and Sunday morning kai.",
-      "tip": "Arrive before 10am for the best clothing and vinyl picks, and bring cash as a backup.",
-      "stamps": [
-        "Central Flea",
-        "Balmoral",
-        "Free entry"
-      ],
-      "source": "Central Flea Market",
-      "url": "https://www.centralflea.com/"
-    },
-    {
-      "id": "christmas-crafts-lissy-rudi",
-      "date": "2026-12-20",
-      "time": "11:00am",
-      "category": "markets",
-      "title": "Christmas Crafts with Lissy & Rudi",
-      "venue": "Aotea Square, Queen St",
-      "suburb": "City Centre",
-      "price": "Free",
-      "blurb": "Drop-in festive crochet workshop celebrating vibrant textile art and handmade ornaments.",
-      "verdict": "Drop-in festive crochet workshop celebrating vibrant textile art and handmade ornaments.",
-      "tip": "All materials provided, suitable for makers of all skill levels.",
-      "stamps": [
-        "Workshop",
-        "Free",
-        "Craft"
-      ],
-      "source": "Auckland Live",
-      "url": "https://www.aucklandlive.co.nz/"
-    },
-    {
-      "id": "clevedon-farmers-market-dec20",
-      "date": "2026-12-20",
-      "time": "8:00am–1:00pm",
-      "category": "markets",
-      "title": "Clevedon Village Farmers Market",
-      "venue": "Clevedon A&P Showgrounds, 107 Monument Rd",
-      "suburb": "Clevedon",
-      "price": "Free entry",
-      "blurb": "Final pre-Christmas Sunday market with seasonal berries, artisan cheese, sourdough, and South Auckland growers.",
-      "verdict": "Busy, upbeat Sunday morning out south — worth heading down early to stock up on fresh summer produce.",
-      "tip": "Bring a chilly bag for berries and dairy, then pair with lunch at Hallertau Clevedon nearby.",
-      "stamps": [
-        "Every Sunday",
-        "Farmers market",
-        "Free entry"
-      ],
-      "source": "Clevedon Village Farmers Market",
-      "url": "https://www.clevedonfarmersmarket.co.nz/"
-    },
-    {
-      "id": "qotsa-spark-arena",
-      "date": "2026-12-20",
-      "time": "6:35pm",
-      "category": "music",
-      "title": "Queens of the Stone Age",
-      "venue": "Spark Arena, 42 Mahuhu Cres",
-      "suburb": "City Centre",
-      "price": "Ticketed",
-      "blurb": "Josh Homme and co. bring their heavy desert-rock catalogue back to Auckland’s arena stage.",
-      "verdict": "One of the tightest live rock bands touring — big sound, sharp setlist, and a Sunday evening start.",
-      "tip": "Take the train or ferry to Waitematā Station (Britomart) to skip arena traffic.",
-      "stamps": [
-        "Spark Arena",
-        "International tour",
-        "Live music"
-      ],
-      "source": "Ticketmaster NZ / Spark Arena",
-      "url": "https://www.ticketmaster.co.nz/discover/auckland"
-    },
-    {
-      "id": "tuning-fork-thabani-gapara-dec20",
-      "date": "2026-12-20",
-      "time": "7:30pm",
-      "category": "music",
-      "title": "Thabani Gapara Presents: My African Christmas",
-      "venue": "The Tuning Fork, 42 Mahuhu Cres",
-      "suburb": "City Centre",
-      "price": "Ticketed",
-      "blurb": "Saxophonist Thabani Gapara leads a live Afro-jazz Christmas evening at The Tuning Fork.",
-      "verdict": "Warm, high-craft Sunday night live jazz and Afrobeat to balance out the stadium rock down the hall.",
-      "tip": "Book seats or standing spots via The Tuning Fork ahead of Sunday evening.",
-      "stamps": [
-        "Afro-jazz",
-        "Tuning Fork",
-        "Live music"
-      ],
-      "source": "The Tuning Fork",
-      "url": "https://www.tuningfork.co.nz/"
-    },
     {
       "id": "motat-christmas-lights-final",
       "date": "2026-12-21",
@@ -523,6 +143,26 @@ window.AUCKLANDIA = {
       "url": "https://www.queensrooftop.co.nz/"
     },
     {
+      "id": "a-very-whammy-xmas-2026",
+      "date": "2026-12-23",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "A Very Whammy Xmas",
+      "venue": "Whammy Bar, 183 Karangahape Rd",
+      "suburb": "City Centre",
+      "price": "$25",
+      "blurb": "Whammy Bar hosts its annual grassroots Christmas knees-up featuring local indie acts and festive noise.",
+      "verdict": "An essential K’ Road holiday tradition for local gig-goers.",
+      "tip": "Grab tickets early via UnderTheRadar; doors at 8:00pm.",
+      "stamps": [
+        "Indie",
+        "Whammy Bar",
+        "K’ Road"
+      ],
+      "source": "UnderTheRadar",
+      "url": "https://www.undertheradar.co.nz/utr/show/SID/106180/N/A-Very-Whammy-Xmas.utr"
+    },
+    {
       "id": "academy-wed-23",
       "date": "2026-12-23",
       "time": "All sessions",
@@ -561,6 +201,26 @@ window.AUCKLANDIA = {
       ],
       "source": "Stardome / Local pulse",
       "url": "https://www.google.com/maps/search/?api=1&query=Maungawhau+Mt+Eden+Summit+Auckland"
+    },
+    {
+      "id": "daybus-jazz-orchestra-goblin-2026",
+      "date": "2026-12-23",
+      "time": "7:30pm",
+      "category": "music",
+      "title": "DAYBUS Jazz Orchestra Double Gig Xmas Edition",
+      "venue": "Goblin, 134 Ponsonby Rd",
+      "suburb": "Ponsonby",
+      "price": "$20",
+      "blurb": "DAYBUS Jazz Orchestra plays a special pre-Christmas double set of original improvised jazz at Goblin.",
+      "verdict": "Inventive, high-energy modern jazz in an intimate Ponsonby setting.",
+      "tip": "Book a table ahead via UTR for seating near the front.",
+      "stamps": [
+        "Jazz",
+        "Ponsonby",
+        "Live music"
+      ],
+      "source": "UnderTheRadar",
+      "url": "https://www.undertheradar.co.nz/utr/show/SID/106209/N/DAYBUS-Jazz-Orchestra-DOUBLE-GIG-XMAS-EDITION-%40-Goblin.utr"
     },
     {
       "id": "gow-langsford-hemer-final",
@@ -643,6 +303,26 @@ window.AUCKLANDIA = {
       "url": "https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland"
     },
     {
+      "id": "church-presents-friends-first-boxing-day",
+      "date": "2026-12-26",
+      "time": "4:00pm",
+      "category": "music",
+      "title": "Church Presents Friends First: Boxing Day Edition",
+      "venue": "Dos Donkeys, Auckland",
+      "suburb": "City Centre",
+      "price": "$20",
+      "blurb": "Church curates an eclectic afternoon and evening showcase of underground electronic and indie talent.",
+      "verdict": "A relaxed post-Christmas gathering for electronic music fans.",
+      "tip": "Check UnderTheRadar for exact set times and door sales.",
+      "stamps": [
+        "Underground",
+        "Electronic",
+        "Boxing Day"
+      ],
+      "source": "UnderTheRadar",
+      "url": "https://www.undertheradar.co.nz/utr/show/SID/106127/N/Church-Presents-Friends-First%3A-Boxing-Day-Edition.utr"
+    },
+    {
       "id": "matakana-market-boxing-day",
       "date": "2026-12-26",
       "time": "8:00am–1:00pm",
@@ -681,6 +361,46 @@ window.AUCKLANDIA = {
       ],
       "source": "DOC / Fullers360",
       "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/"
+    },
+    {
+      "id": "day-we-ran-tuning-fork",
+      "date": "2026-12-27",
+      "time": "7:30pm",
+      "category": "music",
+      "title": "Day We Ran: The Naked At Your Door Tour",
+      "venue": "The Tuning Fork, 42 Mahuhu Cres",
+      "suburb": "City Centre",
+      "price": "$25",
+      "blurb": "Indie-rockers Day We Ran play The Tuning Fork as part of their Australasian tour.",
+      "verdict": "Catchy hooks and tight alt-rock arrangements in an acoustically dialed room.",
+      "tip": "All ages welcome; doors at 7:30pm.",
+      "stamps": [
+        "Alt-rock",
+        "The Tuning Fork",
+        "Live music"
+      ],
+      "source": "The Tuning Fork",
+      "url": "https://www.undertheradar.co.nz/utr/show/SID/105709/N/Day-We-Ran-Debut-EP-AU%2FNZ-Tour.utr"
+    },
+    {
+      "id": "nziff-presents-the-debut-screening",
+      "date": "2026-12-27",
+      "time": "6:00pm",
+      "category": "film",
+      "title": "NZIFF Presents: The Debut (Opening Night)",
+      "venue": "Academy Cinemas, 44 Lorne St",
+      "suburb": "City Centre",
+      "price": "$20",
+      "blurb": "Academy Cinemas and NZIFF present preview screenings of Jesse Eisenberg's directorial feature starring Julianne Moore.",
+      "verdict": "A sharp, award-buzzed dramatic comedy screening ahead of its wider release.",
+      "tip": "Book tickets online via Academy Cinemas as preview seats are limited.",
+      "stamps": [
+        "NZIFF",
+        "Academy Cinemas",
+        "Indie Film"
+      ],
+      "source": "NZIFF / Academy Cinemas",
+      "url": "https://www.academycinemas.co.nz/"
     },
     {
       "id": "picasso-paul-smith-dec27",
@@ -1121,51 +841,193 @@ window.AUCKLANDIA = {
       ],
       "source": "Studio One Toi Tū",
       "url": "https://www.studioone.org.nz/"
+    },
+    {
+      "id": "jan7-hackland-maker-tour",
+      "date": "2027-01-07",
+      "time": "6:00pm",
+      "category": "talks",
+      "title": "Hackland Weekly Maker Tour & Open Night",
+      "venue": "Hackland Studios, 2 Taylors Rd",
+      "suburb": "Morningside",
+      "price": "Free",
+      "blurb": "Explore Morningside's community makerspace, featuring workshops for woodworking, electronics, sewing, and 3D printing.",
+      "verdict": "A welcoming drop-in for local makers and tinkerers.",
+      "tip": "RSVP via the Hackland website.",
+      "stamps": [
+        "Maker",
+        "Morningside",
+        "Free"
+      ],
+      "source": "Hackland",
+      "url": "https://www.hackland.nz/"
+    },
+    {
+      "id": "jan7-urbanaut-taproom-session",
+      "date": "2027-01-07",
+      "time": "4:00pm",
+      "category": "food",
+      "title": "Urbanaut Brewing Co. Taproom Session",
+      "venue": "Urbanaut Brewing Co., 597 New North Rd",
+      "suburb": "Kingsland",
+      "price": "Free entry",
+      "blurb": "Fresh craft pours and burgers from the onsite kitchen in the heart of Kingsland.",
+      "verdict": "An easy Thursday evening wind-down in a sunlit industrial taproom.",
+      "tip": "Try the seasonal sour on tap.",
+      "stamps": [
+        "Kingsland",
+        "Craft Beer",
+        "Food"
+      ],
+      "source": "Urbanaut Brewing Co.",
+      "url": "https://www.aucklandia.com/"
+    },
+    {
+      "id": "jan8-studio-one-drop-in",
+      "date": "2027-01-08",
+      "time": "10:00am",
+      "category": "art",
+      "title": "Studio One Toi Tū Summer Exhibition Drop-In",
+      "venue": "Studio One Toi Tū, 1 Ponsonby Rd",
+      "suburb": "Ponsonby",
+      "price": "Free",
+      "blurb": "Explore contemporary works by emerging local artists in Ponsonby's heritage creative hub.",
+      "verdict": "A tranquil, light-filled gallery space open to all.",
+      "tip": "Combine with a coffee on Ponsonby Road.",
+      "stamps": [
+        "Art",
+        "Ponsonby",
+        "Free"
+      ],
+      "source": "Studio One Toi Tū",
+      "url": "https://www.studioone.org.nz/"
+    },
+    {
+      "id": "jan8-tuning-fork-fell-asleep",
+      "date": "2027-01-08",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "After | Fell Asleep in the Sun Tour",
+      "venue": "The Tuning Fork, 42 Mahuhu Cres",
+      "suburb": "City Centre",
+      "price": "$30",
+      "blurb": "Indie project After brings atmospheric indie-pop and layered synth textures to The Tuning Fork.",
+      "verdict": "Immersive, melodic songwriting in an intimate seated and standing venue.",
+      "tip": "Tickets via The Tuning Fork; doors at 8:00pm.",
+      "stamps": [
+        "Indie Pop",
+        "The Tuning Fork",
+        "Live music"
+      ],
+      "source": "The Tuning Fork",
+      "url": "https://www.tuningfork.co.nz/"
+    },
+    {
+      "id": "jan9-catalina-bay-farmers-market",
+      "date": "2027-01-09",
+      "time": "8:30am",
+      "category": "markets",
+      "title": "Catalina Bay Farmers Market",
+      "venue": "Catalina Bay, Hobsonville Point",
+      "suburb": "Hobsonville Point",
+      "price": "Free entry",
+      "blurb": "Covered waterfront market featuring artisanal bakers, local growers, and specialty roasters.",
+      "verdict": "Pair market browsing with a morning ferry ride across the Waitematā.",
+      "tip": "Arrive early for fresh pastries before they sell out.",
+      "stamps": [
+        "Markets",
+        "Hobsonville Point",
+        "Waterfront"
+      ],
+      "source": "Catalina Bay Farmers Market",
+      "url": "https://www.aucklandia.com/"
+    },
+    {
+      "id": "jan9-objectspace-lost-and-found",
+      "date": "2027-01-09",
+      "time": "10:00am",
+      "category": "art",
+      "title": "Lost and found in translation at Objectspace",
+      "venue": "Objectspace, 13 Rose Rd",
+      "suburb": "Ponsonby",
+      "price": "Free",
+      "blurb": "Exhibition exploring craft, language, and cultural material exchange across Aotearoa.",
+      "verdict": "Thought-provoking contemporary craft displayed in Ponsonby's dedicated gallery.",
+      "tip": "Open Tuesday through Sunday (closed Mondays).",
+      "stamps": [
+        "Craft",
+        "Objectspace",
+        "Ponsonby"
+      ],
+      "source": "Objectspace",
+      "url": "https://www.objectspace.org.nz/"
+    },
+    {
+      "id": "promoted-ahead-peaches-powerstation-jan2027",
+      "date": "2027-01-09",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Peaches: No Lube So Rude Tour",
+      "venue": "The Powerstation, 33 Mt Eden Rd",
+      "suburb": "Eden Terrace",
+      "price": "Ticketed (R18)",
+      "blurb": "Berlin-based electroclash icon Peaches brings her No Lube So Rude Tour to The Powerstation with support from Vv Pete.",
+      "verdict": "Fearless, funny, high-voltage synth-punk live spectacle — her first New Zealand show since 2023.",
+      "tip": "Tickets via AAA Ticketing; doors open at 8:00pm (R18 licensed venue, valid photo ID required).",
+      "stamps": [
+        "Electroclash",
+        "The Powerstation",
+        "R18"
+      ],
+      "source": "The Powerstation",
+      "url": "https://www.powerstation.net.nz/shows/peaches-no-lube-so-rude-tour-jan-2027"
+    },
+    {
+      "id": "jan10-central-flea-market",
+      "date": "2027-01-10",
+      "time": "8:00am",
+      "category": "markets",
+      "title": "Central Flea Market",
+      "venue": "Balmoral Community Hall grounds",
+      "suburb": "Balmoral",
+      "price": "Free entry",
+      "blurb": "Open-air community market celebrating Balmoral's diverse food culture with vintage vendors and local makers.",
+      "verdict": "A bustling Sunday morning meeting place for food and second-hand treasures.",
+      "tip": "Bring cash for stallholders and arrive hungry for street food breakfast.",
+      "stamps": [
+        "Markets",
+        "Balmoral",
+        "Sunday"
+      ],
+      "source": "Central Flea Market",
+      "url": "https://www.centralflea.com/"
+    },
+    {
+      "id": "jan10-maungawhau-sunday-market",
+      "date": "2027-01-10",
+      "time": "8:30am",
+      "category": "markets",
+      "title": "Maungawhau Market at Maungawhau Station",
+      "venue": "Maungawhau Station plaza",
+      "suburb": "Eden Terrace",
+      "price": "Free entry",
+      "blurb": "Sunday market featuring over 60 stalls with fresh local produce, artisan bakes, craft items, and live music.",
+      "verdict": "A lively new neighborhood market right outside the City Rail Link station.",
+      "tip": "Easily accessible via train or a short walk from Mt Eden Road.",
+      "stamps": [
+        "Markets",
+        "Eden Terrace",
+        "Maungawhau"
+      ],
+      "source": "Maungawhau Market",
+      "url": "https://villagesquare.org.nz/maungawhau-market"
     }
   ],
   "bookAhead": [
     {
-      "id": "cold-supermoon",
-      "isoDate": "2026-12-23",
-      "dateLabel": "Wed 23 Dec",
-      "category": "walks",
-      "title": "Cold Supermoon rise over Maungawhau",
-      "venue": "Maungawhau / Mt Eden Summit",
-      "suburb": "Mt Eden",
-      "price": "Free",
-      "verdict": "Clear east-facing view from the boardwalk as the full moon rises over the Waitematā and Rangitoto.",
-      "tip": "Walk up from Clive Rd 20 minutes before moonrise and bring a warm layer.",
-      "stamps": [
-        "Free",
-        "Maunga",
-        "Evening walk"
-      ],
-      "source": "Stardome / Local pulse",
-      "url": "https://www.google.com/maps/search/?api=1&query=Maungawhau+Mt+Eden+Summit+Auckland"
-    },
-    {
-      "id": "auckland-fc-jan1",
-      "isoDate": "2027-01-01",
-      "dateLabel": "Fri 1 Jan",
-      "category": "sport",
-      "title": "Auckland FC vs Adelaide United",
-      "venue": "Go Media Stadium, Penrose",
-      "suburb": "Penrose",
-      "price": "From $25",
-      "verdict": "New Year’s Day home A-League match at Go Media Stadium.",
-      "tip": "Book covered East Stand seats early for summer sun shade.",
-      "stamps": [
-        "Auckland FC",
-        "New Year’s Day",
-        "A-League"
-      ],
-      "source": "Auckland FC",
-      "url": "https://aucklandfc.co.nz/"
-    },
-    {
       "id": "ahead-peaches-powerstation-jan2027",
-      "dateLabel": "Sat 9 Jan",
       "isoDate": "2027-01-09",
+      "dateLabel": "Sat 9 Jan",
       "time": "8:00pm",
       "category": "music",
       "title": "Peaches: No Lube So Rude Tour",
@@ -1198,6 +1060,63 @@ window.AUCKLANDIA = {
         "Auckland Live",
         "Town Hall",
         "Kōrero"
+      ],
+      "source": "Auckland Live",
+      "url": "https://www.aucklandlive.co.nz/"
+    },
+    {
+      "id": "ahead-chapterhouse-tuning-fork",
+      "isoDate": "2027-03-05",
+      "dateLabel": "Fri 5 Mar",
+      "category": "music",
+      "title": "Chapterhouse Live in Auckland",
+      "venue": "The Tuning Fork, 42 Mahuhu Cres",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "verdict": "Shoegaze pioneers Chapterhouse perform live in an intimate venue setting.",
+      "tip": "Secure tickets early via The Tuning Fork.",
+      "stamps": [
+        "Shoegaze",
+        "The Tuning Fork",
+        "Touring"
+      ],
+      "source": "The Tuning Fork",
+      "url": "https://www.tuningfork.co.nz/"
+    },
+    {
+      "id": "ahead-tao-dance-theater-aotea",
+      "isoDate": "2027-03-05",
+      "dateLabel": "Fri 5 Mar",
+      "category": "talks",
+      "title": "TAO Dance Theater",
+      "venue": "Aotea Centre",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "verdict": "A breathtaking fusion of minimalist movement and precise choreography.",
+      "tip": "Book via Auckland Live.",
+      "stamps": [
+        "Auckland Live",
+        "Aotea Centre",
+        "Performance"
+      ],
+      "source": "Auckland Live",
+      "url": "https://www.aucklandlive.co.nz/"
+    },
+    {
+      "id": "ahead-cirque-empire-civic",
+      "isoDate": "2027-03-11",
+      "dateLabel": "Thu 11 Mar",
+      "category": "talks",
+      "title": "Cirque Empire",
+      "venue": "The Civic, 267 Wellesley St W",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "verdict": "High-impact circus spectacular taking over the historic Civic theatre stage.",
+      "tip": "Book early for prime stalls seating.",
+      "stamps": [
+        "The Civic",
+        "Auckland Live",
+        "Theatre"
       ],
       "source": "Auckland Live",
       "url": "https://www.aucklandlive.co.nz/"
@@ -2167,268 +2086,268 @@ window.AUCKLANDIA = {
   ],
   "anytime": [
     {
-      "id": "coffee-grays",
+      "id": "coffee-allpress",
       "group": "coffee",
       "category": "food",
-      "title": "Gray’s",
-      "venue": "771 Dominion Rd, Mt Eden",
-      "suburb": "Mt Eden",
-      "when": "Tue–Sun 8:30am–2:00pm (closed Mon)",
+      "title": "Allpress Espresso Roastery",
+      "venue": "8 Drake St, Freemans Bay",
+      "suburb": "Freemans Bay",
+      "when": "Mon–Fri 7:00am–3:00pm",
       "price": "Walk-in",
-      "blurb": "Independent Dominion Road café, neighbourhood shop, and wine bar pouring Wellington’s Rich Coffee Roasters alongside bagels and cabinet pastries.",
-      "verdict": "Relaxed Mt Eden local with sharp espresso, filter pours, vintage racks, and local ceramics under one roof.",
-      "tip": "Pair a Rich Coffee filter pour with a Daily Bread or Maison des Lys pastry, then browse the ceramics and vintage shelves.",
+      "blurb": "Hot-air roastery and courtyard café tucked behind Victoria Park, serving crisp espresso and fresh sandwiches.",
+      "verdict": "Classic Auckland coffee institution with a calm courtyard away from the main road.",
+      "tip": "Best visited mid-morning on a weekday when the roaster is running.",
       "stamps": [
-        "Rich Coffee",
-        "Dominion Rd",
-        "Café & shop"
-      ],
-      "source": "Gray’s",
-      "url": "https://www.grayswinebar.co.nz/"
-    },
-    {
-      "id": "coffee-mibo",
-      "group": "coffee",
-      "category": "food",
-      "title": "Mibo",
-      "venue": "30 Enfield St, Mt Eden & 155 Beaumont St, Wynyard Quarter",
-      "suburb": "Mt Eden / Wynyard Quarter",
-      "when": "Daily from 7:30am–2:00pm (7:00am Wynyard)",
-      "price": "Walk-in",
-      "blurb": "Artisan bakery and café pairing Asian-inspired French pastries (pistachio and black sesame croissants) with Flight Coffee and matcha.",
-      "verdict": "Worth lining up early for — serious lamination and one of the best matcha and espresso bars in town.",
-      "tip": "Go before 10am on weekends before the pistachio croissants and cinnamon cruffins sell through.",
-      "stamps": [
-        "Bakery & coffee",
-        "Matcha",
-        "Mt Eden"
-      ],
-      "source": "Mibo",
-      "url": "https://www.mibo.co.nz/"
-    },
-    {
-      "id": "coffee-open-krd",
-      "group": "coffee",
-      "category": "food",
-      "title": "Open Coffee",
-      "venue": "553 Karangahape Rd, City Centre",
-      "suburb": "K’ Road",
-      "when": "Mon–Fri 7:00am–2:00pm, Sat 8:00am–1:00pm (Thu–Fri bar from 4pm)",
-      "price": "Walk-in",
-      "blurb": "Minimalist brick-walled K’ Road coffee shop with a back courtyard, sharp toasties, pastries, and Thursday–Friday evening drinks.",
-      "verdict": "Owner-operated K’ Road staple with honest prices, a sunny garden out back, and zero fuss.",
-      "tip": "Closed Sundays; swings into evening cocktails like the Cold Brew Martini on Thursday and Friday nights.",
-      "stamps": [
-        "K’ Road",
+        "Roastery",
         "Courtyard",
-        "Toasties & coffee"
+        "Freemans Bay"
       ],
-      "source": "Open Coffee",
-      "url": "https://www.aucklandnz.com/explore/open-coffee"
+      "source": "Allpress Espresso",
+      "url": "https://allpress.com/"
     },
     {
-      "id": "drink-bar-martin",
-      "group": "drinking",
+      "id": "coffee-dear-deer",
+      "group": "coffee",
       "category": "food",
-      "title": "Bar Martin",
-      "venue": "43 Martin Ave, Mt Albert",
-      "suburb": "Mt Albert",
-      "when": "Tue–Sat from 3:00pm, Sun from 2:00pm",
+      "title": "Dear Deer Coffee Roasting Bar",
+      "venue": "Onehunga, Ellerslie & Newmarket",
+      "suburb": "Onehunga / Ellerslie",
+      "when": "Daily from 7:30am",
       "price": "Walk-in",
-      "blurb": "Neighbourhood wine bar, craft beer spot, and bottle shop with a leafy courtyard in Mt Albert.",
-      "verdict": "The gold standard for an Auckland suburban local — sharp wine list, good records, and zero pretence.",
-      "tip": "Walk-ins are easy early evening; you can also buy bottles off the shelf to take home.",
+      "blurb": "Micro-roastery roasting small batches to order from over 30 global green-bean origins.",
+      "verdict": "Serious bean selection for filter drinkers, especially the Onehunga and Ellerslie bars.",
+      "tip": "Order a hand-poured V60 and pick a custom roast profile if you are buying whole beans.",
       "stamps": [
-        "Neighbourhood bar",
-        "Wine shop",
-        "Mt Albert"
+        "Micro-roaster",
+        "Pour-over",
+        "Suburban"
       ],
-      "source": "Bar Martin",
-      "url": "https://www.barmartin.co.nz/"
+      "source": "Dear Deer Coffee",
+      "url": "https://deardeercoffee.co.nz/"
     },
     {
-      "id": "drink-freida-margolis",
+      "id": "coffee-supreme",
+      "group": "coffee",
+      "category": "food",
+      "title": "Coffee Supreme",
+      "venue": "Good One, 42 Douglas St, Ponsonby",
+      "suburb": "Ponsonby",
+      "when": "Mon–Sat from 7:00am",
+      "price": "Walk-in",
+      "blurb": "No-frills Ponsonby tasting room and espresso counter from the veteran NZ roaster.",
+      "verdict": "Fast, well-pulled coffee in a stripped-back space with great playlists.",
+      "tip": "Grab a quick batch brew and toast on your way up to Karangahape Road.",
+      "stamps": [
+        "Tasting room",
+        "Ponsonby",
+        "Batch brew"
+      ],
+      "source": "Coffee Supreme",
+      "url": "https://coffeesupreme.com/"
+    },
+    {
+      "id": "drink-the-bramble",
       "group": "drinking",
       "category": "food",
-      "title": "Freida Margolis",
-      "venue": "440 Richmond Rd, Grey Lynn",
-      "suburb": "Grey Lynn",
-      "when": "Wed–Sun from 4:00pm",
+      "title": "The Bramble",
+      "venue": "284 Onehunga Mall, Onehunga",
+      "suburb": "Onehunga",
+      "when": "Mon–Tue 4:00pm–10:00pm, Wed–Thu to 12:00am, Fri–Sat to 2:00am",
       "price": "Walk-in",
-      "blurb": "Snug West Lynn neighbourhood wine bar hosting regular live jazz, acoustic sets, and vinyl nights.",
-      "verdict": "Warm timber room where half the suburb ends up on a Friday night.",
-      "tip": "Check their weekly gig board for intimate Sunday afternoon live music.",
+      "blurb": "Intimate Onehunga neighbourhood wine, craft beer, and cocktail bar opening onto a leafy garden courtyard out the back.",
+      "verdict": "Low-lit suburban local pouring cocktails and good tunes in Onehunga since 2007.",
+      "tip": "Closed Sundays; grab a table in the back courtyard on warm evenings or stay late on weekends.",
+      "stamps": [
+        "Cocktail bar",
+        "Courtyard",
+        "Onehunga"
+      ],
+      "source": "The Bramble",
+      "url": "https://thebramble.co.nz/"
+    },
+    {
+      "id": "drink-apero",
+      "group": "drinking",
+      "category": "food",
+      "title": "Apéro Food & Wine",
+      "venue": "280 Karangahape Rd, City Centre",
+      "suburb": "K’ Road",
+      "when": "Mon–Fri from 5:00pm (Thu–Fri lunch)",
+      "price": "Walk-in / Book",
+      "blurb": "Intimate K’ Road wine bar pouring thoughtful French and NZ drops alongside house-made charcuterie.",
+      "verdict": "Unpretentious K’ Road staple — pull up a stool at the bar before a gig down the street.",
+      "tip": "Closed weekends; ideal for a midweek glass of wine and the house sausage.",
       "stamps": [
         "Wine bar",
-        "Live music",
-        "Grey Lynn"
+        "K’ Road",
+        "Charcuterie"
       ],
-      "source": "Freida Margolis",
-      "url": "https://freidas.co.nz/"
+      "source": "Apéro Food & Wine",
+      "url": "https://www.apero.co.nz/"
     },
     {
-      "id": "drink-achos",
+      "id": "drink-small-gods",
       "group": "drinking",
       "category": "food",
-      "title": "309 Acho’s",
-      "venue": "309 Karangahape Rd, City Centre",
-      "suburb": "K’ Road",
-      "when": "Mon 5:00pm–12:00am, Tue–Sat 5:00pm–2:00am",
+      "title": "Small Gods Taproom",
+      "venue": "55B New North Rd, Eden Terrace",
+      "suburb": "Eden Terrace",
+      "when": "Wed–Sun from 3:00pm",
       "price": "Walk-in",
-      "blurb": "Late-night K’ Road Japanese izakaya and bar pouring Orion beer, whisky highballs, sake, and shochu alongside gyoza, buns, and DJs behind the bar.",
-      "verdict": "Unpretentious K’ Road nightlife institution — easy to drop in for a highball and stay past midnight.",
-      "tip": "Closed Sundays; they also run a sister lunch and late-night spot down the road at 146A K’ Road.",
+      "blurb": "Independent small-batch craft brewery and taproom pouring crisp lagers, pale ales, and seasonal releases.",
+      "verdict": "Relaxed Eden Terrace brewery right between K’ Road and Kingsland.",
+      "tip": "Great pre-gig stop before walking to The Powerstation or BIG FAN.",
       "stamps": [
-        "Japanese izakaya",
-        "K’ Road",
-        "Late-night"
+        "Craft taproom",
+        "Indie brewery",
+        "Eden Terrace"
       ],
-      "source": "309 Acho’s",
-      "url": "https://www.aucklandnz.com/explore/achos"
+      "source": "Small Gods Brewing",
+      "url": "https://www.smallgods.co.nz/"
     },
     {
-      "id": "eats-pici",
+      "id": "eats-gemmayze-street",
       "group": "eats",
       "category": "food",
-      "title": "Pici",
-      "venue": "Shop 22, St Kevin’s Arcade, 183 K’ Rd",
+      "title": "Gemmayze Street",
+      "venue": "Shop 16, St Kevin’s Arcade, 183 K’ Rd",
       "suburb": "K’ Road",
-      "when": "Daily from 5:00pm (Fri–Sat lunch)",
-      "price": "$18–$36",
-      "blurb": "Handmade pasta and natural wine bar tucked inside St Kevin’s Arcade directly above Whammy Bar.",
-      "verdict": "Simple, sharp cacio e pepe and cheesecake in the beating heart of K’ Road.",
-      "tip": "Walk-ins can grab a glass at Pici Wine Bar next door while waiting for a table.",
-      "stamps": [
-        "Handmade pasta",
-        "St Kevin’s Arcade",
-        "Natural wine"
-      ],
-      "source": "Pici",
-      "url": "https://www.picipasta.co.nz/"
-    },
-    {
-      "id": "eats-bar-magda",
-      "group": "eats",
-      "category": "food",
-      "title": "Bar Magda",
-      "venue": "25B Cross St, off K’ Road",
-      "suburb": "K’ Road",
-      "when": "Wed–Mon from 5:00pm (late Fri–Sat)",
+      "when": "Tue–Sun from 5:00pm",
       "price": "$$",
-      "blurb": "Subterranean Filipino bistro and late-night cocktail bar tucked down Cross Street.",
-      "verdict": "Moody basement dining room with bold flavours, sharp cocktails, and late-night hours.",
-      "tip": "Stays open until 1am on Fridays and Saturdays — rare for Auckland.",
+      "blurb": "Warm, generous Lebanese dining room in St Kevin’s Arcade built around shared mezze and charcoal-grilled plates.",
+      "verdict": "One of Auckland’s most beloved independent restaurants, with views out over Myers Park.",
+      "tip": "Go with a group and order the Jeeb set menu so you do not have to choose.",
       "stamps": [
-        "Filipino bistro",
-        "Late-night",
-        "Cross St"
+        "Lebanese",
+        "St Kevin’s Arcade",
+        "Shared plates"
       ],
-      "source": "Bar Magda",
-      "url": "https://www.barmagda.co.nz/"
+      "source": "Gemmayze Street",
+      "url": "https://www.gemmayzestreet.co.nz/"
     },
     {
-      "id": "books-unity-books",
+      "id": "eats-lilian",
+      "group": "eats",
+      "category": "food",
+      "title": "Lilian",
+      "venue": "472 Richmond Rd, Grey Lynn",
+      "suburb": "Grey Lynn",
+      "when": "Tue–Sun from 5:00pm",
+      "price": "$$",
+      "blurb": "Walk-in neighbourhood bistro in West Lynn turning out wood-fired flatbreads, seasonal plates, and natural wine.",
+      "verdict": "No-bookings neighbourhood buzz — put your name down and have a drink across the road at Freida’s.",
+      "tip": "Arrive before 6pm for the easiest walk-in seating.",
+      "stamps": [
+        "Wood-fired",
+        "Walk-in",
+        "Grey Lynn"
+      ],
+      "source": "Lilian",
+      "url": "https://www.lilian.co.nz/"
+    },
+    {
+      "id": "books-time-out",
       "group": "books",
       "category": "talks",
-      "title": "Unity Books",
-      "venue": "19 High St, Auckland CBD",
-      "suburb": "City Centre",
-      "when": "Mon–Sat 9:00am–6:00pm, Sun 10:00am–6:00pm",
+      "title": "Time Out Bookstore",
+      "venue": "432 Mt Eden Rd, Mt Eden",
+      "suburb": "Mt Eden",
+      "when": "Mon–Sun 9:00am–9:00pm",
       "price": "Walk-in",
-      "blurb": "High Street’s fiercely independent bookshop since 1989, crowned Bookstore of the Year at the 2020 London Book Fair, with deep shelves of NZ fiction, poetry, essays, and regular in-store author talks.",
-      "verdict": "The benchmark Auckland bookshop — razor-sharp staff picks, strong local publishing support, and regular free evening book launches.",
-      "tip": "Check their news & events page for 6pm author kōrero, and duck next door to little Unity on Vulcan Lane for children’s titles.",
+      "blurb": "Beloved Mt Eden Village independent bookshop open until 9pm seven days, stocked with literary fiction, NZ non-fiction, and handwritten staff notes.",
+      "verdict": "Rare late-night Auckland browsing — drop in after dinner in Mt Eden Village and leave with something you never meant to buy.",
+      "tip": "Check their events board for regular in-store author talks and book launches.",
       "stamps": [
         "Indie bookshop",
-        "High St",
-        "Author talks"
+        "Open till 9pm",
+        "Mt Eden"
       ],
-      "source": "Unity Books Auckland",
-      "url": "https://www.unitybooks.co.nz/stores/auckland"
+      "source": "Time Out Bookstore",
+      "url": "https://www.timeout.co.nz/"
     },
     {
-      "id": "books-hard-to-find",
+      "id": "books-open-book",
       "group": "books",
       "category": "talks",
-      "title": "Hard to Find Books",
-      "venue": "4 Glenside Cres, Eden Terrace",
-      "suburb": "Eden Terrace",
-      "when": "Mon–Sun 9:30am–5:30pm",
+      "title": "The Open Book",
+      "venue": "201 Ponsonby Rd, Ponsonby",
+      "suburb": "Ponsonby",
+      "when": "Mon–Sun 10:00am–5:00pm",
       "price": "Walk-in",
-      "blurb": "Legendary Auckland secondhand and rare bookshop (established 1983) packed floor-to-ceiling with tens of thousands of pre-loved paperbacks, out-of-print NZ history, sci-fi, comics, and collectables.",
-      "verdict": "A proper browser’s labyrinth — recently relocated around the corner from its longtime St Benedicts St home to Glenside Crescent with the same sprawling, treasure-hunt energy.",
-      "tip": "Give yourself at least an hour to get lost in the stacks, and check the rare and signed cabinets near the counter.",
+      "blurb": "Secondhand bookshop housed in a heritage Ponsonby villa with creaky timber floors, well-curated literature shelves, and a leafy back courtyard.",
+      "verdict": "A calm pocket of old Ponsonby — far better curated than a standard charity-shop shelf.",
+      "tip": "Wander out to the sunny garden courtyard out back with a paperback.",
       "stamps": [
         "Secondhand",
-        "Eden Terrace",
-        "Rare books"
-      ],
-      "source": "Hard to Find Books",
-      "url": "https://www.hardtofind.co.nz/"
-    },
-    {
-      "id": "out-objectspace",
-      "group": "out",
-      "category": "art",
-      "title": "Objectspace",
-      "venue": "13 Rose Rd, Ponsonby",
-      "suburb": "Ponsonby",
-      "when": "Tue–Sun 10:00am–5:00pm (closed Mon)",
-      "price": "Free",
-      "blurb": "Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building.",
-      "verdict": "Thoughtful, consistently sharp exhibitions with free entry and zero pretension.",
-      "tip": "Closed Mondays; pair a visit with coffee on Rose Road or a walk down to K’ Road.",
-      "stamps": [
-        "Design & craft",
-        "Free entry",
+        "Heritage villa",
         "Ponsonby"
       ],
-      "source": "Objectspace",
-      "url": "https://www.objectspace.org.nz/"
+      "source": "The Open Book",
+      "url": "https://www.theopenbook.co.nz/"
     },
     {
-      "id": "out-artspace",
+      "id": "out-te-uru",
       "group": "out",
       "category": "art",
-      "title": "Artspace Aotearoa",
-      "venue": "292 Karangahape Rd, City Centre",
-      "suburb": "K’ Road",
-      "when": "Tue–Sat 11:00am–5:00pm (closed Sun–Mon)",
+      "title": "Te Uru Waitākere Contemporary Gallery",
+      "venue": "420 Titirangi Rd, Titirangi",
+      "suburb": "Titirangi",
+      "when": "Daily 10:00am–4:30pm",
       "price": "Free",
-      "blurb": "Independent contemporary art space above K’ Road commissioning experimental installations, sound art, and public kōrero.",
-      "verdict": "Essential stop for contemporary ngā toi before dinner or a gig on the street.",
-      "tip": "Watch for late-night Thursday openings and free artist talks.",
+      "blurb": "West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists.",
+      "verdict": "Worth the bush drive up to Titirangi — pair it with a West Coast track or village coffee.",
+      "tip": "Check their events page for hands-on adult craft workshops and exhibition openings.",
+      "stamps": [
+        "West Auckland",
+        "Free gallery",
+        "Titirangi"
+      ],
+      "source": "Te Uru",
+      "url": "https://teuru.org.nz/"
+    },
+    {
+      "id": "out-pah-homestead",
+      "group": "out",
+      "category": "art",
+      "title": "Pah Homestead",
+      "venue": "72 Hillsborough Rd, Monte Cecilia Park",
+      "suburb": "Hillsborough",
+      "when": "Tue–Fri 9:00am–3:00pm, Sat–Sun 8:00am–4:00pm (closed Mon)",
+      "price": "Free (koha)",
+      "blurb": "Historic 1879 Italianate homestead in Monte Cecilia Park housing The Arts House Trust’s contemporary NZ art exhibitions, Hill House Café, and sweeping lawn grounds.",
+      "verdict": "Easy half-day out — pair free contemporary art inside the mansion with coffee or a cinnamon bun at Hill House Café and a wander through the park.",
+      "tip": "Closed Mondays (and 21 Dec–4 Jan over the Christmas break); free onsite parking off Delargey Ave.",
       "stamps": [
         "Contemporary art",
-        "Free entry",
-        "K’ Road"
+        "Café & grounds",
+        "Hillsborough"
       ],
-      "source": "Artspace Aotearoa",
-      "url": "https://artspace-aotearoa.nz/"
+      "source": "The Arts House Trust",
+      "url": "https://www.artshousetrust.co.nz/"
     }
   ],
   "articles": [
     {
-      "slug": "this-week-in-tamaki-makaurau-2026-12-17",
-      "title": "This week in Tāmaki Makaurau: 17–23 December",
+      "slug": "this-week-in-tamaki-makaurau-2026-12-21",
+      "title": "This week in Tāmaki Makaurau: 21–27 December",
       "category": "Weekly roundup",
       "minutes": 3,
       "author": "aucklandia",
-      "date": "17 December 2026",
+      "date": "21 December 2026",
       "label": "Weekly roundup",
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "What is on in Auckland from 17 to 23 December: K’ Road gigs, weekend markets, gallery openings, and Queens of the Stone Age at Spark Arena. Good things happen when you go outside.",
-      "emailIntro": "Here is what is on in Auckland over the next seven days, including gigs on K’ Road, weekend markets in Balmoral and Clevedon, and Queens of the Stone Age at Spark Arena on Sunday.",
+      "excerpt": "A plain guide to what is on in Auckland this week—gigs, exhibitions, and weekend markets if you are locked in for the summer break.",
+      "emailIntro": "Here is what is on in Auckland over the next seven days, including Christmas lights at MOTAT, jazz at Goblin, and Boxing Day markets in Matakana.",
       "factOfTheWeek": "Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for Wednesday’s supermoon.",
       "paragraphs": [
-        "A quick guide to what is on in Auckland from 17 to 23 December—gigs, exhibitions, weekend markets, and outdoor events if you are soft launching summer early.",
-        "**Thursday and Friday:** UK bass producer Silkie plays Double Whammy on K’ Road on Thursday night, and Hobsonville Point hosts the Catalina Bay Christmas Night Market (catch the early evening ferry). On Friday, Rosie Langabeer’s *Plasmaphonic Future Orchestra* plays Audio Foundation ($20), Objectspace on Rose Road opens *Lost and found in translation*, and Crying Ivy plays BIG FAN in Morningside.",
-        "**Saturday and Sunday:** Saturday brings free open-air singing with Battle Chorus in Aotea Square, Ostend Market on Waiheke Island, and the Crowdkill Christmas punk show at BIG FAN. On Sunday, browse Balmoral’s Central Flea Market or Clevedon Village Farmers Market in the morning, then catch Queens of the Stone Age at Spark Arena at night.",
-        "**Monday to Wednesday:** Monday is the final night of MOTAT’s Christmas Lights in Western Springs. Gow Langsford opens its summer exhibition on Princes Street on Tuesday, Academy Cinemas runs $5 tickets on Wednesday, and a December supermoon rises over Maungawhau on Wednesday evening.",
+        "A quick guide to what is on in Auckland from 21 to 27 December—gigs, gallery exhibitions, weekend markets, and outdoor walks across Tāmaki Makaurau.",
+        "**Monday to Wednesday:** Monday is the final night of MOTAT’s Christmas Lights in Western Springs. Gow Langsford Gallery on Princes Street showcases contemporary works on Tuesday, while Wednesday brings Academy Cinemas’ $5 Wednesday on Lorne Street, A Very Whammy Xmas on K’ Road, and a cold supermoon rising over Maungawhau.",
+        "**Thursday and Friday:** Thursday features André Hemer’s final day at Gow Langsford Gallery and craft brews at Hallertau Brewery. On Christmas Day, maunga walks across Maungauika and Maungawhau remain open all day alongside coastal loops in Piha.",
+        "**Saturday and Sunday:** Saturday brings the Boxing Day market in Matakana and indie gigs at Dos Donkeys. Sunday features Picasso at Auckland Art Gallery Toi o Tāmaki, T20 cricket at Eden Park, and Day We Ran playing live at The Tuning Fork.",
         "**Number of the week:** 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for Wednesday’s supermoon.",
-        "**Book ahead:** Tickets are on sale now for Peaches at The Powerstation (Saturday 9 January) and David Sedaris at the Auckland Town Hall (Thursday 28 January).",
+        "**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and David Sedaris at the Auckland Town Hall on Thursday 28 January.",
         "*Good things happen when you go outside.*"
       ]
     }

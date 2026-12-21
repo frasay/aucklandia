@@ -121,11 +121,12 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 * **-maxxing** — going all-in on one specific mood (e.g. sunshine-maxxing, arvo-maxxing, cosy-maxxing) *(great for Auckland weather shifts)*.
 * **canon event** — an essential local rite of passage *(a major gig, first Waiheke ferry, braving summer rain at an outdoor show)*.
 * **cooked** — completely tired or fried *(great for late-week wind-down picks)*.
-* **locked in** — fully committed to a great plan *(early-morning market runs, stacked weekends)*.
 * **main character energy** — radiating high confidence and enjoying your surroundings to the absolute fullest *(great for sunny weekend walks, ferry trips, and standout gigs)*.
 * **soft launching** — introducing something new or casual without making a massive deal of it *(ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus)*.
+* **soft launch** — introducing something new or casual without making a massive deal of it *(ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus)*.
 
 ### Recently Retired (Do Not Reuse)
+* ~~locked in~~ *(used 2026-12-21 — 21–27 December)*
 * ~~having motion~~ *(used 2026-12-17 — 17–23 December)*
 * ~~elite ball knowledge~~ *(used 2026-12-17 — 17–23 December)*
 * ~~side quest~~ *(used 2026-12-16 — 16–22 December)*
