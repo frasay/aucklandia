@@ -7,8 +7,8 @@
 */
 window.AUCKLANDIA = {
   "edition": "December 2026",
-  "updated": "22 Dec 2026",
-  "calendarStart": "2026-12-22",
+  "updated": "24 Dec 2026",
+  "calendarStart": "2026-12-24",
   "calendarDays": 14,
   "horizonDays": 21,
   "categories": {
@@ -62,126 +62,6 @@ window.AUCKLANDIA = {
     }
   },
   "events": [
-    {
-      "id": "gow-langsford-always-song-water",
-      "date": "2026-12-22",
-      "time": "10:00am–5:00pm",
-      "category": "art",
-      "title": "Always Song in the Water",
-      "venue": "Gow Langsford Gallery, 4 Princes St",
-      "suburb": "Onehunga",
-      "price": "Free",
-      "blurb": "Large group exhibition exploring Aotearoa and Moana Oceania, presented with the New Zealand Maritime Museum.",
-      "verdict": "Strong summer survey in Gow Langsford’s spacious Onehunga room, featuring painting, sculpture, and photography.",
-      "tip": "Runs until 30 January 2027. Check pre-Christmas gallery hours before heading south.",
-      "stamps": [
-        "Gow Langsford",
-        "Ngā toi",
-        "Free entry"
-      ],
-      "source": "Gow Langsford Gallery",
-      "url": "https://gowlangsfordgallery.co.nz/exhibitions/539-always-song-in-the-water/"
-    },
-    {
-      "id": "runway-out-objectspace-2026-12-22",
-      "date": "2026-12-22",
-      "time": "10:00am–5:00pm",
-      "category": "art",
-      "title": "Objectspace",
-      "venue": "13 Rose Rd, Ponsonby",
-      "suburb": "Ponsonby",
-      "price": "Free",
-      "blurb": "Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building.",
-      "verdict": "Thoughtful, consistently sharp exhibitions with free entry and zero pretension.",
-      "tip": "Closed Mondays; pair a visit with coffee on Rose Road or a walk down to K’ Road.",
-      "stamps": [
-        "Design & craft",
-        "Free entry",
-        "Ponsonby"
-      ],
-      "source": "Objectspace",
-      "url": "https://www.objectspace.org.nz/"
-    },
-    {
-      "id": "a-very-whammy-xmas-2026",
-      "date": "2026-12-23",
-      "time": "8:00pm",
-      "category": "music",
-      "title": "A Very Whammy Xmas",
-      "venue": "Whammy Bar, 183 Karangahape Rd",
-      "suburb": "City Centre",
-      "price": "$25",
-      "blurb": "Whammy Bar hosts its annual grassroots Christmas knees-up featuring local indie acts and festive noise.",
-      "verdict": "An essential K’ Road holiday tradition for local gig-goers.",
-      "tip": "Grab tickets early via UnderTheRadar; doors at 8:00pm.",
-      "stamps": [
-        "Indie",
-        "Whammy Bar",
-        "K’ Road"
-      ],
-      "source": "UnderTheRadar",
-      "url": "https://www.undertheradar.co.nz/utr/show/SID/106180/N/A-Very-Whammy-Xmas.utr"
-    },
-    {
-      "id": "academy-wed-23",
-      "date": "2026-12-23",
-      "time": "All sessions",
-      "category": "film",
-      "title": "Academy Cinemas $5 Wednesdays",
-      "venue": "Academy Cinemas, 44 Lorne St",
-      "suburb": "City Centre",
-      "price": "$5",
-      "blurb": "Every arthouse, festival, and repertory screening is $5 all day beneath the Central City Library.",
-      "verdict": "Dependable midweek break from pre-holiday noise with sharp independent cinema curation.",
-      "tip": "Book evening seats online by midday — popular sessions sell out quickly.",
-      "stamps": [
-        "$5 tickets",
-        "Lorne St",
-        "Film"
-      ],
-      "source": "Academy Cinemas",
-      "url": "https://www.academycinemas.co.nz/"
-    },
-    {
-      "id": "cold-supermoon-maungawhau",
-      "date": "2026-12-23",
-      "time": "Evening / Moonrise",
-      "category": "walks",
-      "title": "Cold Supermoon rise over Maungawhau",
-      "venue": "Maungawhau / Mt Eden Summit",
-      "suburb": "Mt Eden",
-      "price": "Free",
-      "blurb": "Clear east-facing boardwalk views as the full moon rises over the Waitematā Harbour and Rangitoto.",
-      "verdict": "An easy, unhurried evening walk up the maunga for a wide view of the summer moonrise.",
-      "tip": "Walk up from Clive Rd 20 minutes before moonrise and bring a light jacket for the summit breeze.",
-      "stamps": [
-        "Free",
-        "Maunga",
-        "Evening walk"
-      ],
-      "source": "Stardome / Local pulse",
-      "url": "https://www.google.com/maps/search/?api=1&query=Maungawhau+Mt+Eden+Summit+Auckland"
-    },
-    {
-      "id": "daybus-jazz-orchestra-goblin-2026",
-      "date": "2026-12-23",
-      "time": "7:30pm",
-      "category": "music",
-      "title": "DAYBUS Jazz Orchestra Double Gig Xmas Edition",
-      "venue": "Goblin, 134 Ponsonby Rd",
-      "suburb": "Ponsonby",
-      "price": "$20",
-      "blurb": "DAYBUS Jazz Orchestra plays a special pre-Christmas double set of original improvised jazz at Goblin.",
-      "verdict": "Inventive, high-energy modern jazz in an intimate Ponsonby setting.",
-      "tip": "Book a table ahead via UTR for seating near the front.",
-      "stamps": [
-        "Jazz",
-        "Ponsonby",
-        "Live music"
-      ],
-      "source": "UnderTheRadar",
-      "url": "https://www.undertheradar.co.nz/utr/show/SID/106209/N/DAYBUS-Jazz-Orchestra-DOUBLE-GIG-XMAS-EDITION-%40-Goblin.utr"
-    },
     {
       "id": "gow-langsford-hemer-final",
       "date": "2026-12-24",
@@ -463,24 +343,24 @@ window.AUCKLANDIA = {
       "url": "https://www.maunga.nz/maunga/maungawhau/"
     },
     {
-      "id": "runway-bar-galbraiths-2026-12-29",
+      "id": "runway-out-objectspace-2026-12-29",
       "date": "2026-12-29",
-      "time": "From 12:00pm",
-      "category": "food",
-      "title": "Galbraith’s Alehouse",
-      "venue": "2 Mt Eden Rd, Grafton",
-      "suburb": "Grafton",
-      "price": "Walk-in",
-      "blurb": "Auckland’s landmark real-ale brewpub with hand-pulled cask beers and a tiered basalt beer garden.",
-      "verdict": "Unpretentious, consistent, and ideally placed five minutes from The Powerstation.",
-      "tip": "Order a pint off the hand-pull pumps and sit outside in the terraced garden.",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Objectspace",
+      "venue": "13 Rose Rd, Ponsonby",
+      "suburb": "Ponsonby",
+      "price": "Free",
+      "blurb": "Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building.",
+      "verdict": "Thoughtful, consistently sharp exhibitions with free entry and zero pretension.",
+      "tip": "Closed Mondays; pair a visit with coffee on Rose Road or a walk down to K’ Road.",
       "stamps": [
-        "Always good pub",
-        "Real ale",
-        "Beer garden"
+        "Design & craft",
+        "Free entry",
+        "Ponsonby"
       ],
-      "source": "Galbraith’s Alehouse",
-      "url": "https://alehouse.co.nz/"
+      "source": "Objectspace",
+      "url": "https://www.objectspace.org.nz/"
     },
     {
       "id": "academy-5-wed-2026-12-30",
@@ -523,64 +403,44 @@ window.AUCKLANDIA = {
       "url": "https://www.doc.govt.nz/"
     },
     {
-      "id": "new-year-eve-maungawhau-stroll",
+      "id": "runway-out-artspace-2026-12-31",
       "date": "2026-12-31",
-      "time": "7:00pm",
-      "category": "walks",
-      "title": "New Year’s Eve Summit Stroll",
-      "venue": "Maungawhau / Mt Eden Summit",
-      "suburb": "Mt Eden",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Artspace Aotearoa",
+      "venue": "292 Karangahape Rd, City Centre",
+      "suburb": "K’ Road",
       "price": "Free",
-      "blurb": "Watch the final sunset of 2026 from the highest natural point in the central city.",
-      "verdict": "An expansive 360-degree vantage point across the harbour and maunga with no ticket required.",
-      "tip": "Bring a windproof jacket and a flashlight for the return walk down.",
+      "blurb": "Independent contemporary art space above K’ Road commissioning experimental installations, sound art, and public kōrero.",
+      "verdict": "Essential stop for contemporary ngā toi before dinner or a gig on the street.",
+      "tip": "Watch for late-night Thursday openings and free artist talks.",
       "stamps": [
-        "Free",
-        "Maunga",
-        "Sunset walk"
+        "Contemporary art",
+        "Free entry",
+        "K’ Road"
       ],
-      "source": "Aucklandia curated",
-      "url": "https://www.maunga.nz/maunga/maungawhau/"
+      "source": "Artspace Aotearoa",
+      "url": "https://artspace-aotearoa.nz/"
     },
     {
-      "id": "runway-bar-urbanaut-2026-12-31",
+      "id": "runway-out-te-uru-2026-12-31",
       "date": "2026-12-31",
-      "time": "From 4:00pm",
-      "category": "food",
-      "title": "Urbanaut Brewing Co.",
-      "venue": "597 New North Rd, Kingsland (Taproom) & 63 Fort St (Burgernaut)",
-      "suburb": "Kingsland / City Centre",
-      "price": "Walk-in",
-      "blurb": "Independent Kingsland warehouse brewery and taproom pouring fresh craft beers alongside Burgernaut smashburgers.",
-      "verdict": "Set right inside the working brewhouse on New North Rd — crisp seasonal releases on tap, strong non-alcoholic options, and reliable burgers.",
-      "tip": "Kingsland Taproom is open daily (from 4pm Mon, noon Tue–Sun); walk-ins welcome and dogs fine on lead.",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Te Uru Waitākere Contemporary Gallery",
+      "venue": "420 Titirangi Rd, Titirangi",
+      "suburb": "Titirangi",
+      "price": "Free",
+      "blurb": "West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists.",
+      "verdict": "Worth the bush drive up to Titirangi — pair it with a West Coast track or village coffee.",
+      "tip": "Check their events page for hands-on adult craft workshops and exhibition openings.",
       "stamps": [
-        "Craft brewery",
-        "Kingsland",
-        "Smashburgers"
+        "West Auckland",
+        "Free gallery",
+        "Titirangi"
       ],
-      "source": "Urbanaut Brewing Co.",
-      "url": "https://www.urbanautbeer.com/"
-    },
-    {
-      "id": "new-years-day-rangitoto-walk",
-      "date": "2027-01-01",
-      "time": "9:15am",
-      "category": "walks",
-      "title": "New Year’s Day Rangitoto Summit Walk",
-      "venue": "Downtown Ferry Terminal (Pier 4)",
-      "suburb": "City Centre",
-      "price": "Ferry fare",
-      "blurb": "Catch the morning ferry across the Waitematā to climb Tāmaki Makaurau’s iconic volcanic cone.",
-      "verdict": "Start the year outdoors exploring native pōhutukawa forests and lava caves.",
-      "tip": "Pack plenty of drinking water and sturdy footwear.",
-      "stamps": [
-        "New Year’s Day",
-        "Island walk",
-        "Fullers360"
-      ],
-      "source": "Fullers360",
-      "url": "https://www.fullers.co.nz/"
+      "source": "Te Uru",
+      "url": "https://teuru.org.nz/"
     },
     {
       "id": "promoted-auckland-fc-jan1",
@@ -601,6 +461,26 @@ window.AUCKLANDIA = {
       ],
       "source": "Auckland FC",
       "url": "https://aucklandfc.co.nz/"
+    },
+    {
+      "id": "runway-out-parnell-baths-2027-01-01",
+      "date": "2027-01-01",
+      "time": "Open all day",
+      "category": "walks",
+      "title": "Parnell Baths",
+      "venue": "25 Judges Bay Rd, Parnell",
+      "suburb": "Parnell",
+      "price": "$8.50",
+      "blurb": "Iconic 1914 art-deco saltwater swimming complex overlooking Judges Bay with a 60m lap pool, heated lido, and adult spa pools.",
+      "verdict": "Peak Auckland summer ritual — crisp harbour saltwater, heritage architecture, and easy evening laps until 8pm.",
+      "tip": "Go after 5:30pm on a warm weekday for quieter lanes and golden light over Rangitoto.",
+      "stamps": [
+        "Saltwater pool",
+        "Art deco",
+        "Parnell"
+      ],
+      "source": "Parnell Baths",
+      "url": "https://www.clmnz.co.nz/parnell-baths/"
     },
     {
       "id": "jan2-artspace-summer-programme",
@@ -723,26 +603,6 @@ window.AUCKLANDIA = {
       "url": "https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland"
     },
     {
-      "id": "maungawhau-stroll-jan5",
-      "date": "2027-01-05",
-      "time": "5:30pm",
-      "category": "walks",
-      "title": "Maungawhau / Mt Eden Summer Evening Stroll",
-      "venue": "Maungawhau Summit",
-      "suburb": "Mt Eden",
-      "price": "Free",
-      "blurb": "A relaxed evening walk to the summit of Maungawhau with panoramic views across Tāmaki Makaurau.",
-      "verdict": "An easy-going way to catch the late afternoon sun over the harbour and maunga.",
-      "tip": "Start from the bottom of Hillview Road and wear comfortable shoes for the gravel paths.",
-      "stamps": [
-        "Free",
-        "Maunga",
-        "Evening walk"
-      ],
-      "source": "Auckland Council",
-      "url": "https://www.maunga.nz/maunga/maungawhau/"
-    },
-    {
       "id": "runway-out-artspace-2027-01-05",
       "date": "2027-01-05",
       "time": "10:00am–5:00pm",
@@ -761,6 +621,26 @@ window.AUCKLANDIA = {
       ],
       "source": "Artspace Aotearoa",
       "url": "https://artspace-aotearoa.nz/"
+    },
+    {
+      "id": "runway-out-pah-homestead-2027-01-05",
+      "date": "2027-01-05",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Pah Homestead",
+      "venue": "72 Hillsborough Rd, Monte Cecilia Park",
+      "suburb": "Hillsborough",
+      "price": "Free (koha)",
+      "blurb": "Historic 1879 Italianate homestead in Monte Cecilia Park housing The Arts House Trust’s contemporary NZ art exhibitions, Hill House Café, and sweeping lawn grounds.",
+      "verdict": "Easy half-day out — pair free contemporary art inside the mansion with coffee or a cinnamon bun at Hill House Café and a wander through the park.",
+      "tip": "Closed Mondays (and 21 Dec–4 Jan over the Christmas break); free onsite parking off Delargey Ave.",
+      "stamps": [
+        "Contemporary art",
+        "Café & grounds",
+        "Hillsborough"
+      ],
+      "source": "The Arts House Trust",
+      "url": "https://www.artshousetrust.co.nz/"
     },
     {
       "id": "jan6-stardome-evening-show",
@@ -1041,6 +921,86 @@ window.AUCKLANDIA = {
       ],
       "source": "Te Whatu Stardome",
       "url": "https://www.stardome.org.nz/"
+    },
+    {
+      "id": "jan12-stardome-planetarium-show",
+      "date": "2027-01-12",
+      "time": "7:00pm",
+      "category": "film",
+      "title": "Stardome 360° Full-Dome Planetarium Experience",
+      "venue": "Te Whatu Stardome, 670 Manukau Rd",
+      "suburb": "Epsom",
+      "price": "Ticketed",
+      "blurb": "Immersive 360-degree full-dome astronomy visual show exploring southern skies and constellations.",
+      "verdict": "Stunning fulldome projection mapping and deep-space visuals inside the planetarium.",
+      "tip": "Book tickets online in advance via Stardome.",
+      "stamps": [
+        "360 Dome",
+        "Stardome",
+        "Astronomy"
+      ],
+      "source": "Te Whatu Stardome",
+      "url": "https://www.stardome.org.nz/"
+    },
+    {
+      "id": "jan12-studio-one-summer-drop-in",
+      "date": "2027-01-12",
+      "time": "10:00am–4:00pm",
+      "category": "art",
+      "title": "Studio One Toi Tū Summer Exhibition Drop-In",
+      "venue": "Studio One Toi Tū, 1 Ponsonby Rd",
+      "suburb": "Ponsonby",
+      "price": "Free",
+      "blurb": "Explore rotating contemporary exhibitions and local maker spaces in Ponsonby.",
+      "verdict": "A welcoming community art hub showcasing emerging New Zealand practitioners.",
+      "tip": "Free entry; drop in anytime during gallery hours.",
+      "stamps": [
+        "Studio One",
+        "Ponsonby",
+        "Free"
+      ],
+      "source": "Studio One Toi Tū",
+      "url": "https://www.studioone.org.nz/"
+    },
+    {
+      "id": "jan13-academy-5-wednesdays",
+      "date": "2027-01-13",
+      "time": "All sessions",
+      "category": "film",
+      "title": "Academy Cinemas $5 Wednesdays",
+      "venue": "Academy Cinemas, 44 Lorne St",
+      "suburb": "City Centre",
+      "price": "$5",
+      "blurb": "All movie screenings across all auditoriums are priced at five dollars for the day.",
+      "verdict": "The best weekday film deal in central Auckland.",
+      "tip": "Arrive early or book online as popular sessions fill up fast.",
+      "stamps": [
+        "$5 Wednesday",
+        "Academy Cinemas",
+        "Arthouse"
+      ],
+      "source": "Academy Cinemas",
+      "url": "https://www.academycinemas.co.nz/"
+    },
+    {
+      "id": "jan13-hackland-maker-open-night",
+      "date": "2027-01-13",
+      "time": "6:00pm",
+      "category": "talks",
+      "title": "Hackland Weekly Maker Tour & Open Night",
+      "venue": "Hackland Studios, 2 Taylors Rd",
+      "suburb": "Morningside",
+      "price": "Free",
+      "blurb": "Weekly open house tour of Morningside's community workshop, electronics, and 3D printing space.",
+      "verdict": "Great introduction to local makers, tool access, and grassroots hardware projects.",
+      "tip": "RSVP via the Hackland website.",
+      "stamps": [
+        "Makerspace",
+        "Morningside",
+        "Free"
+      ],
+      "source": "Hackland Makerspace",
+      "url": "https://www.hackland.nz/"
     }
   ],
   "bookAhead": [
@@ -2490,27 +2450,26 @@ window.AUCKLANDIA = {
   ],
   "articles": [
     {
-      "slug": "this-week-in-tamaki-makaurau-2026-12-22",
-      "title": "This week in Tāmaki Makaurau: 22–28 December",
+      "slug": "this-week-in-tamaki-makaurau-2026-12-24",
+      "title": "This week in Tāmaki Makaurau: 24–30 December",
       "category": "Weekly roundup",
       "minutes": 3,
       "author": "aucklandia",
-      "date": "22 December 2026",
+      "date": "24 December 2026",
       "label": "Weekly roundup",
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "A short guide to what is on in Auckland this week, from gallery exhibitions and $5 cinema screenings to Boxing Day gigs and coastal walks. Good things happen when you go outside.",
-      "emailIntro": "Here is what is on in Auckland over the next seven days, including gallery visits on Princes Street, $5 movies on Lorne Street, and Boxing Day gigs on K’ Road.",
-      "factOfTheWeek": "Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for Wednesday’s supermoon.",
+      "excerpt": "A concise guide to what is on in Auckland this week, from Christmas Eve exhibitions to Boxing Day gigs and summer walks. Good things happen when you go outside.",
+      "emailIntro": "Here is what is on in Auckland over the next seven days, including Christmas Eve gallery visits, Boxing Day gigs, and open-air summer walks across the maunga.",
+      "factOfTheWeek": "Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer sunsets.",
       "paragraphs": [
-        "Here is what is on across Tāmaki Makaurau this week if you are soft launching your summer break with gallery visits, local gigs, and outdoor walks.",
-        "**Tuesday and Wednesday:** Gow Langsford Gallery on Princes Street and Objectspace in Ponsonby run daytime exhibitions on Tuesday. Wednesday brings A Very Whammy Xmas at Whammy Bar on K’ Road, $5 screenings at Academy Cinemas, the DAYBUS Jazz Orchestra at Goblin in Ponsonby, and a December supermoon rising over Maungawhau.",
-        "**Thursday and Friday:** Gow Langsford Gallery on Lorne Street hosts the final day of André Hemer’s exhibition on Thursday, and Hallertau Brewery opens in Riverhead and Clevedon. Friday is Christmas Day, with coastal trails open all day at Maungauika on North Head, the Mercer Bay Loop at Piha, and Maungawhau.",
-        "**Saturday and Sunday:** Saturday features the Church Presents Friends First gig at Dos Donkeys, the Boxing Day market at Matakana Village, and ferry trips to Rangitoto Island. Sunday brings Day We Ran at The Tuning Fork, the opening screening of The Debut at Academy Cinemas, Picasso at Auckland Art Gallery, and Super Smash T20 cricket at Eden Park.",
-        "**Monday:** Monday features morning ferry sailings to the Rangitoto summit and lava caves, alongside open galleries at Te Uru in Titirangi.",
-        "**Number of the week:** 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for Wednesday’s supermoon.",
-        "**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and David Sedaris at the Auckland Town Hall on Thursday 28 January.",
+        "A quiet, open-air guide to what is on in Tāmaki Makaurau from 24 to 30 December—exhibitions, live gigs, and coastal walks for anyone sunshine-maxxing over the break.",
+        "**Thursday and Friday:** Gow Langsford Gallery on Lorne Street hosts the final day of André Hemer’s exhibition on Thursday, while Hallertau Brewery pours cold pints in Riverhead and Clevedon. Christmas Day offers open access to the volcanic tracks on Maungauika and Maungawhau, alongside the coastal paths at Mercer Bay in Piha.",
+        "**Saturday and Sunday:** Saturday brings indie music with Church Presents Friends First at Dos Donkeys and morning market trading at the Matakana Village Farmers Market. Sunday features Jesse Eisenberg’s The Debut screening at Academy Cinemas, the Super Smash T20 cricket at Eden Park, and the continuing Picasso exhibition at Auckland Art Gallery Toi o Tāmaki.",
+        "**Monday to Wednesday:** Monday starts with a morning ferry trip to the Rangitoto summit and volcanic caves, followed by Te Uru in Titirangi. Tuesday features an evening stroll up Maungawhau and pints at Galbraith’s Alehouse in Grafton. Wednesday brings $5 movie screenings at Academy Cinemas on Lorne Street and historic tunnels walks on North Head.",
+        "**Number of the week:** 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer sunsets.",
+        "**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and Public Image Ltd on Wednesday 20 January.",
         "*Good things happen when you go outside.*"
       ]
     }

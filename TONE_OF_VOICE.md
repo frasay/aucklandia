@@ -117,8 +117,7 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 - Every week (and whenever the bank dips below 7 terms), the curator adds fresh, current, lighthearted terms to keep ~8 options live — and retires any term left unused for more than 90 days so the bank never goes stale.
 
 <!-- BUZZBANK:START -->
-### Available Now (7)
-* **-maxxing** — going all-in on one specific mood (e.g. sunshine-maxxing, arvo-maxxing, cosy-maxxing) *(great for Auckland weather shifts)*.
+### Available Now (6)
 * **canon event** — an essential local rite of passage *(a major gig, first Waiheke ferry, braving summer rain at an outdoor show)*.
 * **cooked** — completely tired or fried *(great for late-week wind-down picks)*.
 * **main character energy** — radiating high confidence and enjoying your surroundings to the absolute fullest *(great for sunny weekend walks, ferry trips, and standout gigs)*.
@@ -127,6 +126,7 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 * **lore** — backstory or rich local history behind a place or event *(ideal for heritage walks, old Auckland venues, and neighbourhood history)*.
 
 ### Recently Retired (Do Not Reuse)
+* ~~-maxxing~~ *(used 2026-12-24 — 24–30 December)*
 * ~~soft launching~~ *(used 2026-12-22 — 22–28 December)*
 * ~~locked in~~ *(used 2026-12-21 — 21–27 December)*
 * ~~having motion~~ *(used 2026-12-17 — 17–23 December)*

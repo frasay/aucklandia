@@ -4,12 +4,6 @@
   "maxUnusedDays": 90,
   "available": [
     {
-      "term": "-maxxing",
-      "meaning": "going all-in on one specific mood (e.g. sunshine-maxxing, arvo-maxxing, cosy-maxxing)",
-      "useCase": "great for Auckland weather shifts",
-      "addedDate": "2026-12-15"
-    },
-    {
       "term": "canon event",
       "meaning": "an essential local rite of passage",
       "useCase": "a major gig, first Waiheke ferry, braving summer rain at an outdoor show",
@@ -47,6 +41,11 @@
     }
   ],
   "used": [
+    {
+      "term": "-maxxing",
+      "usedDate": "2026-12-24",
+      "edition": "24–30 December"
+    },
     {
       "term": "soft launching",
       "usedDate": "2026-12-22",
