@@ -117,15 +117,17 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 - Every week (and whenever the bank dips below 7 terms), the curator adds fresh, current, lighthearted terms to keep ~8 options live — and retires any term left unused for more than 90 days so the bank never goes stale.
 
 <!-- BUZZBANK:START -->
-### Available Now (6)
+### Available Now (7)
 * **canon event** — an essential local rite of passage *(a major gig, first Waiheke ferry, braving summer rain at an outdoor show)*.
-* **cooked** — completely tired or fried *(great for late-week wind-down picks)*.
 * **main character energy** — radiating high confidence and enjoying your surroundings to the absolute fullest *(great for sunny weekend walks, ferry trips, and standout gigs)*.
 * **soft launch** — introducing something new or casual without making a massive deal of it *(ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus)*.
 * **beige flag** — a quirky habit or harmless trait that is neither good nor bad *(great for describing quirky venue features or niche local market stalls)*.
 * **lore** — backstory or rich local history behind a place or event *(ideal for heritage walks, old Auckland venues, and neighbourhood history)*.
+* **Roman Empire** — something you think about constantly *(great for describing enduring local landmarks or favourite food spots)*.
+* **core memory** — a uniquely positive and unforgettable moment *(perfect for standout live gigs, summer sunsets, and memorable community events)*.
 
 ### Recently Retired (Do Not Reuse)
+* ~~cooked~~ *(used 2026-12-28 — 28 December–3 January)*
 * ~~-maxxing~~ *(used 2026-12-24 — 24–30 December)*
 * ~~soft launching~~ *(used 2026-12-22 — 22–28 December)*
 * ~~locked in~~ *(used 2026-12-21 — 21–27 December)*

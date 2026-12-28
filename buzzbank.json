@@ -1,5 +1,5 @@
 {
-  "lastReplenishedIso": "2026-12-22",
+  "lastReplenishedIso": "2026-12-28",
   "targetSize": 8,
   "maxUnusedDays": 90,
   "available": [
@@ -7,12 +7,6 @@
       "term": "canon event",
       "meaning": "an essential local rite of passage",
       "useCase": "a major gig, first Waiheke ferry, braving summer rain at an outdoor show",
-      "addedDate": "2026-12-15"
-    },
-    {
-      "term": "cooked",
-      "meaning": "completely tired or fried",
-      "useCase": "great for late-week wind-down picks",
       "addedDate": "2026-12-15"
     },
     {
@@ -38,9 +32,26 @@
       "meaning": "backstory or rich local history behind a place or event",
       "useCase": "ideal for heritage walks, old Auckland venues, and neighbourhood history",
       "addedDate": "2026-12-22"
+    },
+    {
+      "term": "Roman Empire",
+      "meaning": "something you think about constantly",
+      "useCase": "great for describing enduring local landmarks or favourite food spots",
+      "addedDate": "2026-12-28"
+    },
+    {
+      "term": "core memory",
+      "meaning": "a uniquely positive and unforgettable moment",
+      "useCase": "perfect for standout live gigs, summer sunsets, and memorable community events",
+      "addedDate": "2026-12-28"
     }
   ],
   "used": [
+    {
+      "term": "cooked",
+      "usedDate": "2026-12-28",
+      "edition": "28 December–3 January"
+    },
     {
       "term": "-maxxing",
       "usedDate": "2026-12-24",

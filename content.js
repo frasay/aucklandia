@@ -7,8 +7,8 @@
 */
 window.AUCKLANDIA = {
   "edition": "December 2026",
-  "updated": "24 Dec 2026",
-  "calendarStart": "2026-12-24",
+  "updated": "28 Dec 2026",
+  "calendarStart": "2026-12-28",
   "calendarDays": 14,
   "horizonDays": 21,
   "categories": {
@@ -62,226 +62,6 @@ window.AUCKLANDIA = {
     }
   },
   "events": [
-    {
-      "id": "gow-langsford-hemer-final",
-      "date": "2026-12-24",
-      "time": "10:00am–3:00pm",
-      "category": "art",
-      "title": "André Hemer: To touch a cloud (Final Day)",
-      "venue": "Gow Langsford Gallery, 26 Lorne St",
-      "suburb": "City Centre",
-      "price": "Free",
-      "blurb": "Final day to view André Hemer’s textured paintings and sculptures at Gow Langsford’s central gallery.",
-      "verdict": "Quiet 20-minute gallery stop right off Lorne St before the holiday break begins.",
-      "tip": "Confirm Christmas Eve closing time on gowlangsfordgallery.co.nz before heading in.",
-      "stamps": [
-        "Final day",
-        "Ngā toi",
-        "Free entry"
-      ],
-      "source": "Gow Langsford Gallery",
-      "url": "https://gowlangsfordgallery.co.nz/exhibitions/543-to-touch-a-cloud-while-standing-on-the-andre-hemer/"
-    },
-    {
-      "id": "hallertau-christmas-eve",
-      "date": "2026-12-24",
-      "time": "From 12:00pm",
-      "category": "food",
-      "title": "Hallertau Brewery & Biergarten",
-      "venue": "1171 Coatesville-Riverhead Hwy & Clevedon",
-      "suburb": "Riverhead / Clevedon",
-      "price": "Walk-in / Book",
-      "blurb": "Freshly brewed craft beers and wood-fired pizza across two shaded outdoor biergartens.",
-      "verdict": "Spacious outdoor tables and up to 21 beers on tap, including strong zero-alcohol pours.",
-      "tip": "Check holiday trading hours and book a table ahead at hallertau.co.nz.",
-      "stamps": [
-        "Craft brewery",
-        "Biergarten",
-        "Two locations"
-      ],
-      "source": "Hallertau Brewery",
-      "url": "https://hallertau.co.nz/"
-    },
-    {
-      "id": "maungauika-maungawhau-dec25",
-      "date": "2026-12-25",
-      "time": "Open all day",
-      "category": "walks",
-      "title": "Maungauika (North Head) & Maungawhau",
-      "venue": "Devonport & Mt Eden",
-      "suburb": "Devonport / Mt Eden",
-      "price": "Free",
-      "blurb": "Two accessible volcanic maunga open all day with 360-degree views across Tāmaki Makaurau and the moana.",
-      "verdict": "Always open, free, and an easy 45-minute stretch outdoors on a quiet public holiday.",
-      "tip": "Pack water and sunscreen; paths and tunnels at Maungauika are best explored in clear afternoon light.",
-      "stamps": [
-        "Open all day",
-        "Maunga",
-        "Free"
-      ],
-      "source": "DOC / Tūpuna Maunga Authority",
-      "url": "https://www.google.com/maps/search/?api=1&query=North+Head+Maungauika+Devonport+Auckland"
-    },
-    {
-      "id": "mercer-bay-loop-dec25",
-      "date": "2026-12-25",
-      "time": "Open all day",
-      "category": "walks",
-      "title": "Mercer Bay Loop (Piha)",
-      "venue": "Log Race Rd carpark, Piha",
-      "suburb": "Waitākere Ranges",
-      "price": "Free",
-      "blurb": "One-hour clifftop loop with wide views along the west coast and Tasman moana.",
-      "verdict": "Dramatic coastal views for modest effort, open year-round with no bookings needed.",
-      "tip": "Go 90 minutes before sunset and clean footwear at the kauri dieback wash station.",
-      "stamps": [
-        "1 hr loop",
-        "West coast",
-        "Free"
-      ],
-      "source": "DOC / Auckland Council",
-      "url": "https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland"
-    },
-    {
-      "id": "church-presents-friends-first-boxing-day",
-      "date": "2026-12-26",
-      "time": "4:00pm",
-      "category": "music",
-      "title": "Church Presents Friends First: Boxing Day Edition",
-      "venue": "Dos Donkeys, Auckland",
-      "suburb": "City Centre",
-      "price": "$20",
-      "blurb": "Church curates an eclectic afternoon and evening showcase of underground electronic and indie talent.",
-      "verdict": "A relaxed post-Christmas gathering for electronic music fans.",
-      "tip": "Check UnderTheRadar for exact set times and door sales.",
-      "stamps": [
-        "Underground",
-        "Electronic",
-        "Boxing Day"
-      ],
-      "source": "UnderTheRadar",
-      "url": "https://www.undertheradar.co.nz/utr/show/SID/106127/N/Church-Presents-Friends-First%3A-Boxing-Day-Edition.utr"
-    },
-    {
-      "id": "matakana-market-boxing-day",
-      "date": "2026-12-26",
-      "time": "8:00am–1:00pm",
-      "category": "markets",
-      "title": "Matakana Village Farmers Market (Boxing Day)",
-      "venue": "2 Matakana Valley Rd, Matakana",
-      "suburb": "Matakana",
-      "price": "Free entry",
-      "blurb": "Riverside Saturday market running as usual on Boxing Day with local growers, sourdough, coffee, and live music.",
-      "verdict": "Zero-waste village market well worth the drive north for fresh summer produce and kai.",
-      "tip": "Arrive before 10am for easier parking, and bring reusable bags or baskets.",
-      "stamps": [
-        "Open Boxing Day",
-        "Farmers market",
-        "Free entry"
-      ],
-      "source": "Matakana Village Farmers Market",
-      "url": "https://www.matakanavillage.co.nz/market"
-    },
-    {
-      "id": "rangitoto-boxing-day-walk",
-      "date": "2026-12-26",
-      "time": "Morning ferry",
-      "category": "walks",
-      "title": "Rangitoto Summit & Lava Caves walk",
-      "venue": "Downtown Ferry Terminal (Pier 4)",
-      "suburb": "Hauraki Moana",
-      "price": "Ferry return",
-      "blurb": "Ferry ride across the Waitematā followed by a 2-hour return climb through pōhutukawa forest to the crater rim.",
-      "verdict": "Clear summer views over the city and outer islands, with shaded lava caves just off the summit track.",
-      "tip": "Check Boxing Day ferry times with Fullers360 and pack at least 1.5L of water — there are no shops on the island.",
-      "stamps": [
-        "2 hr return",
-        "Ferry trip",
-        "Maunga"
-      ],
-      "source": "DOC / Fullers360",
-      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/rangitoto-island/"
-    },
-    {
-      "id": "day-we-ran-tuning-fork",
-      "date": "2026-12-27",
-      "time": "7:30pm",
-      "category": "music",
-      "title": "Day We Ran: The Naked At Your Door Tour",
-      "venue": "The Tuning Fork, 42 Mahuhu Cres",
-      "suburb": "City Centre",
-      "price": "$25",
-      "blurb": "Indie-rockers Day We Ran play The Tuning Fork as part of their Australasian tour.",
-      "verdict": "Catchy hooks and tight alt-rock arrangements in an acoustically dialed room.",
-      "tip": "All ages welcome; doors at 7:30pm.",
-      "stamps": [
-        "Alt-rock",
-        "The Tuning Fork",
-        "Live music"
-      ],
-      "source": "The Tuning Fork",
-      "url": "https://www.undertheradar.co.nz/utr/show/SID/105709/N/Day-We-Ran-Debut-EP-AU%2FNZ-Tour.utr"
-    },
-    {
-      "id": "nziff-presents-the-debut-screening",
-      "date": "2026-12-27",
-      "time": "6:00pm",
-      "category": "film",
-      "title": "NZIFF Presents: The Debut (Opening Night)",
-      "venue": "Academy Cinemas, 44 Lorne St",
-      "suburb": "City Centre",
-      "price": "$20",
-      "blurb": "Academy Cinemas and NZIFF present preview screenings of Jesse Eisenberg's directorial feature starring Julianne Moore.",
-      "verdict": "A sharp, award-buzzed dramatic comedy screening ahead of its wider release.",
-      "tip": "Book tickets online via Academy Cinemas as preview seats are limited.",
-      "stamps": [
-        "NZIFF",
-        "Academy Cinemas",
-        "Indie Film"
-      ],
-      "source": "NZIFF / Academy Cinemas",
-      "url": "https://www.academycinemas.co.nz/"
-    },
-    {
-      "id": "picasso-paul-smith-dec27",
-      "date": "2026-12-27",
-      "time": "10:00am–5:00pm",
-      "category": "art",
-      "title": "Picasso: Designed by Paul Smith",
-      "venue": "Auckland Art Gallery Toi o Tāmaki",
-      "suburb": "City Centre",
-      "price": "Ticketed",
-      "blurb": "Musée Picasso Paris loan exhibition staged by Sir Paul Smith across the central gallery rooms.",
-      "verdict": "Strong summer indoor option if you want a break from the midday heat, with free general galleries downstairs.",
-      "tip": "Book timed entry online for weekend afternoons; runs until 1 February 2027.",
-      "stamps": [
-        "Major exhibit",
-        "Ngā toi",
-        "City Centre"
-      ],
-      "source": "Auckland Art Gallery",
-      "url": "https://www.aucklandartgallery.com/visit/exhibitions"
-    },
-    {
-      "id": "super-smash-eden-park-dec27",
-      "date": "2026-12-27",
-      "time": "12:30pm",
-      "category": "sport",
-      "title": "Super Smash T20: Auckland vs Northern Brave",
-      "venue": "Kennards Hire Community Oval, Eden Park",
-      "suburb": "Kingsland",
-      "price": "Ticketed",
-      "blurb": "Opening-round domestic T20 doubleheader with Auckland Hearts at 12:30pm followed by Auckland Aces.",
-      "verdict": "Relaxed summer cricket on the grass banks next to Eden Park — two fast T20 matches on one ticket.",
-      "tip": "Gates open at 11:30am. Bring a hat, sunscreen, and a low chair or picnic blanket.",
-      "stamps": [
-        "Super Smash",
-        "T20 doubleheader",
-        "Eden Park"
-      ],
-      "source": "Eden Park / Auckland Cricket",
-      "url": "https://edenpark.co.nz/events/auckland-v-northern-districts-sunday-27-december-2026/"
-    },
     {
       "id": "rangitoto-summit-walk-dec28",
       "date": "2026-12-28",
@@ -523,6 +303,26 @@ window.AUCKLANDIA = {
       "url": "https://www.waihekeostendmarket.co.nz/"
     },
     {
+      "id": "academy-werwulf-opening-jan03",
+      "date": "2027-01-03",
+      "time": "8:30pm",
+      "category": "film",
+      "title": "WERWULF Opening Night",
+      "venue": "Academy Cinemas, 44 Lorne St",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "blurb": "Robert Eggers' latest feature screens for its opening night at Academy Cinemas.",
+      "verdict": "Atmospheric folk-horror on the big screen.",
+      "tip": "Book ahead via Academy Cinemas.",
+      "stamps": [
+        "Film",
+        "Academy Cinemas",
+        "Arthouse"
+      ],
+      "source": "Academy Cinemas",
+      "url": "https://www.academycinemas.co.nz/"
+    },
+    {
       "id": "grey-lynn-farmers-market-2027-01-03",
       "date": "2027-01-03",
       "time": "8:30am–12:00pm",
@@ -743,6 +543,26 @@ window.AUCKLANDIA = {
       "url": "https://www.aucklandia.com/"
     },
     {
+      "id": "audio-foundation-plasmaphonic-jan",
+      "date": "2027-01-08",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Plasmaphonic Future Orchestra",
+      "venue": "Audio Foundation, 4 Poynton Tce",
+      "suburb": "City Centre",
+      "price": "$20",
+      "blurb": "Experimental sound art and improvised sonic performance at Audio Foundation.",
+      "verdict": "Essential listening for fans of adventurous local music.",
+      "tip": "Support the independent space; tickets available on the door or online.",
+      "stamps": [
+        "Sound Art",
+        "Experimental",
+        "Audio Foundation"
+      ],
+      "source": "Audio Foundation",
+      "url": "https://www.audiofoundation.org.nz/"
+    },
+    {
       "id": "jan8-studio-one-drop-in",
       "date": "2027-01-08",
       "time": "10:00am",
@@ -781,6 +601,26 @@ window.AUCKLANDIA = {
       ],
       "source": "The Tuning Fork",
       "url": "https://www.tuningfork.co.nz/"
+    },
+    {
+      "id": "button-factory-culture-show-off-jan09",
+      "date": "2027-01-09",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Culture x Show Off: Dual Frequencies",
+      "venue": "The Button Factory, 15 Morningside Dr",
+      "suburb": "Morningside",
+      "price": "Ticketed (R18)",
+      "blurb": "Two floors of techno, psytrance and bass takeover Morningside.",
+      "verdict": "Late-night underground club sounds in a grassroots creative hub.",
+      "tip": "Door sales subject to availability; R18 venue.",
+      "stamps": [
+        "Electronic",
+        "Club Night",
+        "Morningside"
+      ],
+      "source": "The Button Factory",
+      "url": "https://thebuttonfactory.co.nz/"
     },
     {
       "id": "jan9-catalina-bay-farmers-market",
@@ -1001,6 +841,166 @@ window.AUCKLANDIA = {
       ],
       "source": "Hackland Makerspace",
       "url": "https://www.hackland.nz/"
+    },
+    {
+      "id": "hackland-maker-open-night-jan14",
+      "date": "2027-01-14",
+      "time": "6:00pm",
+      "category": "talks",
+      "title": "Hackland Weekly Maker Tour & Open Night",
+      "venue": "Hackland Studios, 2 Taylors Rd",
+      "suburb": "Morningside",
+      "price": "Free",
+      "blurb": "Explore local electronics, woodworking, and 3D printing facilities during Hackland's open night.",
+      "verdict": "A welcoming drop-in for local makers and tinkerers.",
+      "tip": "Free admission; all visitors welcome.",
+      "stamps": [
+        "Makerspace",
+        "Workshop",
+        "Morningside"
+      ],
+      "source": "Hackland Makerspace",
+      "url": "https://www.hackland.nz/"
+    },
+    {
+      "id": "runway-out-objectspace-2027-01-14",
+      "date": "2027-01-14",
+      "time": "10:00am–5:00pm",
+      "category": "art",
+      "title": "Objectspace",
+      "venue": "13 Rose Rd, Ponsonby",
+      "suburb": "Ponsonby",
+      "price": "Free",
+      "blurb": "Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building.",
+      "verdict": "Thoughtful, consistently sharp exhibitions with free entry and zero pretension.",
+      "tip": "Closed Mondays; pair a visit with coffee on Rose Road or a walk down to K’ Road.",
+      "stamps": [
+        "Design & craft",
+        "Free entry",
+        "Ponsonby"
+      ],
+      "source": "Objectspace",
+      "url": "https://www.objectspace.org.nz/"
+    },
+    {
+      "id": "stardome-dome-show-jan15",
+      "date": "2027-01-15",
+      "time": "7:00pm",
+      "category": "film",
+      "title": "Stardome 360° Full-Dome Planetarium Experience",
+      "venue": "Te Whatu Stardome, 670 Manukau Rd",
+      "suburb": "Epsom",
+      "price": "Ticketed",
+      "blurb": "Immersive astronomy visuals and full-dome projection inside the planetarium.",
+      "verdict": "Stunning visuals and science storytelling under the dome.",
+      "tip": "Book tickets online via Stardome.",
+      "stamps": [
+        "Planetarium",
+        "Full-Dome",
+        "Epsom"
+      ],
+      "source": "Te Whatu Stardome",
+      "url": "https://www.stardome.org.nz/"
+    },
+    {
+      "id": "tuning-fork-male-gayz-jan15",
+      "date": "2027-01-15",
+      "time": "8:00pm",
+      "category": "talks",
+      "title": "The Male Gayz",
+      "venue": "The Tuning Fork, 42 Mahuhu Cres",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "blurb": "Live comedy recording and conversation event at The Tuning Fork.",
+      "verdict": "Sharp comedic banter in an intimate venue.",
+      "tip": "Book ahead through The Tuning Fork.",
+      "stamps": [
+        "Comedy",
+        "Live Recording",
+        "The Tuning Fork"
+      ],
+      "source": "The Tuning Fork",
+      "url": "https://www.tuningfork.co.nz/"
+    },
+    {
+      "id": "button-factory-casual-healing-jan16",
+      "date": "2027-01-16",
+      "time": "7:00pm",
+      "category": "music",
+      "title": "Casual Healing Live",
+      "venue": "The Button Factory, 15 Morningside Dr",
+      "suburb": "Morningside",
+      "price": "Ticketed",
+      "blurb": "Nikau Te Huki brings the full Casual Healing band to Morningside.",
+      "verdict": "Soulful grooves and collaborative live energy.",
+      "tip": "Secure tickets via The Button Factory.",
+      "stamps": [
+        "Live Music",
+        "Soul",
+        "Morningside"
+      ],
+      "source": "The Button Factory",
+      "url": "https://thebuttonfactory.co.nz/"
+    },
+    {
+      "id": "classic-studio-jack-ansett-jan16",
+      "date": "2027-01-16",
+      "time": "7:30pm",
+      "category": "talks",
+      "title": "Jack Ansett: Work in Progress",
+      "venue": "The Classic Studio, 321 Queen St",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "blurb": "Work-in-progress stand-up comedy set from local comic Jack Ansett.",
+      "verdict": "Fresh material tested out live in the intimate studio space.",
+      "tip": "Book via The Classic.",
+      "stamps": [
+        "Comedy",
+        "Stand-up",
+        "CBD"
+      ],
+      "source": "The Classic: Comedy Club",
+      "url": "https://www.comedy.co.nz/"
+    },
+    {
+      "id": "central-flea-market-2027-01-17",
+      "date": "2027-01-17",
+      "time": "8:00am–1:00pm",
+      "category": "markets",
+      "title": "Central Flea Market",
+      "venue": "170 Balmoral Rd",
+      "suburb": "Balmoral",
+      "price": "Free entry",
+      "blurb": "Sunday morning flea market along Balmoral Road packed with vintage clothing, vinyl records, ceramics, and street food.",
+      "verdict": "Best inner-suburb crate-digging and vintage browse — easy to pair with dumplings on Dominion Road.",
+      "tip": "Runs weekly in summer (fortnightly in winter); arrive before 10am for the best vinyl and jacket racks.",
+      "stamps": [
+        "Vintage & vinyl",
+        "Balmoral",
+        "Free entry"
+      ],
+      "source": "Central Flea Market",
+      "url": "https://www.centralflea.com/"
+    },
+    {
+      "id": "stardome-dome-show-jan17",
+      "date": "2027-01-17",
+      "time": "7:00pm",
+      "category": "film",
+      "title": "Stardome 360° Full-Dome Planetarium Experience",
+      "venue": "Te Whatu Stardome, 670 Manukau Rd",
+      "suburb": "Epsom",
+      "price": "Ticketed",
+      "blurb": "Evening planetarium screening exploring southern skies and astronomical projections.",
+      "verdict": "A reliable weekend evening out in Epsom.",
+      "tip": "Book online to secure dome seating.",
+      "stamps": [
+        "Planetarium",
+        "Science",
+        "Epsom"
+      ],
+      "source": "Te Whatu Stardome",
+      "url": "https://www.stardome.org.nz/"
     }
   ],
   "bookAhead": [
@@ -2450,26 +2450,26 @@ window.AUCKLANDIA = {
   ],
   "articles": [
     {
-      "slug": "this-week-in-tamaki-makaurau-2026-12-24",
-      "title": "This week in Tāmaki Makaurau: 24–30 December",
+      "slug": "this-week-in-tamaki-makaurau-2026-12-28",
+      "title": "This week in Tāmaki Makaurau: 28 December–3 January",
       "category": "Weekly roundup",
       "minutes": 3,
       "author": "aucklandia",
-      "date": "24 December 2026",
+      "date": "28 December 2026",
       "label": "Weekly roundup",
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "A concise guide to what is on in Auckland this week, from Christmas Eve exhibitions to Boxing Day gigs and summer walks. Good things happen when you go outside.",
-      "emailIntro": "Here is what is on in Auckland over the next seven days, including Christmas Eve gallery visits, Boxing Day gigs, and open-air summer walks across the maunga.",
-      "factOfTheWeek": "Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer sunsets.",
+      "excerpt": "A practical guide to what is on in Auckland this week—walks, gallery openings, and weekend markets across the isthmus. Good things happen when you go outside.",
+      "emailIntro": "Here is what is on in Auckland over the next seven days, featuring volcanic walks, gallery exhibitions, and weekend markets across the neighbourhoods.",
+      "factOfTheWeek": "Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer walks.",
       "paragraphs": [
-        "A quiet, open-air guide to what is on in Tāmaki Makaurau from 24 to 30 December—exhibitions, live gigs, and coastal walks for anyone sunshine-maxxing over the break.",
-        "**Thursday and Friday:** Gow Langsford Gallery on Lorne Street hosts the final day of André Hemer’s exhibition on Thursday, while Hallertau Brewery pours cold pints in Riverhead and Clevedon. Christmas Day offers open access to the volcanic tracks on Maungauika and Maungawhau, alongside the coastal paths at Mercer Bay in Piha.",
-        "**Saturday and Sunday:** Saturday brings indie music with Church Presents Friends First at Dos Donkeys and morning market trading at the Matakana Village Farmers Market. Sunday features Jesse Eisenberg’s The Debut screening at Academy Cinemas, the Super Smash T20 cricket at Eden Park, and the continuing Picasso exhibition at Auckland Art Gallery Toi o Tāmaki.",
-        "**Monday to Wednesday:** Monday starts with a morning ferry trip to the Rangitoto summit and volcanic caves, followed by Te Uru in Titirangi. Tuesday features an evening stroll up Maungawhau and pints at Galbraith’s Alehouse in Grafton. Wednesday brings $5 movie screenings at Academy Cinemas on Lorne Street and historic tunnels walks on North Head.",
-        "**Number of the week:** 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer sunsets.",
-        "**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and Public Image Ltd on Wednesday 20 January.",
+        "Here is what is on in Auckland from 28 December to 3 January, featuring coastal walks, central art galleries, and neighbourhood markets. If you are feeling a bit cooked after the holiday rush, getting outside offers a reliable reset.",
+        "**Monday and Tuesday:** Monday starts with the Rangitoto Summit and Lava Caves walk from the Downtown Ferry Terminal, alongside open hours at Te Uru in Titirangi. Tuesday features an evening stroll up Maungawhau and contemporary exhibitions at Objectspace in Ponsonby.",
+        "**Wednesday and Thursday:** Wednesday brings Academy Cinemas’ $5 screenings on Lorne Street and a heritage walk around North Head in Devonport. Thursday offers daytime exhibition visits at Artspace Aotearoa on Karangahape Road and Te Uru in Titirangi.",
+        "**Friday, Saturday and Sunday:** Friday opens the year with Auckland FC at Go Media Stadium in Penrose and swimming at Parnell Baths. Saturday features the Waiheke Ostend Saturday Market and summer exhibitions at Artspace Aotearoa. Sunday morning brings the Grey Lynn Farmers Market and Clevedon Village Farmers Market.",
+        "**Number of the week:** 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer walks.",
+        "**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and Public Image Ltd at The Powerstation on Wednesday 20 January.",
         "*Good things happen when you go outside.*"
       ]
     }
