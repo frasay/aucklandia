@@ -2,24 +2,25 @@
 
 > What’s on in Auckland (Tāmaki Makaurau): gigs, galleries, talks, film, sport, bars, markets, and walks. Updated Mondays at 4:00pm NZT and Thursdays at 7:30am NZT.
 
-Current edition: December 2026 (Updated 28 Dec 2026; 14-day schedule 28 Dec–10 Jan).
+Current edition: December 2026 (Updated 29 Dec 2026; 14-day schedule 29 Dec–11 Jan).
 
 ## Key Pages
 
 - [Auckland 14-Day Events Calendar & Always Good Guide](https://aucklandia.com/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 55 Always Good Auckland staples.
 - [About aucklandia](https://aucklandia.com/about/): Independent Auckland events and culture guide launched in December 2026 by a small local team.
-- [Weekly Roundup: This week in Tāmaki Makaurau: 28 December–3 January](https://aucklandia.com/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.
-- [Previous Roundups Archive](https://aucklandia.com/roundup/archive/): Archive of past weekly editions (6 archived editions).
+- [Weekly Roundup: This week in Tāmaki Makaurau: 29 December–4 January](https://aucklandia.com/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.
+- [Previous Roundups Archive](https://aucklandia.com/roundup/archive/): Archive of past weekly editions (7 archived editions).
 - [Full Structured Listings for AI & Answer Engines](https://aucklandia.com/llms-full.txt): Complete curated calendar horizon, Book Ahead events, Always Good Auckland venues, and full weekly roundup text.
 
-## This Week’s Auckland Highlights (28 Dec–3 Jan)
+## This Week’s Auckland Highlights (29 Dec–4 Jan)
 
-- **2026-12-28** (9:15am) — [Rangitoto Summit & Lava Caves walk](https://www.fullers.co.nz/) at Downtown Ferry Terminal (Pier 4), Waitematā Harbour (Ferry fare applies): Full morning volcanic island walk through pōhutukawa forest to the summit cone.
-- **2026-12-28** (10:00am–5:00pm) — [Te Uru Waitākere Contemporary Gallery](https://teuru.org.nz/) at 420 Titirangi Rd, Titirangi (Free): West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists.
 - **2026-12-29** (7:00pm) — [Maungawhau / Mt Eden Evening Stroll](https://www.maunga.nz/maunga/maungawhau/) at Maungawhau Summit, Mt Eden (Free): Gentle evening walk around the historic scoria cone and deep crater.
 - **2026-12-29** (10:00am–5:00pm) — [Objectspace](https://www.objectspace.org.nz/) at 13 Rose Rd, Ponsonby (Free): Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building.
 - **2026-12-30** (All sessions) — [Academy Cinemas $5 Wednesdays](https://www.academycinemas.co.nz/) at Academy Cinemas, 44 Lorne St, City Centre ($5): Every arthouse and independent screening costs $5 all day beneath the Central City Library.
 - **2026-12-30** (10:00am) — [Maungauika / North Head Historic Tunnels Walk](https://www.doc.govt.nz/) at Takarunga / Devonport Ferry Terminal (Free): Explore underground military tunnels, historic gun emplacements, and grassy slopes.
+- **2026-12-30** (8:00pm) — [The Night Before w/ DJ Seccy](https://www.undertheradar.co.nz/utr/show/SID/106316/N/The-Night-Before-W%2F-Dj-Seccy-Free-Entry%21.utr) at Public Bar (Whammy), 180 Karangahape Rd, City Centre (Free entry): DJ Seccy spins records at Whammy Public Bar for a free-entry pre-NYE warmup.
+- **2026-12-31** (6:00pm) — [New Year's Eve: Phantom Thread](https://www.academycinemas.co.nz/) at Academy Cinemas, 44 Lorne St, City Centre (Ticketed): Paul Thomas Anderson's modern romance classic screens early so you can catch midnight festivities after.
+- **2026-12-31** (8:00pm) — [Sumthin’ Fresh + Wild | NYE 26/27](https://www.undertheradar.co.nz/utr/show/SID/105329/N/Sumthin%E2%80%99-Fresh-%2B-Wild-%7C-Nye-26%2F27.utr) at The Button Factory, 15 Morningside Dr (Ticketed (R18)): Two levels of house and bass running late into the night at Morningside's creative hub.
 - **2026-12-31** (10:00am–5:00pm) — [Artspace Aotearoa](https://artspace-aotearoa.nz/) at 292 Karangahape Rd, City Centre, K’ Road (Free): Independent contemporary art space above K’ Road commissioning experimental installations, sound art, and public kōrero.
 - **2026-12-31** (10:00am–5:00pm) — [Te Uru Waitākere Contemporary Gallery](https://teuru.org.nz/) at 420 Titirangi Rd, Titirangi (Free): West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists.
 - **2027-01-01** (Check event times) — [Auckland FC vs Adelaide United](https://aucklandfc.co.nz/) at Go Media Stadium, Penrose (From $25): New Year’s Day home A-League match at Go Media Stadium.
@@ -29,6 +30,8 @@ Current edition: December 2026 (Updated 28 Dec 2026; 14-day schedule 28 Dec–10
 - **2027-01-03** (8:30pm) — [WERWULF Opening Night](https://www.academycinemas.co.nz/) at Academy Cinemas, 44 Lorne St, City Centre (Ticketed): Robert Eggers' latest feature screens for its opening night at Academy Cinemas.
 - **2027-01-03** (8:30am–12:00pm) — [Grey Lynn Farmers Market](https://www.greylynnfarmersmarket.co.nz/) at Grey Lynn Community Centre, 510 Richmond Rd (Free entry): Community-run neighbourhood Sunday market focused on ethical local growers, sourdough bakers, cheeses, flowers, and zero commercial bloat.
 - **2027-01-03** (8:00am–1:00pm) — [Clevedon Village Farmers Market](https://www.clevedonfarmersmarket.co.nz/) at Clevedon A&P Showgrounds, 107 Monument Rd (Free entry): Stock up on artisan cheeses, fresh stonefruit, and pastries straight from regional growers.
+- **2027-01-04** (10:00am–5:00pm) — [Coastal Signs](https://coastal-signs.net/) at 312A Karangahape Rd (cnr East St), K’ Road (Free): Artist-led contemporary gallery founded by Sarah Hopkinson (formerly of Hopkinson Mossman) showing sharp solo and group exhibitions by leading Aotearoa artists.
+- **2027-01-04** (Open all day) — [Mercer Bay Loop & Te Henga Walkway](https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland) at Log Race Rd / Bethells Beach, Waitākere Ranges (Free): Dramatic West Coast sea-cliff tracks overlooking the Tasman Sea with sweeping coastal views.
 
 ## Always Good Auckland Places (Active Rotation)
 

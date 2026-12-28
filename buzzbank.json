@@ -1,14 +1,8 @@
 {
-  "lastReplenishedIso": "2026-12-28",
+  "lastReplenishedIso": "2026-12-29",
   "targetSize": 8,
   "maxUnusedDays": 90,
   "available": [
-    {
-      "term": "canon event",
-      "meaning": "an essential local rite of passage",
-      "useCase": "a major gig, first Waiheke ferry, braving summer rain at an outdoor show",
-      "addedDate": "2026-12-15"
-    },
     {
       "term": "main character energy",
       "meaning": "radiating high confidence and enjoying your surroundings to the absolute fullest",
@@ -44,9 +38,20 @@
       "meaning": "a uniquely positive and unforgettable moment",
       "useCase": "perfect for standout live gigs, summer sunsets, and memorable community events",
       "addedDate": "2026-12-28"
+    },
+    {
+      "term": "touch grass",
+      "meaning": "stepping away from screens to experience the real physical world",
+      "useCase": "great for outdoor walks, beach trips, and park events",
+      "addedDate": "2026-12-29"
     }
   ],
   "used": [
+    {
+      "term": "canon event",
+      "usedDate": "2026-12-29",
+      "edition": "29 December–4 January"
+    },
     {
       "term": "cooked",
       "usedDate": "2026-12-28",

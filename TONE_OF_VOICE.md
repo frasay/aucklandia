@@ -118,15 +118,16 @@ Managed automatically in [`buzzbank.json`](buzzbank.json) by `scripts/curate.mjs
 
 <!-- BUZZBANK:START -->
 ### Available Now (7)
-* **canon event** — an essential local rite of passage *(a major gig, first Waiheke ferry, braving summer rain at an outdoor show)*.
 * **main character energy** — radiating high confidence and enjoying your surroundings to the absolute fullest *(great for sunny weekend walks, ferry trips, and standout gigs)*.
 * **soft launch** — introducing something new or casual without making a massive deal of it *(ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus)*.
 * **beige flag** — a quirky habit or harmless trait that is neither good nor bad *(great for describing quirky venue features or niche local market stalls)*.
 * **lore** — backstory or rich local history behind a place or event *(ideal for heritage walks, old Auckland venues, and neighbourhood history)*.
 * **Roman Empire** — something you think about constantly *(great for describing enduring local landmarks or favourite food spots)*.
 * **core memory** — a uniquely positive and unforgettable moment *(perfect for standout live gigs, summer sunsets, and memorable community events)*.
+* **touch grass** — stepping away from screens to experience the real physical world *(great for outdoor walks, beach trips, and park events)*.
 
 ### Recently Retired (Do Not Reuse)
+* ~~canon event~~ *(used 2026-12-29 — 29 December–4 January)*
 * ~~cooked~~ *(used 2026-12-28 — 28 December–3 January)*
 * ~~-maxxing~~ *(used 2026-12-24 — 24–30 December)*
 * ~~soft launching~~ *(used 2026-12-22 — 22–28 December)*

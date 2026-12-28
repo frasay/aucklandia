@@ -5,27 +5,10 @@
 - Website: https://aucklandia.com/
 - Weekly Roundup: https://aucklandia.com/roundup/
 - Edition: December 2026
-- Last updated: 28 Dec 2026 (2026-12-28)
-- Curated horizon (21 days): 28 Dec–17 Jan (2026-12-28 to 2027-01-17)
+- Last updated: 29 Dec 2026 (2026-12-29)
+- Curated horizon (21 days): 29 Dec–18 Jan (2026-12-29 to 2027-01-18)
 
 ## 21-Day Auckland Events Calendar
-
-### Mon 28 Dec (2026-12-28)
-
-- **Rangitoto Summit & Lava Caves walk** (Walks & maunga)
-  - When: 2026-12-28 · 9:15am
-  - Where: Downtown Ferry Terminal (Pier 4) (Waitematā Harbour, Auckland)
-  - Cost: Ferry fare applies
-  - Summary: Full morning volcanic island walk through pōhutukawa forest to the summit cone. The definitive Auckland harbour day trip with sweeping views across the gulf.
-  - Practical tip: Catch the early Fuller ferry, wear sturdy footwear, and carry plenty of water.
-  - Official link (Fullers360 / DOC): https://www.fullers.co.nz/
-- **Te Uru Waitākere Contemporary Gallery** (Art & galleries)
-  - When: 2026-12-28 · 10:00am–5:00pm
-  - Where: 420 Titirangi Rd, Titirangi (Titirangi, Auckland)
-  - Cost: Free
-  - Summary: West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists. Worth the bush drive up to Titirangi — pair it with a West Coast track or village coffee.
-  - Practical tip: Check their events page for hands-on adult craft workshops and exhibition openings.
-  - Official link (Te Uru): https://teuru.org.nz/
 
 ### Tue 29 Dec (2026-12-29)
 
@@ -60,6 +43,13 @@
   - Summary: Explore underground military tunnels, historic gun emplacements, and grassy slopes. An engaging coastal walk combining naval history with expansive harbour views.
   - Practical tip: Bring a torch to explore the unlit brick ammunition tunnels safely.
   - Official link (Department of Conservation): https://www.doc.govt.nz/
+- **The Night Before w/ DJ Seccy** (Music & gigs)
+  - When: 2026-12-30 · 8:00pm
+  - Where: Public Bar (Whammy), 180 Karangahape Rd (City Centre, Auckland)
+  - Cost: Free entry
+  - Summary: DJ Seccy spins records at Whammy Public Bar for a free-entry pre-NYE warmup. An easygoing underground gig to kick off the festive eve without fuss.
+  - Practical tip: Arrive early to secure a lean-in spot near the front speakers.
+  - Official link (UnderTheRadar): https://www.undertheradar.co.nz/utr/show/SID/106316/N/The-Night-Before-W%2F-Dj-Seccy-Free-Entry%21.utr
 
 ### Thu 31 Dec (2026-12-31)
 
@@ -77,6 +67,20 @@
   - Summary: West Auckland contemporary art gallery set beside Lopdell House, showcasing ceramics, moving image, and regional artists. Worth the bush drive up to Titirangi — pair it with a West Coast track or village coffee.
   - Practical tip: Check their events page for hands-on adult craft workshops and exhibition openings.
   - Official link (Te Uru): https://teuru.org.nz/
+- **New Year's Eve: Phantom Thread** (Film)
+  - When: 2026-12-31 · 6:00pm
+  - Where: Academy Cinemas, 44 Lorne St (City Centre, Auckland)
+  - Cost: Ticketed
+  - Summary: Paul Thomas Anderson's modern romance classic screens early so you can catch midnight festivities after. An ideal, well-paced alternative to noisy street parties.
+  - Practical tip: Book ahead online as holiday boutique screenings fill up quickly.
+  - Official link (Academy Cinemas): https://www.academycinemas.co.nz/
+- **Sumthin’ Fresh + Wild | NYE 26/27** (Music & gigs)
+  - When: 2026-12-31 · 8:00pm
+  - Where: The Button Factory, 15 Morningside Dr (Morningside, Auckland)
+  - Cost: Ticketed (R18)
+  - Summary: Two levels of house and bass running late into the night at Morningside's creative hub. A solid grassroots electronic session away from the crowded CBD waterfront.
+  - Practical tip: Grab advance tickets online; doors open at 8:00pm.
+  - Official link (The Button Factory): https://www.undertheradar.co.nz/utr/show/SID/105329/N/Sumthin%E2%80%99-Fresh-%2B-Wild-%7C-Nye-26%2F27.utr
 
 ### Fri 1 Jan (2027-01-01)
 
@@ -350,6 +354,13 @@
   - Summary: Explore local electronics, woodworking, and 3D printing facilities during Hackland's open night. A welcoming drop-in for local makers and tinkerers.
   - Practical tip: Free admission; all visitors welcome.
   - Official link (Hackland Makerspace): https://www.hackland.nz/
+- **Club Kid — Opening Night** (Film)
+  - When: 2027-01-14 · 8:30pm
+  - Where: Academy Cinemas, 44 Lorne St (City Centre, Auckland)
+  - Cost: Ticketed
+  - Summary: Opening night screening for A24 and Jordan Firstman's sharp new comedy. A welcome mid-January cinematic outing in the heart of town.
+  - Practical tip: Grab tickets via Academy Cinemas.
+  - Official link (Academy Cinemas): https://www.academycinemas.co.nz/
 
 ### Fri 15 Jan (2027-01-15)
 
@@ -400,6 +411,23 @@
   - Cost: Ticketed
   - Summary: Evening planetarium screening exploring southern skies and astronomical projections. A reliable weekend evening out in Epsom.
   - Practical tip: Book online to secure dome seating.
+  - Official link (Te Whatu Stardome): https://www.stardome.org.nz/
+
+### Mon 18 Jan (2027-01-18)
+
+- **Hackland Weekly Maker Tour & Open Night** (Talks & comedy)
+  - When: 2027-01-18 · 6:00pm
+  - Where: Hackland Studios, 2 Taylors Rd (Morningside, Auckland)
+  - Cost: Free
+  - Summary: Weekly open evening exploring Morningside's community makerspace, workshops, and tools. Great for local makers, tinkerers, and craft enthusiasts looking for a collaborative workspace.
+  - Practical tip: Drop in from 6:00pm; chat with members about equipment access.
+  - Official link (Hackland Makerspace): https://www.hackland.nz/
+- **Stardome 360° Full-Dome Planetarium Experience** (Film)
+  - When: 2027-01-18 · 7:00pm
+  - Where: Te Whatu Stardome, 670 Manukau Rd (Epsom, Auckland)
+  - Cost: Ticketed
+  - Summary: Immersive full-dome astronomy visuals and live-guided night sky tours under the dome. A reliable Monday evening star show with brilliant AV projection mapping.
+  - Practical tip: Book tickets online beforehand.
   - Official link (Te Whatu Stardome): https://www.stardome.org.nz/
 
 ## Worth Booking Early (Upcoming Auckland Highlights)
@@ -817,23 +845,25 @@
   - Practical tip: Park near Minnehaha Avenue and walk down the coastal path; low tide opens up the rock pools.
   - Official link (Google Maps): https://www.google.com/maps/search/?api=1&query=Minnehaha+Beach+Thorne+Bay+Takapuna+Auckland
 
-## Weekly Roundup: This week in Tāmaki Makaurau: 28 December–3 January
+## Weekly Roundup: This week in Tāmaki Makaurau: 29 December–4 January
 
-Published: 28 December 2026 · Canonical URL: https://aucklandia.com/roundup/
+Published: 29 December 2026 · Canonical URL: https://aucklandia.com/roundup/
 
-A practical guide to what is on in Auckland this week—walks, gallery openings, and weekend markets across the isthmus. Good things happen when you go outside.
+A concise guide to what is on in Auckland this week—exhibitions, gigs, and markets as the city embraces summer. Good things happen when you go outside.
 
-Here is what is on in Auckland from 28 December to 3 January, featuring coastal walks, central art galleries, and neighbourhood markets. If you are feeling a bit cooked after the holiday rush, getting outside offers a reliable reset.
+Here is what is on across Tāmaki Makaurau this week, featuring gallery openings, pre-NYE club sessions, and weekend markets if you are leaning into a canon event for your summer break.
 
-**Monday and Tuesday:** Monday starts with the Rangitoto Summit and Lava Caves walk from the Downtown Ferry Terminal, alongside open hours at Te Uru in Titirangi. Tuesday features an evening stroll up Maungawhau and contemporary exhibitions at Objectspace in Ponsonby.
+**Tuesday and Wednesday:** Tuesday starts with an evening walk up Maungawhau and open hours at Objectspace on Rose Road in Ponsonby. On Wednesday, Academy Cinemas on Lorne Street runs $5 movie tickets all day, and Maungauika on Devonport's waterfront offers historic tunnels to explore.
 
-**Wednesday and Thursday:** Wednesday brings Academy Cinemas’ $5 screenings on Lorne Street and a heritage walk around North Head in Devonport. Thursday offers daytime exhibition visits at Artspace Aotearoa on Karangahape Road and Te Uru in Titirangi.
+**Thursday and Friday:** Thursday features open-air house and bass at The Button Factory in Morningside alongside late gallery hours at Artspace Aotearoa on K' Road and Te Uru in Titirangi. Friday brings New Year football action with Auckland FC taking on Adelaide United at Go Media Stadium in Penrose alongside a swim at Judges Bay's Parnell Baths.
 
-**Friday, Saturday and Sunday:** Friday opens the year with Auckland FC at Go Media Stadium in Penrose and swimming at Parnell Baths. Saturday features the Waiheke Ostend Saturday Market and summer exhibitions at Artspace Aotearoa. Sunday morning brings the Grey Lynn Farmers Market and Clevedon Village Farmers Market.
+**Saturday and Sunday:** Saturday brings the Waiheke Ostend Saturday Market and summer programming at Artspace Aotearoa. Sunday morning opens with the Grey Lynn Farmers Market and Clevedon Village Farmers Market, followed by the opening night of WERWULF at Academy Cinemas.
 
-**Number of the week:** 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer walks.
+**Monday:** Monday rounds out the break with open hours at Coastal Signs on K' Road and coastal walks along the Mercer Bay Loop in the Waitākere Ranges.
 
-**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and Public Image Ltd at The Powerstation on Wednesday 20 January.
+Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer sunsets.
+
+**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and Public Image Ltd on Wednesday 20 January.
 
 *Good things happen when you go outside.*
 
