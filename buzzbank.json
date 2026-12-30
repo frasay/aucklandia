@@ -4,12 +4,6 @@
   "maxUnusedDays": 90,
   "available": [
     {
-      "term": "main character energy",
-      "meaning": "radiating high confidence and enjoying your surroundings to the absolute fullest",
-      "useCase": "great for sunny weekend walks, ferry trips, and standout gigs",
-      "addedDate": "2026-12-16"
-    },
-    {
       "term": "soft launch",
       "meaning": "introducing something new or casual without making a massive deal of it",
       "useCase": "ideal for new summer pop-ups, quiet gallery openings, or seasonal pub menus",
@@ -47,6 +41,11 @@
     }
   ],
   "used": [
+    {
+      "term": "main character energy",
+      "usedDate": "2026-12-31",
+      "edition": "31 December–6 January"
+    },
     {
       "term": "canon event",
       "usedDate": "2026-12-29",

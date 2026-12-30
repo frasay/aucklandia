@@ -7,8 +7,8 @@
 */
 window.AUCKLANDIA = {
   "edition": "December 2026",
-  "updated": "29 Dec 2026",
-  "calendarStart": "2026-12-29",
+  "updated": "31 Dec 2026",
+  "calendarStart": "2026-12-31",
   "calendarDays": 14,
   "horizonDays": 21,
   "categories": {
@@ -62,106 +62,6 @@ window.AUCKLANDIA = {
     }
   },
   "events": [
-    {
-      "id": "maungawhau-sunset-stroll-dec29",
-      "date": "2026-12-29",
-      "time": "7:00pm",
-      "category": "walks",
-      "title": "Maungawhau / Mt Eden Evening Stroll",
-      "venue": "Maungawhau Summit, Mt Eden",
-      "suburb": "Mt Eden",
-      "price": "Free",
-      "blurb": "Gentle evening walk around the historic scoria cone and deep crater.",
-      "verdict": "Unmatched 360-degree views across the city, Waitematā, and Manukau harbours.",
-      "tip": "Walk up via the eastern slopes from Clive Road for a quieter ascent.",
-      "stamps": [
-        "Free",
-        "Maunga",
-        "Evening walk"
-      ],
-      "source": "Auckland Council",
-      "url": "https://www.maunga.nz/maunga/maungawhau/"
-    },
-    {
-      "id": "runway-out-objectspace-2026-12-29",
-      "date": "2026-12-29",
-      "time": "10:00am–5:00pm",
-      "category": "art",
-      "title": "Objectspace",
-      "venue": "13 Rose Rd, Ponsonby",
-      "suburb": "Ponsonby",
-      "price": "Free",
-      "blurb": "Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building.",
-      "verdict": "Thoughtful, consistently sharp exhibitions with free entry and zero pretension.",
-      "tip": "Closed Mondays; pair a visit with coffee on Rose Road or a walk down to K’ Road.",
-      "stamps": [
-        "Design & craft",
-        "Free entry",
-        "Ponsonby"
-      ],
-      "source": "Objectspace",
-      "url": "https://www.objectspace.org.nz/"
-    },
-    {
-      "id": "academy-5-wed-2026-12-30",
-      "date": "2026-12-30",
-      "time": "All sessions",
-      "category": "film",
-      "title": "Academy Cinemas $5 Wednesdays",
-      "venue": "Academy Cinemas, 44 Lorne St",
-      "suburb": "City Centre",
-      "price": "$5",
-      "blurb": "Every arthouse and independent screening costs $5 all day beneath the Central City Library.",
-      "verdict": "Consistent midweek cinema curation with festival releases, classics, and comfortable seating.",
-      "tip": "Book evening seats online by midday — popular sessions regularly sell out.",
-      "stamps": [
-        "$5 tickets",
-        "Lorne St",
-        "Film"
-      ],
-      "source": "Academy Cinemas",
-      "url": "https://www.academycinemas.co.nz/"
-    },
-    {
-      "id": "north-head-coastal-walk-dec30",
-      "date": "2026-12-30",
-      "time": "10:00am",
-      "category": "walks",
-      "title": "Maungauika / North Head Historic Tunnels Walk",
-      "venue": "Takarunga / Devonport Ferry Terminal",
-      "suburb": "Devonport",
-      "price": "Free",
-      "blurb": "Explore underground military tunnels, historic gun emplacements, and grassy slopes.",
-      "verdict": "An engaging coastal walk combining naval history with expansive harbour views.",
-      "tip": "Bring a torch to explore the unlit brick ammunition tunnels safely.",
-      "stamps": [
-        "Free",
-        "Coastal",
-        "Heritage walk"
-      ],
-      "source": "Department of Conservation",
-      "url": "https://www.doc.govt.nz/"
-    },
-    {
-      "id": "whammy-dj-seccy-dec30",
-      "date": "2026-12-30",
-      "time": "8:00pm",
-      "category": "music",
-      "title": "The Night Before w/ DJ Seccy",
-      "venue": "Public Bar (Whammy), 180 Karangahape Rd",
-      "suburb": "City Centre",
-      "price": "Free entry",
-      "blurb": "DJ Seccy spins records at Whammy Public Bar for a free-entry pre-NYE warmup.",
-      "verdict": "An easygoing underground gig to kick off the festive eve without fuss.",
-      "tip": "Arrive early to secure a lean-in spot near the front speakers.",
-      "stamps": [
-        "DJ",
-        "Whammy",
-        "Free Entry"
-      ],
-      "source": "UnderTheRadar",
-      "url": "https://www.undertheradar.co.nz/utr/show/SID/106316/N/The-Night-Before-W%2F-Dj-Seccy-Free-Entry%21.utr"
-    },
     {
       "id": "academy-nye-phantom-thread",
       "date": "2026-12-31",
@@ -1081,30 +981,109 @@ window.AUCKLANDIA = {
       ],
       "source": "Te Whatu Stardome",
       "url": "https://www.stardome.org.nz/"
-    }
-  ],
-  "bookAhead": [
+    },
     {
-      "id": "ahead-peaches-powerstation-jan2027",
-      "isoDate": "2027-01-09",
-      "dateLabel": "Sat 9 Jan",
+      "id": "jan19-stardome-planetarium-show",
+      "date": "2027-01-19",
+      "time": "7:00pm",
+      "category": "film",
+      "title": "Stardome 360° Full-Dome Planetarium Experience",
+      "venue": "Te Whatu Stardome, 670 Manukau Rd",
+      "suburb": "Epsom",
+      "price": "Ticketed",
+      "blurb": "Immersive astronomy visuals and live-guided night sky tours projected across the 360-degree dome.",
+      "verdict": "An absorbing audio-visual escape into the cosmos from One Tree Hill's observatory.",
+      "tip": "Book online in advance as weekend and evening sessions frequently sell out.",
+      "stamps": [
+        "Astronomy",
+        "Full-Dome",
+        "Stardome"
+      ],
+      "source": "Te Whatu Stardome",
+      "url": "https://www.stardome.org.nz/"
+    },
+    {
+      "id": "jan19-studio-one-summer-drop-in",
+      "date": "2027-01-19",
+      "time": "10:00am–4:00pm",
+      "category": "art",
+      "title": "Studio One Toi Tū Summer Exhibition Drop-In",
+      "venue": "Studio One Toi Tū, 1 Ponsonby Rd",
+      "suburb": "Ponsonby",
+      "price": "Free",
+      "blurb": "Explore rotating contemporary exhibitions showcasing emerging local artists in Ponsonby's historic heritage hub.",
+      "verdict": "A tranquil, free gallery space championing grassroots Auckland makers and visual arts.",
+      "tip": "Combine with a coffee stop along upper Ponsonby Road.",
+      "stamps": [
+        "Visual Arts",
+        "Studio One",
+        "Ponsonby"
+      ],
+      "source": "Studio One Toi Tū",
+      "url": "https://www.studioone.org.nz/"
+    },
+    {
+      "id": "jan20-hackland-maker-open-night",
+      "date": "2027-01-20",
+      "time": "6:00pm",
+      "category": "talks",
+      "title": "Hackland Weekly Maker Tour & Open Night",
+      "venue": "Hackland Studios, 2 Taylors Rd",
+      "suburb": "Morningside",
+      "price": "Free",
+      "blurb": "Weekly open evening at Morningside's community makerspace covering electronics, woodworking, and 3D printing.",
+      "verdict": "An exceptionally welcoming grassroots space for local builders and creative tinkerers.",
+      "tip": "Drop in anytime after 6:00pm to chat with resident makers.",
+      "stamps": [
+        "Makerspace",
+        "Morningside",
+        "Community"
+      ],
+      "source": "Hackland Makerspace",
+      "url": "https://www.hackland.nz/"
+    },
+    {
+      "id": "jan20-public-image-ltd-powerstation",
+      "date": "2027-01-20",
       "time": "8:00pm",
       "category": "music",
-      "title": "Peaches: No Lube So Rude Tour",
+      "title": "Public Image Ltd (PiL) Live in Auckland",
       "venue": "The Powerstation, 33 Mt Eden Rd",
       "suburb": "Eden Terrace",
       "price": "Ticketed (R18)",
-      "blurb": "Berlin-based electroclash icon Peaches brings her No Lube So Rude Tour to The Powerstation with support from Vv Pete.",
-      "verdict": "Fearless, funny, high-voltage synth-punk live spectacle — her first New Zealand show since 2023.",
-      "tip": "Tickets via AAA Ticketing; doors open at 8:00pm (R18 licensed venue, valid photo ID required).",
+      "blurb": "John Lydon's post-punk pioneers bring their heavy basslines and uncompromising catalogue to The Powerstation.",
+      "verdict": "A legendary live force playing in one of Auckland's best mid-sized rock venues.",
+      "tip": "Valid photo ID required for entry; doors open at 8:00pm.",
       "stamps": [
-        "Electroclash",
+        "Post-Punk",
         "The Powerstation",
         "R18"
       ],
       "source": "The Powerstation",
-      "url": "https://www.powerstation.net.nz/shows/peaches-no-lube-so-rude-tour-jan-2027"
+      "url": "https://www.powerstation.net.nz/"
     },
+    {
+      "id": "promoted-ahead-pil-powerstation-jan2027",
+      "date": "2027-01-20",
+      "time": "8:00pm",
+      "category": "music",
+      "title": "Public Image Ltd (PiL)",
+      "venue": "The Powerstation, 33 Mt Eden Rd",
+      "suburb": "Eden Terrace",
+      "price": "Ticketed (R18)",
+      "blurb": "John Lydon’s post-punk pioneers bring their dub-heavy catalogue back to Auckland’s best mid-sized rock room.",
+      "verdict": "John Lydon’s post-punk pioneers bring their dub-heavy catalogue back to Auckland’s best mid-sized rock room.",
+      "tip": "Book via The Powerstation; doors open 8:00pm (R18 venue).",
+      "stamps": [
+        "Post-punk",
+        "The Powerstation",
+        "R18"
+      ],
+      "source": "The Powerstation",
+      "url": "https://www.powerstation.net.nz/shows/coming"
+    }
+  ],
+  "bookAhead": [
     {
       "id": "ahead-pil-powerstation-jan2027",
       "isoDate": "2027-01-20",
@@ -1182,6 +1161,25 @@ window.AUCKLANDIA = {
       ],
       "source": "The Powerstation",
       "url": "https://www.powerstation.net.nz/shows/coming"
+    },
+    {
+      "id": "ahead-george-benson-spark-arena",
+      "isoDate": "2027-03-12",
+      "dateLabel": "Fri 12 Mar",
+      "category": "music",
+      "title": "George Benson Live in Concert",
+      "venue": "Spark Arena, 42 Mahuhu Cres",
+      "suburb": "City Centre",
+      "price": "Ticketed",
+      "verdict": "Ten-time Grammy-winning guitar legend George Benson brings his timeless soul and jazz-fusion catalogue to Spark Arena.",
+      "tip": "Tickets available via Ticketmaster; reserved seating recommended.",
+      "stamps": [
+        "Jazz",
+        "Soul",
+        "Spark Arena"
+      ],
+      "source": "Auckland Live",
+      "url": "https://www.sparkarena.co.nz/"
     }
   ],
   "anytimePool": [
@@ -2530,27 +2528,26 @@ window.AUCKLANDIA = {
   ],
   "articles": [
     {
-      "slug": "this-week-in-tamaki-makaurau-2026-12-29",
-      "title": "This week in Tāmaki Makaurau: 29 December–4 January",
+      "slug": "this-week-in-tamaki-makaurau-2026-12-31",
+      "title": "This week in Tāmaki Makaurau: 31 December–6 January",
       "category": "Weekly roundup",
       "minutes": 3,
       "author": "aucklandia",
-      "date": "29 December 2026",
+      "date": "31 December 2026",
       "label": "Weekly roundup",
       "image": "assets/harbour.svg",
       "imageAlt": "Rangitoto Island silhouette, volcanic maunga contours, subtropical arch, and warm persimmon sun over the Waitematā Harbour in Tāmaki Makaurau.",
       "visual": "harbour",
-      "excerpt": "A concise guide to what is on in Auckland this week—exhibitions, gigs, and markets as the city embraces summer. Good things happen when you go outside.",
-      "emailIntro": "Here is what is on in Auckland over the next seven days, including evening strolls on Maungawhau, film screenings at Academy Cinemas, and weekend markets in Grey Lynn and Clevedon.",
+      "excerpt": "A straightforward guide to New Year celebrations, gallery openings, weekend markets, and outdoor walks across Auckland this week, ending with Good things happen when you go outside.",
+      "emailIntro": "Here is what is on in Auckland over the next seven days, including New Year screenings on Lorne Street, summer markets in Waiheke and Grey Lynn, and football at Go Media Stadium.",
       "factOfTheWeek": "Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer sunsets.",
       "paragraphs": [
-        "Here is what is on across Tāmaki Makaurau this week, featuring gallery openings, pre-NYE club sessions, and weekend markets if you are leaning into a canon event for your summer break.",
-        "**Tuesday and Wednesday:** Tuesday starts with an evening walk up Maungawhau and open hours at Objectspace on Rose Road in Ponsonby. On Wednesday, Academy Cinemas on Lorne Street runs $5 movie tickets all day, and Maungauika on Devonport's waterfront offers historic tunnels to explore.",
-        "**Thursday and Friday:** Thursday features open-air house and bass at The Button Factory in Morningside alongside late gallery hours at Artspace Aotearoa on K' Road and Te Uru in Titirangi. Friday brings New Year football action with Auckland FC taking on Adelaide United at Go Media Stadium in Penrose alongside a swim at Judges Bay's Parnell Baths.",
-        "**Saturday and Sunday:** Saturday brings the Waiheke Ostend Saturday Market and summer programming at Artspace Aotearoa. Sunday morning opens with the Grey Lynn Farmers Market and Clevedon Village Farmers Market, followed by the opening night of WERWULF at Academy Cinemas.",
-        "**Monday:** Monday rounds out the break with open hours at Coastal Signs on K' Road and coastal walks along the Mercer Bay Loop in the Waitākere Ranges.",
+        "A quick guide to what is on in Tāmaki Makaurau from 31 December to 6 January—film screenings, gallery programmes, weekend markets, and coastal walks if you are adopting main character energy for the holiday break.",
+        "**Thursday and Friday:** Academy Cinemas screens Paul Thomas Anderson's Phantom Thread on Thursday evening, while The Button Factory hosts Sumthin’ Fresh in Morningside to welcome the new year. On Friday, Auckland FC plays Adelaide United at Go Media Stadium in Penrose, and Parnell Baths is open all day for swimming.",
+        "**Saturday and Sunday:** Saturday features the Waiheke Ostend Saturday Market at the war memorial hall. Sunday brings morning produce stalls at Grey Lynn Farmers Market and Clevedon Village Farmers Market, alongside the opening night of WERWULF at Academy Cinemas.",
+        "**Monday to Wednesday:** Monday offers gallery openings at Coastal Signs on K’ Road and coastal walks along the Mercer Bay Loop in the Waitākere Ranges. Tuesday features exhibitions at Pah Homestead, and Wednesday brings evening planetarium shows at Te Whatu Stardome in Epsom alongside creative drop-ins at Studio One Toi Tū in Ponsonby.",
         "Number of the week: 196 — the height in metres of Maungawhau, Auckland’s tallest volcanic cone and a free vantage point for summer sunsets.",
-        "**Book ahead:** Tickets are on sale now for Peaches at The Powerstation on Saturday 9 January and Public Image Ltd on Wednesday 20 January.",
+        "**Book ahead:** Tickets are on sale now for Public Image Ltd at The Powerstation on Wednesday 20 January and David Sedaris at the Auckland Town Hall on Thursday 28 January.",
         "*Good things happen when you go outside.*"
       ]
     }

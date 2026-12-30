@@ -2,23 +2,18 @@
 
 > What’s on in Auckland (Tāmaki Makaurau): gigs, galleries, talks, film, sport, bars, markets, and walks. Updated Mondays at 4:00pm NZT and Thursdays at 7:30am NZT.
 
-Current edition: December 2026 (Updated 29 Dec 2026; 14-day schedule 29 Dec–11 Jan).
+Current edition: December 2026 (Updated 31 Dec 2026; 14-day schedule 31 Dec–13 Jan).
 
 ## Key Pages
 
 - [Auckland 14-Day Events Calendar & Always Good Guide](https://aucklandia.com/): Live 14-day rolling schedule across 8 topics (backed by a 21-day pre-staged runway), upcoming Book Ahead highlights, and 55 Always Good Auckland staples.
 - [About aucklandia](https://aucklandia.com/about/): Independent Auckland events and culture guide launched in December 2026 by a small local team.
-- [Weekly Roundup: This week in Tāmaki Makaurau: 29 December–4 January](https://aucklandia.com/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.
-- [Previous Roundups Archive](https://aucklandia.com/roundup/archive/): Archive of past weekly editions (7 archived editions).
+- [Weekly Roundup: This week in Tāmaki Makaurau: 31 December–6 January](https://aucklandia.com/roundup/): Plain-English editorial overview of this week’s standout Auckland picks.
+- [Previous Roundups Archive](https://aucklandia.com/roundup/archive/): Archive of past weekly editions (8 archived editions).
 - [Full Structured Listings for AI & Answer Engines](https://aucklandia.com/llms-full.txt): Complete curated calendar horizon, Book Ahead events, Always Good Auckland venues, and full weekly roundup text.
 
-## This Week’s Auckland Highlights (29 Dec–4 Jan)
+## This Week’s Auckland Highlights (31 Dec–6 Jan)
 
-- **2026-12-29** (7:00pm) — [Maungawhau / Mt Eden Evening Stroll](https://www.maunga.nz/maunga/maungawhau/) at Maungawhau Summit, Mt Eden (Free): Gentle evening walk around the historic scoria cone and deep crater.
-- **2026-12-29** (10:00am–5:00pm) — [Objectspace](https://www.objectspace.org.nz/) at 13 Rose Rd, Ponsonby (Free): Public gallery dedicated to craft, architecture, and design in a light-filled Ponsonby building.
-- **2026-12-30** (All sessions) — [Academy Cinemas $5 Wednesdays](https://www.academycinemas.co.nz/) at Academy Cinemas, 44 Lorne St, City Centre ($5): Every arthouse and independent screening costs $5 all day beneath the Central City Library.
-- **2026-12-30** (10:00am) — [Maungauika / North Head Historic Tunnels Walk](https://www.doc.govt.nz/) at Takarunga / Devonport Ferry Terminal (Free): Explore underground military tunnels, historic gun emplacements, and grassy slopes.
-- **2026-12-30** (8:00pm) — [The Night Before w/ DJ Seccy](https://www.undertheradar.co.nz/utr/show/SID/106316/N/The-Night-Before-W%2F-Dj-Seccy-Free-Entry%21.utr) at Public Bar (Whammy), 180 Karangahape Rd, City Centre (Free entry): DJ Seccy spins records at Whammy Public Bar for a free-entry pre-NYE warmup.
 - **2026-12-31** (6:00pm) — [New Year's Eve: Phantom Thread](https://www.academycinemas.co.nz/) at Academy Cinemas, 44 Lorne St, City Centre (Ticketed): Paul Thomas Anderson's modern romance classic screens early so you can catch midnight festivities after.
 - **2026-12-31** (8:00pm) — [Sumthin’ Fresh + Wild | NYE 26/27](https://www.undertheradar.co.nz/utr/show/SID/105329/N/Sumthin%E2%80%99-Fresh-%2B-Wild-%7C-Nye-26%2F27.utr) at The Button Factory, 15 Morningside Dr (Ticketed (R18)): Two levels of house and bass running late into the night at Morningside's creative hub.
 - **2026-12-31** (10:00am–5:00pm) — [Artspace Aotearoa](https://artspace-aotearoa.nz/) at 292 Karangahape Rd, City Centre, K’ Road (Free): Independent contemporary art space above K’ Road commissioning experimental installations, sound art, and public kōrero.
@@ -32,6 +27,11 @@ Current edition: December 2026 (Updated 29 Dec 2026; 14-day schedule 29 Dec–11
 - **2027-01-03** (8:00am–1:00pm) — [Clevedon Village Farmers Market](https://www.clevedonfarmersmarket.co.nz/) at Clevedon A&P Showgrounds, 107 Monument Rd (Free entry): Stock up on artisan cheeses, fresh stonefruit, and pastries straight from regional growers.
 - **2027-01-04** (10:00am–5:00pm) — [Coastal Signs](https://coastal-signs.net/) at 312A Karangahape Rd (cnr East St), K’ Road (Free): Artist-led contemporary gallery founded by Sarah Hopkinson (formerly of Hopkinson Mossman) showing sharp solo and group exhibitions by leading Aotearoa artists.
 - **2027-01-04** (Open all day) — [Mercer Bay Loop & Te Henga Walkway](https://www.google.com/maps/search/?api=1&query=Mercer+Bay+Loop+Track+Piha+Auckland) at Log Race Rd / Bethells Beach, Waitākere Ranges (Free): Dramatic West Coast sea-cliff tracks overlooking the Tasman Sea with sweeping coastal views.
+- **2027-01-05** (10:00am–5:00pm) — [Artspace Aotearoa](https://artspace-aotearoa.nz/) at 292 Karangahape Rd, City Centre, K’ Road (Free): Independent contemporary art space above K’ Road commissioning experimental installations, sound art, and public kōrero.
+- **2027-01-05** (10:00am–5:00pm) — [Pah Homestead](https://www.artshousetrust.co.nz/) at 72 Hillsborough Rd, Monte Cecilia Park (Free (koha)): Historic 1879 Italianate homestead in Monte Cecilia Park housing The Arts House Trust’s contemporary NZ art exhibitions, Hill House Café, and sweeping lawn grounds.
+- **2027-01-06** (7:00pm) — [Stardome 360° Full-Dome Planetarium Experience](https://www.stardome.org.nz/) at Te Whatu Stardome, 670 Manukau Rd, Epsom (From $18): Immersive astronomy visuals and live-narrated night sky tours under the dome.
+- **2027-01-06** (10:00am–4:00pm) — [Studio One Toi Tū Summer Exhibition Drop-In](https://www.studioone.org.nz/) at Studio One Toi Tū, 1 Ponsonby Rd (Free): Explore rotating contemporary exhibitions showcasing emerging Auckland makers.
+- **2027-01-06** (5:30pm) — [Auckland Founders & Builders Meetup](https://lu.ma/auckland) at Cracker Bay, 58 Gaunt Street, Wynyard Quarter (Free): An informal evening gathering for Auckland product builders, designers, and startup founders overlooking the Waitematā.
 
 ## Always Good Auckland Places (Active Rotation)
 
@@ -54,3 +54,4 @@ Current edition: December 2026 (Updated 29 Dec 2026; 14-day schedule 29 Dec–11
 - **Thu 28 Jan** — [An Evening with David Sedaris](https://www.aucklandlive.co.nz/) at Auckland Town Hall (Ticketed)
 - **Fri 5 Mar** — [Chapterhouse Live in Auckland](https://www.tuningfork.co.nz/) at The Tuning Fork, 42 Mahuhu Cres (Ticketed)
 - **Sat 6 Mar** — [Theo Parrish: All Night Long](https://www.powerstation.net.nz/shows/coming) at The Powerstation, 33 Mt Eden Rd (Ticketed (R18))
+- **Fri 12 Mar** — [George Benson Live in Concert](https://www.sparkarena.co.nz/) at Spark Arena, 42 Mahuhu Cres (Ticketed)
